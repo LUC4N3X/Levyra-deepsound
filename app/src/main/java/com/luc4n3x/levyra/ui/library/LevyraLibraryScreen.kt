@@ -550,6 +550,13 @@ private fun LevyraLibraryBrowseScreen(
                 direction == LibrarySortDirection.Ascending
         )
     }
+    val localFolderTree = remember(state.localLibrary.catalog, localTab, localQualityFilter, localFilterNowMs) {
+        if (localTab == LocalLibraryTab.Folders) {
+            state.localLibrary.catalog.folderTreeFor(localQualityFilter, localFilterNowMs)
+        } else {
+            state.localLibrary.catalog.folderTree
+        }
+    }
     val localContentStartIndex = remember(state.localLibrary, localFilterNowMs) {
         DEVICE_LIBRARY_PARENT_LEADING_ITEMS +
             localLibraryLeadingItemCount(state.localLibrary, localFilterNowMs)
@@ -1517,6 +1524,7 @@ private fun LevyraLibraryBrowseScreen(
                     nowMs = localFilterNowMs,
                     expandedGroupKey = expandedLocalGroupKey,
                     onExpandGroup = { expandedLocalGroupKey = it },
+                    folderTree = localFolderTree,
                     query = query,
                     currentTrack = state.currentTrack,
                     isPlaying = state.isPlaying,

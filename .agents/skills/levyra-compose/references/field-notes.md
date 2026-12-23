@@ -139,3 +139,12 @@ Hard limits and traps found in Levyra Compose code.
   is only a decorative preview. On the phone the motion preview, parked at the
   start after its replay, looked like an Off toggle that could not be turned on.
   Keep non-interactive previews out of the trailing slot of a settings row.
+
+## Folder navigation (PR #1679, 2026-12)
+
+- A detail screen that swaps its target in place keeps the old list scroll.
+  Wrap the list in `SaveableStateProvider` with one key per target, and remove
+  the child state on back. Subfolders then open at the top and the parent
+  returns to its previous position.
+- Emit the tracks of an expanded folder as single lazy items. One item that
+  holds all of them composes the whole folder at once.

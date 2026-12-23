@@ -134,7 +134,8 @@ internal fun LocalModeSearchScreen(
             target = detailTarget,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders,
+            folderTree = catalog.folderTree,
+            libraryFolderTree = catalog.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,
@@ -151,7 +152,8 @@ internal fun LocalModeSearchScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalSearchContent(

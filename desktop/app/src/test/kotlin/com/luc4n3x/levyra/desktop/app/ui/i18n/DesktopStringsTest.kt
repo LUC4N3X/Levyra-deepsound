@@ -21,6 +21,7 @@ class DesktopStringsTest {
                 strings.navNowPlaying,
                 strings.navBack,
                 strings.moreOptions,
+                strings.filterFolders,
                 strings.searchPlaceholder,
                 strings.searchExploreTitle,
                 strings.homeGreeting,

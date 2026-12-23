@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -52,6 +51,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalFolderGroup
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderTree
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
 import com.luc4n3x.levyra.data.locallibrary.matchesFullTagQuery
 import com.luc4n3x.levyra.data.storypost.StoryPost
@@ -122,6 +122,7 @@ internal fun LazyListScope.localLibrarySection(
     nowMs: Long,
     expandedGroupKey: String?,
     onExpandGroup: (String?) -> Unit,
+    folderTree: LocalFolderTree,
     query: String,
     currentTrack: Track?,
     isPlaying: Boolean,
@@ -158,6 +159,11 @@ internal fun LazyListScope.localLibrarySection(
             LocalLibraryPermissionCard(callbacks.onGrantPermission)
         }
         return
+    }
+    if (library.excludedFolders.isNotEmpty() && (tab == LocalLibraryTab.Folders || library.catalog.totalCount == 0)) {
+        item(key = "local-hidden-folders", contentType = "hidden-folders") {
+            LocalLibraryHiddenFoldersCard(library.excludedFolders) { callbacks.onToggleFolderHidden(it, false) }
+        }
     }
     if (library.catalog.totalCount == 0) {
         item(key = "local-empty", contentType = "local-empty") {
@@ -250,7 +256,19 @@ internal fun LazyListScope.localLibrarySection(
                 callbacks = callbacks
             )
         }
-        LocalLibraryTab.Folders -> items(
+        LocalLibraryTab.Folders -> if (normalizeLibraryText(query).isEmpty()) {
+            localFolderTreeItems(
+                tree = folderTree,
+                catalog = library.catalog,
+                expandedKey = expandedGroupKey,
+                onExpand = onExpandGroup,
+                currentTrack = currentTrack,
+                isPlaying = isPlaying,
+                favoriteIds = favoriteIds,
+                unavailableUris = unavailableUris,
+                callbacks = callbacks
+            )
+        } else items(
             library.catalog.folders
                 .filterLocalFolders(query, library.catalog.mediaByUri)
                 .mapNotNull { it.filteredByLocalQuality(effectiveQualityFilter, library.catalog.mediaByUri, nowMs) },
@@ -271,9 +289,15 @@ internal fun LazyListScope.localLibrarySection(
                 favoriteIds = favoriteIds,
                 unavailableUris = unavailableUris,
                 mediaByUri = library.catalog.mediaByUri,
-                callbacks = callbacks,
-                onHide = { callbacks.onToggleFolderHidden(folder.key, true) }
-            )
+                callbacks = callbacks
+            ) {
+                LocalFolderHideButton(
+                    node = library.catalog.folderTree.nodes[folder.key],
+                    onHide = { callbacks.onToggleFolderHidden(it, true) },
+                    modifier = Modifier.size(34.dp),
+                    iconSize = 18.dp
+                )
+            }
         }
         LocalLibraryTab.Posts -> Unit
     }
@@ -733,100 +757,146 @@ private fun LocalGroupBlock(
     unavailableUris: Set<String>,
     mediaByUri: Map<String, LocalMediaEntity>,
     callbacks: LocalLibraryCallbacks,
-    onHide: (() -> Unit)? = null
+    action: @Composable () -> Unit = {}
 ) {
-    val strings = LocalLevyraStrings.current
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Surface(
-            color = if (expanded) LevyraCyan.copy(alpha = 0.08f) else Color.Transparent,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth().clickable(onClick = onToggle)
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (artworkModel.isNotBlank()) {
-                    LibraryArtwork(
-                        url = artworkModel,
-                        title = title,
-                        modifier = Modifier.size(52.dp),
-                        shape = RoundedCornerShape(14.dp),
-                        selected = false
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .background(LevyraPanelSoft, RoundedCornerShape(14.dp)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(icon, contentDescription = null, tint = LevyraMuted, modifier = Modifier.size(24.dp))
-                    }
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        color = LevyraText,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = subtitle,
-                        color = LevyraMuted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                if (onHide != null) {
-                    IconButton(onClick = onHide, modifier = Modifier.size(34.dp)) {
-                        Icon(
-                            Icons.Rounded.VisibilityOff,
-                            strings.localHideFolder,
-                            tint = LevyraMuted,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-                LevyraPlayAllIconButton(onClick = onPlay, size = 30.dp)
-            }
-        }
+        LocalGroupHeader(
+            title = title,
+            subtitle = subtitle,
+            artworkModel = artworkModel,
+            icon = icon,
+            expanded = expanded,
+            onToggle = onToggle,
+            onPlay = onPlay,
+            action = action
+        )
         if (expanded) {
             tracks.forEach { track ->
-                LibraryTrackRow(
+                LocalGroupTrackRow(
                     track = track,
-                    selected = false,
-                    selectionActive = false,
-                    isCurrent = currentTrack?.streamUrl == track.streamUrl,
-                    isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
-                    isFavorite = track.id in favoriteIds,
-                    isDownloaded = true,
-                    downloadProgress = null,
-                    metadata = if (track.streamUrl in unavailableUris) {
-                        strings.localFileUnavailable
-                    } else {
-                        mediaByUri[track.streamUrl]?.localAudioSummary()
-                    },
-                    onClick = { callbacks.onPlay(tracks, track) },
-                    onLongClick = { callbacks.onAddToQueue(listOf(track)) },
-                    onFavorite = { callbacks.onToggleFavorite(track) },
-                    onDownload = {},
-                    onQueue = { callbacks.onAddToQueue(listOf(track)) },
-                    onEditTags = mediaByUri[track.streamUrl]
-                        ?.takeIf { it.isSafeTagEditorFormat() }
-                        ?.let { { callbacks.onEditTags(track) } },
-                    modifier = Modifier.padding(start = 16.dp)
+                    context = tracks,
+                    currentTrack = currentTrack,
+                    isPlaying = isPlaying,
+                    favoriteIds = favoriteIds,
+                    unavailableUris = unavailableUris,
+                    mediaByUri = mediaByUri,
+                    callbacks = callbacks
                 )
             }
         }
     }
 }
 
-private fun localGroupSubtitle(detail: String, trackCount: Int, year: String): String = listOf(
+@Composable
+internal fun LocalGroupHeader(
+    title: String,
+    subtitle: String,
+    artworkModel: String,
+    icon: ImageVector,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    onPlay: () -> Unit,
+    modifier: Modifier = Modifier,
+    accent: Boolean = false,
+    action: @Composable () -> Unit = {}
+) {
+    Surface(
+        color = if (expanded) LevyraCyan.copy(alpha = 0.08f) else Color.Transparent,
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth().clickable(onClick = onToggle)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (artworkModel.isNotBlank()) {
+                LibraryArtwork(
+                    url = artworkModel,
+                    title = title,
+                    modifier = Modifier.size(52.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    selected = false
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .background(
+                            if (accent) LevyraCyan.copy(alpha = 0.14f) else LevyraPanelSoft,
+                            RoundedCornerShape(14.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = if (accent) LevyraCyan else LevyraMuted,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    color = LevyraText,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    color = LevyraMuted,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            action()
+            LevyraPlayAllIconButton(onClick = onPlay, size = 30.dp)
+        }
+    }
+}
+
+@Composable
+internal fun LocalGroupTrackRow(
+    track: Track,
+    context: List<Track>,
+    currentTrack: Track?,
+    isPlaying: Boolean,
+    favoriteIds: Set<String>,
+    unavailableUris: Set<String>,
+    mediaByUri: Map<String, LocalMediaEntity>,
+    callbacks: LocalLibraryCallbacks,
+    modifier: Modifier = Modifier
+) {
+    val media = mediaByUri[track.streamUrl]
+    LibraryTrackRow(
+        track = track,
+        selected = false,
+        selectionActive = false,
+        isCurrent = currentTrack?.streamUrl == track.streamUrl,
+        isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
+        isFavorite = track.id in favoriteIds,
+        isDownloaded = true,
+        downloadProgress = null,
+        metadata = if (track.streamUrl in unavailableUris) {
+            LocalLevyraStrings.current.localFileUnavailable
+        } else {
+            media?.localAudioSummary()
+        },
+        onClick = { callbacks.onPlay(context, track) },
+        onLongClick = { callbacks.onAddToQueue(listOf(track)) },
+        onFavorite = { callbacks.onToggleFavorite(track) },
+        onDownload = {},
+        onQueue = { callbacks.onAddToQueue(listOf(track)) },
+        onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { callbacks.onEditTags(track) } },
+        modifier = modifier.padding(start = 16.dp)
+    )
+}
+
+internal fun localGroupSubtitle(detail: String, trackCount: Int, year: String): String = listOf(
     detail.trim(),
     "$trackCount",
     year.trim()

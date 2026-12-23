@@ -11,7 +11,8 @@ import kotlin.math.abs
 
 class LocalLibraryIndex private constructor(
     val tracks: List<LocalTrack>,
-    private val entries: List<Entry>
+    private val entries: List<Entry>,
+    folders: List<LocalFolder>
 ) {
 
     class Entry(
@@ -23,6 +24,7 @@ class LocalLibraryIndex private constructor(
 
     val albums: List<LocalAlbum> = buildAlbums()
     val artists: List<LocalArtist> = buildArtists()
+    val folderTree: LocalFolderTree = LocalFolderTree.of(folders, tracks)
     private val bySourceVideoId = tracks.filter { !it.sourceVideoId.isNullOrBlank() }
         .groupBy { it.sourceVideoId }
     private val byTitleAndArtist = tracks.groupBy { playbackKey(it.title) to playbackKey(it.artist) }
@@ -84,7 +86,7 @@ class LocalLibraryIndex private constructor(
     }
 
     fun search(query: String, limit: Int = DEFAULT_SEARCH_LIMIT): List<LocalTrack> {
-        val terms = query.lowercase(Locale.ROOT).split(' ').filter { it.isNotBlank() }
+        val terms = searchTerms(query)
         if (terms.isEmpty()) return emptyList()
         val matches = ArrayList<Pair<Int, LocalTrack>>()
         entries.forEach { entry ->
@@ -96,6 +98,23 @@ class LocalLibraryIndex private constructor(
             .take(limit)
             .map { it.second }
     }
+
+    fun searchFolders(query: String): List<LocalFolderNode> {
+        val terms = searchTerms(query)
+        if (terms.isEmpty()) return emptyList()
+        val matchingTracks = entries.filter { score(it, terms) > 0 }.mapTo(HashSet()) { it.track.path }
+        val matches = ArrayList<LocalFolderNode>()
+        fun visit(folder: LocalFolderNode, parentPath: String) {
+            val libraryPath = "$parentPath/${folder.name.lowercase(Locale.ROOT)}"
+            if (terms.all { it in libraryPath } || folder.ownTracks.any { it.path in matchingTracks }) matches += folder
+            folder.subfolders.forEach { visit(it, libraryPath) }
+        }
+        folderTree.roots.forEach { visit(it, "") }
+        return matches
+    }
+
+    private fun searchTerms(query: String): List<String> =
+        query.lowercase(Locale.ROOT).split(' ').filter { it.isNotBlank() }
 
     fun albumTracks(key: String): List<LocalTrack> = tracks.filter {
         LocalMusicIdentity.albumKey(it.album, it.effectiveAlbumArtist) == key
@@ -188,9 +207,9 @@ class LocalLibraryIndex private constructor(
             .trim('.', ' ')
             .lowercase(Locale.ROOT)
 
-        val EMPTY = LocalLibraryIndex(emptyList(), emptyList())
+        val EMPTY = LocalLibraryIndex(emptyList(), emptyList(), emptyList())
 
-        fun of(tracks: List<LocalTrack>): LocalLibraryIndex {
+        fun of(tracks: List<LocalTrack>, folders: List<LocalFolder> = emptyList()): LocalLibraryIndex {
             val available = tracks.filter { it.available }
             if (available.isEmpty()) return EMPTY
             return LocalLibraryIndex(
@@ -202,7 +221,8 @@ class LocalLibraryIndex private constructor(
                         artist = track.artist.lowercase(Locale.ROOT),
                         album = track.album.lowercase(Locale.ROOT)
                     )
-                }
+                },
+                folders = folders
             )
         }
     }

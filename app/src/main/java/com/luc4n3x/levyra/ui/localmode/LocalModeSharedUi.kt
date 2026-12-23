@@ -48,7 +48,6 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -69,9 +68,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,7 +80,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -92,7 +92,8 @@ import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalFolderGroup
-import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderNode
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderTree
 import com.luc4n3x.levyra.data.locallibrary.LocalTagEdits
 import com.luc4n3x.levyra.data.locallibrary.LocalTagWriteResult
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
@@ -109,6 +110,7 @@ import com.luc4n3x.levyra.ui.i18n.localLibraryRecentFilterLabel
 import com.luc4n3x.levyra.ui.i18n.localModeCopy
 import com.luc4n3x.levyra.ui.library.LibraryArtwork
 import com.luc4n3x.levyra.ui.library.LibraryTrackRow
+import com.luc4n3x.levyra.ui.library.LocalFolderHideButton
 import com.luc4n3x.levyra.ui.library.LocalLibraryQualityFilter
 import com.luc4n3x.levyra.ui.library.LocalTagEditorSheet
 import com.luc4n3x.levyra.ui.library.directionLabel
@@ -119,7 +121,6 @@ import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic
 import com.luc4n3x.levyra.ui.theme.LevyraIsSpotify
 import com.luc4n3x.levyra.ui.theme.LevyraMuted
-import com.luc4n3x.levyra.ui.theme.LevyraPanelSoft
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.PrismDesign
 import com.luc4n3x.levyra.ui.theme.SpotifyDesign
@@ -755,9 +756,10 @@ internal fun LocalModeArtistItemRow(
 @Composable
 internal fun LocalModeFolderItemRow(
     folder: LocalFolderGroup,
+    node: LocalFolderNode?,
     onClick: () -> Unit,
     onPlay: () -> Unit,
-    onHide: () -> Unit,
+    onHide: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current
@@ -813,14 +815,7 @@ internal fun LocalModeFolderItemRow(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            IconButton(onClick = onHide, modifier = Modifier.size(44.dp)) {
-                Icon(
-                    imageVector = Icons.Rounded.VisibilityOff,
-                    contentDescription = strings.localHideFolder,
-                    tint = LevyraMuted,
-                    modifier = Modifier.size(19.dp)
-                )
-            }
+            LocalFolderHideButton(node, onHide, modifier = Modifier.size(44.dp), iconSize = 19.dp)
             LevyraPlayAllIconButton(onClick = onPlay, size = 34.dp)
         }
     }
@@ -958,7 +953,10 @@ private class LocalModeDetailContent(
     val tracks: List<Track>,
     val artistAlbums: List<LocalAlbumGroup>,
     val artistJumpKey: String?,
-    val folderKey: String?
+    val folderKey: String?,
+    val subfolders: List<LocalFolderGroup> = emptyList(),
+    val listedTracks: List<Track> = tracks,
+    val parentFolderKey: String? = null
 )
 
 private fun localModeAlbumDetail(
@@ -1004,30 +1002,37 @@ private fun localModeArtistDetail(
 }
 
 private fun localModeFolderDetail(
-    folder: LocalFolderGroup,
+    node: LocalFolderNode,
+    tree: LocalFolderTree,
     strings: LevyraStrings,
     copy: LocalModeCopy
-) = LocalModeDetailContent(
-    title = folder.name.ifBlank { folder.volumeName },
-    subtitle = listOf(
-        folder.path,
-        copy.formatTrackCount(folder.tracks.size),
-        strings.formatLibraryDuration(folder.durationMs)
-    ).filter(String::isNotBlank).joinToString(" · "),
-    artwork = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty(),
-    fallbackIcon = Icons.Rounded.Folder,
-    circularArtwork = false,
-    tracks = folder.tracks,
-    artistAlbums = emptyList(),
-    artistJumpKey = null,
-    folderKey = folder.key
-)
+): LocalModeDetailContent {
+    val folder = node.group
+    return LocalModeDetailContent(
+        title = folder.name.ifBlank { folder.volumeName },
+        subtitle = listOf(
+            folder.path,
+            copy.formatTrackCount(folder.tracks.size),
+            strings.formatLibraryDuration(folder.durationMs)
+        ).filter(String::isNotBlank).joinToString(" · "),
+        artwork = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty(),
+        fallbackIcon = Icons.Rounded.Folder,
+        circularArtwork = false,
+        tracks = folder.tracks,
+        artistAlbums = emptyList(),
+        artistJumpKey = null,
+        folderKey = folder.key,
+        subfolders = tree.children(folder.key),
+        listedTracks = node.ownTracks,
+        parentFolderKey = node.parentKey
+    )
+}
 
 private fun localModeDetailContent(
     target: LocalModeDetailTarget,
     albums: List<LocalAlbumGroup>,
     artists: List<LocalArtistGroup>,
-    folders: List<LocalFolderGroup>,
+    folderTree: LocalFolderTree,
     strings: LevyraStrings,
     copy: LocalModeCopy
 ): LocalModeDetailContent? = when (target) {
@@ -1036,7 +1041,7 @@ private fun localModeDetailContent(
     is LocalModeDetailTarget.Artist ->
         artists.firstOrNull { it.key == target.key }?.let { localModeArtistDetail(it, albums, strings, copy) }
     is LocalModeDetailTarget.Folder ->
-        folders.firstOrNull { it.key == target.key }?.let { localModeFolderDetail(it, strings, copy) }
+        folderTree.nodes[target.key]?.let { localModeFolderDetail(it, folderTree, strings, copy) }
 }
 
 @Composable
@@ -1044,7 +1049,8 @@ internal fun LocalModeDetailScreen(
     target: LocalModeDetailTarget,
     albums: List<LocalAlbumGroup>,
     artists: List<LocalArtistGroup>,
-    folders: List<LocalFolderGroup>,
+    folderTree: LocalFolderTree,
+    libraryFolderTree: LocalFolderTree,
     mediaByUri: Map<String, LocalMediaEntity>,
     currentTrack: Track?,
     isPlaying: Boolean,
@@ -1061,67 +1067,90 @@ internal fun LocalModeDetailScreen(
     onAddToPlaylist: (Track) -> Unit,
     onEditTags: (Track) -> Unit,
     onTrackActions: (Track) -> Unit,
-    onHideFolder: (String) -> Unit
+    onHideFolder: (String) -> Unit,
+    onOpenFolder: (String) -> Unit
 ) {
-    BackHandler(onBack = onBack)
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { localModeCopy(strings.code) }
     val gutter = localModeHorizontalGutter()
-    val content = remember(target, albums, artists, folders, strings, copy) {
-        localModeDetailContent(target, albums, artists, folders, strings, copy)
+    val content = remember(target, albums, artists, folderTree, strings, copy) {
+        localModeDetailContent(target, albums, artists, folderTree, strings, copy)
     }
+    val scrollStates = rememberSaveableStateHolder()
+    val stateKey = "${target.typeName}:${target.key}"
+    val parentFolderKey = content?.parentFolderKey
+    val back = {
+        if (parentFolderKey != null) {
+            scrollStates.removeState(stateKey)
+            onOpenFolder(parentFolderKey)
+        } else {
+            onBack()
+        }
+    }
+    BackHandler(onBack = back)
     if (content == null) {
-        onBack()
+        LaunchedEffect(target) { onBack() }
         return
     }
-    val tracks = content.tracks
+    val tracks = content.listedTracks
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding(),
-        contentPadding = PaddingValues(start = gutter, end = gutter, top = 8.dp, bottom = bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        item(key = "detail-nav", contentType = "detail-nav") {
-            LocalModeDetailNav(content.folderKey, onBack, onHideFolder)
-        }
-        item(key = "detail-hero", contentType = "detail-hero") {
-            LocalModeDetailHero(content, onOpenArtist, onPlayTracks, onShuffleTracks)
-        }
-        if (content.artistAlbums.isNotEmpty()) {
-            localModeDetailArtistAlbums(content.artistAlbums, gutter, strings, onOpenAlbum, onPlayTracks)
-        }
-        items(tracks, key = { "detail-track-${it.streamUrl}" }, contentType = { "local-track" }) { track ->
-            val media = mediaByUri[track.streamUrl]
-            LibraryTrackRow(
-                track = track,
-                selected = false,
-                selectionActive = false,
-                isCurrent = currentTrack?.streamUrl == track.streamUrl,
-                isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
-                isFavorite = track.id in favoriteIds,
-                isDownloaded = true,
-                downloadProgress = null,
-                metadata = if (track.streamUrl in unavailableUris) {
-                    strings.localFileUnavailable
-                } else {
-                    media?.localAudioSummary()
-                },
-                onClick = { onPlayTracks(tracks, track) },
-                onLongClick = { onTrackActions(track) },
-                onFavorite = { onToggleFavorite(track) },
-                onDownload = {},
-                onQueue = { onAddToQueue(track) },
-                onAddToPlaylist = { onAddToPlaylist(track) },
-                onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { onEditTags(track) } }
-            )
+    scrollStates.SaveableStateProvider(stateKey) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding(),
+            contentPadding = PaddingValues(start = gutter, end = gutter, top = 8.dp, bottom = bottomPadding),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            item(key = "detail-nav", contentType = "detail-nav") {
+                LocalModeDetailNav(content.folderKey?.let(libraryFolderTree.nodes::get), back, onHideFolder)
+            }
+            item(key = "detail-hero", contentType = "detail-hero") {
+                LocalModeDetailHero(content, onOpenArtist, onPlayTracks, onShuffleTracks)
+            }
+            if (content.artistAlbums.isNotEmpty()) {
+                localModeDetailArtistAlbums(content.artistAlbums, gutter, strings, onOpenAlbum, onPlayTracks)
+            }
+            items(content.subfolders, key = { "detail-folder-${it.key}" }, contentType = { "local-folder" }) { folder ->
+                LocalModeFolderItemRow(
+                    folder = folder,
+                    node = libraryFolderTree.nodes[folder.key],
+                    onClick = { onOpenFolder(folder.key) },
+                    onPlay = { folder.tracks.firstOrNull()?.let { onPlayTracks(folder.tracks, it) } },
+                    onHide = onHideFolder
+                )
+            }
+            items(tracks, key = { "detail-track-${it.streamUrl}" }, contentType = { "local-track" }) { track ->
+                val media = mediaByUri[track.streamUrl]
+                LibraryTrackRow(
+                    track = track,
+                    selected = false,
+                    selectionActive = false,
+                    isCurrent = currentTrack?.streamUrl == track.streamUrl,
+                    isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
+                    isFavorite = track.id in favoriteIds,
+                    isDownloaded = true,
+                    downloadProgress = null,
+                    metadata = if (track.streamUrl in unavailableUris) {
+                        strings.localFileUnavailable
+                    } else {
+                        media?.localAudioSummary()
+                    },
+                    onClick = { onPlayTracks(tracks, track) },
+                    onLongClick = { onTrackActions(track) },
+                    onFavorite = { onToggleFavorite(track) },
+                    onDownload = {},
+                    onQueue = { onAddToQueue(track) },
+                    onAddToPlaylist = { onAddToPlaylist(track) },
+                    onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { onEditTags(track) } }
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun LocalModeDetailNav(folderKey: String?, onBack: () -> Unit, onHideFolder: (String) -> Unit) {
+private fun LocalModeDetailNav(folder: LocalFolderNode?, onBack: () -> Unit, onHideFolder: (String) -> Unit) {
     val strings = LocalLevyraStrings.current
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -1135,21 +1164,14 @@ private fun LocalModeDetailNav(folderKey: String?, onBack: () -> Unit, onHideFol
                 tint = LevyraText
             )
         }
-        if (folderKey != null) {
-            IconButton(
-                onClick = {
-                    onHideFolder(folderKey)
-                    onBack()
-                },
-                modifier = Modifier.size(48.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.VisibilityOff,
-                    contentDescription = strings.localHideFolder,
-                    tint = LevyraMuted
-                )
-            }
-        }
+        LocalFolderHideButton(
+            node = folder,
+            onHide = { folderKey ->
+                onHideFolder(folderKey)
+                onBack()
+            },
+            modifier = Modifier.size(48.dp)
+        )
     }
 }
 

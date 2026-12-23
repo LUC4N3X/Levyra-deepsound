@@ -19,10 +19,12 @@ internal fun planLocalLibraryReconcile(
     scanned: List<LocalMediaEntity>,
     mountedVolumes: Set<String>,
     fullScan: Boolean,
-    now: Long
+    now: Long,
+    hidden: List<LocalMediaEntity> = emptyList()
 ): LocalLibraryPlan {
     val mounted = mountedVolumes.mapTo(hashSetOf()) { it.lowercase(Locale.ROOT) }
     val existingByKey = existing.associateBy { it.identityKey }
+    val hiddenKeys = hidden.mapTo(HashSet()) { it.identityKey }
     val seenIds = HashSet<Long>(existing.size)
     val updates = ArrayList<LocalMediaEntity>()
     val fresh = LinkedHashMap<String, LocalMediaEntity>()
@@ -40,7 +42,9 @@ internal fun planLocalLibraryReconcile(
 
     val vanished = existing.filter { it.id !in seenIds }
     val vanishedOnMounted = vanished.filter { it.volumeName.lowercase(Locale.ROOT) in mounted }
-    val moves = pairMovedLocalFiles(vanishedOnMounted, fresh.values)
+    val unindexedHidden = hidden.filter { it.identityKey !in existingByKey }
+    val moves = pairMovedLocalFiles(vanishedOnMounted, fresh.values + unindexedHidden)
+        .filter { (previous, candidate) -> previous.identityKey !in hiddenKeys && candidate.identityKey !in hiddenKeys }
     moves.forEach { (previous, candidate) ->
         fresh.remove(candidate.identityKey)
         updates += mergeLocalRow(previous, candidate, now)
@@ -53,7 +57,7 @@ internal fun planLocalLibraryReconcile(
         if (row.id in movedIds) continue
         val volumeMounted = row.volumeName.lowercase(Locale.ROOT) in mounted
         when {
-            fullScan && volumeMounted -> deleteIds += row.id
+            fullScan && volumeMounted && row.identityKey !in hiddenKeys -> deleteIds += row.id
             row.available -> missingIds += row.id
         }
     }
@@ -102,22 +106,17 @@ private fun pairMovedLocalFiles(
     fresh: Collection<LocalMediaEntity>
 ): List<Pair<LocalMediaEntity, LocalMediaEntity>> {
     if (vanished.isEmpty() || fresh.isEmpty()) return emptyList()
-    val vanishedByFingerprint = vanished
-        .filter { it.contentFingerprint.isNotEmpty() }
-        .groupBy { it.contentFingerprint }
-        .filterValues { it.size == 1 }
-    if (vanishedByFingerprint.isEmpty()) return emptyList()
-    val freshByFingerprint = fresh
-        .filter { it.contentFingerprint.isNotEmpty() }
-        .groupBy { it.contentFingerprint }
-        .filterValues { it.size == 1 }
-    return vanishedByFingerprint.mapNotNull { (fingerprint, previous) ->
-        val candidate = freshByFingerprint[fingerprint]?.single() ?: return@mapNotNull null
-        val old = previous.single()
-        if (!old.volumeName.equals(candidate.volumeName, ignoreCase = true)) return@mapNotNull null
-        old to candidate
-    }
+    val previousFiles = uniqueFilesPerVolume(vanished)
+    if (previousFiles.isEmpty()) return emptyList()
+    val candidates = uniqueFilesPerVolume(fresh)
+    return previousFiles.mapNotNull { (key, previous) -> candidates[key]?.let { previous to it } }
 }
+
+private fun uniqueFilesPerVolume(rows: Collection<LocalMediaEntity>): Map<Pair<String, String>, LocalMediaEntity> =
+    rows.filter { it.contentFingerprint.isNotEmpty() }
+        .groupBy { it.volumeName.lowercase(Locale.ROOT) to it.contentFingerprint }
+        .filterValues { it.size == 1 }
+        .mapValues { it.value.single() }
 
 internal fun preferredLocalCopies(rows: List<LocalMediaEntity>): List<LocalMediaEntity> {
     if (rows.size < 2) return rows

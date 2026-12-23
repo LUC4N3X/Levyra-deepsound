@@ -278,7 +278,7 @@ import com.luc4n3x.levyra.player.PlaybackWarmup
 import com.luc4n3x.levyra.player.SponsorBlockSkipOnceTracker
 import com.luc4n3x.levyra.player.queuePrefetchPrimeBytes
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
-import com.luc4n3x.levyra.data.locallibrary.LOCAL_MEDIA_TRACK_ID_PREFIX
+import com.luc4n3x.levyra.data.locallibrary.confirmedLocalTrackIds
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayLibraryPage
@@ -4563,21 +4563,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
         }
         viewModelScope.launch {
-            localLibrary.availableMedia
-                .map { rows ->
-                    rows.mapTo(HashSet()) { row -> row.levyraTrackId.ifEmpty { LOCAL_MEDIA_TRACK_ID_PREFIX + row.identityKey } }
-                }
+            confirmedLocalTrackIds(localLibrary.status, localLibrary::readAvailableTrackIds)
                 .flowOn(Dispatchers.Default)
-                .combine(localLibrary.status) { localIds, status -> localIds.takeIf { status.completedIdle() } }
-                .filterNotNull()
-                .distinctUntilChanged()
                 .collect(::pruneMissingLocalSpeedDialPins)
         }
-    }
-
-    private fun LocalLibraryStatus.completedIdle(): Boolean {
-        val result = lastResult ?: return false
-        return permissionGranted && !scanning && lastScanAt > 0L && !result.failed && !result.permissionDenied
     }
 
     private fun localScanMessage(status: LocalLibraryStatus): String {

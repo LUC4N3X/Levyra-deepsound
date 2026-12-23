@@ -21,3 +21,12 @@
   failure while opening or comparing it must skip the save, or the backup
   overwrites a change another app made (PR #1674).
 - Before recovery deletes a backup, take the marker from the directory listing. `File.isFile` and `exists()` return false on stat errors too, so they cannot prove a file is absent (PR #1674).
+
+## Hidden local folders (PR #1679, 2026-12)
+
+- A track that is absent from `availableMedia` can be hidden, not deleted.
+  Never delete user data such as Speed Dial pins while a folder is excluded.
+- The scan status and the Room flow are separate. The status can say the scan
+  finished before the flow emits the new rows. Read the ids again after the
+  scan before deleting anything, as `confirmedLocalTrackIds` does. Query only
+  the ids there, because full rows would bring back the #1604 memory use.

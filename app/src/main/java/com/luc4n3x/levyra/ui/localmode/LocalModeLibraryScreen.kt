@@ -1,20 +1,17 @@
 package com.luc4n3x.levyra.ui.localmode
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import com.luc4n3x.levyra.ui.library.LocalLibraryHiddenFoldersCard
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -24,13 +21,9 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,12 +31,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
@@ -60,9 +51,6 @@ import com.luc4n3x.levyra.ui.library.LibraryNameDialog
 import com.luc4n3x.levyra.ui.library.LibraryPlaylistRow
 import com.luc4n3x.levyra.ui.library.LibraryTrackRow
 import com.luc4n3x.levyra.ui.library.localAudioSummary
-import com.luc4n3x.levyra.ui.theme.LevyraCyan
-import com.luc4n3x.levyra.ui.theme.LevyraMuted
-import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.PrismDesign
 import com.luc4n3x.levyra.viewmodel.LibraryViewModel
 import kotlinx.coroutines.Dispatchers
@@ -118,7 +106,8 @@ internal fun LocalModeLibraryScreen(
             target = detailTarget,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders,
+            folderTree = catalog.folderTree,
+            libraryFolderTree = catalog.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,
@@ -135,7 +124,8 @@ internal fun LocalModeLibraryScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalLibraryList(
@@ -418,7 +408,7 @@ private fun LazyListScope.localLibraryFolders(scope: LocalLibraryListScope) {
         return
     }
     items(
-        items = library.catalog.folders,
+        items = library.catalog.folderTree.roots(),
         key = { "lm-lib-folder-${it.key}" },
         contentType = { "local-folder" }
     ) { folder ->
@@ -426,41 +416,8 @@ private fun LazyListScope.localLibraryFolders(scope: LocalLibraryListScope) {
             folder = folder,
             onClick = { scope.onOpenDetail(LocalModeDetailTarget.Folder(folder.key)) },
             onPlay = { folder.tracks.firstOrNull()?.let { scope.viewModel.playLocalTracks(folder.tracks, it) } },
-            onHide = { scope.viewModel.setLocalFolderHidden(folder.key, true) }
+            node = library.catalog.folderTree.nodes[folder.key],
+            onHide = { scope.viewModel.setLocalFolderHidden(it, true) }
         )
-    }
-}
-
-@Composable
-private fun LocalLibraryHiddenFoldersCard(excludedFolders: Collection<String>, onRestore: (String) -> Unit) {
-    val strings = LocalLevyraStrings.current
-    val copy = remember(strings.code) { localModeCopy(strings.code) }
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
-        shape = RoundedCornerShape(PrismDesign.tileCorner),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = copy.formatHiddenFolders(excludedFolders.size),
-                    color = LevyraText,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp
-                )
-            }
-            TextButton(onClick = { excludedFolders.forEach(onRestore) }) {
-                Icon(Icons.Rounded.Visibility, contentDescription = null, tint = LevyraCyan, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(copy.restoreFolders, color = LevyraCyan, fontWeight = FontWeight.Bold)
-            }
-        }
     }
 }

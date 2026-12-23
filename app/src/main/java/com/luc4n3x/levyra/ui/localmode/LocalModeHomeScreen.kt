@@ -61,6 +61,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalMediaStoreScanner
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.filterLocalModePlaylists
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderTree
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.Playlist
 import com.luc4n3x.levyra.domain.Track
@@ -77,6 +78,7 @@ import com.luc4n3x.levyra.ui.library.LocalLibraryQualityFilter
 import com.luc4n3x.levyra.ui.library.LocalLibraryTab
 import com.luc4n3x.levyra.ui.library.filterByLocalQuality
 import com.luc4n3x.levyra.ui.library.filteredByLocalQuality
+import com.luc4n3x.levyra.ui.library.folderTreeFor
 import com.luc4n3x.levyra.ui.library.localAudioSummary
 import com.luc4n3x.levyra.ui.library.localLibraryAlphabetIndex
 import com.luc4n3x.levyra.ui.library.localLibraryQualityFilters
@@ -94,6 +96,7 @@ private data class LocalModeHomeProjection(
     val albums: List<LocalAlbumGroup> = emptyList(),
     val artists: List<LocalArtistGroup> = emptyList(),
     val folders: List<LocalFolderGroup> = emptyList(),
+    val folderTree: LocalFolderTree = LocalFolderTree(emptyMap(), emptyList()),
     val playlists: List<Playlist> = emptyList(),
     val availableQualityFilters: List<LocalLibraryQualityFilter> = listOf(LocalLibraryQualityFilter.All),
     val effectiveQualityFilter: LocalLibraryQualityFilter = LocalLibraryQualityFilter.All,
@@ -150,7 +153,8 @@ internal fun LocalModeHomeScreen(
             songs = catalog.songs,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders
+            folders = catalog.folderTree.roots(),
+            folderTree = catalog.folderTree
         ),
         keys = arrayOf(library, activeTab, qualityFilter, state.playlists, state.downloadedTrackIds, sort)
     ) {
@@ -172,7 +176,8 @@ internal fun LocalModeHomeScreen(
             target = detailTarget,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders,
+            folderTree = projection.folderTree,
+            libraryFolderTree = catalog.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,
@@ -189,7 +194,8 @@ internal fun LocalModeHomeScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalModeHomeList(
@@ -281,11 +287,13 @@ private fun buildLocalModeHomeProjection(
     val availableFilters = localLibraryQualityFilters(catalog.mediaByUri.values, nowMs)
     val effectiveFilter = qualityFilter.takeIf { it in availableFilters } ?: LocalLibraryQualityFilter.All
     val localIds = catalog.songs.mapTo(HashSet()) { it.id }
+    val folderTree = catalog.folderTreeFor(effectiveFilter, nowMs)
     return LocalModeHomeProjection(
         songs = catalog.songs.filterByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs),
         albums = catalog.albums.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
         artists = catalog.artists.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
-        folders = catalog.folders.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
+        folders = folderTree.roots(),
+        folderTree = folderTree,
         playlists = filterLocalModePlaylists(
             playlists = playlists.filterNot { it.hidden },
             downloadedTrackIds = downloadedTrackIds,
@@ -726,7 +734,8 @@ private fun LazyListScope.localModeHomeFolders(content: LocalModeHomeContent) {
             folder = folder,
             onClick = { content.actions.onOpenDetail(LocalModeDetailTarget.Folder(folder.key)) },
             onPlay = { content.viewModel.playLocalGroup(folder.tracks) },
-            onHide = { content.viewModel.setLocalFolderHidden(folder.key, true) }
+            node = content.state.localLibrary.catalog.folderTree.nodes[folder.key],
+            onHide = { content.viewModel.setLocalFolderHidden(it, true) }
         )
     }
 }
