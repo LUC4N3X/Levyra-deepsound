@@ -57,11 +57,11 @@ class PreferredLocalAudio private constructor(context: Context) {
             PackageManager.PERMISSION_GRANTED
 
     suspend fun playableMatch(track: Track, isVideoMode: Boolean = false): Track? {
-        if (isVideoMode || !enabled() || PlaybackService.remotePlaybackStateFlow.value.connected) return null
+        if (isVideoMode || PlaybackService.remotePlaybackStateFlow.value.connected) return null
         val online = track.withoutPreferredLocalStream()
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
-            runCatchingPreservingCancellation { localTrackFor(online) }
+            runCatchingPreservingCancellation { downloadedCopy(online) ?: localTrackFor(online) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
         }
@@ -75,8 +75,15 @@ class PreferredLocalAudio private constructor(context: Context) {
             .onFailure { Timber.w(it, "Preferred local audio index unavailable") }
     }
 
+    private suspend fun downloadedCopy(track: Track): Track? {
+        if (track.id.isBlank()) return null
+        val uri = database.downloadedTracksDao().byTrackId(track.id)?.uri?.trim().orEmpty()
+        if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null
+        return track.withPreferredLocalStream(uri)
+    }
+
     private suspend fun localTrackFor(track: Track): Track? {
-        if (!hasPermission()) return null
+        if (!enabled() || !hasPermission()) return null
         observeLibraryChanges()
         refreshLibraryOnce()
         val key = decisionKey(track)
@@ -91,10 +98,12 @@ class PreferredLocalAudio private constructor(context: Context) {
         return track.withPreferredLocalStream(playable)
     }
 
+    private fun openable(uri: String): Boolean = runCatching {
+        appContext.contentResolver.openFileDescriptor(Uri.parse(uri), "r")?.use { it.statSize != 0L } ?: false
+    }.getOrDefault(false)
+
     private fun readable(uri: String): Boolean {
-        val openable = runCatching {
-            appContext.contentResolver.openFileDescriptor(Uri.parse(uri), "r")?.use { true } ?: false
-        }.getOrDefault(false)
+        val openable = openable(uri)
         if (!openable) {
             unreadableUris += uri
             LocalLibraryRepository.get(appContext).requestScan(LocalScanMode.Quick, force = true)

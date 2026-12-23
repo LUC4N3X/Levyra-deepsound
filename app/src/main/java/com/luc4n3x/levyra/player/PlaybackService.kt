@@ -2518,10 +2518,14 @@ class PlaybackService : MediaLibraryService() {
             }
             failedKey = selectionKey
             attempts++
-            if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
+            if (attempts < origin.tracks.size && onlyDeviceTracksPlayable(autoAdvance)) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
+
+    private fun onlyDeviceTracksPlayable(autoAdvance: Boolean): Boolean =
+        com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() ||
+            (!autoAdvance && !hasInternetCapableNetwork())
 
     private fun retryStillOwned(queue: PlaybackQueueSnapshot, attempts: Int, failedKey: String, autoAdvance: Boolean): Boolean =
         attempts == 0 ||
@@ -2777,7 +2781,7 @@ class PlaybackService : MediaLibraryService() {
                     resolved = resolved,
                     preparedAtElapsedMs = SystemClock.elapsedRealtime()
                 )
-                if (!isLocalPlaybackTrack(resolved)) {
+                if (!isLocalPlaybackUri(resolved.streamUrl)) {
                     withContext(Dispatchers.IO) {
                         runCatching { playbackWarmup.prime(resolved, PREPARED_QUEUE_PRIME_BYTES) }
                             .onFailure { Timber.d(it, "Prepared queue warmup skipped") }
@@ -5441,7 +5445,8 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun isLocalPlaybackTrack(track: com.luc4n3x.levyra.domain.Track): Boolean =
-        track.source.equals("Offline", ignoreCase = true) || isLocalPlaybackUri(track.streamUrl)
+        track.source.equals("Offline", ignoreCase = true) ||
+            isLocalPlaybackUri(track.withoutPreferredLocalStream().streamUrl)
 
     private suspend fun downloadedQueueTrack(track: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track? {
         if (track.id.isBlank()) return null
