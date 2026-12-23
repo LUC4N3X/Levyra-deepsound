@@ -3086,7 +3086,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
         }
         return hedgedAudioWithRecovery(
-            if (isVideoMode) listOf(ladder.flatten()) else ladder,
+            innerTubeTiers(ladder, isVideoMode),
             hedgeBudgetMs,
             recovery,
             innerTubeHedgeQuality(audioQuality, isVideoMode),

@@ -1,9 +1,8 @@
 package com.luc4n3x.levyra.data
 
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -166,15 +165,21 @@ class LevyraStreamHedgeTest {
 
     @Test
     fun videoHedgePrefersAFullLadderOverAnEarlierMuxedOnlyStream() = runBlocking {
-        suspend fun resolve(vararg attempts: suspend () -> String?) = withContext(Dispatchers.Default) {
-            hedgedAudioWithRecovery(
-                listOf(attempts.toList()), LevyraResolverLatency.INNER_TUBE_HEDGE_BUDGET_MS, recovery = null,
+        suspend fun resolve(isVideoMode: Boolean, laterStream: String?): String? {
+            val muxedFinished = CompletableDeferred<Unit>()
+            val ladder = listOf<List<suspend () -> String?>>(
+                listOf(suspend { "muxed".also { muxedFinished.complete(Unit) } }),
+                listOf(suspend { muxedFinished.await(); delay(20L); laterStream })
+            )
+            return hedgedAudioWithRecovery(
+                innerTubeTiers(ladder, isVideoMode), hedgeBudgetMs = 10_000L, recovery = null,
                 quality = videoHedgeQuality { it == "muxed" }
             )
         }
 
-        repeat(200) { assertEquals("hls", resolve({ "muxed" }, { delay(1L); "hls" })) }
-        assertEquals("muxed", resolve({ "muxed" }, { delay(20L); null }))
+        assertEquals("hls", resolve(isVideoMode = true, laterStream = "hls"))
+        assertEquals("muxed", resolve(isVideoMode = true, laterStream = null))
+        assertEquals("muxed", resolve(isVideoMode = false, laterStream = "hls"))
     }
 
     @Test

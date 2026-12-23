@@ -81,6 +81,9 @@ internal fun <T> audioHedgeQuality(
     )
 }
 
+internal fun <T> innerTubeTiers(ladder: List<List<T>>, isVideoMode: Boolean): List<List<T>> =
+    if (isVideoMode) listOf(ladder.flatten()) else ladder
+
 internal fun <T> videoHedgeQuality(isMuxedOnly: (T) -> Boolean): StreamQuality<T> = StreamQuality(
     rank = { stream -> if (isMuxedOnly(stream)) 0 else 1 },
     sufficientRank = 1,
