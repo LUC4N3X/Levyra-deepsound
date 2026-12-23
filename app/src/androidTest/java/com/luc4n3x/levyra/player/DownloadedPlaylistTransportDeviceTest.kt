@@ -13,6 +13,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.luc4n3x.levyra.MainActivity
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackResolver
+import com.luc4n3x.levyra.data.collections.personalCollectionTrackId
 import com.luc4n3x.levyra.data.local.DownloadEntity
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
@@ -64,7 +65,7 @@ class DownloadedPlaylistTransportDeviceTest {
         preferences.setPreferLocalAudio(false)
         runBlocking { queue.restore(emptyList(), -1, 0L) }
         savedQueue = queue.state.value
-        playlist = (1..3).map(::downloadedPlaylistTrack)
+        playlist = (1..3).map { downloadedPlaylistTrack(it) }
         queue.beginTransientPlayback(savedQueue, playlist, 0)
         queue.setRepeatMode(RepeatMode.Off)
         queue.setShuffle(false)
@@ -124,6 +125,16 @@ class DownloadedPlaylistTransportDeviceTest {
         playFirstTrack()
         finishTrack()
         awaitPlayingDownload(1, queueIndex = 5)
+    }
+
+    @Test
+    fun offlineFinishedDownloadAdvancesToADownloadedPersonalTrack() {
+        assumeOffline()
+        val personal = downloadedPlaylistTrack(4, personalCollectionTrackId("levyra-test", "4"))
+        queue.replaceTransient(queueWithMissingTracks().dropLast(1) + personal, 0)
+        playFirstTrack()
+        finishTrack()
+        awaitPlayingDownload(3, queueIndex = 5)
     }
 
     @Test
@@ -297,8 +308,7 @@ class DownloadedPlaylistTransportDeviceTest {
         fail(message)
     }
 
-    private fun downloadedPlaylistTrack(number: Int): Track {
-        val id = "LvyOffline$number"
+    private fun downloadedPlaylistTrack(number: Int, id: String = "LvyOffline$number"): Track {
         val file = silentWav()
         val track = Track(
             id = id,

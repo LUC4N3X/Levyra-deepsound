@@ -68,8 +68,10 @@ class PreferredLocalAudio private constructor(context: Context) {
     }
 
     suspend fun isOnDevice(track: Track): Boolean = withContext(Dispatchers.IO) {
-        val stream = track.withoutPreferredLocalStream().streamUrl
-        (!isRejectedPreferredLocalStream(stream) && openable(stream)) || playableMatch(track) != null
+        val stored = track.withoutPreferredLocalStream()
+        (!isRejectedPreferredLocalStream(stored.streamUrl) && openable(stored.streamUrl)) ||
+            (stored.isPersonalCollectionTrack() && downloadedCopy(stored) != null) ||
+            playableMatch(stored) != null
     }
 
     private suspend fun warmUp() {

@@ -2706,6 +2706,7 @@ class PlaybackService : MediaLibraryService() {
 
     private suspend fun playsWithoutNetwork(track: com.luc4n3x.levyra.domain.Track): Boolean =
         isLocalPlaybackUri(track.streamUrl) || isPlaybackCacheOnlyUri(track.streamUrl) ||
+            (track.isPersonalCollectionTrack() && getSystemService(ConnectivityManager::class.java)?.activeNetwork != null) ||
             hasCompletePlaybackCache(track, videoMode = false)
 
     private fun abandonAutoAdvance(target: com.luc4n3x.levyra.domain.Track, autoAdvance: Boolean) {
@@ -2940,7 +2941,9 @@ class PlaybackService : MediaLibraryService() {
         PreferredLocalAudio.get(this).playableMatch(track.withoutPreferredLocalStream())?.let { return it }
         var attempts = 0
         while (isPlaybackRecoveryExpected() && !isStickyRestoreExpired()) {
-            if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackTrack(track) && !hasInternetCapableNetwork()) {
+            if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackTrack(track) &&
+                !hasInternetCapableNetwork() && !PreferredLocalAudio.get(this).isOnDevice(track)
+            ) {
                 releasePlaybackWakeLock()
                 Timber.d("Background queue auto-advance waiting for network")
                 delay(5_000L)
