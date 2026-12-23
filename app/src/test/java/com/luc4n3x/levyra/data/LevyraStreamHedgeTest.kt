@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.data
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -164,12 +166,14 @@ class LevyraStreamHedgeTest {
 
     @Test
     fun videoHedgePrefersAFullLadderOverAnEarlierMuxedOnlyStream() = runBlocking {
-        suspend fun resolve(vararg attempts: suspend () -> String?) = hedgedAudioWithRecovery(
-            attempts.map { listOf(it) }, 0L, recovery = null,
-            quality = videoHedgeQuality { it == "muxed" }
-        )
+        suspend fun resolve(vararg attempts: suspend () -> String?) = withContext(Dispatchers.Default) {
+            hedgedAudioWithRecovery(
+                listOf(attempts.toList()), LevyraResolverLatency.INNER_TUBE_HEDGE_BUDGET_MS, recovery = null,
+                quality = videoHedgeQuality { it == "muxed" }
+            )
+        }
 
-        assertEquals("hls", resolve({ "muxed" }, { delay(20L); "hls" }))
+        repeat(200) { assertEquals("hls", resolve({ "muxed" }, { delay(1L); "hls" })) }
         assertEquals("muxed", resolve({ "muxed" }, { delay(20L); null }))
     }
 

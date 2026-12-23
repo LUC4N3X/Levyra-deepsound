@@ -5,7 +5,10 @@ import org.json.JSONObject
 internal data class HlsVideoManifest(
     val audioUrl: String,
     val videoCandidates: List<LevyraVideoCandidate>
-)
+) {
+    fun hasBlockedStream(isBlocked: (String) -> Boolean): Boolean =
+        isBlocked(audioUrl) || videoCandidates.any { isBlocked(it.url) }
+}
 
 private val hlsVideoCodecRegex = Regex("""\b(?:avc|hvc|hev|vp0?9|av01)[^,]*""")
 private val hlsAttributeRegex = Regex("""([A-Z0-9-]+)=(?:"([^"]*)"|([^,]*))""")

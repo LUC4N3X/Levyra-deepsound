@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HlsVideoManifestTest {
@@ -62,6 +64,25 @@ class HlsVideoManifestTest {
 
         assertNull(parseHlsVideoManifest(inBandOriginal, ""))
         assertEquals("https://manifest/hls_playlist/Italiano-234/index.m3u8", parseHlsVideoManifest(inBandOriginal, "it")?.audioUrl)
+    }
+
+    @Test
+    fun oneRungMasterIsNotReusableOnceItsVideoOrAudioIsBlocked() {
+        val video = "https://manifest/hls_playlist/360/index.m3u8"
+        val manifest = parseHlsVideoManifest(
+            listOf(
+                "#EXTM3U",
+                audio("234", "English", "en-US", "original"),
+                "#EXT-X-STREAM-INF:BANDWIDTH=700000,CODECS=\"avc1.4D401E,mp4a.40.2\",RESOLUTION=640x360,AUDIO=\"234\"",
+                video
+            ).joinToString("\n"),
+            ""
+        )!!
+
+        assertEquals(listOf(video), manifest.videoCandidates.map { it.url })
+        assertFalse(manifest.hasBlockedStream { false })
+        assertTrue(manifest.hasBlockedStream { it == video })
+        assertTrue(manifest.hasBlockedStream { it == manifest.audioUrl })
     }
 
     @Test
