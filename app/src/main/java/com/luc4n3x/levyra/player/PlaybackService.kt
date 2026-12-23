@@ -2362,6 +2362,7 @@ class PlaybackService : MediaLibraryService() {
                 val mode = command.repeatModeTarget
                 if (mode == null || !systemQueueControlsAvailable(queue, sessionItem)) return invalidState
                 queueEngine.setRepeatMode(mode)
+                followQueueRepeatMode(sessionPlayer)
                 clearPreparedQueueNextIfStaleInternal()
             }
             SystemMediaCommand.StartRadio -> {
