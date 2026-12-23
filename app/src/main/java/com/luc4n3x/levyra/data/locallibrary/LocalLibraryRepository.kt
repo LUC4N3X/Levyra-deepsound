@@ -292,7 +292,7 @@ class LocalLibraryRepository internal constructor(
             mountedVolumes = volumes,
             fullScan = mode != LocalScanMode.Quick,
             now = now,
-            hiddenIdentityKeys = hidden.mapTo(HashSet()) { it.identityKey }
+            hidden = hidden
         )
         if (!publishScanRows(mode, now, excluded, plan, candidates)) {
             return LocalScanResult(mode = mode, failed = true, finishedAt = now)

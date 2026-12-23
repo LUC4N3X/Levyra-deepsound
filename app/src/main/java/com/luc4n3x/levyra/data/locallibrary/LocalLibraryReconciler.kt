@@ -20,10 +20,11 @@ internal fun planLocalLibraryReconcile(
     mountedVolumes: Set<String>,
     fullScan: Boolean,
     now: Long,
-    hiddenIdentityKeys: Set<String> = emptySet()
+    hidden: List<LocalMediaEntity> = emptyList()
 ): LocalLibraryPlan {
     val mounted = mountedVolumes.mapTo(hashSetOf()) { it.lowercase(Locale.ROOT) }
     val existingByKey = existing.associateBy { it.identityKey }
+    val hiddenKeys = hidden.mapTo(HashSet()) { it.identityKey }
     val seenIds = HashSet<Long>(existing.size)
     val updates = ArrayList<LocalMediaEntity>()
     val fresh = LinkedHashMap<String, LocalMediaEntity>()
@@ -40,10 +41,10 @@ internal fun planLocalLibraryReconcile(
     }
 
     val vanished = existing.filter { it.id !in seenIds }
-    val movable = vanished.filter {
-        it.volumeName.lowercase(Locale.ROOT) in mounted && it.identityKey !in hiddenIdentityKeys
-    }
-    val moves = pairMovedLocalFiles(movable, fresh.values)
+    val vanishedOnMounted = vanished.filter { it.volumeName.lowercase(Locale.ROOT) in mounted }
+    val unindexedHidden = hidden.filter { it.identityKey !in existingByKey }
+    val moves = pairMovedLocalFiles(vanishedOnMounted, fresh.values + unindexedHidden)
+        .filter { (previous, candidate) -> previous.identityKey !in hiddenKeys && candidate.identityKey !in hiddenKeys }
     moves.forEach { (previous, candidate) ->
         fresh.remove(candidate.identityKey)
         updates += mergeLocalRow(previous, candidate, now)
@@ -56,7 +57,7 @@ internal fun planLocalLibraryReconcile(
         if (row.id in movedIds) continue
         val volumeMounted = row.volumeName.lowercase(Locale.ROOT) in mounted
         when {
-            fullScan && volumeMounted -> deleteIds += row.id
+            fullScan && volumeMounted && row.identityKey !in hiddenKeys -> deleteIds += row.id
             row.available -> missingIds += row.id
         }
     }
