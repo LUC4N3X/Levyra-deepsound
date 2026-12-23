@@ -246,3 +246,5 @@ changes.
   because no stream can replace it. Test service recovery with `LevyraPlayer`
   released: its controller pauses on a local error and hides a replay that
   only happens with the app closed.
+  Contract tests that read the `PlaybackService` source also live outside the
+  `player` package, so run the whole `:app:testDebugUnitTest` before a push.

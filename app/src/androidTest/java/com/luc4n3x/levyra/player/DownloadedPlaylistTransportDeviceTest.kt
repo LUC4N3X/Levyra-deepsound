@@ -153,6 +153,17 @@ class DownloadedPlaylistTransportDeviceTest {
     }
 
     @Test
+    fun offlineNextPassesAPreparedStreamWithoutCachedAudio() {
+        assumeOffline()
+        val tracks = queueWithMissingTracks()
+        queue.replaceTransient(tracks, 0)
+        playFirstTrack()
+        instrumentation.runOnMainSync { prepareNext(tracks[0], tracks[1].copy(streamUrl = streamAddress())) }
+        pressMediaButton("next")
+        awaitPlayingDownload(1, queueIndex = 5)
+    }
+
+    @Test
     fun offlineEntryWithoutAnAddressIsFoundByItsDownload() {
         val stored = playlist[1].copy(source = "Offline")
         assertTrue(runBlocking { PreferredLocalAudio.get(context).isOnDevice(stored) })

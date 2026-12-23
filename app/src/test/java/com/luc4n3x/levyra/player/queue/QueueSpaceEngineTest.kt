@@ -129,6 +129,14 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun nextWhereDropsATrackBlockedDuringTheSearch() = runBlocking {
+        val engine = filterEngine(3, ContentFilterRules.Inactive)
+
+        assertNull(engine.nextWhere { engine.setContentFilter(blockRules("2")); true })
+        assertEquals(0, engine.state.value.currentIndex)
+    }
+
+    @Test
     fun nextWhereCountsTheFilteredTracksItPasses() = runBlocking {
         val engine = filterEngine(5, blockRules("2", "4"))
 

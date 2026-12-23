@@ -1580,8 +1580,9 @@ class PlaybackService : MediaLibraryService() {
                 ) {
                     scheduleServiceRecovery(error)
                 } else if (
-                    (rejectedLocalStream || isTerminalPlaybackFailure(failureKind)) &&
-                    !isPlaybackCacheOnlyUri(player.currentMediaItem?.localConfiguration?.uri?.toString())
+                    isTerminalPlaybackFailure(failureKind) &&
+                    !isPlaybackCacheOnlyUri(player.currentMediaItem?.localConfiguration?.uri?.toString()) ||
+                    rejectedLocalStream
                 ) {
                     serviceRecoveryExhausted = true
                     markPlaybackExpected(false, force = true)
@@ -2538,11 +2539,13 @@ class PlaybackService : MediaLibraryService() {
         if (!autoAdvance || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || hasInternetCapableNetwork()) return target
         val localAudio = PreferredLocalAudio.get(this)
         val selectionKey = recoveryQueueKey()
+        val selectedIndex = queueEngine.state.value.currentIndex
+        val stillSelected = { recoveryQueueKey() == selectionKey && queueEngine.state.value.currentIndex == selectedIndex }
         val playable = preparedQueueTrackForTarget(playbackQueueIdentity(target))?.let { playsWithoutNetwork(it) } == true ||
             localAudio.isOnDevice(target)
-        if (recoveryQueueKey() != selectionKey) return null
+        if (!stillSelected()) return null
         if (playable) return target
-        return queueEngine.nextWhere(localAudio::isOnDevice) ?: target.takeIf { recoveryQueueKey() == selectionKey }
+        return queueEngine.nextWhere(localAudio::isOnDevice) ?: target.takeIf { stillSelected() }
     }
 
     private fun onlyDeviceTracksPlayable(autoAdvance: Boolean): Boolean =
@@ -2697,10 +2700,12 @@ class PlaybackService : MediaLibraryService() {
         autoAdvance: Boolean
     ): com.luc4n3x.levyra.domain.Track? {
         val targetIdentity = playbackQueueIdentity(target)
-        preparedQueueTrackForTarget(targetIdentity)?.let { resolved ->
-            consumePreparedQueueNextInternal(target.id.ifBlank { resolved.id })
-            return resolved
-        }
+        preparedQueueTrackForTarget(targetIdentity)
+            ?.takeIf { hasInternetCapableNetwork() || playsWithoutNetwork(it) }
+            ?.let { resolved ->
+                consumePreparedQueueNextInternal(target.id.ifBlank { resolved.id })
+                return resolved
+            }
         return if (autoAdvance && !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             resolveQueueTrackPersistently(target)
         } else {

@@ -84,7 +84,9 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     private suspend fun downloadedCopy(track: Track): Track? {
         if (track.id.isBlank()) return null
-        val uri = database.downloadedTracksDao().byTrackId(track.id)?.uri?.trim().orEmpty()
+        val uri = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(track.id) }
+            .onFailure { Timber.w(it, "Download lookup failed") }
+            .getOrNull()?.uri?.trim().orEmpty()
         if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null
         return track.withPreferredLocalStream(uri)
     }

@@ -873,7 +873,7 @@ class PersistentQueueEngine internal constructor(
         var result: Track? = null
         mutate(immediatePersist = true) { current ->
             if (current.generation != origin.generation || current.currentIndex != origin.currentIndex ||
-                current.repeatMode != origin.repeatMode
+                current.repeatMode != origin.repeatMode || isSkippedInAutoplay(current.tracks[target])
             ) return@mutate current
             advancePlayNextIntent(current, target)
             result = current.tracks[target]
