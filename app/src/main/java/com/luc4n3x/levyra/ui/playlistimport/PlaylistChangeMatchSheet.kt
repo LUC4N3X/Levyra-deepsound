@@ -58,7 +58,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraText
 @Composable
 fun PlaylistChangeMatchSheet(
     track: Track,
-    onSearch: (String, CandidateOrigin, (List<Pair<MatchEvaluation, Track>>) -> Unit) -> Unit,
+    onSearch: (String, CandidateOrigin, (Result<List<Pair<MatchEvaluation, Track>>>) -> Unit) -> Unit,
     onReplace: (Track) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -66,17 +66,13 @@ fun PlaylistChangeMatchSheet(
     val copy = remember(strings.code) { playlistImportHubCopy(strings.code) }
     var query by rememberSaveable(track.id, track.playlistEntryId) { mutableStateOf("${track.title} ${track.artist}".trim()) }
     var origin by rememberSaveable(track.id, track.playlistEntryId) { mutableStateOf(CandidateOrigin.ONLINE) }
-    var loading by remember(track.id, track.playlistEntryId) { mutableStateOf(true) }
-    var results by remember(track.id, track.playlistEntryId) { mutableStateOf<List<Pair<MatchEvaluation, Track>>>(emptyList()) }
+    var matches by remember(track.id, track.playlistEntryId) { mutableStateOf<Result<List<Pair<MatchEvaluation, Track>>>?>(null) }
     var requestId by remember(track.id, track.playlistEntryId) { mutableStateOf(0) }
     fun search() {
         val id = ++requestId
-        loading = true
+        matches = null
         onSearch(query, origin) {
-            if (id == requestId) {
-                results = it
-                loading = false
-            }
+            if (id == requestId) matches = it
         }
     }
     LaunchedEffect(track.id, track.playlistEntryId, origin) { search() }
@@ -130,12 +126,14 @@ fun PlaylistChangeMatchSheet(
                     )
                 }
             }
+            val results = matches?.getOrNull().orEmpty()
             when {
-                loading -> item(key = "loading") {
+                matches == null -> item(key = "loading") {
                     Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) {
                         LevyraLoadingIndicator(color = LevyraCyan, modifier = Modifier.size(28.dp))
                     }
                 }
+                matches?.isFailure == true -> item(key = "error") { Text(copy["statusError"], color = LevyraMuted, fontSize = 13.sp) }
                 results.isEmpty() -> item(key = "empty") { Text(copy["noResults"], color = LevyraMuted, fontSize = 13.sp) }
                 else -> items(results, key = { it.second.id }) { (evaluation, candidate) ->
                     Row(

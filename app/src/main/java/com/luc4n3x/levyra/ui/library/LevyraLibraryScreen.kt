@@ -78,6 +78,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
@@ -2551,6 +2552,9 @@ internal fun LevyraPlaylistDetailScreen(
     }
 
     changeMatchTrack?.let { target ->
+        DisposableEffect(Unit) {
+            onDispose { viewModel.cancelPlaylistReplacementSearch() }
+        }
         com.luc4n3x.levyra.ui.playlistimport.PlaylistChangeMatchSheet(
             track = target,
             onSearch = { query, origin, onResult -> viewModel.searchPlaylistReplacements(target, query, origin, onResult) },

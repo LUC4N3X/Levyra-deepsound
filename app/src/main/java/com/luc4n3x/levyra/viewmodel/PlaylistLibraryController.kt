@@ -201,17 +201,19 @@ internal class PlaylistLibraryController(
         reference: Track,
         query: String,
         origin: com.luc4n3x.levyra.nexus.playlistimport.CandidateOrigin,
-        onResult: (List<Pair<com.luc4n3x.levyra.nexus.playlistimport.MatchEvaluation, Track>>) -> Unit
+        onResult: (Result<List<Pair<com.luc4n3x.levyra.nexus.playlistimport.MatchEvaluation, Track>>>) -> Unit
     ) {
         replacementSearchJob?.cancel()
         replacementSearchJob = scope.launch {
             val identity = reference.toImportIdentity(0)
-            val results = withContext(Dispatchers.IO) {
-                playlistImportCatalog.search(query, origin)
-                    .filter { it.candidate.id != reference.id }
-                    .map { com.luc4n3x.levyra.nexus.playlistimport.PlaylistMatchEngine.evaluate(identity, it.candidate) to it.track }
-                    .sortedByDescending { it.first.score }
-            }
+            val results = runCatchingPreservingCancellation {
+                withContext(Dispatchers.IO) {
+                    playlistImportCatalog.search(query, origin)
+                        .filter { it.candidate.id != reference.id }
+                        .map { com.luc4n3x.levyra.nexus.playlistimport.PlaylistMatchEngine.evaluate(identity, it.candidate) to it.track }
+                        .sortedByDescending { it.first.score }
+                }
+            }.onFailure { error -> Timber.w(error, "Playlist replacement search failed") }
             onResult(results)
         }
     }
