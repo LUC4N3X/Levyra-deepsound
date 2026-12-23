@@ -3,12 +3,16 @@ package com.luc4n3x.levyra.player
 import android.net.ConnectivityManager
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.Player
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.luc4n3x.levyra.MainActivity
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.local.DownloadEntity
 import com.luc4n3x.levyra.data.local.LevyraDatabase
+import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
 import com.luc4n3x.levyra.domain.RepeatMode
@@ -16,6 +20,8 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
+import com.luc4n3x.levyra.viewmodel.LevyraViewModel
+import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -89,12 +95,8 @@ class DownloadedPlaylistTransportDeviceTest {
 
     @Test
     fun offlineNextReachesTheNextDownloadPastMissingTracks() {
-        val connectivity = context.getSystemService(ConnectivityManager::class.java)
-        assumeTrue("Run this test in airplane mode", connectivity.activeNetwork == null)
-        val missing = (1..4).map {
-            playlist[1].copy(id = "LvyMissing$it", videoUrl = "https://www.youtube.com/watch?v=LvyMissing$it")
-        }
-        queue.replaceTransient(playlist.take(1) + missing + playlist[1], 0)
+        assumeOffline()
+        queue.replaceTransient(queueWithMissingTracks(), 0)
         playFirstTrack()
         pressMediaButton("next")
         awaitPlayingDownload(1, queueIndex = 5)
@@ -103,8 +105,57 @@ class DownloadedPlaylistTransportDeviceTest {
     @Test
     fun finishedDownloadAdvancesToTheNextOne() {
         playFirstTrack()
-        instrumentation.runOnMainSync { PlaybackService.activePlayer!!.seekTo(TRACK_MS - 500L) }
+        finishTrack()
         awaitPlayingDownload(1)
+    }
+
+    @Test
+    fun offlineFinishedDownloadAdvancesPastMissingTracks() {
+        assumeOffline()
+        queue.replaceTransient(queueWithMissingTracks(), 0)
+        playFirstTrack()
+        finishTrack()
+        awaitPlayingDownload(1, queueIndex = 5)
+    }
+
+    @Test
+    fun offlineFinishedDownloadWaitsWhenNothingElseIsDownloaded() {
+        assumeOffline()
+        queue.replaceTransient(queueWithMissingTracks().dropLast(1), 0)
+        playFirstTrack()
+        finishTrack()
+        await("The queue did not reach the missing track") { queue.state.value.currentIndex == 1 }
+        SystemClock.sleep(2_000L)
+        assertEquals(1, queue.state.value.currentIndex)
+    }
+
+    @Test
+    fun offlineFinishedDownloadAdvancesPastMissingTracksWithTheAppOpen() {
+        assumeOffline()
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            lateinit var model: LevyraViewModel
+            scenario.onActivity { model = ViewModelProvider(it)[LevyraViewModel::class.java] }
+            await("The app did not take over the queue") { LevyraWidgetBridge.onNext != null }
+            scenario.onActivity { model.playAll(queueWithMissingTracks()) }
+            awaitPlayingDownload(0)
+            finishTrack()
+            awaitPlayingDownload(1, queueIndex = 5)
+        }
+    }
+
+    @Test
+    fun localModeDoesNotReplayARejectedDownload() {
+        val localMode = LocalModePolicy.isEnabled()
+        LocalModePolicy.resetForTest(true)
+        try {
+            val local = PreferredLocalAudio.get(context)
+            rejectPreferredLocalStream(runBlocking { local.playableMatch(playlist[1]) }!!.streamUrl)
+            playFirstTrack()
+            pressMediaButton("next")
+            awaitPlayingDownload(2)
+        } finally {
+            LocalModePolicy.resetForTest(localMode)
+        }
     }
 
     @Test
@@ -126,6 +177,21 @@ class DownloadedPlaylistTransportDeviceTest {
         rejectPreferredLocalStream(offered[2]!!)
         assertEquals(listOf(null, null, null), runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } })
     }
+
+    private fun assumeOffline() {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        assumeTrue("Run this test in airplane mode", connectivity.activeNetwork == null)
+    }
+
+    private fun queueWithMissingTracks(): List<Track> {
+        val missing = (1..4).map {
+            playlist[1].copy(id = "LvyMissing$it", videoUrl = "https://www.youtube.com/watch?v=LvyMissing$it")
+        }
+        return playlist.take(1) + missing + playlist[1]
+    }
+
+    private fun finishTrack() =
+        instrumentation.runOnMainSync { PlaybackService.activePlayer!!.seekTo(TRACK_MS - 500L) }
 
     private fun playFirstTrack() {
         val first = playlist.first().copy(streamUrl = files.first().toURI().toString(), source = "Offline")

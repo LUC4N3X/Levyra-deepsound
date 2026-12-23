@@ -88,6 +88,26 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun nextWhereFollowsShuffleOrderAndGivesWayToANewSelection() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("shuffle", listOf(track("1"), track("2"), track("3"), track("4")), currentIndex = 2, positionMs = 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(2, 0, 3, 1), shuffleCursor = 0)
+        )
+        storage.activeId = "shuffle"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        assertNull(engine.nextWhere { false })
+        assertEquals(2, engine.state.value.currentIndex)
+        assertNull(engine.nextWhere { engine.select(0); true })
+        assertEquals(0, engine.state.value.currentIndex)
+        assertEquals("2", engine.nextWhere { it.id == "2" }?.id)
+        assertEquals(1, engine.state.value.currentIndex)
+        assertNull(engine.nextWhere { true })
+    }
+
+    @Test
     fun switchPersistsOutgoingPositionAndRestoresTarget() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(persisted("a", listOf(track("a1"), track("a2"), track("a3")), currentIndex = 0, positionMs = 0L))

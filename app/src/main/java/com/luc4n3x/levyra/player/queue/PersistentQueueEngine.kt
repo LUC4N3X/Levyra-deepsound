@@ -867,6 +867,21 @@ class PersistentQueueEngine internal constructor(
     fun nextIf(owned: (PlaybackQueueSnapshot) -> Boolean, respectRepeatOne: Boolean = true): Track? =
         advanceNext(respectRepeatOne, expectedIdentity = null, owned)
 
+    suspend fun nextWhere(accepts: suspend (Track) -> Boolean): Track? {
+        val origin = _state.value
+        val identity = upcoming(origin.tracks.size).firstOrNull { accepts(it) }?.let(::playbackQueueIdentity) ?: return null
+        var result: Track? = null
+        mutate(immediatePersist = true) { current ->
+            if (current.generation != origin.generation || current.currentIndex != origin.currentIndex) return@mutate current
+            val target = current.tracks.indexOfFirst { playbackQueueIdentity(it) == identity }
+            if (target < 0) return@mutate current
+            advancePlayNextIntent(current, target)
+            result = current.tracks[target]
+            selectSnapshot(current, target, 0L, rememberCurrent = true)
+        }
+        return result
+    }
+
     fun nextMatching(expectedIdentity: String, respectRepeatOne: Boolean = true): Track? =
         advanceNext(respectRepeatOne, expectedIdentity)
 

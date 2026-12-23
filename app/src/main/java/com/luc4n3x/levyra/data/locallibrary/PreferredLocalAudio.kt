@@ -67,6 +67,10 @@ class PreferredLocalAudio private constructor(context: Context) {
         }
     }
 
+    suspend fun isOnDevice(track: Track): Boolean = withContext(Dispatchers.IO) {
+        openable(track.withoutPreferredLocalStream().streamUrl) || playableMatch(track) != null
+    }
+
     private suspend fun warmUp() {
         if (!hasPermission()) return
         observeLibraryChanges()

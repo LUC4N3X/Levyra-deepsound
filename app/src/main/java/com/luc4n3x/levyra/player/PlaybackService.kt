@@ -2508,7 +2508,8 @@ class PlaybackService : MediaLibraryService() {
                 selectSkipTarget(forward, respectRepeatOne && attempts == 0, stillOwned)
             }
             if (selected == null && recoveryQueueKey() != beforeSelection) return
-            val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
+            val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player)
+                ?.let { reachableTarget(it, autoAdvance) } ?: return
             val selectionKey = recoveryQueueKey()
             val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
             if (recoveryQueueKey() != selectionKey) return
@@ -2521,6 +2522,18 @@ class PlaybackService : MediaLibraryService() {
             if (attempts < origin.tracks.size && onlyDeviceTracksPlayable(autoAdvance)) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
+    }
+
+    private suspend fun reachableTarget(
+        target: com.luc4n3x.levyra.domain.Track,
+        autoAdvance: Boolean
+    ): com.luc4n3x.levyra.domain.Track? {
+        if (!autoAdvance || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || hasInternetCapableNetwork()) return target
+        if (preparedQueueTrackForTarget(playbackQueueIdentity(target)) != null) return target
+        val localAudio = PreferredLocalAudio.get(this)
+        val selectionKey = recoveryQueueKey()
+        val downloaded = if (localAudio.isOnDevice(target)) target else queueEngine.nextWhere(localAudio::isOnDevice)
+        return downloaded ?: target.takeIf { recoveryQueueKey() == selectionKey }
     }
 
     private fun onlyDeviceTracksPlayable(autoAdvance: Boolean): Boolean =
@@ -5461,7 +5474,7 @@ class PlaybackService : MediaLibraryService() {
                     else -> false
                 }
             }.getOrDefault(false)
-            if (!readable) return@withContext null
+            if (!readable || isRejectedPreferredLocalStream(entity.uri.trim())) return@withContext null
             track.copy(
                 streamUrl = entity.uri.trim(),
                 videoStreamUrl = "",

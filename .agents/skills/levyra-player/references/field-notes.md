@@ -236,4 +236,7 @@ changes.
   an online track. `DownloadedPlaylistTransportDeviceTest` presses real media
   buttons with `cmd media_session dispatch`.
   Offline, a manual skip walks the whole queue instead of stopping after three
-  tracks that are not downloaded.
+  tracks that are not downloaded. When a track ends offline, `nextWhere` jumps
+  to the next track on the device, and playback waits for the network only when
+  the queue has none. The service and `LevyraViewModel` advance separately, so
+  test this with the app open and closed.
