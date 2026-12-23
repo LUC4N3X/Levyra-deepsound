@@ -7,6 +7,7 @@ import androidx.media3.session.SessionCommand
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.domain.GentleWakeSettings
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
@@ -46,6 +47,7 @@ class RepeatTrackPlaybackDeviceTest {
         savedQueue = queue.state.value
         queue.setRepeatMode(RepeatMode.Off)
         instrumentation.runOnMainSync { player = LevyraPlayer(context) }
+        assertEventually("connected", true) { player.controller != null }
     }
 
     @After
@@ -83,19 +85,36 @@ class RepeatTrackPlaybackDeviceTest {
         assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
         instrumentation.runOnMainSync {
             val repeatOff = SessionCommand(SystemMediaCommand.SetRepeatOff.customAction, Bundle.EMPTY)
-            player.controller?.sendCustomCommand(repeatOff, Bundle.EMPTY)
+            player.controller!!.sendCustomCommand(repeatOff, Bundle.EMPTY)
         }
         assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
     }
 
-    private fun assertPlayerRepeatMode(expected: Int) {
+    @Test
+    fun snoozedAlarmStopsRepeating() {
+        instrumentation.runOnMainSync { player.play(track(durationMs = TRACK_MS)) }
+        assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
+        try {
+            instrumentation.runOnMainSync { PlaybackService.startGentleWakePreview(GentleWakeSettings()) }
+            assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
+            instrumentation.runOnMainSync { PlaybackService.snoozeGentleWakeAlarm(context) }
+            assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
+        } finally {
+            GentleWakeScheduler.clearSnooze(context, preferences.gentleWakeSettings())
+        }
+    }
+
+    private fun assertPlayerRepeatMode(expected: Int) =
+        assertEventually("repeatMode", expected) { PlaybackService.activePlayer?.repeatMode }
+
+    private fun assertEventually(name: String, expected: Any, read: () -> Any?) {
         val deadline = SystemClock.elapsedRealtime() + 5_000L
-        var actual = -1
+        var actual: Any? = null
         while (actual != expected && SystemClock.elapsedRealtime() < deadline) {
-            instrumentation.runOnMainSync { actual = PlaybackService.activePlayer?.repeatMode ?: -1 }
+            instrumentation.runOnMainSync { actual = read() }
             Thread.sleep(50)
         }
-        assertEquals(expected, actual)
+        assertEquals(name, expected, actual)
     }
 
     private fun assertReplaysInFull(first: Track, repeated: Track) {

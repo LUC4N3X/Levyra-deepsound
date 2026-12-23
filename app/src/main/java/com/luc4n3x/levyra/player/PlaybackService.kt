@@ -4418,6 +4418,7 @@ class PlaybackService : MediaLibraryService() {
             player?.pause()
             player?.volume = 1f
             player?.let { setGentleWakeAlarmAudio(it, alarmActive = false) }
+            player?.repeatMode = playerRepeatMode(queueEngine.state.value.repeatMode, remote = false)
             val settings = LevyraPreferences(this@PlaybackService).gentleWakeSettings()
             val snoozeUntil = GentleWakeScheduler.scheduleSnooze(this@PlaybackService, settings, customDelayMs)
             GentleWakeScheduler.cancelGentleWakeNotification(this@PlaybackService)
