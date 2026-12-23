@@ -2698,8 +2698,13 @@ class PlaybackService : MediaLibraryService() {
             runCatching { resolveQueueTrack(target) }
                 .onFailure { Timber.w(it, "Background queue resolution failed") }
                 .getOrNull()
+                ?.takeIf { hasInternetCapableNetwork() || playsWithoutNetwork(it) }
         }
     }
+
+    private suspend fun playsWithoutNetwork(track: com.luc4n3x.levyra.domain.Track): Boolean =
+        isLocalPlaybackUri(track.streamUrl) || isPlaybackCacheOnlyUri(track.streamUrl) ||
+            hasCompletePlaybackCache(track, videoMode = false)
 
     private fun abandonAutoAdvance(target: com.luc4n3x.levyra.domain.Track, autoAdvance: Boolean) {
         if (!autoAdvance) return
@@ -5233,7 +5238,7 @@ class PlaybackService : MediaLibraryService() {
         track: com.luc4n3x.levyra.domain.Track,
         request: PlaybackRecoveryRequest
     ): Boolean {
-        if (isLocalPlaybackTrack(track)) return true
+        if (isLocalPlaybackTrack(track) || PreferredLocalAudio.get(this).isOnDevice(track)) return true
         while (isRecoveryRequestCurrent(request) && isPlaybackRecoveryExpected() && !isStickyRestoreExpired()) {
             if (hasInternetCapableNetwork()) {
                 acquirePlaybackWakeLock()
@@ -5295,7 +5300,7 @@ class PlaybackService : MediaLibraryService() {
                 Timber.d("Background recovery replayed a complete cache entry")
                 LevyraMediaItemFactory.build(queueTrack, videoMode)
             }
-            preferFreshResolution && queueTrack != null && hasInternetCapableNetwork() -> {
+            preferFreshResolution && queueTrack != null -> {
                 val resolved = withContext(Dispatchers.IO) {
                     runCatching { resolveQueueTrack(queueTrack) }
                         .onFailure { Timber.w(it, "Fresh background stream resolution failed") }

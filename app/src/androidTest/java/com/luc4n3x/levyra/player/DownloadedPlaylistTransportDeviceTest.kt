@@ -1,6 +1,8 @@
 package com.luc4n3x.levyra.player
 
+import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import androidx.lifecycle.ViewModelProvider
@@ -10,10 +12,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.luc4n3x.levyra.MainActivity
 import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.local.DownloadEntity
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
+import com.luc4n3x.levyra.data.locallibrary.isRejectedPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
@@ -25,6 +29,7 @@ import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -144,6 +149,53 @@ class DownloadedPlaylistTransportDeviceTest {
     }
 
     @Test
+    fun offlineNextPassesAStreamAddressWithoutCachedAudio() {
+        assumeOffline()
+        val expiresAt = System.currentTimeMillis() / 1_000L + 3_600L
+        val stream = "https://rr1---sn-levyra.googlevideo.com/videoplayback?expire=$expiresAt&itag=140&mime=audio%2Fmp4"
+        val tracks = queueWithMissingTracks()
+        val resolver = PlaybackResolver.getInstance(context)
+        rememberStreamAddress(resolver, tracks[1], stream)
+        try {
+            assertEquals(stream, resolver.cached(tracks[1])?.streamUrl)
+            queue.replaceTransient(listOf(tracks[0], tracks[1], tracks.last()), 0)
+            playFirstTrack()
+            pressMediaButton("next")
+            awaitPlayingDownload(1, queueIndex = 2)
+        } finally {
+            resolver.invalidate(tracks[1])
+        }
+    }
+
+    @Test
+    fun offlineServiceRestartResumesTheDownload() {
+        assumeOffline()
+        context.getSharedPreferences("levyra.playback.service.state", Context.MODE_PRIVATE).edit()
+            .putBoolean("playbackExpected", true)
+            .putLong("playbackHeartbeatAt", System.currentTimeMillis())
+            .commit()
+        val service = PlaybackService::class.java.getDeclaredField("activeService")
+            .apply { isAccessible = true }
+            .get(null) as PlaybackService
+        instrumentation.runOnMainSync { service.onStartCommand(null, 0, 1) }
+        awaitPlayingDownload(0)
+    }
+
+    @Test
+    fun undecodableDownloadIsNotPreparedAgain() {
+        assumeOffline()
+        files[1].writeBytes(ByteArray(4_096) { 1 })
+        playFirstTrack()
+        pressMediaButton("next")
+        val broken = Uri.fromFile(files[1]).toString()
+        await("The broken download was not rejected") { isRejectedPreferredLocalStream(broken) }
+        SystemClock.sleep(2_000L)
+        awaitPlayer("The broken download was prepared again") { it.playbackState == Player.STATE_IDLE }
+        pressMediaButton("next")
+        awaitPlayingDownload(2)
+    }
+
+    @Test
     fun localModeDoesNotReplayARejectedDownload() {
         val localMode = LocalModePolicy.isEnabled()
         LocalModePolicy.resetForTest(true)
@@ -163,7 +215,7 @@ class DownloadedPlaylistTransportDeviceTest {
         val library = AndroidAutoLibrary(context)
         val items = runBlocking { library.children(AndroidAutoLibrary.ID_QUEUE, 0, 10) }
         val selected = runBlocking { library.playableSelection(items, 1) }
-        assertEquals(files[1].toURI().toString(), selected.localConfiguration?.uri.toString())
+        assertEquals(Uri.fromFile(files[1]).toString(), selected.localConfiguration?.uri.toString())
         assertTrue(queue.state.value.radioEnabled)
     }
 
@@ -171,11 +223,19 @@ class DownloadedPlaylistTransportDeviceTest {
     fun unusableDownloadsAreNotOffered() {
         val local = PreferredLocalAudio.get(context)
         val offered = runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } }
-        assertEquals(files.map { it.toURI().toString() }, offered)
+        assertEquals(files.map { Uri.fromFile(it).toString() }, offered)
         files[0].delete()
         files[1].writeBytes(ByteArray(0))
         rejectPreferredLocalStream(offered[2]!!)
         assertEquals(listOf(null, null, null), runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } })
+    }
+
+    private fun rememberStreamAddress(resolver: PlaybackResolver, track: Track, stream: String) {
+        val type = PlaybackResolver::class.java
+        val generation = type.getDeclaredField("resolverGeneration").apply { isAccessible = true }.get(resolver) as AtomicLong
+        val quality = type.getDeclaredField("selectedAudioQuality").apply { isAccessible = true }.get(resolver) as String
+        type.declaredMethods.single { it.name == "store" }.apply { isAccessible = true }
+            .invoke(resolver, track, track.copy(streamUrl = stream), false, quality, false, generation.get())
     }
 
     private fun assumeOffline() {
@@ -194,7 +254,7 @@ class DownloadedPlaylistTransportDeviceTest {
         instrumentation.runOnMainSync { PlaybackService.activePlayer!!.seekTo(TRACK_MS - 500L) }
 
     private fun playFirstTrack() {
-        val first = playlist.first().copy(streamUrl = files.first().toURI().toString(), source = "Offline")
+        val first = playlist.first().copy(streamUrl = Uri.fromFile(files.first()).toString(), source = "Offline")
         instrumentation.runOnMainSync { player.play(first) }
         awaitPlayingDownload(0)
     }
@@ -205,7 +265,7 @@ class DownloadedPlaylistTransportDeviceTest {
     }
 
     private fun awaitPlayingDownload(index: Int, queueIndex: Int = index) {
-        val uri = files[index].toURI().toString()
+        val uri = Uri.fromFile(files[index]).toString()
         awaitPlayer("Track ${index + 1} did not play from its download") {
             it.isPlaying && it.currentMediaItem?.localConfiguration?.uri.toString() == uri
         }
@@ -257,7 +317,7 @@ class DownloadedPlaylistTransportDeviceTest {
                     album = track.album,
                     durationMs = TRACK_MS,
                     fileName = file.name,
-                    uri = file.toURI().toString(),
+                    uri = Uri.fromFile(file).toString(),
                     mimeType = "audio/wav",
                     embeddedMetadata = false,
                     downloadPreset = "",

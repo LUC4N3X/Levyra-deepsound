@@ -239,4 +239,6 @@ changes.
   tracks that are not downloaded. When a track ends offline, `nextWhere` jumps
   to the next track on the device, and playback waits for the network only when
   the queue has none. The service and `LevyraViewModel` advance separately, so
-  test this with the app open and closed.
+  test this with the app open and closed. `PlaybackResolver` returns a stream
+  address that has not expired even when none of its audio is cached, so an
+  offline skip checks the cache before it accepts one.
