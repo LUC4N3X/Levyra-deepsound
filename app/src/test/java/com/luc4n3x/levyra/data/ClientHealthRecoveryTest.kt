@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClientHealthRecoveryTest {
@@ -31,13 +32,23 @@ class ClientHealthRecoveryTest {
     }
 
     @Test
-    fun decay_leavesSuccessesAndConsecutiveUntouched() {
-        val health = ClientHealth(successes = 3, failures = 59, consecutiveFailures = 2)
-        val recovered = health.copy(
-            failures = ClientHealthRecovery.decayFailuresOnAcceptedStream(health.failures)
+    fun confirmedSuccess_decaysFailuresAndKeepsEveryOtherField() {
+        val before = ClientHealth(
+            successes = 3,
+            failures = 59,
+            consecutiveFailures = 2,
+            averageLatencyMs = 320L,
+            blockedUntilMs = 42L,
+            canRecoverAtLowQuality = true,
+            updatedAtMs = 100L
         )
-        assertEquals(3, recovered.successes)
-        assertEquals(29, recovered.failures)
-        assertEquals(2, recovered.consecutiveFailures)
+        val after = ClientHealthRecovery.clientHealthAfterConfirmedSuccess(before, nowMs = 200L)
+        assertEquals(29, after.failures)
+        assertEquals(3, after.successes)
+        assertEquals(2, after.consecutiveFailures)
+        assertEquals(320L, after.averageLatencyMs)
+        assertEquals(42L, after.blockedUntilMs)
+        assertTrue(after.canRecoverAtLowQuality)
+        assertEquals(200L, after.updatedAtMs)
     }
 }

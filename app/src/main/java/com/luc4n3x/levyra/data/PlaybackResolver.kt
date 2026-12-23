@@ -3217,9 +3217,8 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun recordClientConfirmedSuccess(profile: ClientProfile) {
         clientHealth.compute(profile.clientName) { name, current ->
             val previous = current ?: return@compute current
-            val recovered = previous.copy(
-                failures = ClientHealthRecovery.decayFailuresOnAcceptedStream(previous.failures),
-                updatedAtMs = System.currentTimeMillis()
+            val recovered = ClientHealthRecovery.clientHealthAfterConfirmedSuccess(
+                previous, System.currentTimeMillis()
             ).also { persistClientHealth(name, it) }
             recovered
         }
@@ -5008,6 +5007,12 @@ internal data class ClientHealth(
 
 internal object ClientHealthRecovery {
     fun decayFailuresOnAcceptedStream(failures: Int): Int = failures / 2
+
+    fun clientHealthAfterConfirmedSuccess(previous: ClientHealth, nowMs: Long): ClientHealth =
+        previous.copy(
+            failures = decayFailuresOnAcceptedStream(previous.failures),
+            updatedAtMs = nowMs
+        )
 }
 
 private data class PlaybackLoudness(
