@@ -242,3 +242,7 @@ changes.
   test this with the app open and closed. `PlaybackResolver` returns a stream
   address that has not expired even when none of its audio is cached, so an
   offline skip checks the cache before it accepts one.
+  In Local Mode a download that fails to play is rejected and never retried,
+  because no stream can replace it. Test service recovery with `LevyraPlayer`
+  released: its controller pauses on a local error and hides a replay that
+  only happens with the app closed.

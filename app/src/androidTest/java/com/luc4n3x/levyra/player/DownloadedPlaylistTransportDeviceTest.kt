@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import androidx.lifecycle.ViewModelProvider
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -31,6 +32,7 @@ import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -210,11 +212,7 @@ class DownloadedPlaylistTransportDeviceTest {
     @Test
     fun offlineServiceRestartResumesTheDownload() {
         assumeOffline()
-        context.getSharedPreferences("levyra.playback.service.state", Context.MODE_PRIVATE).edit()
-            .putBoolean("playbackExpected", true)
-            .putLong("playbackHeartbeatAt", System.currentTimeMillis())
-            .commit()
-        instrumentation.runOnMainSync { activeService().onStartCommand(null, 0, 1) }
+        restartService()
         awaitPlayingDownload(0)
     }
 
@@ -233,18 +231,55 @@ class DownloadedPlaylistTransportDeviceTest {
     }
 
     @Test
-    fun localModeDoesNotReplayARejectedDownload() {
-        val localMode = LocalModePolicy.isEnabled()
-        LocalModePolicy.resetForTest(true)
-        try {
-            val local = PreferredLocalAudio.get(context)
-            rejectPreferredLocalStream(runBlocking { local.playableMatch(playlist[1]) }!!.streamUrl)
-            playFirstTrack()
-            pressMediaButton("next")
-            awaitPlayingDownload(2)
-        } finally {
-            LocalModePolicy.resetForTest(localMode)
+    fun localModeDoesNotReplayARejectedDownload() = inLocalMode {
+        val local = PreferredLocalAudio.get(context)
+        rejectPreferredLocalStream(runBlocking { local.playableMatch(playlist[1]) }!!.streamUrl)
+        playFirstTrack()
+        pressMediaButton("next")
+        awaitPlayingDownload(2)
+    }
+
+    @Test
+    fun localModeRecoveryDoesNotReplayABrokenDownloadWithTheAppClosed() = inLocalMode {
+        files[1].writeBytes(files[1].readBytes().also { it[WAV_FORMAT_OFFSET] = 0x55 })
+        queue.replaceTransient(listOf(playlist[1], playlist[0], playlist[2]), 1)
+        playFirstTrack(queueIndex = 1)
+        val errors = AtomicInteger()
+        val listener = object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                errors.incrementAndGet()
+            }
         }
+        instrumentation.runOnMainSync {
+            player.release()
+            PlaybackService.activePlayer!!.addListener(listener)
+        }
+        try {
+            pressMediaButton("previous")
+            await("The broken download did not fail") { errors.get() > 0 }
+            SystemClock.sleep(3_000L)
+            assertEquals(1, errors.get())
+            pressMediaButton("next")
+            awaitPlayingDownload(0, queueIndex = 1)
+        } finally {
+            instrumentation.runOnMainSync {
+                PlaybackService.activePlayer?.run {
+                    removeListener(listener)
+                    pause()
+                    clearMediaItems()
+                }
+            }
+        }
+    }
+
+    @Test
+    fun serviceRestartDoesNotReplayARejectedDownload() {
+        val broken = runBlocking { PreferredLocalAudio.get(context).playableMatch(playlist[0]) }!!.streamUrl
+        rejectPreferredLocalStream(broken)
+        queue.replaceTransient(listOf(playlist[0].copy(source = "Offline", streamUrl = broken)), 0)
+        restartService()
+        SystemClock.sleep(2_000L)
+        awaitPlayer("The rejected download was restored") { it.mediaItemCount == 0 }
     }
 
     @Test
@@ -265,6 +300,24 @@ class DownloadedPlaylistTransportDeviceTest {
         files[1].writeBytes(ByteArray(0))
         rejectPreferredLocalStream(offered[2]!!)
         assertEquals(listOf(null, null, null), runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } })
+    }
+
+    private fun restartService() {
+        context.getSharedPreferences("levyra.playback.service.state", Context.MODE_PRIVATE).edit()
+            .putBoolean("playbackExpected", true)
+            .putLong("playbackHeartbeatAt", System.currentTimeMillis())
+            .commit()
+        instrumentation.runOnMainSync { activeService().onStartCommand(null, 0, 1) }
+    }
+
+    private fun inLocalMode(test: () -> Unit) {
+        val localMode = LocalModePolicy.isEnabled()
+        LocalModePolicy.resetForTest(true)
+        try {
+            test()
+        } finally {
+            LocalModePolicy.resetForTest(localMode)
+        }
     }
 
     private fun activeService(): PlaybackService =
@@ -312,10 +365,10 @@ class DownloadedPlaylistTransportDeviceTest {
     private fun finishTrack() =
         instrumentation.runOnMainSync { PlaybackService.activePlayer!!.seekTo(TRACK_MS - 500L) }
 
-    private fun playFirstTrack() {
+    private fun playFirstTrack(queueIndex: Int = 0) {
         val first = playlist.first().copy(streamUrl = Uri.fromFile(files.first()).toString(), source = "Offline")
         instrumentation.runOnMainSync { player.play(first) }
-        awaitPlayingDownload(0)
+        awaitPlayingDownload(0, queueIndex)
     }
 
     private fun pressMediaButton(key: String) {
@@ -401,5 +454,6 @@ class DownloadedPlaylistTransportDeviceTest {
     private companion object {
         const val SAMPLE_RATE = 48_000
         const val TRACK_MS = 20_000L
+        const val WAV_FORMAT_OFFSET = 20
     }
 }

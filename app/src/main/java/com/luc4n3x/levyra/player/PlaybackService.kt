@@ -91,6 +91,7 @@ import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
 import com.luc4n3x.levyra.data.locallibrary.isRejectedPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
+import com.luc4n3x.levyra.data.locallibrary.withPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.withSpotifySampleAudio
 import com.luc4n3x.levyra.data.collections.PersonalCollectionHttp
@@ -1553,6 +1554,8 @@ class PlaybackService : MediaLibraryService() {
                 updatePlaybackProtection(player)
                 discardIncompatiblePlaybackCache(error)
                 val failureKind = classifyPlaybackFailureReason(playbackFailureReasonOf(error))
+                val rejectedLocalStream =
+                    rejectPreferredLocalStream(player.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty())
                 RuntimeHooks.player(
                     action = RuntimeSignal.PLAYER_ERROR,
                     mode = if (player.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) {
@@ -1570,10 +1573,14 @@ class PlaybackService : MediaLibraryService() {
                     } else {
                         liveRadioReconnectJob?.cancel()
                     }
-                } else if (rejectPreferredLocalStream(player.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty())) {
+                } else if (
+                    rejectedLocalStream &&
+                    !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() &&
+                    !isCurrentPlaybackLocal()
+                ) {
                     scheduleServiceRecovery(error)
                 } else if (
-                    isTerminalPlaybackFailure(failureKind) &&
+                    (rejectedLocalStream || isTerminalPlaybackFailure(failureKind)) &&
                     !isPlaybackCacheOnlyUri(player.currentMediaItem?.localConfiguration?.uri?.toString())
                 ) {
                     serviceRecoveryExhausted = true
@@ -2973,7 +2980,7 @@ class PlaybackService : MediaLibraryService() {
                         ?.copy(videoStreamUrl = "")
                     ?: throw IOException("Local Mode: offline file unavailable")
             }
-            downloadedQueueTrack(track)?.let { return it }
+            downloadedQueueTrack(track)?.let { return it.withPreferredLocalStream(it.streamUrl) }
             PreferredLocalAudio.get(this).playableMatch(track)?.let { return it }
             throw IOException("Local Mode: track is not available on this device")
         }
@@ -5322,6 +5329,7 @@ class PlaybackService : MediaLibraryService() {
                 ?.takeIf { it.streamUrl.isNotBlank() }
                 ?.let { LevyraMediaItemFactory.build(it, videoMode) }
         } ?: return false
+        if (isRejectedPreferredLocalStream(mediaItem.localConfiguration?.uri?.toString().orEmpty())) return false
         if (isRecoveryRestoreStale(request, activeRecovery, player.playWhenReady)) {
             Timber.i("Playback recovery restore skipped: playback changed during stream resolution")
             return false
