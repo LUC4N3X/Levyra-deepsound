@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
+import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
 import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import java.io.File
@@ -32,11 +33,16 @@ class RepeatTrackPlaybackDeviceTest {
     private val preferences = LevyraPreferences(context)
     private val acceptedTerms = preferences.termsAcceptedVersion()
     private val files = mutableListOf<File>()
+    private val queue = PersistentQueueEngine.get(context)
+    private lateinit var savedQueue: PlaybackQueueSnapshot
     private lateinit var player: LevyraPlayer
 
     @Before
     fun setUp() {
         preferences.setTermsAcceptedVersion(LEGAL_TERMS_VERSION)
+        runBlocking { queue.restore(emptyList(), -1, 0L) }
+        savedQueue = queue.state.value
+        queue.setRepeatMode(RepeatMode.Off)
         instrumentation.runOnMainSync { player = LevyraPlayer(context) }
     }
 
@@ -47,6 +53,7 @@ class RepeatTrackPlaybackDeviceTest {
             player.stop()
             player.release()
         }
+        queue.endTransientPlayback(savedQueue)
         preferences.setTermsAcceptedVersion(acceptedTerms)
         files.forEach(File::delete)
     }
@@ -65,18 +72,11 @@ class RepeatTrackPlaybackDeviceTest {
 
     @Test
     fun playerFollowsTheRepeatModeOfTheQueue() {
-        val queue = PersistentQueueEngine.get(context)
-        runBlocking { queue.restore(emptyList(), -1, 0L) }
-        val original = queue.state.value
         instrumentation.runOnMainSync { player.play(track(durationMs = TRACK_MS)) }
-        try {
-            queue.setRepeatMode(RepeatMode.One)
-            assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
-            queue.beginTransientPlayback(queue.state.value, listOf(track(durationMs = TRACK_MS)), 0)
-            assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
-        } finally {
-            queue.endTransientPlayback(original)
-        }
+        queue.setRepeatMode(RepeatMode.One)
+        assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
+        queue.beginTransientPlayback(queue.state.value, listOf(track(durationMs = TRACK_MS)), 0)
+        assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
     }
 
     private fun assertPlayerRepeatMode(expected: Int) {
