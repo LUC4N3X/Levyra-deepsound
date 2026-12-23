@@ -76,6 +76,16 @@ Verified lessons from resolver, catalog and provider work.
   response from the previous network must not reset or replace the current
   cooldown.
 
+## Client health score (PR #1685)
+- `ClientHealth.failures` is the only penalty for TRANSIENT failures (timeouts,
+  408 and 5xx). They add no block and no streak, so halving `failures` alone lets
+  a client that times out on every other track score 99 instead of 50.
+- An accepted stream halves successes and failures together once the history
+  passes 40 entries. The ratio survives, and a client at 0 successes and 59
+  failures is back to 50% after 20 accepted streams instead of 59.
+- A resolved stream is not an accepted one. Only `acceptClientStream` may shorten
+  the history.
+
 ## QuickJS cipher runtime
 - QuickJS-NG `JSInterruptHandler` takes `JSContext *`, and stack overflow
   reports `RangeError: Maximum call stack size exceeded`. Classify by that text.

@@ -3022,14 +3022,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                                 it.selected && it.kind == PlaybackStreamKind.AUDIO &&
                                     it.deliveryMethod == PlaybackDeliveryMethod.SABR
                             }
-                            val accepted = !sabrAudio && acceptResolvedStream(stream, isVideoMode, "${profile.label} probe", errors)
                             if (sabrAudio) {
                                 errors += "${profile.label}: audio SABR escluso"
                                 recordClientFailure(profile, null, IllegalStateException("Audio SABR non riproducibile"))
-                            } else if (!accepted) {
-                                recordClientFailure(profile, null, IllegalStateException("Stream non valido o URL scaduto"))
                             }
-                            accepted
+                            !sabrAudio && acceptClientStream(profile, stream, isVideoMode, "${profile.label} probe", errors)
                         }
                 }
             )
@@ -3046,13 +3043,14 @@ class PlaybackResolver private constructor(private val context: Context) {
                 if (!reserved) null else {
                     resolveWithInnerTube(track, profile, false, false, "Low")
                         .takeIf { stream ->
-                            val accepted = acceptResolvedStream(stream, false, "${profile.label} recovery", errors)
-                            if (!accepted) {
-                                recordClientFailure(profile, null,
-                                    IllegalStateException("Stream non valido o URL scaduto"),
-                                    allowLowQualityRecovery = false)
-                            }
-                            accepted
+                            acceptClientStream(
+                                profile,
+                                stream,
+                                false,
+                                "${profile.label} recovery",
+                                errors,
+                                allowLowQualityRecovery = false
+                            )
                         }
                 }
             }
@@ -3107,10 +3105,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 if (dynamicDelay > 0L) delay(dynamicDelay)
                 val attempt = runCatchingPreservingCancellation { resolveWithInnerTube(track, profile, isVideoMode, preferMp4Audio, audioQuality) }
                 attempt.onSuccess { stream ->
-                    if (!acceptResolvedStream(stream, isVideoMode, "${profile.label} probe", errors)) {
-                        recordClientFailure(profile, null, IllegalStateException("Stream non valido o URL scaduto"))
-                        return@onSuccess
-                    }
+                    if (!acceptClientStream(profile, stream, isVideoMode, "${profile.label} probe", errors)) return@onSuccess
                     if (!isVideoMode && preferMp4Audio) {
                         val exportable = isAttestedOfflineAudio(stream.url) &&
                             YoutubeStreamCapability.servesCompleteStream(stream.url)
@@ -3189,23 +3184,38 @@ class PlaybackResolver private constructor(private val context: Context) {
         return if (keepVrPrimary) listOf(vr) + sorted.filterNot { it === vr } else sorted
     }
 
+    private suspend fun acceptClientStream(
+        profile: ClientProfile,
+        stream: DirectStream,
+        isVideoMode: Boolean,
+        label: String,
+        errors: MutableList<String>,
+        allowLowQualityRecovery: Boolean = true
+    ): Boolean {
+        val accepted = acceptResolvedStream(stream, isVideoMode, label, errors)
+        if (accepted) {
+            recordClientConfirmedSuccess(profile)
+        } else {
+            recordClientFailure(
+                profile,
+                null,
+                IllegalStateException("Stream non valido o URL scaduto"),
+                allowLowQualityRecovery
+            )
+        }
+        return accepted
+    }
+
     private fun recordClientSuccess(profile: ClientProfile, latencyMs: Long) {
         clientHealth.compute(profile.clientName) { name, current ->
-            val previous = current ?: ClientHealth()
-            val samples = (previous.successes + 1).coerceAtMost(10_000)
-            val average = if (previous.successes <= 0 || previous.averageLatencyMs == Long.MAX_VALUE) {
-                latencyMs
-            } else {
-                ((previous.averageLatencyMs * 7L) + latencyMs) / 8L
-            }
-            previous.copy(
-                successes = samples,
-                consecutiveFailures = 0,
-                averageLatencyMs = average.coerceAtLeast(1L),
-                blockedUntilMs = 0L,
-                canRecoverAtLowQuality = false,
-                updatedAtMs = System.currentTimeMillis()
-            ).also { persistClientHealth(name, it) }
+            clientHealthAfterResolvedStream(current, System.currentTimeMillis(), latencyMs)
+                .also { persistClientHealth(name, it) }
+        }
+    }
+
+    private fun recordClientConfirmedSuccess(profile: ClientProfile) {
+        clientHealth.computeIfPresent(profile.clientName) { name, health ->
+            clientHealthAfterAcceptedStream(health).also { if (it != health) persistClientHealth(name, it) }
         }
     }
 
@@ -3222,37 +3232,13 @@ class PlaybackResolver private constructor(private val context: Context) {
         val scope = YoutubeClientFailureAttribution.scope(error)
         if (scope == YoutubeClientFailureScope.NOT_ATTRIBUTABLE) return
         clientHealth.compute(profile.clientName) { name, current ->
-            val previous = current ?: ClientHealth()
-            val failures = (previous.failures + 1).coerceAtMost(10_000)
-            if (scope == YoutubeClientFailureScope.TRANSIENT) {
-                return@compute previous.copy(
-                    failures = failures,
-                    updatedAtMs = System.currentTimeMillis()
-                ).also { persistClientHealth(name, it) }
-            }
-            val consecutive = (previous.consecutiveFailures + 1).coerceAtMost(100)
-            val message = error.message.orEmpty().lowercase()
-            val hardBlock = message.contains("http 403") || message.contains("http 410") || message.contains("http 429") || message.contains("sign in") || message.contains("login")
-            val invalidStream = message.contains("scaduto") || message.contains("stream non valido")
-            val blockDurationMs = when {
-                hardBlock -> 10L * 60L * 1000L
-                invalidStream -> 2L * 60L * 1000L
-                consecutive >= 4 -> 2L * 60L * 1000L
-                consecutive >= 2 -> 25_000L
-                else -> 0L
-            }
-            val averageLatencyMs = when {
-                latencyMs == null -> previous.averageLatencyMs
-                previous.averageLatencyMs <= 0L || previous.averageLatencyMs == Long.MAX_VALUE -> latencyMs
-                else -> ((previous.averageLatencyMs * 3L) + latencyMs) / 4L
-            }
-            previous.copy(
-                failures = failures,
-                consecutiveFailures = consecutive,
-                averageLatencyMs = averageLatencyMs,
-                blockedUntilMs = System.currentTimeMillis() + blockDurationMs,
-                canRecoverAtLowQuality = allowLowQualityRecovery && invalidStream && !hardBlock,
-                updatedAtMs = System.currentTimeMillis()
+            clientHealthAfterFailure(
+                current,
+                System.currentTimeMillis(),
+                latencyMs,
+                scope,
+                error.message.orEmpty(),
+                allowLowQualityRecovery
             ).also { persistClientHealth(name, it) }
         }
     }
@@ -4969,24 +4955,6 @@ private data class ClientProfile(
             "WEB" -> "1"
             "WEB_EMBEDDED_PLAYER" -> "56"
             else -> "1"
-        }
-}
-
-private data class ClientHealth(
-    val successes: Int = 0,
-    val failures: Int = 0,
-    val consecutiveFailures: Int = 0,
-    val averageLatencyMs: Long = Long.MAX_VALUE,
-    val blockedUntilMs: Long = 0L,
-    val canRecoverAtLowQuality: Boolean = false,
-    val updatedAtMs: Long = 0L
-) {
-    val score: Double
-        get() {
-            val total = successes + failures
-            val reliability = if (total <= 0) 0.5 else successes.toDouble() / total.toDouble()
-            val latencyBonus = if (averageLatencyMs == Long.MAX_VALUE) 0.0 else 1_500.0 / averageLatencyMs.coerceAtLeast(50L).toDouble()
-            return reliability * 100.0 + latencyBonus - consecutiveFailures * 12.0
         }
 }
 
