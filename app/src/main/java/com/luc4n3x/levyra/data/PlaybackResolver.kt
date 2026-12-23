@@ -3028,6 +3028,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                                 recordClientFailure(profile, null, IllegalStateException("Audio SABR non riproducibile"))
                             } else if (!accepted) {
                                 recordClientFailure(profile, null, IllegalStateException("Stream non valido o URL scaduto"))
+                            } else {
+                                recordClientConfirmedSuccess(profile)
                             }
                             accepted
                         }
@@ -3051,6 +3053,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                                 recordClientFailure(profile, null,
                                     IllegalStateException("Stream non valido o URL scaduto"),
                                     allowLowQualityRecovery = false)
+                            } else {
+                                recordClientConfirmedSuccess(profile)
                             }
                             accepted
                         }
@@ -3111,6 +3115,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                         recordClientFailure(profile, null, IllegalStateException("Stream non valido o URL scaduto"))
                         return@onSuccess
                     }
+                    recordClientConfirmedSuccess(profile)
                     if (!isVideoMode && preferMp4Audio) {
                         val exportable = isAttestedOfflineAudio(stream.url) &&
                             YoutubeStreamCapability.servesCompleteStream(stream.url)
@@ -3206,6 +3211,17 @@ class PlaybackResolver private constructor(private val context: Context) {
                 canRecoverAtLowQuality = false,
                 updatedAtMs = System.currentTimeMillis()
             ).also { persistClientHealth(name, it) }
+        }
+    }
+
+    private fun recordClientConfirmedSuccess(profile: ClientProfile) {
+        clientHealth.compute(profile.clientName) { name, current ->
+            val previous = current ?: return@compute current
+            val recovered = previous.copy(
+                failures = ClientHealthRecovery.decayFailuresOnAcceptedStream(previous.failures),
+                updatedAtMs = System.currentTimeMillis()
+            ).also { persistClientHealth(name, it) }
+            recovered
         }
     }
 
@@ -4972,7 +4988,7 @@ private data class ClientProfile(
         }
 }
 
-private data class ClientHealth(
+internal data class ClientHealth(
     val successes: Int = 0,
     val failures: Int = 0,
     val consecutiveFailures: Int = 0,
@@ -4988,6 +5004,10 @@ private data class ClientHealth(
             val latencyBonus = if (averageLatencyMs == Long.MAX_VALUE) 0.0 else 1_500.0 / averageLatencyMs.coerceAtLeast(50L).toDouble()
             return reliability * 100.0 + latencyBonus - consecutiveFailures * 12.0
         }
+}
+
+internal object ClientHealthRecovery {
+    fun decayFailuresOnAcceptedStream(failures: Int): Int = failures / 2
 }
 
 private data class PlaybackLoudness(

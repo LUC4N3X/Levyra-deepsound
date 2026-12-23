@@ -1,0 +1,43 @@
+package com.luc4n3x.levyra.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class ClientHealthRecoveryTest {
+    @Test
+    fun decay_halvesTheFailureCount() {
+        assertEquals(29, ClientHealthRecovery.decayFailuresOnAcceptedStream(59))
+        assertEquals(14, ClientHealthRecovery.decayFailuresOnAcceptedStream(29))
+        assertEquals(7, ClientHealthRecovery.decayFailuresOnAcceptedStream(14))
+        assertEquals(3, ClientHealthRecovery.decayFailuresOnAcceptedStream(7))
+        assertEquals(1, ClientHealthRecovery.decayFailuresOnAcceptedStream(3))
+        assertEquals(0, ClientHealthRecovery.decayFailuresOnAcceptedStream(1))
+    }
+
+    @Test
+    fun decay_reachesZeroInAFewAcceptedStreams() {
+        var failures = 59
+        var accepted = 0
+        while (failures > 0) {
+            failures = ClientHealthRecovery.decayFailuresOnAcceptedStream(failures)
+            accepted++
+        }
+        assertEquals(6, accepted)
+    }
+
+    @Test
+    fun decay_keepsZeroAtZero() {
+        assertEquals(0, ClientHealthRecovery.decayFailuresOnAcceptedStream(0))
+    }
+
+    @Test
+    fun decay_leavesSuccessesAndConsecutiveUntouched() {
+        val health = ClientHealth(successes = 3, failures = 59, consecutiveFailures = 2)
+        val recovered = health.copy(
+            failures = ClientHealthRecovery.decayFailuresOnAcceptedStream(health.failures)
+        )
+        assertEquals(3, recovered.successes)
+        assertEquals(29, recovered.failures)
+        assertEquals(2, recovered.consecutiveFailures)
+    }
+}
