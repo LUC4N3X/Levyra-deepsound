@@ -1,6 +1,6 @@
 # Levyra Architecture
 
-- **Shared version:** `levyraVersionName` in root `gradle.properties`, currently `3.2.12`
+- **Shared version:** `levyraVersionName` in root `gradle.properties`, currently `3.2.13`
 - **Platforms:** Android 8.0+ in `app/`, and Windows and Linux x64 in `desktop/`
 - **Core stack:** Kotlin, Jetpack Compose, Compose Multiplatform, AndroidX Media3, libVLC, Room, DataStore, WorkManager, OkHttp, Coil
 
