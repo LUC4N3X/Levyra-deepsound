@@ -397,7 +397,7 @@ When publication is authorized:
 - use a professional focused commit message;
 - use a dedicated branch and draft pull request by default;
 - preserve the complete `.github/pull_request_template.md` schema, fill every
-  section truthfully, and apply `unslop` as the final PR-description
+  section truthfully, and apply `inkblood` as the final PR-description
   prose pass without changing facts or validation claims;
 - write a truthful PR body covering reason, changes, impact, validation, blocked
   checks and manual verification;

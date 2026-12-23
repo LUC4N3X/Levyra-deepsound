@@ -15,7 +15,7 @@ Current repository evidence outranks memory, old comments, previous agent output
 
 ## First session in a checkout
 
-Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `python3 scripts/sync_agent_runtime.py --runtime all` (Windows: `py -3.14 scripts/sync_agent_runtime.py --runtime all`) before other work. It only writes the ignored `.claude/` and `.codex/` projections of `.agents/` inside the checkout, so hooks, routing, and the project skills load from the next session start. On a machine that has never run it, offer `./scripts/setup-ai.sh --install-rtk` (Windows: `scripts/setup-ai.ps1 -InstallRtk`) and run it once the user agrees, because it installs RTK, graphify, pstack, and global Codex skills at user scope. Ponytail and `unslop` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
+Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `python3 scripts/sync_agent_runtime.py --runtime all` (Windows: `py -3.14 scripts/sync_agent_runtime.py --runtime all`) before other work. It only writes the ignored `.claude/` and `.codex/` projections of `.agents/` inside the checkout, so hooks, routing, and the project skills load from the next session start. On a machine that has never run it, offer `./scripts/setup-ai.sh --install-rtk` (Windows: `scripts/setup-ai.ps1 -InstallRtk`) and run it once the user agrees, because it installs RTK, graphify, pstack, and global Codex skills at user scope. Ponytail and `inkblood` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
 
 ## Execution contract
 
@@ -53,7 +53,7 @@ Check every diff for these patterns before commit and remove them:
 - generic names such as `data`, `result`, `item`, `handle`, `process`, or `manager`, and names that repeat their type;
 - log lines that narrate each step or report success;
 - tests that assert mocks, call order, or private helpers instead of behavior a caller can observe;
-- commit messages and PR text with the prose patterns that `unslop` lists.
+- commit messages and PR text with the prose patterns that `inkblood` lists.
 
 ## Improve what you touch
 
@@ -106,7 +106,7 @@ The compact rules above replace automatic loading of `levyra-context-efficiency`
 
 `scripts/agent_skill_router.py` selects only the current phase; the owner never needs to name a skill, and no more than two skill bodies load at once. Implementation/debugging loads the narrowest domain skill first. Ordinary bugs do not automatically load the large `levyra-real-engineering` workflow; reserve it for explicit architecture, cross-domain, multi-step, concurrency, root-cause, specification, or similarly complex work. If implementation and PR/release work are requested together, finish the implementation phase first and defer review, release, and prose skills until their phase.
 
-Phase routes: "full send" loads `levyra-full-send` alone. Otherwise the router keeps implementation matches ahead of terminal phases and loads at most two skills in priority order, with `levyra-security-review` first when Android component boundaries are involved. The routes are `levyra-player` for playback, queue, Media3 and motion artwork; `levyra-extractor` for extraction, InnerTube and network fallback; `levyra-database` for Room and persistence; `levyra-compose` for Compose, accessibility and state; `levyra-design-taste` for visual polish; `levyra-android-performance` for performance, memory and jank; `levyra-r8-proguard` for R8 and Proguard; `levyra-security-review` for security, including Android component boundaries; `levyra-desktop` for Windows and Linux; `levyra-ci-workflows` for CI and Gradle tooling; `levyra-real-engineering` for architecture, cross-domain and root-cause work; `levyra-project-manager` for requirements; `levyra-openclaw-orchestrator` for OpenClaw; `levyra-android-reverse-engineering` for binary, APK and service analysis; then `levyra-pr-review`, `levyra-release-check`, and `unslop` for the terminal phases.
+Phase routes: "full send" loads `levyra-full-send` alone. Otherwise the router keeps implementation matches ahead of terminal phases and loads at most two skills in priority order, with `levyra-security-review` first when Android component boundaries are involved. The routes are `levyra-player` for playback, queue, Media3 and motion artwork; `levyra-extractor` for extraction, InnerTube and network fallback; `levyra-database` for Room and persistence; `levyra-compose` for Compose, accessibility and state; `levyra-design-taste` for visual polish; `levyra-android-performance` for performance, memory and jank; `levyra-r8-proguard` for R8 and Proguard; `levyra-security-review` for security, including Android component boundaries; `levyra-desktop` for Windows and Linux; `levyra-ci-workflows` for CI and Gradle tooling; `levyra-real-engineering` for architecture, cross-domain and root-cause work; `levyra-project-manager` for requirements; `levyra-openclaw-orchestrator` for OpenClaw; `levyra-android-reverse-engineering` for binary, APK and service analysis; then `levyra-pr-review`, `levyra-release-check`, and `inkblood` for the terminal phases.
 
 `levyra-context-efficiency` is a core-rule skill the router never auto-loads; read it only when its extended procedure is explicitly needed. Do not preload skill bodies; read only routed `.agents/skills/<name>/SKILL.md` files for the active phase. External workflows in `docs/ai/MATT_POCOCK_SKILLS.md` and `docs/ai/PSTACK_INTEGRATION.md` remain subordinate to Levyra rules; never stack equivalent workflows.
 
@@ -121,7 +121,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Bot review replies (Greptile, CodeRabbit): one English line per thread naming the commit and the fix, or the evidence that disproves the finding. No Codex review on PRs.
 - Issue replies: thanks, the cause in one or two sentences, and the fixing PR.
 - `docs/RELEASE_NOTES.md` lists only what changed and was fixed: no untested-device caveats, no emoji, no decorative markers; keep `## Validation` with one or two factual lines.
-- Text for the owner or for publication gets one pass with `unslop`, read in full each time.
+- Text for the owner or for publication gets one pass with `inkblood`, read in full each time.
 - Every verified lesson goes into `.agents/skills/<skill>/references/field-notes.md` in the same PR as the work.
 - Run the fast gate with Python 3.14 (`py -3.14` on Windows), because 3.10 fails `validate_ai_efficiency`. Never pass `--no-daemon` to `./gradlew`, and never pipe Gradle into `tail` or `grep` without keeping its exit status.
 - Builds with neither `-PlevyraFdroidBuild=true` nor `YOUTUBE_INNERTUBE_API_KEY` / `youtubeInnertubeApiKey` cannot load Android InnerTube album tracks because no key is configured; when either key path is active, those failures require investigation. Desktop local and Apple Music album failures do not depend on this key and require normal investigation.
@@ -179,7 +179,7 @@ Missing SDK/JDK/signing/device/libvlc/WiX/network/OS prerequisites are `BLOCKED`
 
 ## Publication
 
-Commit, push, PR creation, merge, tag, release, deployment, version changes, external messages, and repository-setting changes require explicit owner authorization for that action and scope. When PR publication is authorized, use a dedicated branch and draft PR by default, write the body in the format that Owner rules set (fall back to the complete `.github/pull_request_template.md` only when no owner format applies), keep validation claims truthful, and use just one prose pass with `unslop`; do not change facts.
+Commit, push, PR creation, merge, tag, release, deployment, version changes, external messages, and repository-setting changes require explicit owner authorization for that action and scope. When PR publication is authorized, use a dedicated branch and draft PR by default, write the body in the format that Owner rules set (fall back to the complete `.github/pull_request_template.md` only when no owner format applies), keep validation claims truthful, and use just one prose pass with `inkblood`; do not change facts.
 
 ## Delivery contract
 

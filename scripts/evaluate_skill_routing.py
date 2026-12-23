@@ -39,7 +39,7 @@ CASES = (
     EvalCase(
         "owner-action-mode",
         "VAI, intervieni e apri la PR",
-        required=("levyra-pr-review", "unslop"),
+        required=("levyra-pr-review", "inkblood"),
         forbidden=("levyra-context-efficiency",),
     ),
     EvalCase(
@@ -57,7 +57,7 @@ CASES = (
             "levyra-real-engineering",
             "levyra-context-efficiency",
             "levyra-pr-review",
-            "unslop",
+            "inkblood",
             "levyra-release-check",
         ),
         max_skills=1,

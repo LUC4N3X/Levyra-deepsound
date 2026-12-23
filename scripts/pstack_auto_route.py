@@ -20,7 +20,7 @@ AUTOMATED_MARKERS = ("<github-webhook-activity", "<untrusted_external_data", "<s
 
 ROUTES = (
     ("technical-writing", r"(?:\b(?:readme|documentation|docs|rfc|technical writing)\b|documentazion|guida tecnica|техническ\w* документац).{0,80}(?:scriv|redig|riscriv|aggiorn|write|rewrite|draft|update|edit|polish|созда|напиши)|(?:scriv|redig|riscriv|aggiorn|write|rewrite|draft|update|edit|polish|созда|напиши).{0,80}(?:\b(?:readme|documentation|docs|rfc)\b|documentazion|guida tecnica|документац)"),
-    ("unslop", r"(?:\b(?:unslop|humaniz|changelog|release notes)\b|note di rilascio|annuncio|comunicat|описание релиз|примечания к выпуску|пост для форума|descrizion\w*.{0,18}(?:\bpr\b|pull request)|(?:\bpr\b|pull request).{0,18}(?:description|body|descrizion)|(?:scriv|riscriv|traduci|write|rewrite|translate|polish|перевед|напиши|перепиши).{0,60}(?:messaggio|risposta|testo|post\b|forum\b|message\b|reply\b|text\b|forum post\b|сообщени|ответ|текст))"),
+    ("inkblood", r"(?:\b(?:inkblood|unslop|humaniz|changelog|release notes)\b|note di rilascio|annuncio|comunicat|описание релиз|примечания к выпуску|пост для форума|descrizion\w*.{0,18}(?:\bpr\b|pull request)|(?:\bpr\b|pull request).{0,18}(?:description|body|descrizion)|(?:scriv|riscriv|traduci|write|rewrite|translate|polish|перевед|напиши|перепиши).{0,60}(?:messaggio|risposta|testo|post\b|forum\b|message\b|reply\b|text\b|forum post\b|сообщени|ответ|текст))"),
     ("blast-radius", r"blast radius|what (?:could|will) (?:this |it )?break|cosa (?:pu[oò]|potrebbe) rompere|rischi di regressione|impact analysis|analisi d.impatto|что может сломать"),
     ("interrogate", r"\binterrogate\b|adversarial review|multi.model review|find blind spots|tear this apart|revisione avversarial|revisione critica approfondita"),
     ("benchmark-checklist", r"\bbenchmark\b|speedup|measured regression|benchmarking|misur\w*.*(?:prestazion|velocit)|сравнени\w* производительности"),
@@ -51,7 +51,7 @@ ACTION_VERB = re.compile(
     r"correggi|sistema|risolvi|implementa|aggiungi|rimuovi|modifica|testa|aggiorna|cambia|scrivi)\b",
     re.IGNORECASE,
 )
-WRITING_SKILLS = frozenset(("unslop", "technical-writing"))
+WRITING_SKILLS = frozenset(("inkblood", "technical-writing"))
 WRITING_RULES = tuple(pattern for name, pattern in RULES if name in WRITING_SKILLS)
 
 
@@ -125,16 +125,17 @@ def context_for(prompt: str, root: Path | None) -> str:
     skill = pick_skill(prompt)
     if skill is None:
         return ""
-    target = (REPO_SKILLS if skill == "unslop" else root / "skills") / skill / "SKILL.md"
+    from_repository = skill == "inkblood"
+    target = (REPO_SKILLS if from_repository else root / "skills") / skill / "SKILL.md"
     if not target.is_file():
         return ""
     adapter = root / "docs" / "harness" / "claude-code.md"
     result = (
-        f"Selected primary workflow for this phase: pstack {skill}.\n"
+        f"Selected primary workflow for this phase: {'repository' if from_repository else 'pstack'} {skill}.\n"
         f"Read {target} and follow it for this phase. "
         "The plugin disables automatic Skill-tool invocation for many skills; "
         "read the installed skill file rather than calling a disabled skill command.\n"
-        "Do not also invoke the pstack plugin copy of unslop, another writing/review workflow, "
+        "Do not also invoke pstack unslop, another writing/review workflow, "
         "poteto-mode, Matt Pocock equivalents, or competing agents in this phase. "
         "Root and nearest scoped AGENTS.md, real tests, security and publication rules still apply. "
         "Do not automatically start subagents or multi-model panels."

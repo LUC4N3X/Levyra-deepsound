@@ -1,6 +1,6 @@
 # Anti-AI writing patterns
 
-Apply every rule to the drafted text, then run the final scan. Rules 3 to 33 are the numbered rules in `SKILL.md`. `L` rules are Levyra additions. No rule overrides claim parity, a required template, a code block, a quoted string, an identifier, or a technical term.
+Apply every rule to the drafted text, then run the final scan. Numbers are stable ids, so a removed rule leaves a gap. `L` rules are Levyra additions. No rule overrides claim parity, a required template, a code block, a quoted string, an identifier, or a technical term.
 
 ## Content
 
@@ -49,7 +49,7 @@ L7. Let structure follow content. No headings or bullets for three sentences, no
 
 ## Conversation residue
 
-20. No chatbot phrases: "I hope this helps", "let me know if", "certainly", "of course", "great catch", "found it".
+20. No chatbot phrases: "I hope this helps", "let me know if", "certainly", "of course", "great catch", "found it", "not an issue".
 22. No praise or agreement openers. Answer directly.
 L8. No announcing hooks: "Here's the thing", "Let's dive in", "The short answer is", "Spoiler".
 
@@ -61,7 +61,8 @@ L9. Replace bureaucratic Italian with the direct form: "al fine di" becomes "per
 L10. No "andare a" plus infinitive: "andiamo a modificare" becomes "modifichiamo".
 L11. Replace Italian sales words with plain ones or delete them: fondamentale, cruciale, robusto, a 360 gradi, valorizzare, approfondire, senza soluzione di continuità, and "garantire" for anything not proven.
 L12. Use natural Italian word order and agreement, not sentences calqued from English.
-L13. Keep the technical terms the team already uses in English (build, commit, crash, playback). Do not force awkward translations.
+L13. No report voice: "abbiamo riscontrato un problema" becomes "c'è un problema".
+L14. Keep the technical terms the team already uses in English (build, commit, crash, playback). Do not force awkward translations.
 
 ## Final scan
 

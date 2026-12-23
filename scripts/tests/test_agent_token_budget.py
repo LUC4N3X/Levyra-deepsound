@@ -15,7 +15,7 @@ class AgentTokenBudgetTest(unittest.TestCase):
 
     def test_service_skill_bodies_stay_compact(self) -> None:
         limits = {
-            ".agents/skills/unslop/SKILL.md": 4096,
+            ".agents/skills/inkblood/SKILL.md": 4096,
             ".agents/skills/levyra-context-efficiency/SKILL.md": 6144,
             ".agents/claude/hooks/user-prompt-submit.sh": 3072,
         }
@@ -91,7 +91,7 @@ class AgentTokenBudgetTest(unittest.TestCase):
         for deferred in (
             "levyra-pr-review",
             "levyra-release-check",
-            "unslop",
+            "inkblood",
             "levyra-context-efficiency",
         ):
             with self.subTest(skill=deferred):
