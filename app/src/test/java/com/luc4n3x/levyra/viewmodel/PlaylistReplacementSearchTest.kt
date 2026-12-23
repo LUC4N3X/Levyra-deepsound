@@ -15,12 +15,16 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -66,6 +70,27 @@ class PlaylistReplacementSearchTest {
         }
 
         assertEquals(listOf("other"), withTimeout(10_000) { outcome.await() })
+    }
+
+    @Test
+    fun `a cancelled search stops without reaching the sheet`() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        val slow = object : YoutubeMusicRepository(null) {
+            override suspend fun searchSongsPage(query: String, languageCode: String, continuation: String): SearchPage<Track> {
+                started.complete(Unit)
+                awaitCancellation()
+            }
+
+            override suspend fun searchForImport(query: String, limit: Int, languageCode: String): List<Track> = emptyList()
+        }
+        val library = controller(slow)
+
+        library.searchPlaylistReplacements(track("original"), "Song Artist", CandidateOrigin.ONLINE) { outcome.complete(it) }
+        withTimeout(10_000) { started.await() }
+        library.cancelReplacementSearch()
+
+        withTimeout(10_000) { scope.coroutineContext.job.children.toList().joinAll() }
+        assertFalse(outcome.isCompleted)
     }
 
     private fun controller(repository: YoutubeMusicRepository): PlaylistLibraryController {

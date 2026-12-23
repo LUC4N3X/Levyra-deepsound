@@ -210,4 +210,4 @@ Verified lessons from resolver, catalog and provider work.
 ## Playlist search failures (issue #1686, 2026-12)
 
 - `PlaylistImportCatalog.search` throws `IOException` when both online branches fail, so an outage stays distinct from an empty catalog. Every caller has to handle it. `viewModelScope` has no exception handler, and the replacement search in `PlaylistLibraryController` closed the app this way.
-- The search retries and waits for the backoff, and closing the sheet does not cancel it. The failure can arrive on another screen, so the last screen in a crash report may not be the one that started the search.
+- The search retries and waits for the backoff. Up to 3.2.12 it kept running after the sheet closed, so the failure could arrive on another screen. The last screen in a crash report may not be the one that started the work. The sheet now cancels the search when it leaves the screen.

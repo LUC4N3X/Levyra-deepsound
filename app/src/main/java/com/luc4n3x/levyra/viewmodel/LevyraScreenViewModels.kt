@@ -561,6 +561,7 @@ class LibraryViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::li
         origin: com.luc4n3x.levyra.nexus.playlistimport.CandidateOrigin,
         onResult: (Result<List<Pair<com.luc4n3x.levyra.nexus.playlistimport.MatchEvaluation, Track>>>) -> Unit
     ) = root.searchPlaylistReplacements(reference, query, origin, onResult)
+    fun cancelPlaylistReplacementSearch() = root.cancelPlaylistReplacementSearch()
     fun openAlbum(album: AlbumHit) = root.openAlbum(album)
     fun openArtist(track: Track) = root.openArtist(track)
     fun openArtistByName(name: String) = root.openArtistByName(name)
