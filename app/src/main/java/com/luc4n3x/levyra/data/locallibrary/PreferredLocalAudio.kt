@@ -49,7 +49,7 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     fun setEnabled(value: Boolean) {
         preferences.setPreferLocalAudio(value)
-        if (value) scope.launch { warmUp() }
+        if (value) scope.launch { warmUp() } else PlaybackService.clearPreparedQueueNext()
     }
 
     fun hasPermission(): Boolean =

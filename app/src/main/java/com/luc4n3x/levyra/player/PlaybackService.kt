@@ -2828,8 +2828,7 @@ class PlaybackService : MediaLibraryService() {
 
     private fun preparedLocalStreamStillAllowed(track: Track): Boolean {
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackUri(track.streamUrl)) return false
-        return !track.isPreferredLocalSubstitute() ||
-            (PreferredLocalAudio.get(this).enabled() && !isRejectedPreferredLocalStream(track.streamUrl))
+        return !track.isPreferredLocalSubstitute() || !isRejectedPreferredLocalStream(track.streamUrl)
     }
 
     private fun preparedQueueTrackForTransition(sourceIdentity: String, targetIdentity: String): Track? {
