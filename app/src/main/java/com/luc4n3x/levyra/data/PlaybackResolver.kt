@@ -3087,7 +3087,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         return hedgedAudioWithRecovery(
             ladder,
-            hedgeBudgetMs,
+            if (isVideoMode) 0L else hedgeBudgetMs,
             recovery,
             innerTubeHedgeQuality(audioQuality, isVideoMode),
             isLastResort = { isVideoMode && SabrStreamSpec.isSabrUri(it.url) }
@@ -4289,11 +4289,13 @@ class PlaybackResolver private constructor(private val context: Context) {
     private suspend fun hlsVideoPlayback(url: String): HlsVideoPlayback? {
         if (isPlaybackUrlBlocked(url)) return null
         val master = readHlsManifest(url, MAX_HLS_MANIFEST_BYTES) ?: return null
-        val split = parseHlsVideoManifest(master, selectedPreferredAudioLanguage)
-            ?.takeUnless { isPlaybackUrlBlocked(it.audioUrl) }
-        val selected = split?.let {
-            videoSelector.select(emptyList(), it.videoCandidates, hasSeparateAudio = true, blocked = ::isPlaybackUrlBlocked)
-        }?.candidate ?: return HlsVideoPlayback(url, "", listOf(hlsDescriptor(url)))
+        val unsplit = HlsVideoPlayback(url, "", listOf(hlsDescriptor(url)))
+        val split = parseHlsVideoManifest(master, selectedPreferredAudioLanguage) ?: return unsplit
+        if (isPlaybackUrlBlocked(split.audioUrl)) return null
+        val selected = videoSelector
+            .select(emptyList(), split.videoCandidates, hasSeparateAudio = true, blocked = ::isPlaybackUrlBlocked)
+            ?.candidate
+            ?: return unsplit.takeIf { split.videoCandidates.none { candidate -> isPlaybackUrlBlocked(candidate.url) } }
         val audio = PlaybackStreamDescriptor(
             url = split.audioUrl,
             kind = PlaybackStreamKind.AUDIO,
