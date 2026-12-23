@@ -2532,8 +2532,10 @@ class PlaybackService : MediaLibraryService() {
         if (preparedQueueTrackForTarget(playbackQueueIdentity(target)) != null) return target
         val localAudio = PreferredLocalAudio.get(this)
         val selectionKey = recoveryQueueKey()
-        val downloaded = if (localAudio.isOnDevice(target)) target else queueEngine.nextWhere(localAudio::isOnDevice)
-        return downloaded ?: target.takeIf { recoveryQueueKey() == selectionKey }
+        val onDevice = localAudio.isOnDevice(target)
+        if (recoveryQueueKey() != selectionKey) return null
+        if (onDevice) return target
+        return queueEngine.nextWhere(localAudio::isOnDevice) ?: target.takeIf { recoveryQueueKey() == selectionKey }
     }
 
     private fun onlyDeviceTracksPlayable(autoAdvance: Boolean): Boolean =

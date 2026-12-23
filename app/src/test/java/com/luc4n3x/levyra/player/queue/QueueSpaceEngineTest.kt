@@ -108,6 +108,35 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun nextWhereSelectsTheUpcomingCopyOfARepeatedTrack() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("a"), track("b"), track("a"), track("c")), currentIndex = 1, positionMs = 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        assertEquals("a", engine.nextWhere { it.id != "b" }?.id)
+        assertEquals(2, engine.state.value.currentIndex)
+    }
+
+    @Test
+    fun nextWhereDropsAWrappedTrackWhenRepeatIsTurnedOff() = runBlocking {
+        val engine = filterEngine(3, ContentFilterRules.Inactive, startIndex = 2)
+        engine.setRepeatMode(RepeatMode.All)
+
+        assertNull(engine.nextWhere { engine.setRepeatMode(RepeatMode.Off); true })
+        assertEquals(2, engine.state.value.currentIndex)
+    }
+
+    @Test
+    fun nextWhereCountsTheFilteredTracksItPasses() = runBlocking {
+        val engine = filterEngine(5, blockRules("2", "4"))
+
+        assertEquals("5", engine.nextWhere { it.id == "5" }?.id)
+        assertEquals(2L, engine.contentFilterSkips.value)
+    }
+
+    @Test
     fun switchPersistsOutgoingPositionAndRestoresTarget() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(persisted("a", listOf(track("a1"), track("a2"), track("a3")), currentIndex = 0, positionMs = 0L))

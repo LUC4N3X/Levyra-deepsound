@@ -48,6 +48,8 @@ class DownloadedPlaylistTransportDeviceTest {
     private val preferences = LevyraPreferences(context)
     private val acceptedTerms = preferences.termsAcceptedVersion()
     private val preferredLocalAudio = preferences.preferLocalAudio()
+    private val lastTrack = preferences.lastTrack()
+    private val lastPositionMs = preferences.lastPositionMs()
     private val downloads = LevyraDatabase.get(context).downloadedTracksDao()
     private val queue = PersistentQueueEngine.get(context)
     private val files = mutableListOf<File>()
@@ -78,6 +80,7 @@ class DownloadedPlaylistTransportDeviceTest {
         }
         queue.endTransientPlayback(savedQueue)
         runBlocking { downloadIds.forEach { downloads.deleteById(it) } }
+        preferences.saveLastPlayback(lastTrack, lastPositionMs)
         preferences.setPreferLocalAudio(preferredLocalAudio)
         preferences.setTermsAcceptedVersion(acceptedTerms)
         files.forEach(File::delete)
@@ -137,11 +140,19 @@ class DownloadedPlaylistTransportDeviceTest {
     @Test
     fun offlineFinishedDownloadAdvancesPastMissingTracksWithTheAppOpen() {
         assumeOffline()
+        val generation = queue.state.value.generation
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             lateinit var model: LevyraViewModel
             scenario.onActivity { model = ViewModelProvider(it)[LevyraViewModel::class.java] }
-            await("The app did not take over the queue") { LevyraWidgetBridge.onNext != null }
-            scenario.onActivity { model.playAll(queueWithMissingTracks()) }
+            await("The app did not restore the queue") {
+                LevyraWidgetBridge.onNext != null && queue.state.value.generation > generation
+            }
+            scenario.onActivity {
+                queue.beginTransientPlayback(savedQueue, emptyList(), 0)
+                queue.setRepeatMode(RepeatMode.Off)
+                queue.setShuffle(false)
+                model.playAll(queueWithMissingTracks())
+            }
             awaitPlayingDownload(0)
             finishTrack()
             awaitPlayingDownload(1, queueIndex = 5)
