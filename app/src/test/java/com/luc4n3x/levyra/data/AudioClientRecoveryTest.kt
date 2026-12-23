@@ -54,6 +54,15 @@ class AudioClientRecoveryTest {
     }
 
     @Test
+    fun lastResortStreamWaitsForEveryOtherClient() = runBlocking {
+        suspend fun resolve(vararg attempts: suspend () -> String?) = hedgedAudioWithRecovery(
+            attempts.map { listOf(it) }, 1, recovery = null, isLastResort = { it.startsWith("sabr") })
+
+        assertEquals("hls", resolve({ "sabr-web" }, { delay(50); "hls" }))
+        assertEquals("sabr-web", resolve({ "sabr-web" }, { delay(20); "sabr-ios" }, { throw IOException("offline") }))
+    }
+
+    @Test
     fun ambiguousResultsNetworkHttpAndRestrictionsSuppressRecovery() = runBlocking {
         val failures = listOf<Throwable>(IOException("offline"),
             YoutubePlayerRequestException(429, "HTTP 429"),

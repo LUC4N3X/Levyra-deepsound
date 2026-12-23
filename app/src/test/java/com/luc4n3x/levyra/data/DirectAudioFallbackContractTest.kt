@@ -7,44 +7,10 @@ import org.junit.Test
 
 class DirectAudioFallbackContractTest {
     @Test
-    fun directAudioValidatesRankedCandidatesBeforeAcceptingOne() {
+    fun playbackProbeIgnoresAttestationWhileOtherCallersKeepIt() {
         val resolver = readSource("data/PlaybackResolver.kt")
-        val function = resolver.indexOf("private suspend fun resolveWithInnerTubeOnce")
-        val candidates = resolver.indexOf("val audioCandidates = buildList", function)
-        val loop = resolver.indexOf("for ((format, _, label) in audioCandidates)", candidates)
-        val strictProbe = resolver.indexOf("verifyDirectAudioUrlFast(", loop)
-        val identity = resolver.indexOf("identity = clientIdentity", strictProbe)
-        val strictValidation = resolver.indexOf("trustAttestedGoogleVideo = false", identity)
-        val rejection = resolver.indexOf("== StreamProbeVerdict.Rejected", strictValidation)
-        val assignment = resolver.indexOf("bestAudioUrl = url", loop)
 
-        assertTrue(function >= 0)
-        assertTrue(candidates > function)
-        assertTrue(loop > candidates)
-        assertTrue(strictProbe > loop)
-        assertTrue(identity > strictProbe)
-        assertTrue(strictValidation > identity)
-        assertTrue(rejection > strictValidation)
-        assertTrue(assignment > rejection)
-    }
-
-    @Test
-    fun strictCandidateProbeIsLimitedToNormalAudioFallback() {
-        val resolver = readSource("data/PlaybackResolver.kt")
-        val function = resolver.indexOf("private suspend fun resolveWithInnerTubeOnce")
-        val candidates = resolver.indexOf("val audioCandidates = buildList", function)
-        val loop = resolver.indexOf("for ((format, _, label) in audioCandidates)", candidates)
-        val assignment = resolver.indexOf("bestAudioUrl = url", loop)
-        val candidateProbe = resolver.substring(loop, assignment)
-        val normalizedProbe = candidateProbe.replace(Regex("\\s+"), " ")
-
-        assertTrue(
-            normalizedProbe.contains(
-                "if (!isVideoMode && !preferMp4Audio && verifyDirectAudioUrlFast( " +
-                    "url, identity = clientIdentity, trustAttestedGoogleVideo = false ) " +
-                    "== StreamProbeVerdict.Rejected ) continue"
-            )
-        )
+        assertTrue(resolver.contains("verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)"))
         assertTrue(resolver.contains("trustAttestedGoogleVideo: Boolean = true"))
     }
 

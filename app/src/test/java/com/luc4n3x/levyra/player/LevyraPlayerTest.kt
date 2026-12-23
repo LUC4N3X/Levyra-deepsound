@@ -4,6 +4,7 @@ import androidx.media3.common.PlaybackException
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.TrackJson
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.viewmodel.playbackIdentity
 import com.luc4n3x.levyra.viewmodel.youtubePlayableTrack
 import org.junit.Assert.assertEquals
@@ -188,6 +189,26 @@ class LevyraPlayerTest {
         accentStart = 0,
         accentEnd = 0
     )
+
+    @Test
+    fun playingUrlsKeepAudioAndVideoApart() {
+        val queued = track("https://rr/old-audio").copy(videoStreamUrl = "https://rr/old-video")
+
+        val split = queued.withPlayingUrls("https://rr/audio", videoMode = true, splitVideoUrl = "https://rr/video")
+        assertEquals("https://rr/audio", split.streamUrl)
+        assertEquals("https://rr/video", split.videoStreamUrl)
+
+        val muxed = queued.withPlayingUrls("https://rr/muxed", videoMode = true, splitVideoUrl = "")
+        assertEquals("https://rr/muxed", muxed.streamUrl)
+        assertEquals("https://rr/muxed", muxed.videoStreamUrl)
+        assertTrue(muxed.hasVideoPlaybackPayload())
+
+        val audio = queued.withPlayingUrls("https://rr/audio", videoMode = false, splitVideoUrl = "")
+        assertEquals("https://rr/audio", audio.streamUrl)
+        assertEquals("https://rr/old-video", audio.videoStreamUrl)
+
+        assertEquals(queued, queued.withPlayingUrls("", videoMode = true, splitVideoUrl = "https://rr/video"))
+    }
 
     @Test
     fun normalizationPrefersRelativeLoudnessOverAbsolutePerceptualLoudness() {

@@ -69,9 +69,40 @@ Verified lessons from resolver, catalog and provider work.
 
 ## Stream verification
 - IOS-client https URLs without a GVS PO token answer 206 for the first
-  ~1 MB and 403 for anything later, including `bytes=0-`, which is what
+  part of the file and 403 for anything later, including `bytes=0-`, which is what
   ExoPlayer requests. The Android probe therefore reads the last 8 KB when the
-  URL carries `clen`; desktop already probes at 1 MiB.
+  URL carries `clen`. Desktop probes at 1 MiB, which can miss a later cut.
+- The tail 403 follows the guest `visitorData`, not the video or the User-Agent.
+  14 of 14 fresh visitors on 2026-12-23 were all-or-nothing across three videos,
+  and 4 of them were gated on VISIONOS. The app persists the visitor, so a gated
+  user fails on every track (issue #1655). With a confirmed gated visitor the
+  VISIONOS `hlsManifestUrl` still served every sampled segment on three videos,
+  so video mode must reject the direct URL during resolution to reach it.
+- The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
+  2 MiB on a 4 MB audio stream, and 206 at 16 MiB and 403 at 32 MiB on a 108 MB
+  video. Only the tail is a reliable probe.
+- With that same gated visitor the YouTube Web SABR URLs answered 403 on a phone
+  for all three videos, and they won the client race before VISIONOS returned
+  its HLS manifest. In video mode SABR is the last resort, used only when no
+  other client returns a stream.
+- Audio and video of one session are gated together. 16 sessions on 2026-12-23,
+  4 of them gated, had no mixed result across two audio formats, the highest and
+  the lowest video of three tracks. One audio probe per client is enough, and a
+  confirmed client can skip it for a while.
+- The VISIONOS HLS master lists one video-only playlist per resolution and a
+  separate audio playlist. Media3 plays the two merged, so they feed the normal
+  quality ladder. Dubbed tracks mark no audio as DEFAULT, so pick the original
+  from `YT-EXT-XTAGS` instead of leaving the choice to the player.
+- A client race that uses blocking `execute()` waits for the losers, because
+  `coroutineScope` cannot finish before them. With `Call.await()` the same phone
+  went from 858 and 1157 ms to about 250 ms on two tracks.
+- A probe that gets 429 or 5xx says nothing about the URL. Skip the stream for that
+  attempt and do not quarantine or cache it (`StreamProbeVerdict.Unavailable`).
+- Skip the video probe only after a confirmed audio probe. A timeout, or an attested
+  link accepted without a request, proves nothing about the session. The extractor
+  mixes streams from several clients, so it always probes the video too.
+- POST with a `range=` query parameter, `youtubei.googleapis.com` and `cpn` make
+  no difference to that 403.
 - Pass the request's network scope to `YoutubeRateLimitCooldown`. A late
   response from the previous network must not reset or replace the current
   cooldown.

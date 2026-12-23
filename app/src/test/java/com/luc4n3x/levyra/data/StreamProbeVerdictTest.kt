@@ -7,6 +7,7 @@ import java.net.UnknownServiceException
 import java.security.cert.CertificateException
 import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLPeerUnverifiedException
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -20,8 +21,15 @@ class StreamProbeVerdictTest {
 
     @Test
     fun serverRejectionsAreRejected() {
-        listOf(403, 404, 410, 416, 429, 500, 302).forEach { code ->
+        listOf(403, 404, 410, 416, 302).forEach { code ->
             assertEquals(StreamProbeVerdict.Rejected, classifyStreamProbeResponse(code, "audio/webm", 32))
+        }
+    }
+
+    @Test
+    fun rateLimitsAndServerErrorsAreTemporarilyUnavailable() {
+        listOf(429, 500, 502, 503, 504).forEach { code ->
+            assertEquals(StreamProbeVerdict.Unavailable, classifyStreamProbeResponse(code, "text/html", 32))
         }
     }
 
@@ -124,7 +132,101 @@ class StreamProbeVerdictTest {
         assertEquals("bytes=0-8191", streamProbeRange("not a url"))
     }
 
+    @Test
+    fun selectionMovesPastStreamsTheServerRejects() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val picked = firstPlayableSelection(
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { url ->
+                if (url == STREAMS.first()) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
+            },
+            block = { blocked += it }
+        )
+        assertEquals(STREAMS[1], picked)
+        assertEquals(STREAMS.take(1), blocked)
+    }
+
+    @Test
+    fun streamAnswering503IsNotBlockedAndPlaysOnTheNextAttempt() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val probes = RecentStreamProbes(clock = { 0L })
+        val statusCodes = ArrayDeque(listOf(503, 206))
+        suspend fun attempt() = firstPlayableSelection(
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { url ->
+                probes.recall(url, SCOPE) ?: classifyStreamProbeResponse(statusCodes.removeFirst(), "video/mp4", 32)
+                    .also { probes.remember(url, it, SCOPE) }
+            },
+            block = { blocked += it }
+        )
+        assertNull(attempt())
+        assertEquals(STREAMS.first(), attempt())
+        assertEquals(emptyList<String>(), blocked)
+    }
+
+    @Test
+    fun audioModeMovesPastRefusedStreamsToTheFirstPlayableOne() = runBlocking {
+        val verdicts = mapOf(
+            STREAMS[0] to StreamProbeVerdict.Rejected,
+            STREAMS[1] to StreamProbeVerdict.Unavailable,
+            STREAMS[2] to StreamProbeVerdict.Confirmed
+        )
+        val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure = false, urlOf = { it }, probe = { verdicts.getValue(it) })
+        assertEquals(STREAMS[2], picked?.second)
+    }
+
+    @Test
+    fun videoModeAsksOnlyOnceWhenTheSessionIsRefused() = runBlocking {
+        listOf(StreamProbeVerdict.Rejected, StreamProbeVerdict.Unavailable).forEach { verdict ->
+            val probed = mutableListOf<String>()
+            val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure = true, urlOf = { it }) { url ->
+                probed += url
+                verdict
+            }
+            assertNull(picked)
+            assertEquals(STREAMS.take(1), probed)
+        }
+    }
+
+    @Test
+    fun blockedOrExpiredAudioIsSkippedWithoutARequest() = runBlocking {
+        val probed = mutableListOf<String>()
+        val picked = firstPlayableAudio(
+            STREAMS,
+            stopAtFirstFailure = true,
+            urlOf = { url -> url.takeIf { it != STREAMS.first() } }
+        ) { url ->
+            probed += url
+            StreamProbeVerdict.Inconclusive
+        }
+        assertEquals(STREAMS[1], picked?.second)
+        assertEquals(listOf(STREAMS[1]), probed)
+    }
+
+    @Test
+    fun videoStreamIsTrustedOnlyWithConfirmedSeparateAudio() = runBlocking {
+        suspend fun verdict(muxed: Boolean, audioConfirmed: Boolean) =
+            videoStreamVerdict(muxed, audioConfirmed) { StreamProbeVerdict.Rejected }
+
+        assertEquals(StreamProbeVerdict.Confirmed, verdict(muxed = false, audioConfirmed = true))
+        assertEquals(StreamProbeVerdict.Rejected, verdict(muxed = false, audioConfirmed = false))
+        assertEquals(StreamProbeVerdict.Rejected, verdict(muxed = true, audioConfirmed = true))
+    }
+
+    @Test
+    fun selectionGivesUpAfterABoundedNumberOfRejections() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val picked = firstPlayableSelection(
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { StreamProbeVerdict.Rejected },
+            block = { blocked += it }
+        )
+        assertNull(picked)
+        assertEquals(STREAMS.take(MAX_STREAM_SELECTION_PROBES), blocked)
+    }
+
     private companion object {
+        val STREAMS = listOf("https://v/1080", "https://v/720", "https://v/480", "https://v/360")
         const val SCOPE = "1:1:1"
     }
 }

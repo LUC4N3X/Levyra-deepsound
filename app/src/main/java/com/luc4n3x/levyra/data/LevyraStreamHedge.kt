@@ -3,16 +3,32 @@ package com.luc4n3x.levyra.data
 import com.luc4n3x.levyra.extraction.audio.AudioResolution
 import com.luc4n3x.levyra.extraction.audio.AudioStreamResolver
 import com.luc4n3x.levyra.extraction.audio.StreamQuality
+import java.util.concurrent.atomic.AtomicReference
 
 internal suspend fun <T> hedgedAudioWithRecovery(
     tiers: List<List<suspend () -> T?>>,
     hedgeBudgetMs: Long,
     recovery: (suspend () -> T?)?,
     quality: StreamQuality<T>? = null,
+    isLastResort: (T & Any) -> Boolean = { false },
     onAttemptError: (Throwable) -> Unit = {}
 ): T? {
+    val lastResort = AtomicReference<T?>(null)
+    val preferredTiers = tiers.map { tier ->
+        tier.map { attempt ->
+            suspend {
+                val stream = attempt()
+                if (stream != null && isLastResort(stream)) {
+                    lastResort.compareAndSet(null, stream)
+                    null
+                } else {
+                    stream
+                }
+            }
+        }
+    }
     return when (val result = AudioStreamResolver.resolve(
-        tiers = tiers,
+        tiers = preferredTiers,
         hedgeBudgetMs = hedgeBudgetMs,
         recovery = recovery,
         isNoPlayableStream = { it is YoutubePlayerRequestException && it.noPlayableStream },
@@ -20,7 +36,7 @@ internal suspend fun <T> hedgedAudioWithRecovery(
         quality = quality
     )) {
         is AudioResolution.Resolved -> result.stream
-        AudioResolution.NoPlayableStream, AudioResolution.Inconclusive -> null
+        AudioResolution.NoPlayableStream, AudioResolution.Inconclusive -> lastResort.get()
     }
 }
 
@@ -65,6 +81,15 @@ internal fun <T> audioHedgeQuality(
     )
 }
 
+internal fun <T> innerTubeTiers(ladder: List<List<T>>, isVideoMode: Boolean): List<List<T>> =
+    if (isVideoMode) listOf(ladder.flatten()) else ladder
+
+internal fun <T> videoHedgeQuality(isMuxedOnly: (T) -> Boolean): StreamQuality<T> = StreamQuality(
+    rank = { stream -> if (isMuxedOnly(stream)) 0 else 1 },
+    sufficientRank = 1,
+    graceMs = LevyraResolverLatency.VIDEO_QUALITY_GRACE_MS
+)
+
 private const val DIRECT_DELIVERY_RANK_BONUS = 1_000_000
 
 internal fun orderAudioStrategiesForQuality(
@@ -84,6 +109,7 @@ internal fun orderAudioStrategiesForQuality(
 internal object LevyraResolverLatency {
     const val INNER_TUBE_HEDGE_BUDGET_MS = 35L
     const val AUDIO_QUALITY_GRACE_MS = 900L
+    const val VIDEO_QUALITY_GRACE_MS = 2_500L
     private const val AUDIO_INNER_TUBE_FALLBACK_MS = 0L
     private const val VIDEO_INNER_TUBE_FALLBACK_MS = 0L
     private const val OFFLINE_INNER_TUBE_FALLBACK_MS = 2_500L

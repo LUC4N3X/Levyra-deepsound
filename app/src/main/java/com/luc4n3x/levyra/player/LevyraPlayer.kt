@@ -217,11 +217,13 @@ class LevyraPlayer(context: Context) {
                     if (queuedFileUri != null && playingUri.isNotBlank() && playingUri != queuedFileUri) return
                     loadedVideoMode = mediaItem.mediaMetadata.extras
                         ?.getBoolean(PlaybackService.EXTRA_VIDEO_MODE, false) == true
-                    loadedTrack = when {
-                        playingUri.isBlank() -> queueTrack
-                        loadedVideoMode -> queueTrack.copy(videoStreamUrl = playingUri)
-                        else -> queueTrack.copy(streamUrl = playingUri)
-                    }
+                    loadedTrack = queueTrack.withPlayingUrls(
+                        playingUri = playingUri,
+                        videoMode = loadedVideoMode,
+                        splitVideoUrl = mediaItem.mediaMetadata.extras
+                            ?.getString(PlaybackService.EXTRA_VIDEO_URL)
+                            .orEmpty()
+                    )
                     val previousStreamIdentity = loadedStreamIdentity
                     loadedStreamIdentity = streamIdentity(mediaItem, loadedVideoMode)
                     if (previousStreamIdentity != loadedStreamIdentity) {
@@ -901,6 +903,12 @@ class LevyraPlayer(context: Context) {
         val videoMode: Boolean,
         val playWhenReady: Boolean
     )
+}
+
+internal fun Track.withPlayingUrls(playingUri: String, videoMode: Boolean, splitVideoUrl: String): Track = when {
+    playingUri.isBlank() -> this
+    videoMode -> copy(streamUrl = playingUri, videoStreamUrl = splitVideoUrl.ifBlank { playingUri })
+    else -> copy(streamUrl = playingUri)
 }
 
 private const val MAX_ERROR_CAUSE_DEPTH = 8
