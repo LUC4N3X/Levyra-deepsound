@@ -248,6 +248,22 @@ internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleB
 }
 
 private const val STREAM_PROBE_BYTES = 8_192L
+internal const val MAX_STREAM_SELECTION_PROBES = 3
+
+internal suspend fun <T : Any> firstPlayableSelection(
+    urlOf: (T) -> String,
+    select: () -> T?,
+    probe: suspend (url: String) -> StreamProbeVerdict,
+    block: (url: String) -> Unit
+): T? {
+    repeat(MAX_STREAM_SELECTION_PROBES) {
+        val selection = select() ?: return null
+        val url = urlOf(selection)
+        if (probe(url) != StreamProbeVerdict.Rejected) return selection
+        block(url)
+    }
+    return null
+}
 
 internal fun streamProbeRange(url: String): String {
     val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
@@ -2301,11 +2317,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         val bestAudioFormat = bestAudio?.first
         val bestAudioUrl = bestAudio?.second.orEmpty()
 
-        val selection = videoSelector.select(
+        val selection = selectPlayableVideo(
             muxedCandidates = muxedCandidates,
             videoOnlyCandidates = videoOnlyCandidates,
             hasSeparateAudio = bestAudioUrl.isNotBlank(),
-            blocked = ::isPlaybackUrlBlocked
+            identity = reelStreamIdentity
         ) ?: throw YoutubePlayerRequestException(null, "Android Reel non ha restituito uno stream video compatibile")
 
         val details = playerResponse.optJSONObject("videoDetails")
@@ -3063,7 +3079,13 @@ class PlaybackResolver private constructor(private val context: Context) {
             audioItagOf = { selectedAudio(it)?.itag },
             isDirectDelivery = { selectedAudio(it)?.deliveryMethod == PlaybackDeliveryMethod.PROGRESSIVE }
         )
-        return hedgedAudioWithRecovery(ladder, hedgeBudgetMs, recovery, quality) { error ->
+        return hedgedAudioWithRecovery(
+            ladder,
+            hedgeBudgetMs,
+            recovery,
+            quality,
+            isLastResort = { isVideoMode && SabrStreamSpec.isSabrUri(it.url) }
+        ) { error ->
             error.message?.takeIf { it.isNotBlank() }?.let { errors += it }
         }
     }
@@ -3451,6 +3473,30 @@ class PlaybackResolver private constructor(private val context: Context) {
         return true
     }
 
+    private suspend fun selectPlayableVideo(
+        muxedCandidates: List<LevyraVideoCandidate>,
+        videoOnlyCandidates: List<LevyraVideoCandidate>,
+        hasSeparateAudio: Boolean,
+        identity: YoutubeStreamClientIdentity?
+    ): LevyraVideoSelection? = firstPlayableSelection(
+        urlOf = { it.candidate.url },
+        select = {
+            videoSelector.select(
+                muxedCandidates = muxedCandidates,
+                videoOnlyCandidates = videoOnlyCandidates,
+                hasSeparateAudio = hasSeparateAudio,
+                blocked = ::isPlaybackUrlBlocked
+            )
+        },
+        probe = { url -> verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false) },
+        block = ::quarantineRejectedStream
+    )
+
+    private fun quarantineRejectedStream(url: String) {
+        val now = System.currentTimeMillis()
+        quarantinePlaybackUrl(url, now + ALTERNATIVE_STREAM_QUARANTINE_MS, now)
+    }
+
     private suspend fun verifyDirectAudioUrlFast(
         url: String,
         identity: YoutubeStreamClientIdentity? = YoutubeStreamClientIdentityRegistry.find(url),
@@ -3774,20 +3820,25 @@ class PlaybackResolver private constructor(private val context: Context) {
             var bestAudioUrl = ""
             var bestAudioLabel = ""
             var bestAudioFormat: JSONObject? = null
+            var rejectedAudioProbes = 0
             for ((format, _, label) in audioCandidates) {
+                if (isVideoMode && rejectedAudioProbes == MAX_STREAM_SELECTION_PROBES) break
                 val url = format.resolveFormatUrl(
                     videoId = sourceVideoId,
                     streamingPoToken = poTokens?.streamingToken,
                     transformThrottling = profile.clientName.startsWith("WEB")
                 )
                 if (url.isBlank() || isPlaybackUrlBlocked(url) || !streamStillFresh(url)) continue
-                if (!isVideoMode && !preferMp4Audio &&
+                if (!preferMp4Audio &&
                     verifyDirectAudioUrlFast(
                         url,
                         identity = clientIdentity,
                         trustAttestedGoogleVideo = false
                     ) == StreamProbeVerdict.Rejected
-                ) continue
+                ) {
+                    rejectedAudioProbes++
+                    continue
+                }
                 bestAudioUrl = url
                 bestAudioLabel = label
                 bestAudioFormat = format
@@ -3839,11 +3890,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                         )
                     }
                 }
-                val selection = videoSelector.select(
+                val selection = selectPlayableVideo(
                     muxedCandidates = muxedCandidates,
                     videoOnlyCandidates = videoOnlyCandidates,
                     hasSeparateAudio = bestAudioUrl.isNotBlank(),
-                    blocked = ::isPlaybackUrlBlocked
+                    identity = clientIdentity
                 )
                 val hlsUrl = if (selection == null) {
                     streamingData.optString("hlsManifestUrl")
@@ -4325,19 +4376,23 @@ class PlaybackResolver private constructor(private val context: Context) {
         val completeAudioStreams = info.audioStreams.filter {
             it.isUrl && YoutubeStreamCapability.servesCompleteStream(it.content)
         }
-        val selectedAudio = selectAudioStream(completeAudioStreams, preferMp4Audio = false, audioQuality = audioQuality)
-        val bestAudio = selectedAudio?.content.orEmpty()
+        val bestAudio = firstPlayableSelection(
+            urlOf = AudioStream::getContent,
+            select = { selectAudioStream(completeAudioStreams, preferMp4Audio = false, audioQuality = audioQuality) },
+            probe = { url -> verifyDirectAudioUrlFast(url, trustAttestedGoogleVideo = false) },
+            block = ::quarantineRejectedStream
+        )?.content.orEmpty()
         val muxedCandidates = info.videoStreams
             .filter { it.isUrl && it.content.isNotBlank() && streamStillFresh(it.content) }
             .map(::extractorVideoCandidate)
         val videoOnlyCandidates = info.videoOnlyStreams
             .filter { it.isUrl && it.content.isNotBlank() && streamStillFresh(it.content) }
             .map(::extractorVideoCandidate)
-        val selection = videoSelector.select(
+        val selection = selectPlayableVideo(
             muxedCandidates = muxedCandidates,
             videoOnlyCandidates = videoOnlyCandidates,
             hasSeparateAudio = bestAudio.isNotBlank(),
-            blocked = ::isPlaybackUrlBlocked
+            identity = null
         )
         if (selection != null) {
             val selectedAudioUrl = if (selection.candidate.muxed) selection.candidate.url else bestAudio
@@ -4351,8 +4406,9 @@ class PlaybackResolver private constructor(private val context: Context) {
                             streamStillFresh(it.content)
                     }
                     .mapTo(this) { audioDescriptor(it, it.content == selectedAudioUrl) }
-                muxedCandidates.mapTo(this) { videoDescriptor(it, it.url == selection.candidate.url) }
-                videoOnlyCandidates.mapTo(this) { videoDescriptor(it, it.url == selection.candidate.url) }
+                (muxedCandidates + videoOnlyCandidates)
+                    .filterNot { isPlaybackUrlBlocked(it.url) }
+                    .mapTo(this) { videoDescriptor(it, it.url == selection.candidate.url) }
             }
             val manifest = buildManifest(
                 sourceVideoId = sourceVideoId,
@@ -4626,8 +4682,9 @@ class PlaybackResolver private constructor(private val context: Context) {
         if (bestAudioUrl.isNotBlank()) {
             add(innerTubeAudioDescriptor(bestAudioFormat, bestAudioUrl, !selectedVideoCandidate.muxed))
         }
-        muxedCandidates.mapTo(this) { videoDescriptor(it, it.url == selectedVideoCandidate.url) }
-        videoOnlyCandidates.mapTo(this) { videoDescriptor(it, it.url == selectedVideoCandidate.url) }
+        (muxedCandidates + videoOnlyCandidates)
+            .filterNot { isPlaybackUrlBlocked(it.url) }
+            .mapTo(this) { videoDescriptor(it, it.url == selectedVideoCandidate.url) }
         addAll(sabrAudioStreams)
         addAll(sabrVideoStreams)
     }

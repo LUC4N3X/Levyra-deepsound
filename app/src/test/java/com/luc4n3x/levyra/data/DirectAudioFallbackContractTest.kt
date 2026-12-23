@@ -29,7 +29,7 @@ class DirectAudioFallbackContractTest {
     }
 
     @Test
-    fun strictCandidateProbeIsLimitedToNormalAudioFallback() {
+    fun strictCandidateProbeCoversAudioAndVideoPlaybackButNotOfflineExport() {
         val resolver = readSource("data/PlaybackResolver.kt")
         val function = resolver.indexOf("private suspend fun resolveWithInnerTubeOnce")
         val candidates = resolver.indexOf("val audioCandidates = buildList", function)
@@ -40,9 +40,9 @@ class DirectAudioFallbackContractTest {
 
         assertTrue(
             normalizedProbe.contains(
-                "if (!isVideoMode && !preferMp4Audio && verifyDirectAudioUrlFast( " +
+                "if (!preferMp4Audio && verifyDirectAudioUrlFast( " +
                     "url, identity = clientIdentity, trustAttestedGoogleVideo = false ) " +
-                    "== StreamProbeVerdict.Rejected ) continue"
+                    "== StreamProbeVerdict.Rejected ) { rejectedAudioProbes++ continue }"
             )
         )
         assertTrue(resolver.contains("trustAttestedGoogleVideo: Boolean = true"))

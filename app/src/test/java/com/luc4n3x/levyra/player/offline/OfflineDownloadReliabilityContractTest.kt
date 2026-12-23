@@ -115,7 +115,7 @@ class OfflineDownloadReliabilityContractTest {
         val resolver = Files.readString(sourceFile("data/PlaybackResolver.kt"))
 
         assertTrue(player.contains("mediaItem.localConfiguration?.uri?.toString()"))
-        assertTrue(player.contains("queueTrack.copy(streamUrl = playingUri)"))
+        assertTrue(player.contains("queueTrack.withPlayingUrls("))
         assertTrue(resolver.contains("quarantinePlaybackFailureTargets("))
         assertTrue(resolver.contains("quarantinePlaybackUrl(it, now + quarantineMs, now)"))
         assertTrue(resolver.contains("!isPlaybackUrlBlocked(it.content)"))

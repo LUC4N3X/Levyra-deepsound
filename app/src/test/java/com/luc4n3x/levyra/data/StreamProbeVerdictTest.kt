@@ -7,6 +7,7 @@ import java.net.UnknownServiceException
 import java.security.cert.CertificateException
 import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLPeerUnverifiedException
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -124,7 +125,36 @@ class StreamProbeVerdictTest {
         assertEquals("bytes=0-8191", streamProbeRange("not a url"))
     }
 
+    @Test
+    fun selectionMovesPastStreamsTheServerRejects() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val picked = firstPlayableSelection(
+            urlOf = { it },
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { url ->
+                if (url == STREAMS.first()) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
+            },
+            block = { blocked += it }
+        )
+        assertEquals(STREAMS[1], picked)
+        assertEquals(STREAMS.take(1), blocked)
+    }
+
+    @Test
+    fun selectionGivesUpAfterABoundedNumberOfRejections() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val picked = firstPlayableSelection(
+            urlOf = { it },
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { StreamProbeVerdict.Rejected },
+            block = { blocked += it }
+        )
+        assertNull(picked)
+        assertEquals(STREAMS.take(MAX_STREAM_SELECTION_PROBES), blocked)
+    }
+
     private companion object {
+        val STREAMS = listOf("https://v/1080", "https://v/720", "https://v/480", "https://v/360")
         const val SCOPE = "1:1:1"
     }
 }
