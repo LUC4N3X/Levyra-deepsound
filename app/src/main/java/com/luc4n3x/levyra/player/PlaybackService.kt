@@ -4633,7 +4633,7 @@ class PlaybackService : MediaLibraryService() {
                 if (castPlayer.deviceInfo.playbackType != DeviceInfo.PLAYBACK_TYPE_REMOTE) return@withContext
                 castPlayer.setMediaItems(resolved.map { LevyraMediaItemFactory.build(it) }, handoff.currentIndex, handoff.positionMs)
                 castPlayer.shuffleModeEnabled = handoff.shuffle
-                castPlayer.repeatMode = playerRepeatMode(handoff.repeatMode, remote = true)
+                followQueueRepeatMode(castPlayer)
                 castPlayer.prepare()
                 if (handoff.playing) castPlayer.play()
             }
