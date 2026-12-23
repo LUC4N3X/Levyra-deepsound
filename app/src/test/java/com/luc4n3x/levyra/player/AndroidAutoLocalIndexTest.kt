@@ -26,6 +26,48 @@ class AndroidAutoLocalIndexTest {
     }
 
     @Test
+    fun aHugeListGroupsItsSectionsByLetter() {
+        val songs = ('A'..'Z').flatMap { letter -> (1..if (letter == 'B') 10 else 330).map { "$letter song $it" } }
+        val sections = songs.androidAutoSections(80, { it.first() - 'A' }, { ('A' + it).toString() })
+        assertTrue(sections.size > 80)
+        val folders = sections.androidAutoSectionFolders(null, 80).keys.toList()
+        assertEquals(listOf("A…", "B", "C…"), folders.take(3))
+        val opened = folders.flatMap { label ->
+            sections[label] ?: sections.androidAutoSectionFolders(label, 80).keys.flatMap(sections::getValue)
+        }
+        assertEquals(songs, opened)
+        val fewer = sections.filterKeys { it.startsWith("A") }
+        assertEquals(fewer.keys, fewer.androidAutoSectionFolders(null, 80).keys)
+    }
+
+    @Test
+    fun aSpokenTitleIsNeverAnsweredByAnAlbumOrArtistName() {
+        val titled = AndroidAutoSpokenRequest(listOf("Morning Light"), "Morning Light", namesAlbum = false)
+        assertNull(spoken(titled, "Another Day", "Someone", "Morning Light"))
+        assertNull(spoken(titled, "Another Day", "Morning Light"))
+        assertEquals(6, spoken(titled, "Morning Light", "Someone"))
+        assertNull(spoken(titled.copy(title = null), "Another Day", "Someone", "Morning Light"))
+        assertEquals(WHOLE_WORD_SCORE, spoken(titled.copy(title = null, namesAlbum = true), "Another Day", "Someone", "Morning Light"))
+    }
+
+    @Test
+    fun anArtistHintKeepsTheRequestedSong() {
+        val words = androidAutoNamedWords("Hotel California", null, "Eagles", artistOnly = false)
+        assertEquals("Hotel California Eagles", words)
+        assertEquals(5, score(words, "Hotel California", "Eagles"))
+        assertNull(score(words, "Desperado", "Eagles"))
+        assertEquals("Eagles", androidAutoNamedWords("songs by Eagles", null, "Eagles", artistOnly = true))
+        assertEquals("Desperado Eagles", androidAutoNamedWords("play it", "Desperado", "Eagles", artistOnly = false))
+        assertEquals("", androidAutoNamedWords("Hotel California", null, null, artistOnly = false))
+    }
+
+    @Test
+    fun aSpokenTitleWithAnEditionStillFindsTheSong() {
+        val request = AndroidAutoSpokenRequest(listOf("it's all i can do by the cars"), "It's All I Can Do (2003 Remaster)", namesAlbum = false)
+        assertEquals(5, spoken(request, "It’s All I Can Do", "The Cars"))
+    }
+
+    @Test
     fun spokenTitleAndArtistBeatALooserMatch() {
         val exact = score("it's all I can do by the cars", "It’s All I Can Do", "The Cars")
         val loose = score("it's all I can do by the cars", "It's All I Can Do (Live)", "The Cars", "Cars Unlocked")
@@ -51,6 +93,11 @@ class AndroidAutoLocalIndexTest {
         assertNull(score("hotel california", "It's All I Can Do", "The Cars"))
         assertNull(score("--", "It's All I Can Do", "The Cars"))
     }
+
+    private fun spoken(request: AndroidAutoSpokenRequest, title: String, artist: String, album: String = ""): Int? =
+        request.queries.first().let { query ->
+            request.score(searchQueryKey(query), searchQueryTokens(query) - setOf("by", "the"), title, artist, album)
+        }
 
     private fun score(query: String, title: String, artist: String, album: String = ""): Int? =
         androidAutoSearchScore(searchQueryKey(query), searchQueryTokens(query) - setOf("by", "the"), title, artist, album)

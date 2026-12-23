@@ -280,7 +280,7 @@ class AndroidAutoLibrary(
                     ?.let { stationItem(it, groupTitle = null) }
                     ?: folder(mediaId, radioLibraryCopy(contentLanguage()).favorites, appContext.getString(R.string.car_item_unavailable))
             mediaId.startsWith(ID_LOCAL_SECTION_PREFIX) ->
-                localListChildren(localListId(mediaId), page = 0, pageSize = 0).firstOrNull { it.mediaId == mediaId }
+                localSectionFolder(mediaId)
                     ?: LevyraStrings.forCode(contentLanguage()).let { strings -> folder(mediaId, strings.localOnDevice, strings.localFileUnavailable) }
             mediaId.startsWith(ID_LOCAL_ALBUM_PREFIX) -> localCatalog().albumsById[mediaId]?.let(::localAlbumFolder)
                 ?: folder(mediaId, appContext.getString(R.string.car_albums_title), appContext.getString(R.string.car_album_unavailable))
@@ -364,28 +364,37 @@ class AndroidAutoLibrary(
         playableQueue(request, tracks, index)
     }
 
-    fun spokenQueries(mediaItem: MediaItem): List<String>? {
+    internal fun spokenRequest(mediaItem: MediaItem): AndroidAutoSpokenRequest? {
         val request = mediaItem.requestMetadata
         val query = request.searchQuery ?: return null
-        val named = listOfNotNull(
-            request.extras?.getString(MediaStore.EXTRA_MEDIA_TITLE) ?: request.extras?.getString(MediaStore.EXTRA_MEDIA_ALBUM),
-            request.extras?.getString(MediaStore.EXTRA_MEDIA_ARTIST)
-        ).joinToString(" ")
-        return listOf(named.cleanQuery(), query.voiceSearchQuery())
+        fun named(key: String) = request.extras?.getString(key)?.takeIf(String::isNotBlank)
+        val title = named(MediaStore.EXTRA_MEDIA_TITLE)
+        val album = named(MediaStore.EXTRA_MEDIA_ALBUM).takeIf { title == null }
+        val spokenWords = query.voiceSearchQuery()
+        val artistOnly = named(MediaStore.EXTRA_MEDIA_FOCUS) == MediaStore.Audio.Artists.ENTRY_CONTENT_TYPE
+        val words = androidAutoNamedWords(spokenWords, title ?: album, named(MediaStore.EXTRA_MEDIA_ARTIST), artistOnly)
+        val queries = listOf(words.cleanQuery(), spokenWords)
             .filter { searchQueryKey(it).isNotEmpty() }
             .distinct()
+        return AndroidAutoSpokenRequest(queries, title, namesAlbum = album != null)
     }
 
-    suspend fun playableSearch(queries: List<String>): MediaItem = withContext(Dispatchers.IO) {
+    internal suspend fun playableSearch(spoken: AndroidAutoSpokenRequest): MediaItem = withContext(Dispatchers.IO) {
         val request = selectionRequests.incrementAndGet()
         val deviceSongs = deviceSongs()
-        val matches = queries.firstNotNullOfOrNull { query ->
-            searchOnDevice(query, deviceSongs, WHOLE_WORD_SCORE).ifEmpty { null }
+        val matches = spoken.queries.firstNotNullOfOrNull { query ->
+            searchOnDevice(query, deviceSongs, spoken).ifEmpty { null }
         }.orEmpty()
-        val best = matches.firstOrNull() ?: searchSpokenOnline(queries.first())
+        val best = matches.firstOrNull(::fileStillThere) ?: searchSpokenOnline(spoken.queries.first())
             ?: throw AndroidAutoBrowseException(SessionError.ERROR_BAD_VALUE, appContext.getString(R.string.car_no_results))
-        val queue = if (best.streamUrl.isLocalUri()) (matches + deviceSongs).distinctTracks() else listOf(best)
+        val queue = if (best.streamUrl.isLocalUri()) (listOf(best) + matches + deviceSongs).distinctTracks() else listOf(best)
         playableQueue(request, queue, index = 0)
+    }
+
+    private fun fileStillThere(track: Track): Boolean {
+        if (!track.streamUrl.isLocalUri() || localLibrary.contentReadable(track.streamUrl)) return true
+        localLibrary.requestScan(LocalScanMode.Quick, force = true)
+        return false
     }
 
     private suspend fun searchSpokenOnline(query: String): Track? {
@@ -622,19 +631,29 @@ class AndroidAutoLibrary(
         toItem: (T) -> MediaItem
     ): List<MediaItem> {
         val window = AndroidAutoPageWindow.of(page, pageSize, MAX_PAGE_ITEMS)
-        if (parentId.startsWith(ID_LOCAL_SECTION_PREFIX)) {
-            return sections[parentId.substringAfter(LOCAL_TRACK_SEPARATOR)].orEmpty().androidAutoWindow(window).map(toItem)
-        }
-        if (sections.isEmpty()) return items.androidAutoWindow(window).map(toItem)
+        val section = parentId.takeIf { it.startsWith(ID_LOCAL_SECTION_PREFIX) }?.substringAfter(LOCAL_TRACK_SEPARATOR)
+        val members = if (sections.isEmpty() && section == null) items else sections[section]
+        if (members != null) return members.androidAutoWindow(window).map(toItem)
+        val listId = localListId(parentId)
         val subtitle = LevyraStrings.forCode(contentLanguage()).localOnDevice
-        return sections.entries.toList().androidAutoWindow(AndroidAutoPageWindow.of(page, pageSize)).map { (label, members) ->
-            folder(
-                localSectionId(parentId, label),
-                label,
-                subtitle,
-                artwork = artworkOf(members.first()),
-                extras = localListStyle(parentId)
-            )
+        return sections.androidAutoSectionFolders(section, MAX_FOLDER_TRACKS).entries.toList()
+            .androidAutoWindow(window)
+            .map { (label, first) ->
+                folder(
+                    localSectionId(listId, label),
+                    label,
+                    subtitle,
+                    artwork = artworkOf(first),
+                    extras = localListStyle(listId)
+                )
+            }
+    }
+
+    private suspend fun localSectionFolder(mediaId: String): MediaItem? {
+        val listId = localListId(mediaId)
+        val group = androidAutoSectionGroup(mediaId.substringAfter(LOCAL_TRACK_SEPARATOR))
+        return listOf(listId, localSectionId(listId, group)).firstNotNullOfOrNull { parentId ->
+            localListChildren(parentId, page = 0, pageSize = 0).firstOrNull { it.mediaId == mediaId }
         }
     }
 
@@ -1108,10 +1127,11 @@ class AndroidAutoLibrary(
     private suspend fun searchOnDevice(
         query: String,
         deviceSongs: List<Track>,
-        minScore: Int = 0
+        spoken: AndroidAutoSpokenRequest? = null
     ): List<Track> = withContext(Dispatchers.IO) {
         val needle = searchQueryKey(query)
         val tokens = searchQueryTokens(query).filter { it !in SEARCH_STOP_WORDS }
+        val offline = spoken != null && !hasNetwork()
         val matches = buildList {
             addAll(deviceSongs)
             addAll(favorites())
@@ -1119,8 +1139,15 @@ class AndroidAutoLibrary(
             addAll(downloads())
             playlists().forEach { addAll(it.tracks) }
         }.mapNotNull { track ->
-            androidAutoSearchScore(needle, tokens, track.title, track.artist, track.album)?.let { score -> track to score }
-        }.filter { it.second >= minScore }.sortedByDescending { it.second }.map { it.first }.distinctTracks()
+            val score = if (spoken == null) {
+                androidAutoSearchScore(needle, tokens, track.title, track.artist, track.album)
+            } else {
+                spoken.score(needle, tokens, track.title, track.artist, track.album)
+            }
+            score?.let { track to it }
+        }.sortedWith(
+            compareByDescending<Pair<Track, Int>> { offline && it.first.streamUrl.isLocalUri() }.thenByDescending { it.second }
+        ).map { it.first }.distinctTracks()
         (if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) localModeTracks(matches) else matches).take(24)
     }
 
@@ -1309,10 +1336,12 @@ class AndroidAutoLibrary(
         val artistSections by lazy { sections(catalog.artists) { it.name } }
         val sectionIds: List<String>
             get() = listOf(ID_LOCAL_SONGS to songSections, ID_LOCAL_ALBUMS to albumSections, ID_LOCAL_ARTISTS to artistSections)
-                .flatMap { (listId, sections) -> sections.keys.map { localSectionId(listId, it) } }
+                .flatMap { (listId, sections) ->
+                    (sections.keys + sections.androidAutoSectionFolders(null, MAX_FOLDER_TRACKS).keys).map { localSectionId(listId, it) }
+                }
 
         private fun <T> sections(items: List<T>, nameOf: (T) -> String): Map<String, List<T>> =
-            if (items.size <= MAX_PAGE_ITEMS) emptyMap()
+            if (items.size <= MAX_FOLDER_TRACKS) emptyMap()
             else items.androidAutoSections(MAX_FOLDER_TRACKS, { alphabet.bucketOf(nameOf(it)) }, alphabet::labelOf)
 
         fun tracksOf(parentId: String): List<Track>? = when {

@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.player
 
 import android.icu.text.AlphabeticIndex
 import com.luc4n3x.levyra.feature.search.searchQueryKey
+import com.luc4n3x.levyra.feature.search.searchQueryTokens
 import java.util.Locale
 
 internal class AndroidAutoAlphabet(locale: Locale) {
@@ -27,6 +28,31 @@ internal fun <T> List<T>.androidAutoSections(
     val label = labelOf(bucket)
     members.chunked(maxItems).mapIndexed { part, chunk -> (if (part == 0) label else "$label ${part + 1}") to chunk }
 }.toMap()
+
+internal fun androidAutoSectionGroup(label: String): String = label.substringBefore(' ') + "…"
+
+internal fun <T> Map<String, List<T>>.androidAutoSectionFolders(group: String?, maxItems: Int): Map<String, T> = when {
+    group != null -> filterKeys { androidAutoSectionGroup(it) == group }
+    size <= maxItems -> this
+    else -> entries.groupBy { androidAutoSectionGroup(it.key) }
+        .map { (label, parts) -> (parts.singleOrNull()?.key ?: label) to parts.first().value }
+        .toMap()
+}.mapValues { it.value.first() }
+
+internal fun androidAutoNamedWords(query: String, name: String?, artist: String?, artistOnly: Boolean): String =
+    listOfNotNull(name ?: query.takeIf { artist != null && !artistOnly }, artist).joinToString(" ")
+
+internal data class AndroidAutoSpokenRequest(val queries: List<String>, val title: String?, val namesAlbum: Boolean) {
+    fun score(needle: String, tokens: List<String>, title: String, artist: String, album: String): Int? =
+        androidAutoSearchScore(needle, tokens, title, artist, if (namesAlbum) album else "")
+            ?.takeIf { it >= WHOLE_WORD_SCORE && matchesTitle(searchQueryKey(title)) }
+
+    private fun matchesTitle(titleKey: String): Boolean {
+        val spoken = title ?: return true
+        return searchQueryTokens(spoken).all(titleKey::hasWordStartingWith) ||
+            titleKey.isNotEmpty() && "${searchQueryKey(spoken)} ".startsWith("$titleKey ")
+    }
+}
 
 internal const val WHOLE_WORD_SCORE = 1
 
