@@ -106,22 +106,17 @@ private fun pairMovedLocalFiles(
     fresh: Collection<LocalMediaEntity>
 ): List<Pair<LocalMediaEntity, LocalMediaEntity>> {
     if (vanished.isEmpty() || fresh.isEmpty()) return emptyList()
-    val vanishedByFingerprint = vanished
-        .filter { it.contentFingerprint.isNotEmpty() }
-        .groupBy { it.contentFingerprint }
-        .filterValues { it.size == 1 }
-    if (vanishedByFingerprint.isEmpty()) return emptyList()
-    val freshByFingerprint = fresh
-        .filter { it.contentFingerprint.isNotEmpty() }
-        .groupBy { it.contentFingerprint }
-        .filterValues { it.size == 1 }
-    return vanishedByFingerprint.mapNotNull { (fingerprint, previous) ->
-        val candidate = freshByFingerprint[fingerprint]?.single() ?: return@mapNotNull null
-        val old = previous.single()
-        if (!old.volumeName.equals(candidate.volumeName, ignoreCase = true)) return@mapNotNull null
-        old to candidate
-    }
+    val previousFiles = uniqueFilesPerVolume(vanished)
+    if (previousFiles.isEmpty()) return emptyList()
+    val candidates = uniqueFilesPerVolume(fresh)
+    return previousFiles.mapNotNull { (key, previous) -> candidates[key]?.let { previous to it } }
 }
+
+private fun uniqueFilesPerVolume(rows: Collection<LocalMediaEntity>): Map<Pair<String, String>, LocalMediaEntity> =
+    rows.filter { it.contentFingerprint.isNotEmpty() }
+        .groupBy { it.volumeName.lowercase(Locale.ROOT) to it.contentFingerprint }
+        .filterValues { it.size == 1 }
+        .mapValues { it.value.single() }
 
 internal fun preferredLocalCopies(rows: List<LocalMediaEntity>): List<LocalMediaEntity> {
     if (rows.size < 2) return rows

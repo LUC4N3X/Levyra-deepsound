@@ -139,6 +139,24 @@ class LocalLibraryReconcilerTest {
     }
 
     @Test
+    fun aHiddenCopyOnAnotherVolumeDoesNotBlockAMove() {
+        val old = row(id = 3, mediaId = 30, title = "Song", size = 4_000_000L, path = "Music/Old/")
+            .copy(levyraTrackId = "download")
+        val moved = row(mediaId = 31, title = "Song", size = 4_000_000L, path = "Music/New/")
+        val hidden = row(mediaId = 32, title = "Song", size = 4_000_000L, path = "Music/Hidden/", volume = "1a2b-3c4d")
+
+        val plan = planLocalLibraryReconcile(
+            listOf(old), listOf(moved), setOf("external_primary", "1a2b-3c4d"),
+            fullScan = true, now = 9L, hidden = listOf(hidden)
+        )
+
+        assertEquals(1, plan.movedCount)
+        assertTrue(plan.deleteIds.isEmpty())
+        assertEquals(3L, plan.updates.single().id)
+        assertEquals("download", plan.updates.single().levyraTrackId)
+    }
+
+    @Test
     fun aFileMovedIntoAHiddenFolderIsNotPublished() {
         val old = row(id = 3, mediaId = 30, title = "Song", size = 4_000_000L, path = "Music/Old/")
         val hidden = row(mediaId = 31, title = "Song", size = 4_000_000L, path = "Music/Hidden/")
