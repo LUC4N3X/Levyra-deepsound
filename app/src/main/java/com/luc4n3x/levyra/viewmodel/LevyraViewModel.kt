@@ -2273,7 +2273,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         reference: Track,
         query: String,
         origin: com.luc4n3x.levyra.nexus.playlistimport.CandidateOrigin,
-        onResult: (List<Pair<com.luc4n3x.levyra.nexus.playlistimport.MatchEvaluation, Track>>) -> Unit
+        onResult: (Result<List<Pair<com.luc4n3x.levyra.nexus.playlistimport.MatchEvaluation, Track>>>) -> Unit
     ) = playlistLibrary.searchPlaylistReplacements(reference, query, origin, onResult)
 
     fun playlistShareLink(playlist: com.luc4n3x.levyra.domain.Playlist): String? = playlistLibrary.playlistShareLink(playlist)
