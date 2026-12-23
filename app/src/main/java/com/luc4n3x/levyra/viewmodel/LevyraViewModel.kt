@@ -4277,6 +4277,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         resolver.setHighQualityAudioMode(snapshot.highQualityAudioMode)
         resolver.setQobuzEnabled(snapshot.qobuzEnabled)
         _qobuzEnabled.value = snapshot.qobuzEnabled
+        PlaybackService.clearPreparedQueueNext()
         withContext(Dispatchers.IO) {
             queueEngine.restore(
                 fallbackTracks = emptyList(),
