@@ -3,6 +3,8 @@ package com.luc4n3x.levyra.player.offline
 import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JIOSAAVN_PROVIDER_ID
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
+import com.luc4n3x.levyra.data.hqaudio.lossless.cyan.CyanAudioProvider
+import com.luc4n3x.levyra.data.hqaudio.lossless.cyan.CyanStreamSpec
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamSpec
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
@@ -11,7 +13,7 @@ import com.luc4n3x.levyra.domain.Track
 import java.util.Locale
 
 internal fun Track.hasVerifiedLosslessSource(): Boolean =
-    hasVerifiedProgressiveFlacSource() || hasVerifiedTidalDashSource() || hasVerifiedJumoSource()
+    hasVerifiedProgressiveFlacSource() || hasVerifiedTidalDashSource() || hasVerifiedJumoSource() || hasVerifiedCyanSource()
 
 internal fun Track.hasVerifiedProgressiveFlacSource(): Boolean {
     val manifest = playbackManifest ?: return false
@@ -35,6 +37,15 @@ internal fun Track.hasVerifiedJumoSource(): Boolean {
     val manifest = playbackManifest ?: return false
     if (manifest.alternativeSource?.providerId != JumoAudioProvider.JUMO_PROVIDER_ID) return false
     return JumoStreamSpec.isJumoUri(streamUrl) && manifest.streams.any {
+        it.selected && it.url == streamUrl && it.url == manifest.selectedAudioUrl &&
+            it.codec == "flac" && it.mimeType == "audio/flac" && it.container == "flac"
+    }
+}
+
+internal fun Track.hasVerifiedCyanSource(): Boolean {
+    val manifest = playbackManifest ?: return false
+    if (manifest.alternativeSource?.providerId != CyanAudioProvider.CYAN_PROVIDER_ID) return false
+    return CyanStreamSpec.isCyanUri(streamUrl) && manifest.streams.any {
         it.selected && it.url == streamUrl && it.url == manifest.selectedAudioUrl &&
             it.codec == "flac" && it.mimeType == "audio/flac" && it.container == "flac"
     }

@@ -34,6 +34,15 @@ class ProviderDestinationPolicyTest {
     }
 
     @Test
+    fun cyanApiAndCdnHostsAreAllowedOnHttps() {
+        assertTrue(ProviderDestinationPolicy.allows("https://cyan-dl.pages.dev/d7c14873104355fbda20805b6312593909c1a8fa?region=GB".toHttpUrl()))
+        assertTrue(ProviderDestinationPolicy.allows("https://d17vo8z6jop21h.cloudfront.net/track/file".toHttpUrl()))
+        assertFalse(ProviderDestinationPolicy.allows("http://cyan-dl.pages.dev/stream".toHttpUrl()))
+        assertFalse(ProviderDestinationPolicy.allows("https://cyan-dl.pages.dev.evil.example/".toHttpUrl()))
+        assertFalse(ProviderDestinationPolicy.allows("https://cloudfront.net.evil.example/".toHttpUrl()))
+    }
+
+    @Test
     fun localPlaintextAndLookalikeHostsAreRejected() {
         assertFalse(ProviderDestinationPolicy.allows("http://www.jiosaavn.com/api.php".toHttpUrl()))
         assertFalse(ProviderDestinationPolicy.allows("https://127.0.0.1/".toHttpUrl()))

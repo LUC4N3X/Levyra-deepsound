@@ -216,6 +216,10 @@ class OfflineDownloadController(
             writeJumoDownload(id, track, resolved)
             return
         }
+        if (com.luc4n3x.levyra.desktop.core.stream.DesktopCyanStream.isCyanUrl(resolved.url)) {
+            writeCyanDownload(id, track, resolved)
+            return
+        }
         check(resolved.offlineAllowed) { "Questa sorgente non consente il download" }
         val preserveSource = resolved.codec.isNotBlank()
         val sourceExtension = when {
@@ -398,6 +402,26 @@ class OfflineDownloadController(
         store.update(id) { it.copy(track = track, status = DownloadStatus.DOWNLOADING,
             temporaryPath = partial.toString(), bytesDownloaded = 0, totalBytes = resolved.contentLength, mediaLabel = resolved.label) }
         com.luc4n3x.levyra.desktop.core.stream.DesktopJumoStream.shared.download(resolved.url, partial) { written, total ->
+            store.update(id) { it.copy(bytesDownloaded = written, totalBytes = total) }
+        }
+        currentCoroutineContext().ensureActive()
+        moveAtomically(partial, target)
+        val size = Files.size(target)
+        store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+            bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
+            sponsorSegments = emptyList(), error = "") }
+    }
+
+    private suspend fun writeCyanDownload(id: String, track: Track, resolved: ResolvedAudio) {
+        check(resolved.offlineAllowed) { "Questa sorgente non consente il download" }
+        val extension = if (resolved.codec.equals("flac", true)) "flac" else "mp3"
+        val baseName = OfflineFileName.baseName(track)
+        val partial = paths.downloadsDirectory.resolve("$baseName.$extension.part")
+        val target = paths.downloadsDirectory.resolve("$baseName.$extension")
+        Files.createDirectories(paths.downloadsDirectory)
+        store.update(id) { it.copy(track = track, status = DownloadStatus.DOWNLOADING,
+            temporaryPath = partial.toString(), bytesDownloaded = 0, totalBytes = resolved.contentLength, mediaLabel = resolved.label) }
+        com.luc4n3x.levyra.desktop.core.stream.DesktopCyanStream.shared.download(resolved.url, partial) { written, total ->
             store.update(id) { it.copy(bytesDownloaded = written, totalBytes = total) }
         }
         currentCoroutineContext().ensureActive()

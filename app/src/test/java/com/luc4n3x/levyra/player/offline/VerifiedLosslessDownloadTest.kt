@@ -51,6 +51,21 @@ class VerifiedLosslessDownloadTest {
     }
 
     @Test
+    fun verifiedCyanFlacIsRecognizedAsLosslessAndAllowedOffline() {
+        val url = "cyan://stream?id=cyan%3AB001ILJGKU%3Aflac%3A1700000000000"
+        val manifest = normalManifest()
+        val cyanTrack = playbackTrack(url, manifest.copy(
+            selectedAudioUrl = url,
+            alternativeSource = AlternativeAudioSource("cyan", "B001ILJGKU", 900, AlternativeMatchVerdict.EXACT, 100),
+            streams = listOf(manifest.streams.first().copy(url = url, codec = "flac", mimeType = "audio/flac", container = "flac"))
+        ))
+        assertTrue(cyanTrack.hasVerifiedCyanSource())
+        assertTrue(cyanTrack.hasVerifiedLosslessSource())
+        assertTrue(isAllowedOfflineExportSource(cyanTrack))
+        assertFalse(cyanTrack.copy(streamUrl = "https://evil.example/stream").hasVerifiedCyanSource())
+    }
+
+    @Test
     fun mismatchedUrlAndLossyCodecCannotBePublishedAsFlac() {
         val track = flac()
         assertFalse(track.copy(streamUrl = "https://other.example/file").hasVerifiedLosslessSource())

@@ -27,6 +27,7 @@ import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
+import com.luc4n3x.levyra.data.hqaudio.lossless.cyan.CyanAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import kotlin.time.Duration.Companion.milliseconds
@@ -618,7 +619,8 @@ class HighQualityAudioResolver(
         private val PRIMARY_LOSSLESS_PROVIDERS = setOf(
             TidalAudioProvider.PROVIDER_ID,
             KuwoAudioProvider.KUWO_PROVIDER_ID,
-            JumoAudioProvider.JUMO_PROVIDER_ID
+            JumoAudioProvider.JUMO_PROVIDER_ID,
+            CyanAudioProvider.CYAN_PROVIDER_ID
         )
         private const val ARCOD_RETURN_MARGIN_MS = 100L
         const val LOOKUP_BUDGET_MS = 8_000L

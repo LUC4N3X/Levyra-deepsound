@@ -343,6 +343,7 @@ class AppContainer {
         downloadController.shutdown()
         playbackController.shutdown()
         com.luc4n3x.levyra.desktop.core.stream.DesktopJumoStream.shared.close()
+        com.luc4n3x.levyra.desktop.core.stream.DesktopCyanStream.shared.close()
         com.luc4n3x.levyra.desktop.core.stream.DesktopDashRelay.shared.close()
         scope.cancel()
     }

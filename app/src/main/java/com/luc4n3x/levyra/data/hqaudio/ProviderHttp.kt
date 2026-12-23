@@ -47,8 +47,8 @@ fun interface ProviderHttpExchange {
 }
 
 internal object ProviderDestinationPolicy {
-    private val allowedDomains = setOf("jiosaavn.com", "saavncdn.com", "tracks.monochrome.st", "kuwo.cn", "akamaized.net", "qobuz.com")
-    private val exactHosts = setOf("arcod.xyz", "api.arcod.xyz", "relay.arcod.xyz", "flac.music.hi.cn", "jumo-dl.pages.dev")
+    private val allowedDomains = setOf("jiosaavn.com", "saavncdn.com", "tracks.monochrome.st", "kuwo.cn", "akamaized.net", "qobuz.com", "cloudfront.net")
+    private val exactHosts = setOf("arcod.xyz", "api.arcod.xyz", "relay.arcod.xyz", "flac.music.hi.cn", "jumo-dl.pages.dev", "cyan-dl.pages.dev")
 
     fun allows(url: HttpUrl): Boolean {
         if (!url.isHttps || url.port != 443 || url.username.isNotEmpty() || url.password.isNotEmpty()) return false

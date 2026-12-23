@@ -4,6 +4,7 @@ import com.luc4n3x.levyra.data.hqaudio.*
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JioSaavnAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
+import com.luc4n3x.levyra.data.hqaudio.lossless.cyan.CyanAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.desktop.core.model.AudioQuality
 import com.luc4n3x.levyra.desktop.core.model.PreferredCodec
@@ -22,6 +23,7 @@ class DesktopHighQualityResolver internal constructor(
     private val forDownload: Boolean,
     private val clock: () -> Long,
     private val jumoPlaybackUrl: (String) -> String = DesktopJumoStream.shared::playbackUrl,
+    private val cyanPlaybackUrl: (String) -> String = DesktopCyanStream.shared::playbackUrl,
     private val dashPlaybackUrl: (String) -> String = DesktopDashRelay.shared::playbackUrl
 ) : StreamResolver {
     private val selected = ConcurrentHashMap<String, ResolvedHighQualityStream>()
@@ -101,6 +103,7 @@ class DesktopHighQualityResolver internal constructor(
     private fun playableUrl(stream: ResolvedHighQualityStream): String? = when {
         forDownload -> stream.url
         DesktopJumoStream.isJumoUrl(stream.url) -> runCatching { jumoPlaybackUrl(stream.url) }.getOrNull()
+        DesktopCyanStream.isCyanUrl(stream.url) -> runCatching { cyanPlaybackUrl(stream.url) }.getOrNull()
         stream.deliveryMethod == PlaybackDeliveryMethod.DASH -> runCatching { dashPlaybackUrl(stream.url) }.getOrNull()
         else -> stream.url
     }
@@ -127,6 +130,7 @@ class DesktopHighQualityResolver internal constructor(
                     if (forDownload) TidalAudioProvider.LOUDL_DOWNLOAD_BUDGET_MS else TidalAudioProvider.LOUDL_PLAYBACK_BUDGET_MS))
                 add(KuwoAudioProvider(exchange))
                 add(ArcodAudioProvider(exchange))
+                add(CyanAudioProvider(if (forDownload) HighQualityProviderHttpClient::downloadClient else HighQualityProviderHttpClient::client))
                 add(JioSaavnAudioProvider(exchange))
             }
             val mappings = object : HighQualityMappingStorage {

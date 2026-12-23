@@ -178,7 +178,9 @@ import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.player.queue.withRestoredSkipSelection
 import com.luc4n3x.levyra.player.queue.manualSkipWrappedToOrigin
 import com.luc4n3x.levyra.data.hqaudio.HighQualityProviderHttpClient
+import com.luc4n3x.levyra.data.hqaudio.lossless.cyan.CyanStreamSpec
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamSpec
+import com.luc4n3x.levyra.player.cyan.CyanDataSource
 import com.luc4n3x.levyra.player.jumo.JumoDataSource
 import com.luc4n3x.levyra.player.sabr.SabrDataSource
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
@@ -1278,6 +1280,7 @@ class PlaybackService : MediaLibraryService() {
             localDataSourceFactory,
             SabrDataSource.Factory(baseHttpFactory),
             JumoDataSource.Factory(HighQualityProviderHttpClient::downloadClient),
+            CyanDataSource.Factory(HighQualityProviderHttpClient::downloadClient),
             liveRadioDataSourceFactory,
             personalCollectionDataSourceFactory
         ).apply {
@@ -5734,6 +5737,7 @@ private class LevyraMediaSourceFactory(
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
     private val jumoDataSourceFactory: DataSource.Factory,
+    private val cyanDataSourceFactory: DataSource.Factory,
     private val liveRadioDataSourceFactory: DataSource.Factory,
     private val personalCollectionDataSourceFactory: (String) -> DataSource.Factory
 ) : MediaSource.Factory {
@@ -5813,6 +5817,7 @@ private class LevyraMediaSourceFactory(
                 localDataSourceFactory = localDataSourceFactory,
                 sabrDataSourceFactory = sabrDataSourceFactory,
                 jumoDataSourceFactory = jumoDataSourceFactory,
+                cyanDataSourceFactory = cyanDataSourceFactory,
                 subtitleDataSourceFactory = subtitleDataSourceFactory,
                 subtitleUris = subtitleUris
             )
@@ -5824,6 +5829,7 @@ private class LevyraMediaSourceFactory(
         val item = if (
             SabrStreamSpec.isSabrUri(localUri?.toString().orEmpty()) ||
             JumoStreamSpec.isJumoUri(localUri?.toString().orEmpty()) ||
+            CyanStreamSpec.isCyanUri(localUri?.toString().orEmpty()) ||
             localUri?.scheme.orEmpty().lowercase() == "content" ||
             localUri?.scheme.orEmpty().lowercase() == "file"
         ) {
@@ -5844,6 +5850,7 @@ private class LevyraRoutingDataSourceFactory(
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
     private val jumoDataSourceFactory: DataSource.Factory,
+    private val cyanDataSourceFactory: DataSource.Factory,
     private val subtitleDataSourceFactory: DataSource.Factory,
     private val subtitleUris: Set<Uri>
 ) : DataSource.Factory {
@@ -5852,6 +5859,7 @@ private class LevyraRoutingDataSourceFactory(
         localDataSourceFactory = localDataSourceFactory,
         sabrDataSourceFactory = sabrDataSourceFactory,
         jumoDataSourceFactory = jumoDataSourceFactory,
+        cyanDataSourceFactory = cyanDataSourceFactory,
         subtitleDataSourceFactory = subtitleDataSourceFactory,
         subtitleUris = subtitleUris
     )
@@ -5863,6 +5871,7 @@ private class LevyraRoutingDataSource(
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
     private val jumoDataSourceFactory: DataSource.Factory,
+    private val cyanDataSourceFactory: DataSource.Factory,
     private val subtitleDataSourceFactory: DataSource.Factory,
     private val subtitleUris: Set<Uri>
 ) : DataSource {
@@ -5891,6 +5900,7 @@ private class LevyraRoutingDataSource(
             uri in subtitleUris -> subtitleDataSourceFactory
             SabrStreamSpec.isSabrUri(uri.toString()) -> sabrDataSourceFactory
             JumoStreamSpec.isJumoUri(uri.toString()) -> jumoDataSourceFactory
+            CyanStreamSpec.isCyanUri(uri.toString()) -> cyanDataSourceFactory
             scheme == "content" || scheme == "file" -> localDataSourceFactory
             else -> dataSourceFactory
         }
