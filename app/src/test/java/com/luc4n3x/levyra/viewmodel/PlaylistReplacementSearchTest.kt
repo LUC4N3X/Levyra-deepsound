@@ -48,8 +48,8 @@ class PlaylistReplacementSearchTest {
 
         controller(offline).searchPlaylistReplacements(track("original"), "Song Artist", CandidateOrigin.ONLINE) { outcome.complete(it) }
 
-        val result = withTimeout(10_000) { outcome.await() } as Result<*>
-        assertTrue(result.exceptionOrNull() is IOException)
+        val searchOutcome = withTimeout(10_000) { outcome.await() } as Result<*>
+        assertTrue(searchOutcome.exceptionOrNull() is IOException)
     }
 
     @Test
