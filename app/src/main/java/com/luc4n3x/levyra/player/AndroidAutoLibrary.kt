@@ -9,6 +9,7 @@ import androidx.media3.session.MediaConstants
 import androidx.media3.session.SessionError
 import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.data.ChartsRepository
+import com.luc4n3x.levyra.data.locallibrary.LOCAL_MEDIA_SOURCE
 import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryCatalog
@@ -195,9 +196,9 @@ class AndroidAutoLibrary(
             ID_LOCAL -> localRootChildren().androidAutoWindow(window)
             ID_LOCAL_SONGS, ID_LOCAL_ALBUMS, ID_LOCAL_ARTISTS -> localListChildren(parentId, page, pageSize)
             else -> when {
-                parentId.startsWith(ID_LOCAL_SECTION_PREFIX) -> localListChildren(parentId, page, pageSize)
-                parentId.startsWith(ID_LOCAL_ALBUM_PREFIX) || parentId.startsWith(ID_LOCAL_ARTIST_PREFIX) ->
-                    localCatalog().tracksOf(parentId).orEmpty().androidAutoWindow(window).map { localTrackItem(it, parentId) }
+                parentId.startsWith(ID_LOCAL_SECTION_PREFIX) ||
+                    parentId.startsWith(ID_LOCAL_ALBUM_PREFIX) || parentId.startsWith(ID_LOCAL_ARTIST_PREFIX) ->
+                    localListChildren(parentId, page, pageSize)
                 parentId.startsWith(ID_PLAYLIST_PREFIX) ->
                     playlistTracks(parentId.removePrefix(ID_PLAYLIST_PREFIX), window).map { trackItem(it) }
                 parentId.startsWith(ID_ALBUM_PREFIX) -> albumTracks(parentId).androidAutoWindow(window).map { trackItem(it) }
@@ -383,11 +384,11 @@ class AndroidAutoLibrary(
         val request = selectionRequests.incrementAndGet()
         val deviceSongs = deviceSongs()
         val matches = spoken.queries.firstNotNullOfOrNull { query ->
-            searchOnDevice(query, deviceSongs, spoken).ifEmpty { null }
+            searchOnDevice(query, deviceSongs, spoken).dropWhile { !fileStillThere(it) }.ifEmpty { null }
         }.orEmpty()
-        val best = matches.firstOrNull(::fileStillThere) ?: searchSpokenOnline(spoken.queries.first())
+        val best = matches.firstOrNull() ?: searchSpokenOnline(spoken.queries.first())
             ?: throw AndroidAutoBrowseException(SessionError.ERROR_BAD_VALUE, appContext.getString(R.string.car_no_results))
-        val queue = if (best.streamUrl.isLocalUri()) (listOf(best) + matches + deviceSongs).distinctTracks() else listOf(best)
+        val queue = if (best.streamUrl.isLocalUri()) (matches + deviceSongs).distinctTracks() else listOf(best)
         playableQueue(request, queue, index = 0)
     }
 
@@ -617,7 +618,10 @@ class AndroidAutoLibrary(
                 localListPage(parentId, page, pageSize, local.catalog.albums, local.albumSections, { it.artworkModel }, ::localAlbumFolder)
             ID_LOCAL_ARTISTS ->
                 localListPage(parentId, page, pageSize, local.catalog.artists, local.artistSections, { it.artworkModel }, ::localArtistFolder)
-            else -> emptyList()
+            else ->
+                localListPage(parentId, page, pageSize, local.tracksOf(listId).orEmpty(), local.trackSections(listId), { it.largeThumbnailUrl }) {
+                    localTrackItem(it, listId)
+                }
         }
     }
 
@@ -651,7 +655,7 @@ class AndroidAutoLibrary(
 
     private suspend fun localSectionFolder(mediaId: String): MediaItem? {
         val listId = localListId(mediaId)
-        val group = androidAutoSectionGroup(mediaId.substringAfter(LOCAL_TRACK_SEPARATOR))
+        val group = androidAutoSectionGroup(mediaId.substringAfter(LOCAL_TRACK_SEPARATOR), MAX_FOLDER_TRACKS)
         return listOf(listId, localSectionId(listId, group)).firstNotNullOfOrNull { parentId ->
             localListChildren(parentId, page = 0, pageSize = 0).firstOrNull { it.mediaId == mediaId }
         }
@@ -913,6 +917,8 @@ class AndroidAutoLibrary(
             !track.withoutPreferredLocalStream().streamUrl.isLocalUri()
 
     private suspend fun resolveAutoTrack(track: Track): Track = when {
+        track.source == LOCAL_MEDIA_SOURCE && !fileStillThere(track) ->
+            throw AndroidAutoBrowseException(SessionError.ERROR_IO, LevyraStrings.forCode(contentLanguage()).localFileUnavailable)
         track.streamUrl.isLocalUri() -> track
         com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() ->
             track.id.takeIf(String::isNotBlank)
@@ -1338,7 +1344,10 @@ class AndroidAutoLibrary(
             get() = listOf(ID_LOCAL_SONGS to songSections, ID_LOCAL_ALBUMS to albumSections, ID_LOCAL_ARTISTS to artistSections)
                 .flatMap { (listId, sections) ->
                     (sections.keys + sections.androidAutoSectionFolders(null, MAX_FOLDER_TRACKS).keys).map { localSectionId(listId, it) }
-                }
+                } + (albumsById.keys + artistsById.keys).flatMap { id -> trackSections(id).keys.map { localSectionId(id, it) } }
+
+        fun trackSections(parentId: String): Map<String, List<Track>> =
+            tracksOf(parentId).orEmpty().androidAutoNumberedSections(MAX_FOLDER_TRACKS)
 
         private fun <T> sections(items: List<T>, nameOf: (T) -> String): Map<String, List<T>> =
             if (items.size <= MAX_FOLDER_TRACKS) emptyMap()

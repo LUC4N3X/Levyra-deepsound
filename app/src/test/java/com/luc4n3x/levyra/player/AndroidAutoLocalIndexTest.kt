@@ -41,6 +41,30 @@ class AndroidAutoLocalIndexTest {
     }
 
     @Test
+    fun oneLetterWithThousandsOfSongsStaysWithinEveryRowLimit() {
+        val songs = (1..6_401).map { "A song $it" }
+        val sections = songs.androidAutoSections(80, { 0 }, { "A" })
+        val folders = sections.androidAutoSectionFolders(null, 80).keys.toList()
+        assertEquals(listOf("A…", "A 81"), folders)
+        val opened = folders.flatMap { label ->
+            sections[label] ?: sections.androidAutoSectionFolders(label, 80).keys.also { assertTrue(it.size <= 80) }.flatMap(sections::getValue)
+        }
+        assertEquals(songs, opened)
+        val more = (1..6_500).map { "A song $it" }.androidAutoSections(80, { 0 }, { "A" })
+        assertEquals(listOf("A…", "A… 2"), more.androidAutoSectionFolders(null, 80).keys.toList())
+        assertEquals(listOf("A 81", "A 82"), more.androidAutoSectionFolders("A… 2", 80).keys.toList())
+    }
+
+    @Test
+    fun aLongAlbumOrArtistKeepsItsOrderInNumberedSections() {
+        val tracks = (1..170).toList()
+        val sections = tracks.androidAutoNumberedSections(80)
+        assertEquals(listOf("1–80", "81–160", "161–170"), sections.keys.toList())
+        assertEquals(tracks, sections.values.flatten())
+        assertTrue(tracks.take(80).androidAutoNumberedSections(80).isEmpty())
+    }
+
+    @Test
     fun aSpokenTitleIsNeverAnsweredByAnAlbumOrArtistName() {
         val titled = AndroidAutoSpokenRequest(listOf("Morning Light"), "Morning Light", namesAlbum = false)
         assertNull(spoken(titled, "Another Day", "Someone", "Morning Light"))

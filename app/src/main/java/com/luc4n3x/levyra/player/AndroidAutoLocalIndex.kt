@@ -29,12 +29,22 @@ internal fun <T> List<T>.androidAutoSections(
     members.chunked(maxItems).mapIndexed { part, chunk -> (if (part == 0) label else "$label ${part + 1}") to chunk }
 }.toMap()
 
-internal fun androidAutoSectionGroup(label: String): String = label.substringBefore(' ') + "…"
+internal fun <T> List<T>.androidAutoNumberedSections(maxItems: Int): Map<String, List<T>> =
+    if (size <= maxItems) emptyMap()
+    else chunked(maxItems).withIndex().associate { (part, chunk) ->
+        "${part * maxItems + 1}–${part * maxItems + chunk.size}" to chunk
+    }
+
+internal fun androidAutoSectionGroup(label: String, maxItems: Int): String {
+    val part = label.substringAfter(' ', "").toIntOrNull() ?: 1
+    val group = (part - 1) / maxItems + 1
+    return label.substringBefore(' ') + "…" + if (group > 1) " $group" else ""
+}
 
 internal fun <T> Map<String, List<T>>.androidAutoSectionFolders(group: String?, maxItems: Int): Map<String, T> = when {
-    group != null -> filterKeys { androidAutoSectionGroup(it) == group }
+    group != null -> filterKeys { androidAutoSectionGroup(it, maxItems) == group }
     size <= maxItems -> this
-    else -> entries.groupBy { androidAutoSectionGroup(it.key) }
+    else -> entries.groupBy { androidAutoSectionGroup(it.key, maxItems) }
         .map { (label, parts) -> (parts.singleOrNull()?.key ?: label) to parts.first().value }
         .toMap()
 }.mapValues { it.value.first() }

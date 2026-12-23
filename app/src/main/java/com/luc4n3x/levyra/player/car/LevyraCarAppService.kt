@@ -392,18 +392,16 @@ private class LevyraLibraryCarScreen(
     }
 }
 
-private data class CarFolder(val id: String, val title: String)
-
 @UnstableApi
 private class LevyraBrowseCarScreen(
     carContext: CarContext,
     private val browserProvider: () -> ListenableFuture<MediaBrowser>,
     private val playbackReady: () -> Boolean,
     parentId: String,
-    title: String
+    private val title: String
 ) : Screen(carContext) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val folders = ArrayDeque(listOf(CarFolder(parentId, title)))
+    private val folders = ArrayDeque(listOf(parentId))
     private var state: CarBrowseState = CarBrowseState.Loading
     private var loadJob: Job? = null
     private val closeSection = object : OnBackPressedCallback(false) {
@@ -426,7 +424,7 @@ private class LevyraBrowseCarScreen(
     }
 
     private fun showFolder() {
-        val parentId = folders.last().id
+        val parentId = folders.last()
         closeSection.isEnabled = folders.size > 1
         state = CarBrowseCache[parentId]?.let(CarBrowseState::Loaded) ?: CarBrowseState.Loading
         loadJob?.cancel()
@@ -446,16 +444,16 @@ private class LevyraBrowseCarScreen(
         }
     }
 
-    private fun openFolder(folder: CarFolder) {
-        val section = folder.id.startsWith(AndroidAutoLibrary.ID_LOCAL_SECTION_PREFIX)
+    private fun openFolder(folderId: String, folderTitle: String) {
+        val section = folderId.startsWith(AndroidAutoLibrary.ID_LOCAL_SECTION_PREFIX)
         if (section && carContext.getCarService(ConstraintManager::class.java).isAppDrivenRefreshEnabled) {
-            folders.addLast(folder)
+            folders.addLast(folderId)
             showFolder()
             invalidate()
             return
         }
         if (section) finish()
-        screenManager.push(LevyraBrowseCarScreen(carContext, browserProvider, playbackReady, folder.id, folder.title))
+        screenManager.push(LevyraBrowseCarScreen(carContext, browserProvider, playbackReady, folderId, folderTitle))
     }
 
     override fun onGetTemplate(): Template {
@@ -463,7 +461,7 @@ private class LevyraBrowseCarScreen(
             .addAction(Action.Builder(Action.MEDIA_PLAYBACK).setOnClickListener {
                 screenManager.push(LevyraNowPlayingCarScreen(carContext, browserProvider, playbackReady))
             }.build())
-            .setHeader(Header.Builder().setStartHeaderAction(Action.BACK).setTitle(folders.last().title).build())
+            .setHeader(Header.Builder().setStartHeaderAction(Action.BACK).setTitle(title).build())
         return when (val loaded = state) {
             CarBrowseState.Loading -> builder.setLoading(true).build()
             is CarBrowseState.Failed -> builder
@@ -482,7 +480,7 @@ private class LevyraBrowseCarScreen(
                         }
                         .setOnClickListener {
                             if (item.mediaMetadata.isBrowsable == true) {
-                                openFolder(CarFolder(item.mediaId, item.mediaMetadata.title?.toString().orEmpty().ifBlank { "Levyra" }))
+                                openFolder(item.mediaId, item.mediaMetadata.title?.toString().orEmpty().ifBlank { "Levyra" })
                             } else {
                                 playItem(carContext, browserProvider, item, loaded.items)
                                 screenManager.push(LevyraNowPlayingCarScreen(carContext, browserProvider, playbackReady))
