@@ -2416,7 +2416,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         queueEngine.setShuffle(state.shuffle)
         val repeatMode = RepeatMode.entries.getOrElse(state.repeatMode) { RepeatMode.Off }
         queueEngine.setRepeatMode(repeatMode)
-        player.setRepeatOne(repeatMode == RepeatMode.One)
         if (desiredIds != localIds) {
             val tracks = state.queue.map(::fromJamTrack)
             queueEngine.replace(
@@ -2487,7 +2486,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             is RelayCommand.Repeat -> {
                 val mode = RepeatMode.entries.getOrElse(command.mode.ordinal) { RepeatMode.Off }
                 queueEngine.setRepeatMode(mode)
-                player.setRepeatOne(mode == RepeatMode.One)
                 refreshQueuePrefetch()
             }
             is RelayCommand.Jump -> if (command.index in current.queue.indices) queueEngine.select(command.index)?.let(::startResolve)
@@ -2510,7 +2508,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val repeatMode = RepeatMode.entries.getOrElse(session.repeat.ordinal) { RepeatMode.Off }
         queueEngine.setShuffle(session.shuffle)
         queueEngine.setRepeatMode(repeatMode)
-        player.setRepeatOne(repeatMode == RepeatMode.One)
         queueEngine.replace(tracks, index, positionMs = position, keepPlaybackModes = true, radioEnabled = false)
         pendingSeekMs = position
         startResolve(tracks[index], startPaused = !session.playing)
@@ -2871,7 +2868,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (jamController.rejectGuestLocalMutation()) return
         val mode = queueEngine.state.value.repeatMode.nextInCycle()
         queueEngine.setRepeatMode(mode)
-        player.setRepeatOne(mode == RepeatMode.One)
         refreshQueuePrefetch()
     }
 

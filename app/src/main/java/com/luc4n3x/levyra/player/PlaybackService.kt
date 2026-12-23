@@ -215,6 +215,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import java.io.IOException
@@ -1938,6 +1940,10 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         val sessionPlayer = remotePlaybackBackend.attachLocalPlayer(player)
+        serviceScope.launch {
+            queueEngine.state.map { it.repeatMode }.distinctUntilChanged()
+                .collect { followQueueRepeatMode(sessionPlayer) }
+        }
         sessionPlayer.addListener(object : Player.Listener {
             override fun onDeviceInfoChanged(deviceInfo: DeviceInfo) {
                 if (deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) {
@@ -2353,12 +2359,7 @@ class PlaybackService : MediaLibraryService() {
                 val mode = command.repeatModeTarget
                 if (mode == null || !systemQueueControlsAvailable(queue, sessionItem)) return invalidState
                 queueEngine.setRepeatMode(mode)
-                val remote = sessionPlayer.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE
-                sessionPlayer.repeatMode = when {
-                    mode == com.luc4n3x.levyra.domain.RepeatMode.One -> Player.REPEAT_MODE_ONE
-                    mode == com.luc4n3x.levyra.domain.RepeatMode.All && remote -> Player.REPEAT_MODE_ALL
-                    else -> Player.REPEAT_MODE_OFF
-                }
+                followQueueRepeatMode(sessionPlayer)
                 clearPreparedQueueNextIfStaleInternal()
             }
             SystemMediaCommand.StartRadio -> {
@@ -4417,6 +4418,7 @@ class PlaybackService : MediaLibraryService() {
             player?.pause()
             player?.volume = 1f
             player?.let { setGentleWakeAlarmAudio(it, alarmActive = false) }
+            player?.repeatMode = playerRepeatMode(queueEngine.state.value.repeatMode, remote = false)
             val settings = LevyraPreferences(this@PlaybackService).gentleWakeSettings()
             val snoozeUntil = GentleWakeScheduler.scheduleSnooze(this@PlaybackService, settings, customDelayMs)
             GentleWakeScheduler.cancelGentleWakeNotification(this@PlaybackService)
@@ -4593,6 +4595,14 @@ class PlaybackService : MediaLibraryService() {
         super.onDestroy()
     }
 
+    private fun followQueueRepeatMode(sessionPlayer: Player) {
+        if (_gentleWakeRuntimeStateFlow.value.active) return
+        sessionPlayer.repeatMode = playerRepeatMode(
+            queueEngine.state.value.repeatMode,
+            remote = sessionPlayer.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE
+        )
+    }
+
     private fun handoffQueueToCast(castPlayer: Player) {
         val snapshot = queueEngine.state.value
         val current = snapshot.currentTrack ?: return
@@ -4622,11 +4632,7 @@ class PlaybackService : MediaLibraryService() {
                 if (castPlayer.deviceInfo.playbackType != DeviceInfo.PLAYBACK_TYPE_REMOTE) return@withContext
                 castPlayer.setMediaItems(resolved.map { LevyraMediaItemFactory.build(it) }, handoff.currentIndex, handoff.positionMs)
                 castPlayer.shuffleModeEnabled = handoff.shuffle
-                castPlayer.repeatMode = when (handoff.repeatMode) {
-                    com.luc4n3x.levyra.domain.RepeatMode.One -> Player.REPEAT_MODE_ONE
-                    com.luc4n3x.levyra.domain.RepeatMode.All -> Player.REPEAT_MODE_ALL
-                    com.luc4n3x.levyra.domain.RepeatMode.Off -> Player.REPEAT_MODE_OFF
-                }
+                followQueueRepeatMode(castPlayer)
                 castPlayer.prepare()
                 if (handoff.playing) castPlayer.play()
             }
@@ -5692,6 +5698,12 @@ internal data class NightListeningTelemetry(
 )
 
 private const val EXTERNAL_ADVANCE_HOLD_MS = 30_000L
+
+internal fun playerRepeatMode(mode: com.luc4n3x.levyra.domain.RepeatMode, remote: Boolean): Int = when (mode) {
+    com.luc4n3x.levyra.domain.RepeatMode.One -> Player.REPEAT_MODE_ONE
+    com.luc4n3x.levyra.domain.RepeatMode.All -> if (remote) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
+    com.luc4n3x.levyra.domain.RepeatMode.Off -> Player.REPEAT_MODE_OFF
+}
 
 internal fun sessionPlaybackState(playerState: Int, autoAdvancing: Boolean): Int =
     if (autoAdvancing && playerState == Player.STATE_ENDED) Player.STATE_BUFFERING else playerState

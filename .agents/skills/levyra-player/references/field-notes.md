@@ -69,6 +69,14 @@ changes.
   Repro on an emulator: `adb shell cmd audio set-enable-hardening enable`,
   then compare `dumpsys activity services`
   (`getFgsAllowWiu_forCapabilities`) with `dumpsys audio`.
+- While that remap is active, Media3 `handlePlayButtonAction` sees `BUFFERING`
+  and skips its rewind, so `play()` on a finished item stays silent (#1668).
+  Replaying the same track (repeat all with one song, repeat one restored after
+  a restart) needs an explicit seek to 0. `RepeatTrackPlaybackDeviceTest`
+  covers it with the real service.
+- The queue owns the repeat mode and the service copies it to the player, except
+  while Gentle Wake rings. Don't set `repeatMode` from the ViewModel: queue
+  restore, clear and space switch would leave the player on the old mode.
 - Service-driven transitions (notification, media keys, lock screen, Auto) must
   clear per-track UI state such as motion artwork in the ViewModel queue
   collector; test "cover stuck" reports from those paths first.
