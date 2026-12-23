@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.player
 
+import android.os.Bundle
 import android.os.SystemClock
 import androidx.media3.common.Player
+import androidx.media3.session.SessionCommand
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.luc4n3x.levyra.data.LevyraPreferences
@@ -76,6 +78,13 @@ class RepeatTrackPlaybackDeviceTest {
         queue.setRepeatMode(RepeatMode.One)
         assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
         queue.beginTransientPlayback(queue.state.value, listOf(track(durationMs = TRACK_MS)), 0)
+        assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
+        instrumentation.runOnMainSync { PlaybackService.activePlayer?.repeatMode = Player.REPEAT_MODE_ONE }
+        assertPlayerRepeatMode(Player.REPEAT_MODE_ONE)
+        instrumentation.runOnMainSync {
+            val repeatOff = SessionCommand(SystemMediaCommand.SetRepeatOff.customAction, Bundle.EMPTY)
+            player.controller?.sendCustomCommand(repeatOff, Bundle.EMPTY)
+        }
         assertPlayerRepeatMode(Player.REPEAT_MODE_OFF)
     }
 

@@ -215,7 +215,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import timber.log.Timber
@@ -1942,10 +1941,8 @@ class PlaybackService : MediaLibraryService() {
         }
         val sessionPlayer = remotePlaybackBackend.attachLocalPlayer(player)
         serviceScope.launch {
-            combine(
-                queueEngine.state.map { it.repeatMode }.distinctUntilChanged(),
-                _gentleWakeRuntimeStateFlow.map { it.active }.distinctUntilChanged()
-            ) { _, _ -> }.collect { followQueueRepeatMode(sessionPlayer) }
+            queueEngine.state.map { it.repeatMode }.distinctUntilChanged()
+                .collect { followQueueRepeatMode(sessionPlayer) }
         }
         sessionPlayer.addListener(object : Player.Listener {
             override fun onDeviceInfoChanged(deviceInfo: DeviceInfo) {
