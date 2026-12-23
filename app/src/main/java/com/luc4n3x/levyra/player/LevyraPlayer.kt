@@ -447,12 +447,13 @@ class LevyraPlayer(context: Context) {
             pendingPlayback = PendingPlayback(track, safeStartPositionMs, videoMode, true)
             return
         }
+        val sameTrack = isLoadedTrack(track)
+        if (sameTrack && completionClaimed) seekTo(0L)
         ignoreEndedFromManualStop = false
         completionClaimed = false
         recoveryInFlight = false
         recoveryAttempts = 0
         applyPlaybackParameters(active)
-        val sameTrack = isLoadedTrack(track)
         if (!sameTrack || loadedStreamIdentity != identity || loadedVideoMode != videoMode) {
             replaceSource(
                 track = track,
@@ -617,6 +618,7 @@ class LevyraPlayer(context: Context) {
         val safePositionMs = positionMs.coerceAtLeast(0L)
         pendingStartPositionMs = null
         lastSeekAtMs = System.currentTimeMillis()
+        completionClaimed = false
         val active = controller
         if (active != null) {
             active.seekTo(safePositionMs)
@@ -670,10 +672,6 @@ class LevyraPlayer(context: Context) {
                 active.javaClass.getMethod("setSkipSilenceEnabled", Boolean::class.javaPrimitiveType).invoke(active, enabled)
             }
         }
-    }
-
-    fun setRepeatOne(one: Boolean) {
-        controller?.repeatMode = if (one) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
     }
 
     fun release() {
