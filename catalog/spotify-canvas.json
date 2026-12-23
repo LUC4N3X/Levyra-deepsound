@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T00:38:42Z",
+  "generatedAt": "2026-12-23T06:30:48Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -334,7 +334,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -591,13 +591,6 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Merry Christmas",
       "artist": "Ed Sheeran, Elton John",
       "album": "+-=÷× (Tour Collection: Live)",
@@ -672,6 +665,13 @@
       "artist": "Freya Skye",
       "album": "2000 Miles - Spotify Singles Holiday",
       "url": "https://canvaz.scdn.co/upload/artist/2puBSdvuiPd5L4ENw6mxsn/video/d1b5ed3f83474d078099a95687421fc7.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1673,13 +1673,6 @@
       "artist": "Bianca Ryan",
       "album": "Bianca Ryan",
       "url": "https://canvaz.scdn.co/upload/artist/0SGZfHICh9e4oEXS8zGOXt/video/6e8e506f0e5a491cb97d1480c464c656.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4126,6 +4119,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Earrings",
       "artist": "Malcolm Todd",
       "album": "Sweet Boy",
@@ -4296,7 +4296,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4688,7 +4688,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
