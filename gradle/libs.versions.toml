@@ -6,6 +6,7 @@ composeBom = "2026.12.00"
 material3Expressive = "1.5.0"
 coreKtx = "1.20.0"
 activityCompose = "1.13.0"
+navigationEvent = "1.2.0"
 fragment = "1.9.2"
 lifecycle = "2.11.0"
 media3 = "1.11.1"
@@ -43,6 +44,7 @@ materialKolor = "6.1.0"
 zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingEmbedded" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-navigationevent = { group = "androidx.navigationevent", name = "navigationevent", version.ref = "navigationEvent" }
 androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragment" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }

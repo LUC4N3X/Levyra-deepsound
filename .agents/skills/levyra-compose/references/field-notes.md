@@ -148,3 +148,11 @@ Hard limits and traps found in Levyra Compose code.
   returns to its previous position.
 - Emit the tracks of an expanded folder as single lazy items. One item that
   holds all of them composes the whole folder at once.
+
+## Back gesture and popups (issue #1692, 2026-12)
+
+- A popup or dialog that closes during a back swipe removes its input while the
+  system keeps sending progress frames. `navigationevent` before 1.2.0 throws
+  "This input is not added to any dispatcher" there. Stable Activity and
+  Compose still resolve 1.1.0, so keep the version constraint in
+  `app/build.gradle.kts` until they request 1.2.0 themselves.
