@@ -17,3 +17,11 @@
   runs on every comparison and reads the disk again, so a concurrent write
   changes the keys mid-sort and TimSort throws `Comparison method violates its
   general contract!`. Read each `lastModified()` once into pairs, then sort.
+
+## Hidden local folders (PR #1679, 2026-12)
+
+- A track that is absent from `availableMedia` can be hidden, not deleted.
+  Never delete user data such as Speed Dial pins while a folder is excluded.
+- The scan status and the Room flow are separate. The status can say the scan
+  finished before the flow emits the new rows. Read the rows again after the
+  scan before deleting anything, as `confirmedLocalTrackIds` does.

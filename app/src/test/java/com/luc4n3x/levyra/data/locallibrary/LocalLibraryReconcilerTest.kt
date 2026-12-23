@@ -97,6 +97,26 @@ class LocalLibraryReconcilerTest {
     }
 
     @Test
+    fun aHiddenFileStillOnTheDeviceIsNotMovedToItsNewCopy() {
+        val hidden = row(id = 3, mediaId = 30, title = "Song", size = 4_000_000L, path = "Music/Hidden/")
+            .copy(levyraTrackId = "download")
+        val copy = row(mediaId = 31, title = "Song", size = 4_000_000L, path = "Music/Copy/")
+
+        val plan = planLocalLibraryReconcile(
+            listOf(hidden),
+            listOf(copy),
+            setOf("external_primary"),
+            fullScan = false,
+            now = 9L,
+            hiddenIdentityKeys = setOf(hidden.identityKey)
+        )
+
+        assertEquals(0, plan.movedCount)
+        assertEquals(listOf(3L), plan.missingIds)
+        assertEquals("", plan.inserts.single().levyraTrackId)
+    }
+
+    @Test
     fun ambiguousCopiesAreNotMergedIntoAMove() {
         val existing = listOf(row(id = 3, mediaId = 30, title = "Song", size = 4_000_000L))
         val scanned = listOf(

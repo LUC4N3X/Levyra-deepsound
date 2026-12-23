@@ -41,7 +41,6 @@ import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.icons.OfflineIcons
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalFolderNode
-import com.luc4n3x.levyra.desktop.core.localmusic.LocalFolderTree
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalLibraryIndex
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalMusicIdentity
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalTrack
@@ -104,10 +103,7 @@ private fun LocalMusicContent(
     val opened = remember(index, navigator.tab, navigator.openKey, shared) {
         index.openCollection(navigator.tab, navigator.openKey, shared)
     }.takeUnless { searching }
-    val shownRoot = index.folderTree.onlyRoot.takeIf { !searching && navigator.tab == LocalMusicTab.FOLDERS }
-    val playableTracks = opened?.tracks ?: shownRoot?.let { root -> { root.tracks } }
-    val foundFolders = results.folders.takeIf { searching && navigator.tab == LocalMusicTab.FOLDERS }
-    val browsedTab = navigator.tab.takeIf { it == LocalMusicTab.FOLDERS || (!searching && opened == null) }
+    val list = LocalMusicList(index, navigator, shared, actions, scope)
 
     ScrollableColumn(
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 24.dp),
@@ -115,19 +111,7 @@ private fun LocalMusicContent(
         state = listState
     ) {
         item(key = "local-header") {
-            LibraryHeader(
-                title = opened?.title ?: strings.localMusic,
-                subtitle = opened?.subtitle ?: state.summary(strings),
-                backLabel = shared.back,
-                onBack = opened?.let { { navigator.back(it.parentKey) } }
-            ) {
-                playableTracks?.let { tracks ->
-                    LocalHeaderAction(strings.playAll, LevyraIcons.Play) { scope.playLocal(actions, tracks = tracks) }
-                }
-                if (opened == null) {
-                    LocalHeaderAction(strings.localMusicAddFolder, LevyraIcons.Add, enabled = !state.scanning, onClick = onAddFolder)
-                }
-            }
+            LocalMusicHeader(state, list, opened, searching, onAddFolder)
         }
 
         if (!state.hasFolders) {
@@ -169,21 +153,73 @@ private fun LocalMusicContent(
             }
         }
 
-        when {
-            foundFolders != null -> localFolderRows(foundFolders, true, shared, actions, scope) { folder ->
-                query = ""
-                navigator.openFromSearch(folder.key)
-            }
-            browsedTab == LocalMusicTab.ALBUMS && index.albums.isNotEmpty() ->
-                localAlbumItems(index, navigator, shared, actions, scope)
-            browsedTab == LocalMusicTab.ARTISTS && index.artists.isNotEmpty() ->
-                localArtistItems(index, navigator, shared, actions, scope)
-            browsedTab == LocalMusicTab.FOLDERS && index.folderTree.roots.isNotEmpty() ->
-                localFolderItems(index.folderTree, navigator, shared, actions, scope)
-            else -> localTrackItems(results.tracks, results.queue, actions, scope)
+        localMusicItems(list, results, searching, opened != null) { folder ->
+            query = ""
+            navigator.openFromSearch(folder.key)
         }
 
         item(key = "local-bottom") { Spacer(modifier = Modifier.height(16.dp)) }
+    }
+}
+
+private class LocalMusicList(
+    val index: LocalLibraryIndex,
+    val navigator: LocalMusicNavigator,
+    val shared: SharedStrings,
+    val actions: TrackActions,
+    val scope: CoroutineScope
+) {
+    fun play(position: Int = 0, tracks: () -> List<LocalTrack>) {
+        scope.launch {
+            val queue = withContext(Dispatchers.Default) { tracks().map(LocalTrack::toTrack) }
+            if (position in queue.indices) actions.onPlay(queue, position)
+        }
+    }
+}
+
+@Composable
+private fun LocalMusicHeader(
+    state: LocalMusicUiState,
+    list: LocalMusicList,
+    opened: LocalOpenCollection?,
+    searching: Boolean,
+    onAddFolder: () -> Unit
+) {
+    val strings = LocalStrings.current
+    val shownRoot = state.index.folderTree.onlyRoot.takeIf { !searching && list.navigator.tab == LocalMusicTab.FOLDERS }
+    val playableTracks = opened?.tracks ?: shownRoot?.let { root -> { root.tracks } }
+    LibraryHeader(
+        title = opened?.title ?: strings.localMusic,
+        subtitle = opened?.subtitle ?: state.summary(strings),
+        backLabel = list.shared.back,
+        onBack = opened?.let { { list.navigator.back(it.parentKey) } }
+    ) {
+        playableTracks?.let { tracks ->
+            LocalHeaderAction(strings.playAll, LevyraIcons.Play) { list.play(tracks = tracks) }
+        }
+        if (opened == null) {
+            LocalHeaderAction(strings.localMusicAddFolder, LevyraIcons.Add, enabled = !state.scanning, onClick = onAddFolder)
+        }
+    }
+}
+
+private fun LazyListScope.localMusicItems(
+    list: LocalMusicList,
+    results: LocalMusicResults,
+    searching: Boolean,
+    collectionOpen: Boolean,
+    onOpenFound: (LocalFolderNode) -> Unit
+) {
+    val tab = list.navigator.tab
+    val index = list.index
+    val showsCollections = !searching && !collectionOpen
+    when {
+        tab == LocalMusicTab.FOLDERS && searching && results.folders != null ->
+            localFolderRows(list, results.folders, true, onOpenFound)
+        tab == LocalMusicTab.FOLDERS && index.folderTree.roots.isNotEmpty() -> localFolderItems(list)
+        tab == LocalMusicTab.ALBUMS && showsCollections && index.albums.isNotEmpty() -> localAlbumItems(list)
+        tab == LocalMusicTab.ARTISTS && showsCollections && index.artists.isNotEmpty() -> localArtistItems(list)
+        else -> localTrackItems(list, results.tracks, results.queue)
     }
 }
 
@@ -219,69 +255,52 @@ private fun LocalLibraryIndex.collectionTracks(tab: LocalMusicTab, key: String):
     else -> artistTracks(key)
 }
 
-private fun LazyListScope.localAlbumItems(
-    index: LocalLibraryIndex,
-    navigator: LocalMusicNavigator,
-    shared: SharedStrings,
-    actions: TrackActions,
-    scope: CoroutineScope
-) {
+private fun LazyListScope.localAlbumItems(list: LocalMusicList) {
+    val index = list.index
     items(index.albums.size, key = { "album:${index.albums[it].key}" }) { row ->
         val album = index.albums[row]
         LocalCollectionRow(
             title = album.title,
-            subtitle = album.summary(shared),
+            subtitle = album.summary(list.shared),
             artworkUrl = album.artworkPath,
             row = row,
             rows = index.albums.size,
-            onOpen = { navigator.open(album.key) },
-            onPlay = { scope.playLocal(actions) { index.albumTracks(album.key) } }
+            onOpen = { list.navigator.open(album.key) },
+            onPlay = { list.play { index.albumTracks(album.key) } }
         )
     }
 }
 
-private fun LazyListScope.localArtistItems(
-    index: LocalLibraryIndex,
-    navigator: LocalMusicNavigator,
-    shared: SharedStrings,
-    actions: TrackActions,
-    scope: CoroutineScope
-) {
+private fun LazyListScope.localArtistItems(list: LocalMusicList) {
+    val index = list.index
     items(index.artists.size, key = { "artist:${index.artists[it].key}" }) { row ->
         val artist = index.artists[row]
         LocalCollectionRow(
             title = artist.name,
-            subtitle = shared.formatTrackCount(artist.trackCount),
+            subtitle = list.shared.formatTrackCount(artist.trackCount),
             artworkUrl = artist.artworkPath,
             row = row,
             rows = index.artists.size,
-            onOpen = { navigator.open(artist.key) },
-            onPlay = { scope.playLocal(actions) { index.artistTracks(artist.key) } }
+            onOpen = { list.navigator.open(artist.key) },
+            onPlay = { list.play { index.artistTracks(artist.key) } }
         )
     }
 }
 
-private fun LazyListScope.localFolderItems(
-    tree: LocalFolderTree,
-    navigator: LocalMusicNavigator,
-    shared: SharedStrings,
-    actions: TrackActions,
-    scope: CoroutineScope
-) {
-    val folder = tree.node(navigator.openKey) ?: tree.onlyRoot
+private fun LazyListScope.localFolderItems(list: LocalMusicList) {
+    val tree = list.index.folderTree
+    val folder = tree.node(list.navigator.openKey) ?: tree.onlyRoot
     val subfolders = folder?.subfolders ?: tree.roots
     if (subfolders.isNotEmpty()) {
-        localFolderRows(subfolders, folder == null, shared, actions, scope) { navigator.open(it.key) }
+        localFolderRows(list, subfolders, folder == null) { list.navigator.open(it.key) }
     }
-    if (folder != null && folder.ownTracks.isNotEmpty()) localTrackItems(folder.ownTracks, emptyList(), actions, scope)
+    if (folder != null && folder.ownTracks.isNotEmpty()) localTrackItems(list, folder.ownTracks, emptyList())
 }
 
 private fun LazyListScope.localFolderRows(
+    list: LocalMusicList,
     folders: List<LocalFolderNode>,
     showPath: Boolean,
-    shared: SharedStrings,
-    actions: TrackActions,
-    scope: CoroutineScope,
     onOpen: (LocalFolderNode) -> Unit
 ) {
     if (folders.isEmpty()) return localEmptyItem()
@@ -289,12 +308,12 @@ private fun LazyListScope.localFolderRows(
         val folder = folders[row]
         LocalCollectionRow(
             title = folder.name,
-            subtitle = if (showPath) "${folder.path} · ${folder.summary(shared)}" else folder.summary(shared),
+            subtitle = if (showPath) "${folder.path} · ${folder.summary(list.shared)}" else folder.summary(list.shared),
             artworkUrl = "",
             row = row,
             rows = folders.size,
             onOpen = { onOpen(folder) },
-            onPlay = { scope.playLocal(actions) { folder.tracks } },
+            onPlay = { list.play { folder.tracks } },
             icon = OfflineIcons.Folder
         )
     }
@@ -308,11 +327,11 @@ private fun LazyListScope.localEmptyItem() {
 }
 
 private fun LazyListScope.localTrackItems(
+    list: LocalMusicList,
     tracks: List<LocalTrack>,
-    queue: List<Track>,
-    actions: TrackActions,
-    scope: CoroutineScope
+    queue: List<Track>
 ) {
+    val actions = list.actions
     if (tracks.isEmpty()) return localEmptyItem()
     items(tracks.size, key = { tracks[it].id }) { index ->
         val local = tracks[index]
@@ -327,7 +346,7 @@ private fun LazyListScope.localTrackItems(
                 if (queue.size == tracks.size) {
                     actions.onPlay(queue, index)
                 } else {
-                    scope.playLocal(actions, index) { tracks }
+                    list.play(index) { tracks }
                 }
             },
             onPlayNext = { actions.onPlayNext(track) },
@@ -336,13 +355,6 @@ private fun LazyListScope.localTrackItems(
             onAddToPlaylist = { actions.onAddToPlaylist(track) },
             position = if (local.trackNumber > 0) local.trackNumber else index + 1
         )
-    }
-}
-
-private fun CoroutineScope.playLocal(actions: TrackActions, index: Int = 0, tracks: () -> List<LocalTrack>) {
-    launch {
-        val queue = withContext(Dispatchers.Default) { tracks().map(LocalTrack::toTrack) }
-        if (index in queue.indices) actions.onPlay(queue, index)
     }
 }
 

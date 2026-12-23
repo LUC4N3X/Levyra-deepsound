@@ -48,7 +48,8 @@ data class LocalScanResult(
     val skippedUnchanged: Boolean = false,
     val permissionDenied: Boolean = false,
     val failed: Boolean = false,
-    val finishedAt: Long = 0L
+    val finishedAt: Long = 0L,
+    val excludedFolders: Set<String> = emptySet()
 )
 
 data class LocalLibraryStatus(
@@ -246,7 +247,7 @@ class LocalLibraryRepository internal constructor(
         val excluded = _status.value.excludedFolders
         val tokenKey = changeVersion?.let { "$it|${excluded.sorted().joinToString(",")}" }
         if (mode == LocalScanMode.Quick && !force && quickScanUnchanged(tokenKey)) {
-            return LocalScanResult(mode = mode, skippedUnchanged = true, finishedAt = now)
+            return LocalScanResult(mode = mode, skippedUnchanged = true, finishedAt = now, excludedFolders = excluded)
         }
         val scanned = scanner.scan(volumes)
             ?: return LocalScanResult(
@@ -263,32 +264,33 @@ class LocalLibraryRepository internal constructor(
             .toMap()
         val existing = dao.all()
         val existingByIdentity = existing.associateBy { it.identityKey }
-        val candidates = scanned
+        val (visible, hidden) = scanned
             .map { audio ->
                 audio.toLocalMediaEntity(
                     downloadTrackIds[localIdentityKey(audio.volumeName, audio.mediaStoreId)].orEmpty(),
                     now
                 )
             }
-            .filter { localFolderAllowed(it.folderKey, excluded) }
-            .mapIndexed { index, row ->
-                if (index % DEEP_TAG_CANCELLATION_INTERVAL == 0) coroutineContext.ensureActive()
-                val previous = existingByIdentity[row.identityKey]
-                val unchanged = previous != null &&
-                    previous.sizeBytes == row.sizeBytes &&
-                    previous.dateModifiedMs == row.dateModifiedMs
-                if (unchanged) {
-                    row.withDeepTagsFrom(previous)
-                } else {
-                    row
-                }
+            .partition { localFolderAllowed(it.folderKey, excluded) }
+        val candidates = visible.mapIndexed { index, row ->
+            if (index % DEEP_TAG_CANCELLATION_INTERVAL == 0) coroutineContext.ensureActive()
+            val previous = existingByIdentity[row.identityKey]
+            val unchanged = previous != null &&
+                previous.sizeBytes == row.sizeBytes &&
+                previous.dateModifiedMs == row.dateModifiedMs
+            if (unchanged) {
+                row.withDeepTagsFrom(previous)
+            } else {
+                row
             }
+        }
         val plan = planLocalLibraryReconcile(
             existing = existing,
             scanned = candidates,
             mountedVolumes = volumes,
             fullScan = mode != LocalScanMode.Quick,
-            now = now
+            now = now,
+            hiddenIdentityKeys = hidden.mapTo(HashSet()) { it.identityKey }
         )
         if (!publishScanRows(mode, now, excluded, plan, candidates)) {
             return LocalScanResult(mode = mode, failed = true, finishedAt = now)
@@ -307,7 +309,8 @@ class LocalLibraryRepository internal constructor(
             removed = plan.deleteIds.size,
             moved = plan.movedCount,
             restoredDownloads = restored,
-            finishedAt = System.currentTimeMillis()
+            finishedAt = System.currentTimeMillis(),
+            excludedFolders = excluded
         )
     }
 
