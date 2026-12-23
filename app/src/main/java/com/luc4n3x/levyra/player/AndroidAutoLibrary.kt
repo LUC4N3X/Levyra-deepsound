@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.player
 
 import android.content.Context
 import android.os.Bundle
+import android.provider.MediaStore
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaConstants
@@ -39,6 +40,8 @@ import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.RadioStore
 import com.luc4n3x.levyra.feature.radio.adjacentLiveRadioStation
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import com.luc4n3x.levyra.feature.search.searchQueryKey
+import com.luc4n3x.levyra.feature.search.searchQueryTokens
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
@@ -67,6 +70,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -127,6 +131,7 @@ class AndroidAutoLibrary(
                     localCatalogCache?.let { shown ->
                         shown.albumsById.keys.forEach(onChildrenChanged)
                         shown.artistsById.keys.forEach(onChildrenChanged)
+                        shown.sectionIds.forEach(onChildrenChanged)
                     }
                 }
             }
@@ -188,10 +193,9 @@ class AndroidAutoLibrary(
             ID_PLAYLISTS -> playlists(window).map { playlist -> playlistFolder(playlist) }
             ID_RADIO_FAVORITES -> radioFavoriteItems().androidAutoWindow(window)
             ID_LOCAL -> localRootChildren().androidAutoWindow(window)
-            ID_LOCAL_SONGS -> localCatalog().catalog.songs.androidAutoWindow(window).map { localTrackItem(it, ID_LOCAL_SONGS) }
-            ID_LOCAL_ALBUMS -> localCatalog().catalog.albums.androidAutoWindow(window).map { localAlbumFolder(it) }
-            ID_LOCAL_ARTISTS -> localCatalog().catalog.artists.androidAutoWindow(window).map { localArtistFolder(it) }
+            ID_LOCAL_SONGS, ID_LOCAL_ALBUMS, ID_LOCAL_ARTISTS -> localListChildren(parentId, page, pageSize)
             else -> when {
+                parentId.startsWith(ID_LOCAL_SECTION_PREFIX) -> localListChildren(parentId, page, pageSize)
                 parentId.startsWith(ID_LOCAL_ALBUM_PREFIX) || parentId.startsWith(ID_LOCAL_ARTIST_PREFIX) ->
                     localCatalog().tracksOf(parentId).orEmpty().androidAutoWindow(window).map { localTrackItem(it, parentId) }
                 parentId.startsWith(ID_PLAYLIST_PREFIX) ->
@@ -275,6 +279,9 @@ class AndroidAutoLibrary(
                 radioStore.favorites().firstOrNull { it.uuid == mediaId.removePrefix(ID_RADIO_STATION_PREFIX) }
                     ?.let { stationItem(it, groupTitle = null) }
                     ?: folder(mediaId, radioLibraryCopy(contentLanguage()).favorites, appContext.getString(R.string.car_item_unavailable))
+            mediaId.startsWith(ID_LOCAL_SECTION_PREFIX) ->
+                localListChildren(localListId(mediaId), page = 0, pageSize = 0).firstOrNull { it.mediaId == mediaId }
+                    ?: LevyraStrings.forCode(contentLanguage()).let { strings -> folder(mediaId, strings.localOnDevice, strings.localFileUnavailable) }
             mediaId.startsWith(ID_LOCAL_ALBUM_PREFIX) -> localCatalog().albumsById[mediaId]?.let(::localAlbumFolder)
                 ?: folder(mediaId, appContext.getString(R.string.car_albums_title), appContext.getString(R.string.car_album_unavailable))
             mediaId.startsWith(ID_LOCAL_ARTIST_PREFIX) -> localCatalog().artistsById[mediaId]?.let(::localArtistFolder)
@@ -354,8 +361,48 @@ class AndroidAutoLibrary(
                 ?: item.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
                 ?: throw IllegalArgumentException("Android Auto track unavailable")
         }
-        val selected = tracks[index]
-        val ready = resolveAutoTrack(selected)
+        playableQueue(request, tracks, index)
+    }
+
+    fun spokenQueries(mediaItem: MediaItem): List<String>? {
+        val request = mediaItem.requestMetadata
+        val query = request.searchQuery ?: return null
+        val named = listOfNotNull(
+            request.extras?.getString(MediaStore.EXTRA_MEDIA_TITLE) ?: request.extras?.getString(MediaStore.EXTRA_MEDIA_ALBUM),
+            request.extras?.getString(MediaStore.EXTRA_MEDIA_ARTIST)
+        ).joinToString(" ")
+        return listOf(named.cleanQuery(), query.voiceSearchQuery())
+            .filter { searchQueryKey(it).isNotEmpty() }
+            .distinct()
+    }
+
+    suspend fun playableSearch(queries: List<String>): MediaItem = withContext(Dispatchers.IO) {
+        val request = selectionRequests.incrementAndGet()
+        val deviceSongs = deviceSongs()
+        val matches = queries.firstNotNullOfOrNull { query ->
+            searchOnDevice(query, deviceSongs, WHOLE_WORD_SCORE).ifEmpty { null }
+        }.orEmpty()
+        val best = matches.firstOrNull() ?: searchSpokenOnline(queries.first())
+            ?: throw AndroidAutoBrowseException(SessionError.ERROR_BAD_VALUE, appContext.getString(R.string.car_no_results))
+        val queue = if (best.streamUrl.isLocalUri()) (matches + deviceSongs).distinctTracks() else listOf(best)
+        playableQueue(request, queue, index = 0)
+    }
+
+    private suspend fun searchSpokenOnline(query: String): Track? {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return null
+        val results = try {
+            withTimeoutOrNull(SPOKEN_SEARCH_TIMEOUT_MS) { musicRepository.searchForAndroidAuto(query, contentLanguage()) }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w("Android Auto spoken search failed: %s", error.javaClass.simpleName)
+            throw AndroidAutoBrowseException(SessionError.ERROR_IO, LevyraStrings.forCode(contentLanguage()).networkTestUnknown)
+        } ?: throw AndroidAutoBrowseException(SessionError.ERROR_IO, LevyraStrings.forCode(contentLanguage()).networkTestTimeout)
+        return results.songs.firstOrNull() ?: results.videos.firstOrNull()
+    }
+
+    private suspend fun playableQueue(request: Long, tracks: List<Track>, index: Int): MediaItem {
+        val ready = resolveAutoTrack(tracks[index])
         commitSelection(request) {
             val normalized = tracks.toMutableList().apply { this[index] = ready }.distinctBy(::playbackQueueIdentity)
             val selectedIndex = normalized.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(ready) }
@@ -366,7 +413,7 @@ class AndroidAutoLibrary(
                 radioEnabled = continuesWithRadio(ready)
             )
         }
-        buildPlaybackItem(ready)
+        return buildPlaybackItem(ready)
     }
 
     private fun rootChildren(): List<MediaItem> {
@@ -535,10 +582,60 @@ class AndroidAutoLibrary(
                 ID_LOCAL_ALBUMS,
                 appContext.getString(R.string.car_albums_title),
                 strings.localOnDevice,
-                extras = contentStyle(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
+                extras = localListStyle(ID_LOCAL_ALBUMS)
             ),
             folder(ID_LOCAL_ARTISTS, appContext.getString(R.string.car_artists_title), strings.localOnDevice)
         )
+    }
+
+    private fun localListStyle(listId: String): Bundle? = if (listId == ID_LOCAL_ALBUMS) {
+        contentStyle(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
+    } else {
+        null
+    }
+
+    private fun localListId(parentId: String): String =
+        parentId.removePrefix(ID_LOCAL_SECTION_PREFIX).substringBefore(LOCAL_TRACK_SEPARATOR)
+
+    private suspend fun localListChildren(parentId: String, page: Int, pageSize: Int): List<MediaItem> {
+        val local = localCatalog()
+        val listId = localListId(parentId)
+        return when (listId) {
+            ID_LOCAL_SONGS -> localListPage(parentId, page, pageSize, local.catalog.songs, local.songSections, { it.largeThumbnailUrl }) {
+                localTrackItem(it, ID_LOCAL_SONGS)
+            }
+            ID_LOCAL_ALBUMS ->
+                localListPage(parentId, page, pageSize, local.catalog.albums, local.albumSections, { it.artworkModel }, ::localAlbumFolder)
+            ID_LOCAL_ARTISTS ->
+                localListPage(parentId, page, pageSize, local.catalog.artists, local.artistSections, { it.artworkModel }, ::localArtistFolder)
+            else -> emptyList()
+        }
+    }
+
+    private fun <T> localListPage(
+        parentId: String,
+        page: Int,
+        pageSize: Int,
+        items: List<T>,
+        sections: Map<String, List<T>>,
+        artworkOf: (T) -> String,
+        toItem: (T) -> MediaItem
+    ): List<MediaItem> {
+        val window = AndroidAutoPageWindow.of(page, pageSize, MAX_PAGE_ITEMS)
+        if (parentId.startsWith(ID_LOCAL_SECTION_PREFIX)) {
+            return sections[parentId.substringAfter(LOCAL_TRACK_SEPARATOR)].orEmpty().androidAutoWindow(window).map(toItem)
+        }
+        if (sections.isEmpty()) return items.androidAutoWindow(window).map(toItem)
+        val subtitle = LevyraStrings.forCode(contentLanguage()).localOnDevice
+        return sections.entries.toList().androidAutoWindow(AndroidAutoPageWindow.of(page, pageSize)).map { (label, members) ->
+            folder(
+                localSectionId(parentId, label),
+                label,
+                subtitle,
+                artwork = artworkOf(members.first()),
+                extras = localListStyle(parentId)
+            )
+        }
     }
 
     private fun contentStyle(key: String, value: Int): Bundle = Bundle().apply { putInt(key, value) }
@@ -725,7 +822,7 @@ class AndroidAutoLibrary(
         catalog[mediaId] = track
         val art = track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }
         val extras = Bundle().apply {
-            putString(EXTRA_TRACK_PAYLOAD, TrackPayloadCodec.encode(track.copy(streamUrl = streamUrlForPayload(track))))
+            if (!mediaId.startsWith(ID_LOCAL_TRACK_PREFIX)) putString(EXTRA_TRACK_PAYLOAD, TrackPayloadCodec.encode(track.copy(streamUrl = streamUrlForPayload(track))))
             putString(EXTRA_SOURCE, track.source)
         }
         val metadata = MediaMetadata.Builder()
@@ -840,6 +937,7 @@ class AndroidAutoLibrary(
             ?: favoritesStore.load().matching()
             ?: preferences.loadRecentSearches().matching()
             ?: playlistStore.loadAll().asSequence().flatMap { it.tracks.asSequence() }.firstOrNull { trackMediaId(it) == mediaId }
+            ?: deviceSongs().matching()
         if (known != null) return known.also { catalog[mediaId] = it }
         var offset = 0
         while (true) {
@@ -951,18 +1049,11 @@ class AndroidAutoLibrary(
     private suspend fun searchItems(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
         val languageCode = contentLanguage()
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
-            val deviceSongs = try {
-                localCatalog().catalog.songs
-            } catch (_: AndroidAutoBrowseException) {
-                emptyList()
-            }
-            return@withContext localModeTracks(searchLocal(query, deviceSongs))
-                .take(MAX_FOLDER_TRACKS)
-                .map { trackItem(it) }
+            return@withContext searchOnDevice(query, deviceSongs()).map { trackItem(it) }
         }
         val cacheKey = "$languageCode\u001f${query.lowercase(Locale.ROOT)}"
         cachedSearch(cacheKey)?.let { return@withContext it }
-        val local = searchLocal(query).map { trackItem(it) }
+        val local = searchOnDevice(query, deviceSongs()).map { trackItem(it) }
         val remote = try {
             val results = musicRepository.searchForAndroidAuto(query, languageCode)
             buildList<MediaItem> {
@@ -1008,35 +1099,30 @@ class AndroidAutoLibrary(
         }
     }
 
-    private suspend fun searchLocal(query: String, deviceSongs: List<Track> = emptyList()): List<Track> = withContext(Dispatchers.IO) {
-        val needle = query.lowercase(Locale.ROOT)
-        val tokens = query.searchTokens()
-        buildList {
+    private suspend fun deviceSongs(): List<Track> = try {
+        localCatalog().catalog.songs
+    } catch (_: AndroidAutoBrowseException) {
+        emptyList()
+    }
+
+    private suspend fun searchOnDevice(
+        query: String,
+        deviceSongs: List<Track>,
+        minScore: Int = 0
+    ): List<Track> = withContext(Dispatchers.IO) {
+        val needle = searchQueryKey(query)
+        val tokens = searchQueryTokens(query).filter { it !in SEARCH_STOP_WORDS }
+        val matches = buildList {
             addAll(deviceSongs)
             addAll(favorites())
             addAll(recents())
             addAll(downloads())
             playlists().forEach { addAll(it.tracks) }
-        }.filter { track ->
-            val searchable = listOf(track.title, track.artist, track.album)
-                .joinToString(" ")
-                .lowercase(Locale.ROOT)
-            searchable.contains(needle) || tokens.isNotEmpty() && tokens.all(searchable::contains)
-        }.sortedByDescending { track ->
-            val title = track.title.lowercase(Locale.ROOT)
-            val artist = track.artist.lowercase(Locale.ROOT)
-            when {
-                title == needle -> 5
-                title.startsWith(needle) -> 4
-                artist == needle -> 3
-                title.contains(needle) -> 2
-                artist.contains(needle) -> 2
-                track.album.lowercase(Locale.ROOT).contains(needle) -> 1
-                else -> 0
-            }
-        }.distinctTracks().take(24)
+        }.mapNotNull { track ->
+            androidAutoSearchScore(needle, tokens, track.title, track.artist, track.album)?.let { score -> track to score }
+        }.filter { it.second >= minScore }.sortedByDescending { it.second }.map { it.first }.distinctTracks()
+        (if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) localModeTracks(matches) else matches).take(24)
     }
-
 
     private suspend fun smartRecommended(): List<Track> = withContext(Dispatchers.IO) {
         val profile = smartProfileStore.load()
@@ -1197,13 +1283,6 @@ class AndroidAutoLibrary(
         return value.cleanQuery()
     }
 
-    private fun String.searchTokens(): List<String> = cleanQuery()
-        .lowercase(Locale.ROOT)
-        .split(' ')
-        .map(String::trim)
-        .filter { it.isNotEmpty() && it !in SEARCH_STOP_WORDS }
-        .distinct()
-
     private fun String.sha256(): String = MessageDigest.getInstance("SHA-256")
         .digest(toByteArray(StandardCharsets.UTF_8))
         .joinToString("") { "%02x".format(it) }
@@ -1224,6 +1303,18 @@ class AndroidAutoLibrary(
         val albumsById: Map<String, LocalAlbumGroup>,
         val artistsById: Map<String, LocalArtistGroup>
     ) {
+        private val alphabet by lazy { AndroidAutoAlphabet(Locale.getDefault()) }
+        val songSections by lazy { sections(catalog.songs) { it.title } }
+        val albumSections by lazy { sections(catalog.albums) { it.title } }
+        val artistSections by lazy { sections(catalog.artists) { it.name } }
+        val sectionIds: List<String>
+            get() = listOf(ID_LOCAL_SONGS to songSections, ID_LOCAL_ALBUMS to albumSections, ID_LOCAL_ARTISTS to artistSections)
+                .flatMap { (listId, sections) -> sections.keys.map { localSectionId(listId, it) } }
+
+        private fun <T> sections(items: List<T>, nameOf: (T) -> String): Map<String, List<T>> =
+            if (items.size <= MAX_PAGE_ITEMS) emptyMap()
+            else items.androidAutoSections(MAX_FOLDER_TRACKS, { alphabet.bucketOf(nameOf(it)) }, alphabet::labelOf)
+
         fun tracksOf(parentId: String): List<Track>? = when {
             parentId == ID_LOCAL_SONGS -> catalog.songs
             parentId.startsWith(ID_LOCAL_ALBUM_PREFIX) -> albumsById[parentId]?.tracks
@@ -1261,10 +1352,15 @@ class AndroidAutoLibrary(
         const val ID_LOCAL_ARTISTS = "levyra:auto:local:artists"
         const val ID_LOCAL_ALBUM_PREFIX = "levyra:auto:local:album:"
         const val ID_LOCAL_ARTIST_PREFIX = "levyra:auto:local:artist:"
+        const val ID_LOCAL_SECTION_PREFIX = "levyra:auto:local:section:"
         const val ID_LOCAL_TRACK_PREFIX = "levyra:auto:local-track:"
         private const val LOCAL_TRACK_SEPARATOR = '#'
         private val LOCAL_LIST_IDS = listOf(ID_LOCAL_SONGS, ID_LOCAL_ALBUMS, ID_LOCAL_ARTISTS)
         private const val LOCAL_CHANGE_SETTLE_MS = 750L
+        private const val SPOKEN_SEARCH_TIMEOUT_MS = 12_000L
+
+        private fun localSectionId(listId: String, label: String): String =
+            ID_LOCAL_SECTION_PREFIX + listId + LOCAL_TRACK_SEPARATOR + label
 
         fun isAutoSelection(mediaId: String): Boolean =
             mediaId.startsWith(ID_TRACK_PREFIX) ||
@@ -1286,7 +1382,7 @@ class AndroidAutoLibrary(
             "spiele ", "suche ", "ouvir ", "toque "
         )
         private val VOICE_APP_SUFFIXES = listOf(
-            " su levyra", " in levyra", " en levyra", " dans levyra", " mit levyra"
+            " su levyra", " on levyra", " in levyra", " en levyra", " dans levyra", " mit levyra"
         )
         private val SEARCH_STOP_WORDS = setOf(
             "di", "del", "della", "dei", "degli", "delle", "da", "by", "the",

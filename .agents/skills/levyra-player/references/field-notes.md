@@ -31,6 +31,13 @@ changes.
   station walks the favorite stations in Auto order
   (`AndroidAutoLibrary.adjacentRadioStation`) and is advertised only when the
   station is a favorite and another one exists.
+- A car host on the plain media browser subscribes without paging, so Media3
+  asks for page 0 with `Integer.MAX_VALUE` and then cuts the reply at 256 KB.
+  A flat list therefore cannot hold a large library (#1682): on-device lists
+  over 100 entries open as letter sections of at most 80 (`AndroidAutoAlphabet`).
+- Assistant requests ("play X by Y") reach `onSetMediaItems` as one item with an
+  empty `mediaId` and the words in `requestMetadata.searchQuery`; title and artist
+  come in the `MediaStore.EXTRA_MEDIA_*` extras. An empty query means resume.
 - Validation: DHU on the real phone (procedure in `levyra-release-check`
   field notes). The emulator ships a stub Android Auto and cannot test this.
 

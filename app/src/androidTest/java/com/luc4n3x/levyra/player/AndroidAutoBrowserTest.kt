@@ -3,7 +3,9 @@ package com.luc4n3x.levyra.player
 import android.content.ComponentName
 import android.os.Bundle
 import android.net.Uri
+import android.provider.MediaStore
 import android.support.v4.media.MediaBrowserCompat
+import android.support.v4.media.session.MediaControllerCompat
 import android.util.Log
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -208,6 +210,105 @@ class AndroidAutoBrowserTest {
             main { browser.stop(); browser.release() }
             queue.restoreSnapshot(previous)
         }
+    }
+
+    @Test
+    fun legacyCarBrowserReachesEveryOnDeviceSong() {
+        val expected = onDeviceSongTitles()
+        assumeTrue("Push more than 100 songs to enable this check", expected.size > 100)
+        withLegacyBrowser { browser ->
+            val rows = legacyChildren(browser, AndroidAutoLibrary.ID_LOCAL_SONGS)
+            val songs = rows.filter { it.isPlayable } + rows.filter { it.isBrowsable }.flatMap { legacyChildren(browser, it.mediaId!!) }
+            assertEquals(expected.sorted(), songs.map { it.description.title.toString() }.sorted())
+            Log.i("AutoBrowserTest", "sections=${rows.map { it.description.title }}")
+        }
+    }
+
+    @Test
+    fun spokenRequestPlaysTheOnDeviceSong() {
+        val fixture = listOf("It’s All I Can Do", "Play Dead", "Dead")
+        assumeTrue("Push the voice fixture to enable this check", onDeviceSongTitles().containsAll(fixture))
+        val queue = PersistentQueueEngine.get(context)
+        val previous = queue.state.value
+        withLegacyBrowser { browser ->
+            val controller = main { MediaControllerCompat(context, browser.sessionToken) }
+            try {
+                val requests = listOf(
+                    Triple("It's all I can do by the Cars", Bundle.EMPTY, "It’s All I Can Do"),
+                    Triple("it's all i can do von the cars", spokenSong("It's All I Can Do", "The Cars"), "It’s All I Can Do"),
+                    Triple("play dead by voice fixture", spokenSong("Play Dead", "Voice Fixture"), "Play Dead")
+                )
+                requests.forEach { (query, extras, expected) ->
+                    main { controller.transportControls.stop() }
+                    queue.replace(listOf(voiceDecoy), 0)
+                    main { controller.transportControls.playFromSearch(query, extras) }
+                    runBlocking { withTimeout(15_000) { queue.state.first { it.currentTrack?.title == expected } } }
+                    runBlocking {
+                        withTimeout(15_000) {
+                            while (!main { PlaybackService.activePlayer?.isPlaying == true }) kotlinx.coroutines.delay(100)
+                        }
+                    }
+                    assertEquals(expected, main { controller.metadata.description.title.toString() })
+                }
+            } finally {
+                main { controller.transportControls.stop() }
+                queue.restoreSnapshot(previous)
+            }
+        }
+    }
+
+    private fun spokenSong(title: String, artist: String) = Bundle().apply {
+        putString(MediaStore.EXTRA_MEDIA_TITLE, title)
+        putString(MediaStore.EXTRA_MEDIA_ARTIST, artist)
+    }
+
+    private val voiceDecoy = Track(
+        id = "voice-decoy", title = "Voice decoy", artist = "Protocol test", album = "Test",
+        durationMs = 30_000, streamUrl = "file:///missing.m4a", videoUrl = "",
+        thumbnailUrl = "", largeThumbnailUrl = "", source = "Download", moodTags = emptySet(),
+        energy = 50, vocal = 50, replayScore = 0, cacheScore = 100, accentStart = 0, accentEnd = 0
+    )
+
+    private fun onDeviceSongTitles(): List<String> {
+        val permission = if (android.os.Build.VERSION.SDK_INT >= 33) {
+            android.Manifest.permission.READ_MEDIA_AUDIO
+        } else {
+            android.Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        instrumentation.uiAutomation.grantRuntimePermission(context.packageName, permission)
+        val library = com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository.get(context)
+        library.refreshPermission()
+        return runBlocking {
+            library.requestScan(com.luc4n3x.levyra.data.locallibrary.LocalScanMode.Full, force = true).join()
+            com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog(library.availableMedia.first()).songs.map { it.title }
+        }
+    }
+
+    private fun withLegacyBrowser(block: (MediaBrowserCompat) -> Unit) {
+        val connected = LinkedBlockingQueue<Boolean>()
+        val browser = main {
+            MediaBrowserCompat(context, component, object : MediaBrowserCompat.ConnectionCallback() {
+                override fun onConnected() { connected.offer(true) }
+                override fun onConnectionFailed() { connected.offer(false) }
+            }, null).also { it.connect() }
+        }
+        try {
+            assertEquals(true, connected.poll(15, TimeUnit.SECONDS))
+            block(browser)
+        } finally { main { browser.disconnect() } }
+    }
+
+    private fun legacyChildren(browser: MediaBrowserCompat, parentId: String): List<MediaBrowserCompat.MediaItem> {
+        val loaded = LinkedBlockingQueue<List<MediaBrowserCompat.MediaItem>>()
+        main {
+            browser.subscribe(parentId, object : MediaBrowserCompat.SubscriptionCallback() {
+                override fun onChildrenLoaded(parentId: String, children: MutableList<MediaBrowserCompat.MediaItem>) {
+                    loaded.offer(children)
+                }
+            })
+        }
+        return loaded.poll(18, TimeUnit.SECONDS).also { main { browser.unsubscribe(parentId) } }
+            ?: error("No children for $parentId")
     }
 
     @Test

@@ -1912,13 +1912,16 @@ class PlaybackService : MediaLibraryService() {
                 startPositionMs: Long
             ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
                 PlaybackStartTimeline.shared.markOnce("svc.setItems")
-                if (mediaItems.none { AndroidAutoLibrary.isAutoSelection(it.mediaId) }) {
+                val spokenQueries = mediaItems.singleOrNull()?.let(autoLibrary::spokenQueries)
+                if (spokenQueries?.isEmpty() == true) return onPlaybackResumption(mediaSession, controller, true)
+                if (spokenQueries == null && mediaItems.none { AndroidAutoLibrary.isAutoSelection(it.mediaId) }) {
                     return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
                 }
                 val future = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
                 val job = serviceScope.launch {
                     try {
-                        val selected = autoLibrary.playableSelection(mediaItems, startIndex)
+                        val selected = spokenQueries?.let { autoLibrary.playableSearch(it) }
+                            ?: autoLibrary.playableSelection(mediaItems, startIndex)
                         future.set(MediaSession.MediaItemsWithStartPosition(listOf(selected), 0, startPositionMs))
                     } catch (cancelled: CancellationException) {
                         future.cancel(false)
