@@ -15,6 +15,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog
 import com.luc4n3x.levyra.data.locallibrary.mediaSessionArtworkUri
+import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.FavoritesStore
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.LevyraSmartMusicProfileStore
@@ -362,7 +363,7 @@ class AndroidAutoLibrary(
                 tracks = normalized.toMutableList().apply { this[selectedIndex] = ready },
                 currentIndex = selectedIndex,
                 keepPlaybackModes = true,
-                radioEnabled = !ready.streamUrl.isLocalUri()
+                radioEnabled = continuesWithRadio(ready)
             )
         }
         buildPlaybackItem(ready)
@@ -784,12 +785,16 @@ class AndroidAutoLibrary(
                     tracks = listOf(ready),
                     currentIndex = 0,
                     keepPlaybackModes = true,
-                    radioEnabled = !ready.streamUrl.isLocalUri()
+                    radioEnabled = continuesWithRadio(ready)
                 )
             }
         }
         return buildPlaybackItem(ready)
     }
+
+    private fun continuesWithRadio(track: Track): Boolean =
+        !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() &&
+            !track.withoutPreferredLocalStream().streamUrl.isLocalUri()
 
     private suspend fun resolveAutoTrack(track: Track): Track = when {
         track.streamUrl.isLocalUri() -> track

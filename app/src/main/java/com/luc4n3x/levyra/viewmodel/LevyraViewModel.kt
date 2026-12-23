@@ -296,6 +296,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog
 import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
+import com.luc4n3x.levyra.data.locallibrary.isRejectedPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.toLocalTrack
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
@@ -4276,6 +4277,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         resolver.setHighQualityAudioMode(snapshot.highQualityAudioMode)
         resolver.setQobuzEnabled(snapshot.qobuzEnabled)
         _qobuzEnabled.value = snapshot.qobuzEnabled
+        PlaybackService.clearPreparedQueueNext()
         withContext(Dispatchers.IO) {
             queueEngine.restore(
                 fallbackTracks = emptyList(),
@@ -7408,6 +7410,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun scheduleOfflineAutoAdvanceRetry(track: Track, requestId: Long) {
         streamRecoveryJob?.cancel()
         streamRecoveryJob = viewModelScope.launch {
+            val downloaded = if (_state.value.isVideoMode) null else queueEngine.nextWhere(preferredLocalAudio::isOnDevice)
+            if (downloaded != null && requestId == playRequestId) {
+                startResolve(downloaded, autoRetryWhenOffline = true)
+                return@launch
+            }
             while (isActive && requestId == playRequestId && !hasInternetCapableNetwork()) {
                 delay(5_000L)
             }
@@ -7421,7 +7428,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val entity = withContext(Dispatchers.IO) {
             runCatching { downloadedTracksDao.byTrackId(track.id) }.getOrNull()
         } ?: return null
-        if (entity.uri.isBlank()) return null
+        if (entity.uri.isBlank() || isRejectedPreferredLocalStream(entity.uri.trim())) return null
         val uri = android.net.Uri.parse(entity.uri)
         val readable = withContext(Dispatchers.IO) {
             runCatching {

@@ -867,6 +867,24 @@ class PersistentQueueEngine internal constructor(
     fun nextIf(owned: (PlaybackQueueSnapshot) -> Boolean, respectRepeatOne: Boolean = true): Track? =
         advanceNext(respectRepeatOne, expectedIdentity = null, owned)
 
+    suspend fun nextWhere(accepts: suspend (Track) -> Boolean): Track? {
+        val origin = _state.value
+        val target = upcomingIndices(origin).firstOrNull {
+            accepts(origin.tracks[it]) && !isSkippedInAutoplay(origin.tracks[it])
+        } ?: return null
+        var result: Track? = null
+        mutate(immediatePersist = true) { current ->
+            if (current.generation != origin.generation || current.currentIndex != origin.currentIndex ||
+                current.repeatMode != origin.repeatMode
+            ) return@mutate current
+            advancePlayNextIntent(current, target)
+            result = current.tracks[target]
+            countContentFilterSkips(current, target)
+            selectSnapshot(current, target, 0L, rememberCurrent = true)
+        }
+        return result
+    }
+
     fun nextMatching(expectedIdentity: String, respectRepeatOne: Boolean = true): Track? =
         advanceNext(respectRepeatOne, expectedIdentity)
 
@@ -938,8 +956,11 @@ class PersistentQueueEngine internal constructor(
     }
 
     private fun noteContentFilterSkips(current: PlaybackQueueSnapshot, target: Int) {
-        if (contentFilter.isInactive) return
-        if (nextTargetIndex(current) != target) return
+        if (contentFilter.isInactive || nextTargetIndex(current) != target) return
+        countContentFilterSkips(current, target)
+    }
+
+    private fun countContentFilterSkips(current: PlaybackQueueSnapshot, target: Int) {
         val cursor = if (current.shuffleEnabled) {
             normalizedShuffleOrder(current).indexOf(current.currentIndex).takeIf { it >= 0 }
                 ?: current.shuffleCursor.coerceAtLeast(0)
@@ -1013,7 +1034,12 @@ class PersistentQueueEngine internal constructor(
 
     fun upcoming(limit: Int): List<Track> {
         val current = _state.value
-        if (limit <= 0 || current.tracks.isEmpty() || current.currentIndex !in current.tracks.indices) return emptyList()
+        if (limit <= 0) return emptyList()
+        return upcomingIndices(current).take(limit).map(current.tracks::get).toList()
+    }
+
+    private fun upcomingIndices(current: PlaybackQueueSnapshot): Sequence<Int> {
+        if (current.currentIndex !in current.tracks.indices) return emptySequence()
         val cursor = if (current.shuffleEnabled) {
             normalizedShuffleOrder(current).indexOf(current.currentIndex).coerceAtLeast(0)
         } else {
@@ -1021,10 +1047,7 @@ class PersistentQueueEngine internal constructor(
         }
         return forwardQueueIndices(current, cursor)
             .distinct()
-            .map(current.tracks::get)
-            .filterNot(::isSkippedInAutoplay)
-            .take(limit)
-            .toList()
+            .filterNot { isSkippedInAutoplay(current.tracks[it]) }
     }
 
     fun appendRadioTracks(tracks: List<Track>): PlaybackQueueSnapshot =

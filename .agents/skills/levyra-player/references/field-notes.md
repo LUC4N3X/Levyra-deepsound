@@ -226,3 +226,25 @@ changes.
   made after that dismissal, and turning the wake off has to cancel it.
   WorkManager retries for a refused foreground start use linear backoff, so
   a background wait does not grow into hours.
+- Downloaded playlist tracks (#1681): a playlist track keeps its online source
+  after it is downloaded, so checking for the `Offline` source or a local
+  `streamUrl` misses it. The app found the file and the service did not, so car
+  next and previous and service auto-advance failed offline.
+  `PreferredLocalAudio.playableMatch` now returns the download first on every
+  resolve path, whatever the "prefer local audio" setting says. The queue stores
+  the track without that local address, so radio and prefetch still treat it as
+  an online track. `DownloadedPlaylistTransportDeviceTest` presses real media
+  buttons with `cmd media_session dispatch`.
+  Offline, a manual skip walks the whole queue instead of stopping after three
+  tracks that are not downloaded. When a track ends offline, `nextWhere` jumps
+  to the next track on the device, and playback waits for the network only when
+  the queue has none. The service and `LevyraViewModel` advance separately, so
+  test this with the app open and closed. `PlaybackResolver` returns a stream
+  address that has not expired even when none of its audio is cached, so an
+  offline skip checks the cache before it accepts one.
+  In Local Mode a download that fails to play is rejected and never retried,
+  because no stream can replace it. Test service recovery with `LevyraPlayer`
+  released: its controller pauses on a local error and hides a replay that
+  only happens with the app closed.
+  Contract tests that read the `PlaybackService` source also live outside the
+  `player` package, so run the whole `:app:testDebugUnitTest` before a push.
