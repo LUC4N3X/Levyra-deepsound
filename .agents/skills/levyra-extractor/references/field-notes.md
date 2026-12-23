@@ -85,6 +85,19 @@ Verified lessons from resolver, catalog and provider work.
   for all three videos, and they won the client race before VISIONOS returned
   its HLS manifest. In video mode SABR is the last resort, used only when no
   other client returns a stream.
+- Audio and video of one session are gated together. 16 sessions on 2026-12-23,
+  4 of them gated, had no mixed result across two audio formats, the highest and
+  the lowest video of three tracks. One audio probe per client is enough, and a
+  confirmed client can skip it for a while.
+- The VISIONOS HLS master lists one video-only playlist per resolution and a
+  separate audio playlist. Media3 plays the two merged, so they feed the normal
+  quality ladder. Dubbed tracks mark no audio as DEFAULT, so pick the original
+  from `YT-EXT-XTAGS` instead of leaving the choice to the player.
+- A client race that uses blocking `execute()` waits for the losers, because
+  `coroutineScope` cannot finish before them. With `Call.await()` the same phone
+  went from 858 and 1157 ms to about 250 ms on two tracks.
+- A probe that gets 429 or 5xx says nothing about the URL. Skip the stream for that
+  attempt and do not quarantine or cache it (`StreamProbeVerdict.Unavailable`).
 - POST with a `range=` query parameter, `youtubei.googleapis.com` and `cpn` make
   no difference to that 403.
 - Pass the request's network scope to `YoutubeRateLimitCooldown`. A late

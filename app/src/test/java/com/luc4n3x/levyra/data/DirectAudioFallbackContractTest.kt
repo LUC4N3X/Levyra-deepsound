@@ -12,19 +12,15 @@ class DirectAudioFallbackContractTest {
         val function = resolver.indexOf("private suspend fun resolveWithInnerTubeOnce")
         val candidates = resolver.indexOf("val audioCandidates = buildList", function)
         val loop = resolver.indexOf("for ((format, _, label) in audioCandidates)", candidates)
-        val strictProbe = resolver.indexOf("verifyDirectAudioUrlFast(", loop)
-        val identity = resolver.indexOf("identity = clientIdentity", strictProbe)
-        val strictValidation = resolver.indexOf("trustAttestedGoogleVideo = false", identity)
-        val rejection = resolver.indexOf("== StreamProbeVerdict.Rejected", strictValidation)
+        val strictProbe = resolver.indexOf("probeClientAudio(url, clientIdentity", loop)
+        val rejection = resolver.indexOf("isVideoMode).playable", strictProbe)
         val assignment = resolver.indexOf("bestAudioUrl = url", loop)
 
         assertTrue(function >= 0)
         assertTrue(candidates > function)
         assertTrue(loop > candidates)
         assertTrue(strictProbe > loop)
-        assertTrue(identity > strictProbe)
-        assertTrue(strictValidation > identity)
-        assertTrue(rejection > strictValidation)
+        assertTrue(rejection > strictProbe)
         assertTrue(assignment > rejection)
     }
 
@@ -40,11 +36,12 @@ class DirectAudioFallbackContractTest {
 
         assertTrue(
             normalizedProbe.contains(
-                "if (!preferMp4Audio && verifyDirectAudioUrlFast( " +
-                    "url, identity = clientIdentity, trustAttestedGoogleVideo = false ) " +
-                    "== StreamProbeVerdict.Rejected ) { rejectedAudioProbes++ continue }"
+                "if (!preferMp4Audio && " +
+                    "!probeClientAudio(url, clientIdentity, session.visitorData, isVideoMode).playable " +
+                    ") { if (isVideoMode) break continue }"
             )
         )
+        assertTrue(resolver.contains("verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)"))
         assertTrue(resolver.contains("trustAttestedGoogleVideo: Boolean = true"))
     }
 

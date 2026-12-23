@@ -1,0 +1,63 @@
+package com.luc4n3x.levyra.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class HlsVideoManifestTest {
+    private val variants = """
+        #EXT-X-STREAM-INF:BANDWIDTH=129053,CODECS="avc1.4D400C,mp4a.40.5",RESOLUTION=256x144,FRAME-RATE=24,AUDIO="233",CLOSED-CAPTIONS=NONE
+        https://manifest/hls_playlist/144/index.m3u8
+        #EXT-X-STREAM-INF:BANDWIDTH=3602952,CODECS="avc1.640028,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=29.97,AUDIO="234",CLOSED-CAPTIONS=NONE
+        https://manifest/hls_playlist/1080/index.m3u8
+    """.trimIndent()
+
+    private fun audio(group: String, name: String, language: String, content: String, default: String = "NO") =
+        "#EXT-X-MEDIA:URI=\"https://manifest/hls_playlist/$name-$group/index.m3u8\",TYPE=AUDIO,GROUP-ID=\"$group\"," +
+            "LANGUAGE=\"$language\",NAME=\"$name, $content\",YT-EXT-XTAGS=\"acont=$content:lang=$language\",DEFAULT=$default"
+
+    private fun master(vararg media: String) = (listOf("#EXTM3U") + media + variants).joinToString("\n")
+
+    @Test
+    fun everyResolutionBecomesASeparateVideoCandidate() {
+        val manifest = parseHlsVideoManifest(
+            master(
+                "#EXT-X-MEDIA:URI=\"https://manifest/low.m3u8\",TYPE=AUDIO,GROUP-ID=\"233\",NAME=\"Default\",DEFAULT=YES",
+                "#EXT-X-MEDIA:URI=\"https://manifest/high.m3u8\",TYPE=AUDIO,GROUP-ID=\"234\",NAME=\"Default\",DEFAULT=YES",
+                "#EXT-X-MEDIA:URI=\"https://manifest/subs.m3u8\",TYPE=SUBTITLES,GROUP-ID=\"234\",NAME=\"English\""
+            ),
+            preferredLanguage = ""
+        )!!
+
+        assertEquals("https://manifest/high.m3u8", manifest.audioUrl)
+        assertEquals(listOf(144, 1080), manifest.videoCandidates.map { it.height })
+        val best = manifest.videoCandidates.last()
+        assertEquals("https://manifest/hls_playlist/1080/index.m3u8", best.url)
+        assertEquals("avc1.640028", best.codec)
+        assertEquals(1920, best.width)
+        assertEquals(29, best.fps)
+        assertEquals(3602952, best.bitrate)
+        assertEquals(false, best.muxed)
+    }
+
+    @Test
+    fun dubbedVideosKeepTheOriginalAudioUnlessALanguageIsPreferred() {
+        val dubbed = master(
+            audio("234", "Italiano", "it", "dubbed"),
+            audio("234", "English", "en-US", "original"),
+            audio("233", "English", "en-US", "original")
+        )
+
+        assertEquals("https://manifest/hls_playlist/English-234/index.m3u8", parseHlsVideoManifest(dubbed, "")?.audioUrl)
+        assertEquals("https://manifest/hls_playlist/Italiano-234/index.m3u8", parseHlsVideoManifest(dubbed, "it")?.audioUrl)
+    }
+
+    @Test
+    fun manifestsWithoutASeparateAudioTrackAreNotSplit() {
+        assertNull(parseHlsVideoManifest(master(), ""))
+        assertNull(
+            parseHlsVideoManifest(master("#EXT-X-MEDIA:URI=\"audio.m3u8\",TYPE=AUDIO,GROUP-ID=\"234\",NAME=\"Default\""), "")
+        )
+        assertNull(parseHlsVideoManifest("#EXTM3U\n#EXTINF:5,\nhttps://manifest/segment.ts", ""))
+    }
+}

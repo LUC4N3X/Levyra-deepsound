@@ -81,6 +81,12 @@ internal fun <T> audioHedgeQuality(
     )
 }
 
+internal fun <T> videoHedgeQuality(isMuxedOnly: (T) -> Boolean): StreamQuality<T> = StreamQuality(
+    rank = { stream -> if (isMuxedOnly(stream)) 0 else 1 },
+    sufficientRank = 1,
+    graceMs = LevyraResolverLatency.VIDEO_QUALITY_GRACE_MS
+)
+
 private const val DIRECT_DELIVERY_RANK_BONUS = 1_000_000
 
 internal fun orderAudioStrategiesForQuality(
@@ -100,6 +106,7 @@ internal fun orderAudioStrategiesForQuality(
 internal object LevyraResolverLatency {
     const val INNER_TUBE_HEDGE_BUDGET_MS = 35L
     const val AUDIO_QUALITY_GRACE_MS = 900L
+    const val VIDEO_QUALITY_GRACE_MS = 2_500L
     private const val AUDIO_INNER_TUBE_FALLBACK_MS = 0L
     private const val VIDEO_INNER_TUBE_FALLBACK_MS = 0L
     private const val OFFLINE_INNER_TUBE_FALLBACK_MS = 2_500L

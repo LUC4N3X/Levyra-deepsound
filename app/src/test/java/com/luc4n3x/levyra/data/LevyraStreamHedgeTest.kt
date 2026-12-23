@@ -163,6 +163,17 @@ class LevyraStreamHedgeTest {
     }
 
     @Test
+    fun videoHedgePrefersAFullLadderOverAnEarlierMuxedOnlyStream() = runBlocking {
+        suspend fun resolve(vararg attempts: suspend () -> String?) = hedgedAudioWithRecovery(
+            attempts.map { listOf(it) }, 0L, recovery = null,
+            quality = videoHedgeQuality { it == "muxed" }
+        )
+
+        assertEquals("hls", resolve({ "muxed" }, { delay(20L); "hls" }))
+        assertEquals("muxed", resolve({ "muxed" }, { delay(20L); null }))
+    }
+
+    @Test
     fun qualityGraceStaysInsideTheTapLatencyBudget() {
         assertTrue(LevyraResolverLatency.AUDIO_QUALITY_GRACE_MS <= 1_000L)
     }

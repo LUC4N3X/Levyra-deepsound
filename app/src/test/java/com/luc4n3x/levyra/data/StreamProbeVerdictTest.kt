@@ -21,8 +21,15 @@ class StreamProbeVerdictTest {
 
     @Test
     fun serverRejectionsAreRejected() {
-        listOf(403, 404, 410, 416, 429, 500, 302).forEach { code ->
+        listOf(403, 404, 410, 416, 302).forEach { code ->
             assertEquals(StreamProbeVerdict.Rejected, classifyStreamProbeResponse(code, "audio/webm", 32))
+        }
+    }
+
+    @Test
+    fun rateLimitsAndServerErrorsAreTemporarilyUnavailable() {
+        listOf(429, 500, 502, 503, 504).forEach { code ->
+            assertEquals(StreamProbeVerdict.Unavailable, classifyStreamProbeResponse(code, "text/html", 32))
         }
     }
 
@@ -129,7 +136,6 @@ class StreamProbeVerdictTest {
     fun selectionMovesPastStreamsTheServerRejects() = runBlocking {
         val blocked = mutableListOf<String>()
         val picked = firstPlayableSelection(
-            urlOf = { it },
             select = { STREAMS.firstOrNull { it !in blocked } },
             probe = { url ->
                 if (url == STREAMS.first()) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
@@ -141,10 +147,27 @@ class StreamProbeVerdictTest {
     }
 
     @Test
+    fun streamAnswering503IsNotBlockedAndPlaysOnTheNextAttempt() = runBlocking {
+        val blocked = mutableListOf<String>()
+        val probes = RecentStreamProbes(clock = { 0L })
+        val statusCodes = ArrayDeque(listOf(503, 206))
+        suspend fun attempt() = firstPlayableSelection(
+            select = { STREAMS.firstOrNull { it !in blocked } },
+            probe = { url ->
+                probes.recall(url, SCOPE) ?: classifyStreamProbeResponse(statusCodes.removeFirst(), "video/mp4", 32)
+                    .also { probes.remember(url, it, SCOPE) }
+            },
+            block = { blocked += it }
+        )
+        assertNull(attempt())
+        assertEquals(STREAMS.first(), attempt())
+        assertEquals(emptyList<String>(), blocked)
+    }
+
+    @Test
     fun selectionGivesUpAfterABoundedNumberOfRejections() = runBlocking {
         val blocked = mutableListOf<String>()
         val picked = firstPlayableSelection(
-            urlOf = { it },
             select = { STREAMS.firstOrNull { it !in blocked } },
             probe = { StreamProbeVerdict.Rejected },
             block = { blocked += it }
