@@ -27,5 +27,6 @@
 - A track that is absent from `availableMedia` can be hidden, not deleted.
   Never delete user data such as Speed Dial pins while a folder is excluded.
 - The scan status and the Room flow are separate. The status can say the scan
-  finished before the flow emits the new rows. Read the rows again after the
-  scan before deleting anything, as `confirmedLocalTrackIds` does.
+  finished before the flow emits the new rows. Read the ids again after the
+  scan before deleting anything, as `confirmedLocalTrackIds` does. Query only
+  the ids there, because full rows would bring back the #1604 memory use.

@@ -30,7 +30,7 @@ class LocalLibraryObservationTest {
         try {
             val repository = LocalLibraryRepository(context, database, CoroutineScope(sharingJob + Dispatchers.IO))
             val dao = database.localMediaDao()
-            dao.insertAll(listOf(track(1, "Zulu"), track(2, "alpha"), track(3, "Missing").copy(available = false)))
+            dao.insertAll(listOf(track(1, "Zulu").copy(levyraTrackId = "download"), track(2, "alpha"), track(3, "Missing").copy(available = false)))
             withTimeout(10_000) {
                 val catalogSnapshots = Channel<List<LocalMediaEntity>>(1)
                 val pinsSnapshots = Channel<List<LocalMediaEntity>>(1)
@@ -41,6 +41,8 @@ class LocalLibraryObservationTest {
                 assertSame(initial, pinsSnapshots.receive())
                 assertEquals(listOf("alpha", "Zulu"), initial.map { it.title })
                 assertEquals("legacy custom tag", initial.first().fullTagSearchText)
+
+                assertEquals(setOf("local:${initial.first().identityKey}", "download"), repository.readAvailableTrackIds())
 
                 dao.markMissing(listOf(initial.first().id), now = 2L)
                 assertEquals(listOf("Zulu"), repository.readAvailableMedia().map { it.title })

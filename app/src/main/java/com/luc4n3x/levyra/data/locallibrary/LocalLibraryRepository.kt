@@ -95,6 +95,8 @@ class LocalLibraryRepository internal constructor(
 
     suspend fun readAvailableMedia(): List<LocalMediaEntity> = dao.observeAvailable().first()
 
+    suspend fun readAvailableTrackIds(): Set<String> = dao.availableTrackIds(LOCAL_MEDIA_TRACK_ID_PREFIX).toHashSet()
+
     fun refreshPermission(): Boolean {
         val granted = scanner.hasPermission()
         _status.update { it.copy(permissionGranted = granted) }

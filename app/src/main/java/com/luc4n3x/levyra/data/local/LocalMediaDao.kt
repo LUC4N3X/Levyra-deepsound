@@ -31,6 +31,12 @@ interface LocalMediaDao {
     )
     suspend fun availableMatchRows(): List<LocalMediaMatchRow>
 
+    @Query(
+        "SELECT CASE levyraTrackId WHEN '' THEN :localPrefix || identityKey ELSE levyraTrackId END " +
+            "FROM local_media WHERE available = 1"
+    )
+    suspend fun availableTrackIds(localPrefix: String): List<String>
+
     @Query("SELECT contentUri FROM local_media WHERE available = 0 AND contentUri IN (:uris)")
     suspend fun unavailableAmong(uris: List<String>): List<String>
 
