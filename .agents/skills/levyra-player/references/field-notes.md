@@ -31,6 +31,21 @@ changes.
   station walks the favorite stations in Auto order
   (`AndroidAutoLibrary.adjacentRadioStation`) and is advertised only when the
   station is a favorite and another one exists.
+- A car host on the plain media browser subscribes without paging, so Media3
+  asks for page 0 with `Integer.MAX_VALUE` and then cuts the reply at 256 KB.
+  A flat list therefore cannot hold a large library (#1682): on-device lists
+  over 80 entries open as letter sections of at most 80 (`AndroidAutoAlphabet`),
+  because the template screens request and draw only 80 rows. Past 80 sections
+  the letters become groups. An album or artist past 80 songs opens as numbered
+  sections ("1–80") in its own order.
+- A template task allows five templates and the fifth must be the player or
+  another closing type, or the host shows an error and closes the app. Home, On
+  device, Albums, album, player already uses all five, so a letter must refresh
+  the browse screen (`ConstraintManager.isAppDrivenRefreshEnabled`), not push one.
+  Keep the header title unchanged: `ListTemplate` counts a new title as a step.
+- Assistant requests ("play X by Y") reach `onSetMediaItems` as one item with an
+  empty `mediaId` and the words in `requestMetadata.searchQuery`; title and artist
+  come in the `MediaStore.EXTRA_MEDIA_*` extras. An empty query means resume.
 - Validation: DHU on the real phone (procedure in `levyra-release-check`
   field notes). The emulator ships a stub Android Auto and cannot test this.
 

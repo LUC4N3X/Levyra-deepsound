@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.Looper
 import android.support.v4.media.session.MediaSessionCompat
 import android.util.LruCache
+import androidx.activity.OnBackPressedCallback
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
@@ -27,6 +28,7 @@ import androidx.car.app.model.Tab
 import androidx.car.app.model.TabContents
 import androidx.car.app.model.TabTemplate
 import androidx.car.app.model.Template
+import androidx.car.app.constraints.ConstraintManager
 import androidx.car.app.validation.HostValidator
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
@@ -395,11 +397,20 @@ private class LevyraBrowseCarScreen(
     carContext: CarContext,
     private val browserProvider: () -> ListenableFuture<MediaBrowser>,
     private val playbackReady: () -> Boolean,
-    private val parentId: String,
+    parentId: String,
     private val title: String
 ) : Screen(carContext) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var state: CarBrowseState = CarBrowseCache[parentId]?.let(CarBrowseState::Loaded) ?: CarBrowseState.Loading
+    private val folders = ArrayDeque(listOf(parentId))
+    private var state: CarBrowseState = CarBrowseState.Loading
+    private var loadJob: Job? = null
+    private val closeSection = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            folders.removeLast()
+            showFolder()
+            invalidate()
+        }
+    }
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -408,7 +419,16 @@ private class LevyraBrowseCarScreen(
                 CarArtwork.release(this@LevyraBrowseCarScreen)
             }
         })
-        scope.launch {
+        carContext.onBackPressedDispatcher.addCallback(this, closeSection)
+        showFolder()
+    }
+
+    private fun showFolder() {
+        val parentId = folders.last()
+        closeSection.isEnabled = folders.size > 1
+        state = CarBrowseCache[parentId]?.let(CarBrowseState::Loaded) ?: CarBrowseState.Loading
+        loadJob?.cancel()
+        loadJob = scope.launch {
             val next = when (val result = loadChildren(browserProvider, parentId)) {
                 is CarBrowseResult.Success -> CarBrowseState.Loaded(result.items)
                 is CarBrowseResult.Failure -> CarBrowseState.Failed(result.message)
@@ -422,6 +442,18 @@ private class LevyraBrowseCarScreen(
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId })
             }
         }
+    }
+
+    private fun openFolder(folderId: String, folderTitle: String) {
+        val section = folderId.startsWith(AndroidAutoLibrary.ID_LOCAL_SECTION_PREFIX)
+        if (section && carContext.getCarService(ConstraintManager::class.java).isAppDrivenRefreshEnabled) {
+            folders.addLast(folderId)
+            showFolder()
+            invalidate()
+            return
+        }
+        if (section) finish()
+        screenManager.push(LevyraBrowseCarScreen(carContext, browserProvider, playbackReady, folderId, folderTitle))
     }
 
     override fun onGetTemplate(): Template {
@@ -448,15 +480,7 @@ private class LevyraBrowseCarScreen(
                         }
                         .setOnClickListener {
                             if (item.mediaMetadata.isBrowsable == true) {
-                                screenManager.push(
-                                    LevyraBrowseCarScreen(
-                                        carContext,
-                                        browserProvider,
-                                        playbackReady,
-                                        item.mediaId,
-                                        item.mediaMetadata.title?.toString().orEmpty().ifBlank { "Levyra" }
-                                    )
-                                )
+                                openFolder(item.mediaId, item.mediaMetadata.title?.toString().orEmpty().ifBlank { "Levyra" })
                             } else {
                                 playItem(carContext, browserProvider, item, loaded.items)
                                 screenManager.push(LevyraNowPlayingCarScreen(carContext, browserProvider, playbackReady))
