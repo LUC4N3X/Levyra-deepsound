@@ -829,10 +829,8 @@ class LyricsRepository private constructor(
     }
 
     private fun needsLyricsEnrichmentRetry(result: LyricsResult, query: QuerySpec): Boolean =
-        query.online && (
-            needsLyricsTranslationRetry(result.translationState, query.translate) ||
-                japaneseReadingTargets(result, query.languageCode).isNotEmpty()
-            )
+        needsLyricsTranslationRetry(result.translationState, query.translate) ||
+            (query.online && japaneseReadingTargets(result, query.languageCode).isNotEmpty())
 
     private fun japaneseReadingTargets(result: LyricsResult, readerLanguage: String): List<Int> {
         if (onlineLyricsText == null) return emptyList()

@@ -5368,7 +5368,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             )
         }
         _state.value.currentTrack?.let { track ->
-            lyricsController.fetch(track)
+            lyricsController.applyTranslationSetting(track)
             lyricsController.prefetchAround(track)
         }
     }

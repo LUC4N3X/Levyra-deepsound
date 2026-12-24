@@ -32,6 +32,8 @@ internal data class LyricsNetworkProfile(
     val unmetered: Boolean
 )
 
+private class PendingVersionChange(val trackIdentity: String, val restart: () -> Unit)
+
 internal class LyricsController(
     private val scope: CoroutineScope,
     private val uiState: MutableStateFlow<LevyraUiState>,
@@ -72,6 +74,7 @@ internal class LyricsController(
     private var lyricsTrackId: String = ""
     private var lyricsRequestGeneration = 0L
     private var lyricsVersionsGeneration = 0L
+    private var pendingVersionChange: PendingVersionChange? = null
     private val _customLyricsDraft = MutableStateFlow<CustomLyricsDraft?>(null)
     private var customLyricsSession = 0L
     val customDraft: StateFlow<CustomLyricsDraft?> = _customLyricsDraft.asStateFlow()
@@ -136,6 +139,7 @@ internal class LyricsController(
     fun close() {
         lyricsVersionsJob?.cancel()
         lyricsVersionsGeneration++
+        pendingVersionChange = null
         _customLyricsDraft.value = null
         uiState.update { it.copy(showLyrics = false) }
         clearStuckLoadingAndPending()
@@ -147,6 +151,8 @@ internal class LyricsController(
         lyricsVersionsJob?.cancel()
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = null
+        clearStuckLoadingAndPending()
         uiState.update { it.copy(lyricsVersionsLoading = true) }
         lyricsVersionsJob = scope.launch {
             try {
@@ -182,14 +188,22 @@ internal class LyricsController(
         return lyricsJob?.also { it.cancel() }
     }
 
-    private fun clearStuckLoadingAndPending(finishingJob: Job? = null, localMode: Boolean = false) {
-        val fetchActive = lyricsJob != null && lyricsJob !== finishingJob && lyricsJob?.isActive == true
-        val versionsActive = lyricsVersionsJob != null && lyricsVersionsJob !== finishingJob && lyricsVersionsJob?.isActive == true
-        if (fetchActive || versionsActive) return
+    fun applyTranslationSetting(track: Track) {
+        val change = pendingVersionChange?.takeIf { it.trackIdentity == playbackIdentity(track) }
+        if (change != null) change.restart() else fetch(track)
+    }
+
+    private fun finishVersionChange(generation: Long, trackIdentity: String) {
+        if (generation != lyricsVersionsGeneration) return
+        pendingVersionChange = null
+        if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) clearStuckLoadingAndPending()
+    }
+
+    private fun clearStuckLoadingAndPending() {
+        if (lyricsJob?.isActive == true || pendingVersionChange != null) return
         uiState.update { current ->
             val nextTranslation = if (current.lyricsTranslationState == LyricsTranslationState.PENDING) {
-                val inLocalMode = localMode || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
-                if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+                if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
             } else {
                 current.lyricsTranslationState
             }
@@ -207,6 +221,7 @@ internal class LyricsController(
         val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = PendingVersionChange(trackIdentity) { selectVersion(version) }
         lyricsVersionsJob = scope.launch {
             try {
                 activeFetch?.join()
@@ -251,9 +266,7 @@ internal class LyricsController(
                     uiState.update { it.copy(intelligenceSummary = intelligence) }
                 }
             } finally {
-                if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
-                    clearStuckLoadingAndPending(finishingJob = coroutineContext[Job])
-                }
+                finishVersionChange(generation, trackIdentity)
             }
         }
     }
@@ -264,6 +277,7 @@ internal class LyricsController(
         val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = PendingVersionChange(trackIdentity) { useAutomatic() }
         lyricsVersionsJob = scope.launch {
             try {
                 activeFetch?.join()
@@ -281,9 +295,7 @@ internal class LyricsController(
                 uiState.update { it.copy(lyricsManualSelection = false, lyricsVersions = emptyList()) }
                 fetch(track)
             } finally {
-                if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
-                    clearStuckLoadingAndPending(finishingJob = coroutineContext[Job])
-                }
+                finishVersionChange(generation, trackIdentity)
             }
         }
     }

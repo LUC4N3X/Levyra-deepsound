@@ -21,15 +21,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -162,6 +165,104 @@ class LyricsRequestGenerationTest {
         }
     }
 
+    @Test
+    fun closingBeforeTheFirstLyricsClearsLoading() = runBlocking {
+        withPausedSelection { controller, uiState, selectionDao, track ->
+            val restoreStarted = CompletableDeferred<Unit>()
+            selectionDao.onGet = {
+                restoreStarted.complete(Unit)
+                awaitCancellation()
+            }
+            controller.fetch(track)
+            withTimeout(5_000L) { restoreStarted.await() }
+
+            startSelection(controller)
+            assertTrue(uiState.value.lyricsLoading)
+            controller.close()
+
+            assertFalse(uiState.value.lyricsLoading)
+        }
+    }
+
+    @Test
+    fun reopeningTheVersionListDuringSelectionResolvesPendingTranslation() = runBlocking {
+        withPausedSelection { controller, uiState, selectionDao, _ ->
+            startSelection(controller)
+            uiState.update { it.copy(lyricsTranslationState = LyricsTranslationState.PENDING) }
+            selectionDao.onGet = { awaitCancellation() }
+
+            controller.loadVersions()
+
+            assertEquals(LyricsTranslationState.FAILED, uiState.value.lyricsTranslationState)
+        }
+    }
+
+    @Test
+    fun togglingTranslationDuringSelectionKeepsTheChosenVersion() = runBlocking {
+        withPausedSelection { controller, uiState, selectionDao, track ->
+            startSelection(controller)
+            uiState.update { it.copy(lyricsTranslationEnabled = false, lyricsTranslationState = LyricsTranslationState.DISABLED) }
+
+            controller.applyTranslationSetting(track)
+
+            val chosen = withTimeout(5_000L) { uiState.first { it.lyricsManualSelection } }
+            assertEquals("Hola mundo", chosen.lyrics.single().text)
+            assertEquals("cand-2", selectionDao.get(selectionKey(track, translate = false))?.candidateId)
+            assertNull(selectionDao.get(selectionKey(track, translate = true)))
+        }
+    }
+
+    private class PausedBackend : LyricsTranslationBackend {
+        val started = CompletableDeferred<Unit>()
+        override val version = "paused"
+        override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+            started.complete(Unit)
+            awaitCancellation()
+        }
+    }
+
+    private val pausedBackend = PausedBackend()
+
+    private suspend fun withPausedSelection(
+        block: suspend (LyricsController, MutableStateFlow<LevyraUiState>, TestSelectionDao, Track) -> Unit
+    ) {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val selectionDao = TestSelectionDao()
+        val repository = LyricsRepository.forTests(selectionDao = selectionDao, translationBackend = pausedBackend)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        try {
+            block(newController(scope, uiState, repository), uiState, selectionDao, track)
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    private suspend fun startSelection(controller: LyricsController) {
+        controller.selectVersion(
+            LyricsRepository.LyricsVersion(
+                id = "cand-2",
+                title = "Song",
+                artist = "Artist",
+                album = "",
+                durationSec = 180L,
+                result = LyricsRepository.LyricsResult(
+                    synced = true,
+                    lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Hola mundo")),
+                    provider = "LRCLIB",
+                    confidence = 90,
+                    cached = false
+                ),
+                selected = false
+            )
+        )
+        withTimeout(5_000L) { pausedBackend.started.await() }
+    }
+
+    private fun selectionKey(track: Track, translate: Boolean) =
+        lyricsSelectionKey(track.title, track.artist, track.durationMs / 1_000L, track.id, "en", translate)
+
     private suspend fun assertPendingResolvesOnCancel(
         switchToLocalMode: Boolean,
         expected: LyricsTranslationState
@@ -263,7 +364,11 @@ class LyricsRequestGenerationTest {
     private class TestSelectionDao : LyricsSelectionDao {
         private val rows = ConcurrentHashMap<String, LyricsSelectionEntity>()
         var onDelete: (() -> Unit)? = null
-        override suspend fun get(trackKey: String) = rows[trackKey]
+        var onGet: (suspend () -> Unit)? = null
+        override suspend fun get(trackKey: String): LyricsSelectionEntity? {
+            onGet?.invoke()
+            return rows[trackKey]
+        }
         override suspend fun upsert(entity: LyricsSelectionEntity) {
             rows[entity.trackKey] = entity
         }
