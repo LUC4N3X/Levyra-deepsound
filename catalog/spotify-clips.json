@@ -858,16 +858,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c235ae094c8f54c91f24e1f68c13ed83e0992bab"
   },
   {
-   "id": "levyra-932f3bbf987a271def9f",
-   "genre": "dance-party",
-   "title": "Loco Loco",
-   "artist": "Gordo, Reinier Zonneveld",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
-   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
-  },
-  {
    "id": "levyra-9828b5bdff66418cf9a6",
    "genre": "dance-party",
    "title": "Talk To You (ft. 54 Ultra)",
@@ -876,6 +866,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4p5WgeiPSPpqPDs7T6OkWf/video/e4610477aa0e4044b1c3668dabdec012.cnvs.mp4",
    "spotifyTrackId": "0kl6Ozan3fuUdCl6TlB15v",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b55c8fa4e31192a3e35ad53d3e889733f9cd9da1"
+  },
+  {
+   "id": "levyra-932f3bbf987a271def9f",
+   "genre": "dance-party",
+   "title": "Loco Loco",
+   "artist": "Gordo, Reinier Zonneveld",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
+   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
   },
   {
    "id": "levyra-f7576d5b255e0312ee0d",
@@ -978,16 +978,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fbba6422f5d54ca1c3fab33ae59bbd4e842acddb"
   },
   {
-   "id": "levyra-046114c2c1e1bb7281bc",
-   "genre": "dance-party",
-   "title": "Give It To Me - Full Vocal Mix",
-   "artist": "Matt Sassari",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
-   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
-  },
-  {
    "id": "levyra-eb856260d385e91e9a37",
    "genre": "dance-party",
    "title": "Satisfaction",
@@ -998,14 +988,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
   },
   {
-   "id": "levyra-abcefdcdd14811510835",
+   "id": "levyra-046114c2c1e1bb7281bc",
    "genre": "dance-party",
-   "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
-   "artist": "Riton, Nightcrawlers, Mufasa & Hypeman, Mufasa, Dopamine",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273815cb538fd7821595b2bc8c5",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/617e7b002d6f4df8a703a096dfcc7efb.cnvs.mp4",
-   "spotifyTrackId": "4cG7HUWYHBV6R6tHn1gxrl",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
+   "title": "Give It To Me - Full Vocal Mix",
+   "artist": "Matt Sassari",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
+   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
    "id": "levyra-032fa13818ecee393548",
@@ -1026,6 +1016,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
    "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
+  },
+  {
+   "id": "levyra-abcefdcdd14811510835",
+   "genre": "dance-party",
+   "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
+   "artist": "Riton, Nightcrawlers, Mufasa & Hypeman, Mufasa, Dopamine",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273815cb538fd7821595b2bc8c5",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/617e7b002d6f4df8a703a096dfcc7efb.cnvs.mp4",
+   "spotifyTrackId": "4cG7HUWYHBV6R6tHn1gxrl",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1058,16 +1058,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9029ddfed3e4a7c48767ab7c08f0e60631461cbb"
   },
   {
-   "id": "levyra-26c5b7268c0b366bd4b0",
-   "genre": "dance-party",
-   "title": "Positive",
-   "artist": "Jamback",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c162c6865468b621a78109a7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/327472d482ae422d9ddfcebb426cfd2a.cnvs.mp4",
-   "spotifyTrackId": "0cZN3g7rtfNE6vsmX0k8OF",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
-  },
-  {
    "id": "levyra-9a72aa8d0bf7874d8d34",
    "genre": "dance-party",
    "title": "HIGHJACK (right back)",
@@ -1076,6 +1066,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
    "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
+  },
+  {
+   "id": "levyra-26c5b7268c0b366bd4b0",
+   "genre": "dance-party",
+   "title": "Positive",
+   "artist": "Jamback",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c162c6865468b621a78109a7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/327472d482ae422d9ddfcebb426cfd2a.cnvs.mp4",
+   "spotifyTrackId": "0cZN3g7rtfNE6vsmX0k8OF",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
