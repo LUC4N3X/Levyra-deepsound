@@ -76,7 +76,8 @@ internal fun QobuzLyricsScreen(
     onTogglePlay: () -> Unit,
     onAddLyrics: () -> Unit,
     onToggleTranslation: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    translationStatus: @Composable () -> Unit
 ) {
     val field by rememberSpotifyCoverTone(track, ::qobuzPlayerField)
     var active by remember(lines, state.lyricsSynced) { mutableIntStateOf(-1) }
@@ -114,6 +115,7 @@ internal fun QobuzLyricsScreen(
             .statusBarsPadding().navigationBarsPadding()
     ) {
         QobuzLyricsHandle(state.lyricsTranslationEnabled, onToggleTranslation, onClose)
+        Box(Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp)) { translationStatus() }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             QobuzLyricsBody(state, lines, listState, active, onLineClick, onAddLyrics)
         }

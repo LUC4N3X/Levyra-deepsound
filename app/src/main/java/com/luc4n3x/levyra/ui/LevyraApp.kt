@@ -7830,7 +7830,11 @@ private fun LyricsOverlay(
                 if (canShareLyrics) ::toggleShareMode else null
             )
         } else if (LevyraIsQobuz && track != null) {
-            QobuzLyricsScreen(state, track, visibleLyrics, lyricsPositionProvider, lyricsAnimationsEnabled, ::onLyricLineClick, onTogglePlay, onOpenCustomLyrics, { onTranslation(!showTranslation) }, onClose)
+            QobuzLyricsScreen(state, track, visibleLyrics, lyricsPositionProvider, lyricsAnimationsEnabled, ::onLyricLineClick, onTogglePlay, onOpenCustomLyrics, { onTranslation(!showTranslation) }, onClose) {
+                if (translationFeedback != null && visibleLyrics.isNotEmpty()) {
+                    LyricsTranslationStatus(translationFeedback, state.lyricsTranslationState == LyricsTranslationState.PENDING, onTranslationFeedback)
+                }
+            }
         } else if (LevyraIsSpotify && studioSettings.spotifyLyricsApplies() && track != null) {
             SpotifyLyricsOverlayScreen(
                 state, track, visibleLyrics, lyricsPositionProvider, selectionMode, selectedRange, lyricsAnimationsEnabled,
