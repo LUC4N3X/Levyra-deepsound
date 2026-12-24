@@ -45,8 +45,10 @@ interface LyricsSelectionDao {
     suspend fun deleteOldestProviderSelections(count: Int)
 }
 
-internal suspend fun LyricsSelectionDao.findFirst(keys: List<String>): LyricsSelectionEntity? =
-    keys.firstNotNullOfOrNull { get(it) }
+internal suspend fun LyricsSelectionDao.findFirst(
+    keys: List<String>,
+    matches: (LyricsSelectionEntity) -> Boolean = { true }
+): LyricsSelectionEntity? = keys.firstNotNullOfOrNull { key -> get(key)?.takeIf(matches) }
 
 internal suspend fun LyricsSelectionDao.replace(entity: LyricsSelectionEntity, obsoleteKey: String) {
     upsert(entity)

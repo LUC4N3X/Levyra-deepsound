@@ -21,6 +21,7 @@ import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -301,11 +302,12 @@ class LyricsRequestGenerationTest {
         )
         val analysisStarted = CountDownLatch(1)
         val releaseAnalysis = CountDownLatch(1)
+        val releasedByTest = AtomicBoolean(false)
         val intelligence = mock(
             LevyraLocalIntelligence::class.java,
             Answer<Any?> {
                 analysisStarted.countDown()
-                releaseAnalysis.await(5L, TimeUnit.SECONDS)
+                releasedByTest.set(releaseAnalysis.await(5L, TimeUnit.SECONDS))
                 LevyraIntelligenceSummary()
             }
         )
@@ -321,6 +323,7 @@ class LyricsRequestGenerationTest {
             releaseAnalysis.countDown()
             withTimeout(5_000L) { scope.coroutineContext.job.children.toList().joinAll() }
 
+            assertTrue(releasedByTest.get())
             assertEquals("t:Hola mundo", uiState.value.lyrics.single().translated)
             assertTrue(selectionDao.get(selectionKey(track, translate = true))?.payload.orEmpty().contains("t:Hola mundo"))
             assertEquals(1, selectionDao.upserts)

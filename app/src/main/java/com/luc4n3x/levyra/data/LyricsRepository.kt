@@ -363,14 +363,16 @@ class LyricsRepository private constructor(
         val refreshed = applyTranslation(restored.copy(cached = false), query)
             .copy(cached = false, manualSelection = true)
         if (refreshed == restored.copy(cached = false) || !shouldUpgrade(restored, refreshed)) return true
-        persistSelection(
-            query,
-            selected.id,
-            selected.title,
-            selected.artist,
-            selected.durationSec,
-            refreshed
-        )
+        if (readSelection(query)?.id == selected.id) {
+            persistSelection(
+                query,
+                selected.id,
+                selected.title,
+                selected.artist,
+                selected.durationSec,
+                refreshed
+            )
+        }
         emit(refreshed)
         return true
     }
@@ -466,7 +468,7 @@ class LyricsRepository private constructor(
         val source = if (allowNetwork) {
             version.result
         } else {
-            readSelection(query)?.takeIf { it.id == version.id }?.result ?: version.result
+            readSelection(query, version.id)?.result ?: version.result
         }
         val translated = applyTranslation(source, query)
         val stable = translated.copy(cached = false, manualSelection = true)
@@ -722,10 +724,10 @@ class LyricsRepository private constructor(
         val result: LyricsResult
     )
 
-    private suspend fun readSelection(query: QuerySpec): SelectedVersion? {
+    private suspend fun readSelection(query: QuerySpec, candidateId: String? = null): SelectedVersion? {
         val dao = lyricsSelectionDao ?: return null
         val keys = selectionKeys(query)
-        val entity = runCatching { dao.findFirst(keys) }
+        val entity = runCatching { dao.findFirst(keys) { candidateId == null || it.candidateId == candidateId } }
             .onFailure { error ->
                 if (error is CancellationException) throw error
                 Timber.w(error, "Lyrics selection restore failed")

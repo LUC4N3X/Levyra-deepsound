@@ -245,6 +245,74 @@ class LyricsTranslationToggleTest {
         ).toList()
 
         assertEquals("t:Buenos dias", restored.single().lines.single().translated)
+
+        val other = chosen.copy(id = "v2", result = chosen.result.copy(lines = listOf(line.copy(text = "Buenas noches"))))
+        val saved = repository.selectVersion("Song", "Artist", 180L, "", "dQw4w9WgXcQ", "en", true, other, allowNetwork = false)
+
+        assertEquals("Buenas noches", saved?.lines?.single()?.text)
+    }
+
+    @Test
+    fun savingOfflineFindsTheTranslationKeptUnderTheOtherSetting() = runBlocking {
+        val dao = FakeSelectionDao()
+        val repository = LyricsRepository.forTests(selectionDao = dao)
+        val translated = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(line.copy(translated = "Good morning")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = false,
+            translationState = LyricsTranslationState.ONLINE
+        )
+        val onKey = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = true)
+        val offKey = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = false)
+        dao.upsert(entity(onKey, "another", repository.serializeResult(translated.copy(lines = listOf(line)))))
+        dao.upsert(entity(offKey, "v1", repository.serializeResult(translated)))
+        val chosen = LyricsRepository.LyricsVersion(
+            id = "v1",
+            title = "Song",
+            artist = "Artist",
+            album = "",
+            durationSec = 180L,
+            result = translated.copy(lines = listOf(line))
+        )
+
+        val saved = repository.selectVersion("Song", "Artist", 180L, "", "dQw4w9WgXcQ", "en", true, chosen, allowNetwork = false)
+
+        assertEquals("Good morning", saved?.lines?.single()?.translated)
+    }
+
+    @Test
+    fun aLookupThatFinishesLateDoesNotUndoANewerChoice() = runBlocking {
+        val dao = FakeSelectionDao()
+        val key = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = true)
+        var newer: LyricsSelectionEntity? = null
+        val repository = LyricsRepository.forTests(
+            selectionDao = dao,
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "overtaken"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+                    newer?.let { dao.upsert(it) }
+                    return LyricsBatchTranslation.Success(texts.map { "t:$it" })
+                }
+            }
+        )
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(
+                synced = true,
+                lines = listOf(line),
+                provider = "LRCLIB",
+                confidence = 90,
+                cached = true,
+                translationState = LyricsTranslationState.PENDING
+            )
+        )
+        dao.upsert(entity(key, "older", payload))
+        newer = entity(key, "newer", payload)
+
+        repository.fetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = true)
+
+        assertEquals(newer, dao.get(key))
     }
 
     private fun entity(key: String, candidateId: String, payload: String = "") = LyricsSelectionEntity(
