@@ -269,7 +269,7 @@ internal fun PlayerTurntableDeck(
     scrollable: Boolean,
     gutter: Dp,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -968,7 +968,7 @@ private fun TurntableHeadline(
     animated: Boolean,
     compact: Boolean,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier
 ) {

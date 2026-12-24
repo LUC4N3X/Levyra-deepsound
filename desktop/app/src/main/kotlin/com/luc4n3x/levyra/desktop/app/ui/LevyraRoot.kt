@@ -369,7 +369,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     onTogglePlayback = model.playbackController::togglePlayPause,
                                                     actions = actions,
                                                     onRequestPortraits = model.soundtrackController::requestPortraits,
-                                                    onOpenArtist = model::openTrendingArtist,
+                                                    onOpenArtist = model::openArtist,
                                                     onOpenDiscover = { model.navigate(Destination.DISCOVER) },
                                                     onOpenMoods = {
                                                         model.moodsController.close()
@@ -459,7 +459,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                         localResults = localSearchResults,
                                                         artistPortraits = artistPortraits,
                                                         onRequestPortraits = model.soundtrackController::requestPortraits,
-                                                        onOpenArtist = model::openTrendingArtist,
+                                                        onOpenArtist = model::openArtist,
                                                         artistListeners = artistListeners,
                                                         onRequestListeners = model.catalogController::requestArtistListeners,
                                                         moodTiles = moodTiles,
@@ -1077,7 +1077,9 @@ private fun NowPlayingHost(
         actions = actions,
         onBack = model::back,
         onJumpTo = model.playbackController::jumpTo,
-        outputLatencyOffsetMs = settings.outputLatencyOffsetMs
+        outputLatencyOffsetMs = settings.outputLatencyOffsetMs,
+        onOpenArtist = model::openArtist,
+        resolveArtists = model.catalogController::creditedArtists
     )
 }
 
@@ -1150,7 +1152,9 @@ private fun PlayerBarHost(
                 strings = relayStrings,
                 localHasQueue = !model.playbackController.state.value.queue.isEmpty
             )
-        }
+        },
+        onOpenArtist = model::openArtist,
+        resolveArtists = model.catalogController::creditedArtists
     )
 }
 

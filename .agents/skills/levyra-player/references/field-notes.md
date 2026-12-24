@@ -263,3 +263,13 @@ changes.
   only happens with the app closed.
   Contract tests that read the `PlaybackService` source also live outside the
   `player` package, so run the whole `:app:testDebugUnitTest` before a push.
+
+## Artist picker
+- Artist names can contain a comma or an ampersand. Look up the whole credit
+  before splitting it, and return that match as the single hit; an empty list
+  makes the player open the first half of the name. Inside a comma list, look up
+  each part whole too before splitting its ampersand (`resolveArtistCredit`).
+- Lookups can take about a minute when search is unavailable (seen on an API 37
+  emulator with a debug build). The picker lists names from an explicit credit
+  after two seconds and adds portraits when they arrive. A pair joined only by
+  an ampersand waits for the lookup.

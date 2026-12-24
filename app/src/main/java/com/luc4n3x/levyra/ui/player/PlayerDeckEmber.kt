@@ -119,7 +119,7 @@ internal fun PlayerEmberDeck(
     gutter: Dp,
     artworkCap: Dp,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -242,7 +242,7 @@ private fun EmberHeadline(
     animated: Boolean,
     compact: Boolean,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current

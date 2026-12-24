@@ -390,20 +390,47 @@ private fun LevyraNowPlayingContent(
     var showDeck by rememberSaveable { mutableStateOf(false) }
     var downloadRemovalTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     var showArtistPicker by remember(track?.id) { mutableStateOf(false) }
+    var artistPickerClosing by remember(track?.id) { mutableStateOf(false) }
     var openArtistPickerAfterActions by remember(track?.id) { mutableStateOf(false) }
     var playerArtistHits by remember(track?.id, track?.artist, track?.artistBrowseIds) {
         mutableStateOf(emptyList<ArtistHit>())
     }
+    var playerArtistHitsResolved by remember(track?.id, track?.artist, track?.artistBrowseIds) {
+        mutableStateOf(false)
+    }
+    val openSinglePlayerArtist: (Track) -> Unit = { activeTrack ->
+        playerArtistHits.firstOrNull()?.let(viewModel::openArtist) ?: viewModel.openArtist(activeTrack)
+    }
     LaunchedEffect(track?.id, track?.artist, track?.artistBrowseIds) {
         val activeTrack = track
         playerArtistHits = emptyList()
+        playerArtistHitsResolved = false
         if (activeTrack == null || activeTrack.isLiveRadio()) {
             showArtistPicker = false
+            playerArtistHitsResolved = true
             return@LaunchedEffect
         }
         playerArtistHits = viewModel.playerArtistHits(activeTrack, resolveArtwork = false)
         playerArtistHits = viewModel.playerArtistHits(activeTrack, resolveArtwork = true)
-        if (playerArtistHits.size < 2) showArtistPicker = false
+        playerArtistHitsResolved = true
+        if (playerArtistHits.size < 2 && showArtistPicker && !artistPickerClosing) {
+            showArtistPicker = false
+            openSinglePlayerArtist(activeTrack)
+        }
+    }
+    val openPlayerArtist: (Track) -> Unit = { activeTrack ->
+        when (
+            resolvePlayerArtistTapAction(
+                track = activeTrack,
+                resolvedHits = playerArtistHits,
+                hitsResolved = playerArtistHitsResolved,
+                localModeEnabled = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+            )
+        ) {
+            PlayerArtistTapAction.OpenPicker -> showArtistPicker = true
+            PlayerArtistTapAction.OpenSingle -> openSinglePlayerArtist(activeTrack)
+            PlayerArtistTapAction.None -> Unit
+        }
     }
     var spotifyArtistProfile by remember(track?.id) { mutableStateOf<com.luc4n3x.levyra.domain.ArtistProfile?>(null) }
     LaunchedEffect(track?.id, LevyraIsSpotify, com.luc4n3x.levyra.ui.theme.LevyraIsMono) {
@@ -1036,10 +1063,7 @@ private fun LevyraNowPlayingContent(
                     compact = compactPlayer,
                     openArtistLabel = strings.openArtist,
                     favoritesLabel = strings.favoritesPlain,
-                    onArtistClick = { artistIndex ->
-                        playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                            ?: viewModel.openArtist(activeTrack, artistIndex)
-                    },
+                    onArtistClick = { openPlayerArtist(activeTrack) },
                     onToggleFavorite = { viewModel.toggleFavorite(activeTrack) },
                     modifier = lyricsFlipSwipeModifier,
                     moreLabel = strings.more,
@@ -1358,10 +1382,7 @@ private fun LevyraNowPlayingContent(
                 showVolume = state.interfaceSettings.playerVolumeBar,
                 onCollapse = collapseActions.collapse,
                 onMore = { showActions = true },
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onDownload = {
                     if (track.id in state.downloadedTrackIds) downloadRemovalTrackId = track.id else viewModel.exportCurrentTrack()
@@ -1400,10 +1421,7 @@ private fun LevyraNowPlayingContent(
                 artworkCap = artworkCap,
                 stepDirection = stepDirection,
                 stageOverlay = state.isVideoMode || state.motionArtwork != null || track.isLiveRadio(),
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1429,10 +1447,7 @@ private fun LevyraNowPlayingContent(
                 scrollable = !fitsViewport,
                 gutter = gutter,
                 artworkCap = artworkCap,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1470,10 +1485,7 @@ private fun LevyraNowPlayingContent(
                 gutter = gutter,
                 artworkCap = artworkCap,
                 stepDirection = stepDirection,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onPrevious = viewModel::previous,
                 onTogglePlay = viewModel::togglePlay,
@@ -1500,10 +1512,7 @@ private fun LevyraNowPlayingContent(
                 gutter = gutter,
                 artworkCap = artworkCap,
                 stepDirection = stepDirection,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1530,10 +1539,7 @@ private fun LevyraNowPlayingContent(
                 gutter = gutter,
                 artworkCap = artworkCap,
                 stepDirection = stepDirection,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1558,10 +1564,7 @@ private fun LevyraNowPlayingContent(
                 compact = compactPlayer,
                 scrollable = !fitsViewport,
                 gutter = gutter,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1596,10 +1599,7 @@ private fun LevyraNowPlayingContent(
                 scrollable = !fitsViewport,
                 gutter = gutter,
                 stepDirection = stepDirection,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1630,10 +1630,7 @@ private fun LevyraNowPlayingContent(
                 gutter = gutter,
                 artworkCap = artworkCap,
                 stepDirection = stepDirection,
-                onArtistClick = { artistIndex ->
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
-                },
+                onArtistClick = { openPlayerArtist(track) },
                 onToggleFavorite = { viewModel.toggleFavorite(track) },
                 onShuffle = viewModel::toggleShuffle,
                 onPrevious = viewModel::previous,
@@ -1982,11 +1979,7 @@ private fun LevyraNowPlayingContent(
                     onAmbient = viewModel::openAmbient,
                     onOpenAlbum = { viewModel.openAlbum(trackAlbumHit(track)) },
                     onOpenArtist = {
-                        if (playerArtistHits.size > 1) {
-                            openArtistPickerAfterActions = true
-                        } else {
-                            viewModel.openArtist(track)
-                        }
+                        openArtistPickerAfterActions = true
                     }
                 )
                 PlayerActionsSheet(
@@ -2046,7 +2039,7 @@ private fun LevyraNowPlayingContent(
                         showActions = false
                         if (openArtistPickerAfterActions) {
                             openArtistPickerAfterActions = false
-                            showArtistPicker = true
+                            openPlayerArtist(track)
                         }
                     },
                     engagementContent = if (engagementContent != null && !liveRadio) {
@@ -2082,12 +2075,16 @@ private fun LevyraNowPlayingContent(
                 title = strings.openArtist,
                 surfaces = surfaces,
                 animated = animated,
-                onArtistClick = { artistIndex ->
+                onArtistClick = { artist ->
                     showArtistPicker = false
-                    playerArtistHits.getOrNull(artistIndex)?.let(viewModel::openArtist)
-                        ?: viewModel.openArtist(track, artistIndex)
+                    artistPickerClosing = false
+                    viewModel.openArtist(artist)
                 },
-                onDismiss = { showArtistPicker = false }
+                onDismissStart = { artistPickerClosing = true },
+                onDismiss = {
+                    showArtistPicker = false
+                    artistPickerClosing = false
+                }
             )
         }
 

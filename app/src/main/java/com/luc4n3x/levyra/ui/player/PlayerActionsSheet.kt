@@ -169,6 +169,7 @@ internal fun PlayerSheetFrame(
     animated: Boolean,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onDismissStart: () -> Unit = {},
     content: @Composable (dismiss: () -> Unit) -> Unit
 ) {
     val density = LocalDensity.current
@@ -193,6 +194,7 @@ internal fun PlayerSheetFrame(
         if (!closing) {
             visible = false
             closing = true
+            onDismissStart()
         }
     }
     BackHandler(enabled = !closing, onBack = dismiss)

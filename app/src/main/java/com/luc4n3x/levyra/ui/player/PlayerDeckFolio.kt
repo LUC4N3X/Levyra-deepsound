@@ -114,7 +114,7 @@ internal fun PlayerFolioDeck(
     scrollable: Boolean,
     gutter: Dp,
     artworkCap: Dp,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -288,7 +288,7 @@ private fun FolioHeadline(
     ink: Color,
     animated: Boolean,
     compact: Boolean,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current

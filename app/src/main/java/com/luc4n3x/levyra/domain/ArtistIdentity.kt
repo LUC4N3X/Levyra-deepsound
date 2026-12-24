@@ -2,6 +2,9 @@ package com.luc4n3x.levyra.domain
 
 import java.text.Normalizer
 import java.util.Locale
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 // Precompiled: artist identity/segment helpers run per candidate in ranking and dedup loops.
 private val ARTIST_COMBINING_MARKS = Regex("""\p{M}+""")
@@ -94,6 +97,13 @@ internal fun canonicalArtistBrowseIds(values: Iterable<String>): List<String> =
 
 internal data class ArtistCredit(val name: String, val browseId: String)
 
+fun isNavigableArtistName(name: String): Boolean {
+    val clean = name.trim()
+    return clean.length >= 2 &&
+        !clean.equals("YouTube Music", ignoreCase = true) &&
+        !clean.equals("YouTube", ignoreCase = true)
+}
+
 internal fun artistDisplayCandidates(value: String): List<String> {
     val clean = value.trim()
     if (clean.isBlank()) return emptyList()
@@ -104,6 +114,52 @@ internal fun artistDisplayCandidates(value: String): List<String> {
         .distinctBy(::artistIdentityKey)
         .takeIf { it.size >= 2 }
         .orEmpty()
+}
+
+internal fun joinedArtistCandidates(value: String, maxParts: Int = 2): List<String> {
+    val clean = value.trim()
+    if (clean.isBlank()) return emptyList()
+    if (ARTIST_EXPLICIT_SEPARATOR.containsMatchIn(clean)) return emptyList()
+    val parts = ARTIST_JOINED_SEPARATOR
+        .split(clean)
+        .map(String::trim)
+        .filter { it.length >= 2 }
+    if (parts.size !in 2..maxParts || !parts.all { it.split(ARTIST_WHITESPACE).size <= 4 }) return emptyList()
+    return parts
+        .distinctBy(::artistIdentityKey)
+        .takeIf { it.size >= 2 }
+        .orEmpty()
+}
+
+fun creditedArtistCandidates(value: String): List<String> =
+    artistDisplayCandidates(value).ifEmpty { joinedArtistCandidates(value) }
+
+internal suspend fun <T : Any> resolveArtistCredit(
+    credit: String,
+    unresolved: (String) -> T,
+    find: suspend (String) -> T?
+): List<T> {
+    val names = creditedArtistCandidates(credit).filter(::isNavigableArtistName)
+    if (names.size < 2) return emptyList()
+    find(credit)?.let { return listOf(it) }
+    if (artistDisplayCandidates(credit).isEmpty()) return findJoinedArtists(credit, maxParts = 2, find)
+    return coroutineScope {
+        names.map { name ->
+            async {
+                find(name)?.let { listOf(it) }
+                    ?: findJoinedArtists(name, maxParts = Int.MAX_VALUE, find).ifEmpty { listOf(unresolved(name)) }
+            }
+        }.awaitAll().flatten()
+    }
+}
+
+private suspend fun <T : Any> findJoinedArtists(
+    credit: String,
+    maxParts: Int,
+    find: suspend (String) -> T?
+): List<T> = coroutineScope {
+    val found = joinedArtistCandidates(credit, maxParts).map { name -> async { find(name) } }.awaitAll()
+    if (found.any { it == null }) emptyList() else found.filterNotNull()
 }
 
 internal fun artistCredits(value: String, artistBrowseIds: List<String>): List<ArtistCredit> {

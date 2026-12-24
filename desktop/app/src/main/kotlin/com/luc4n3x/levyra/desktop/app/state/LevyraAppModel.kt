@@ -71,13 +71,12 @@ class LevyraAppModel internal constructor(
     val donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository,
     val contentFilterStore: ContentFilterStore
 ) {
-    private val destinationState = MutableStateFlow(Destination.HOME)
-    private val previousDestination = MutableStateFlow(Destination.HOME)
+    private val destinationState = DestinationTrail()
     private val queueVisibleState = MutableStateFlow(false)
     private val openPlaylistState = MutableStateFlow("")
     private val noticeFlow = MutableSharedFlow<String>(extraBufferCapacity = 16)
 
-    val destination: StateFlow<Destination> = destinationState.asStateFlow()
+    val destination: StateFlow<Destination> = destinationState.flow
     val queueVisible: StateFlow<Boolean> = queueVisibleState.asStateFlow()
     val openPlaylistId: StateFlow<String> = openPlaylistState.asStateFlow()
     val notices: SharedFlow<String> = noticeFlow.asSharedFlow()
@@ -123,8 +122,7 @@ class LevyraAppModel internal constructor(
             catalogController.clearCollectionHistory()
         }
         com.luc4n3x.levyra.desktop.app.DesktopCrashHandler.record("screen ${destinationState.value} -> $destination")
-        previousDestination.value = destinationState.value
-        destinationState.value = destination
+        destinationState.navigate(destination)
     }
 
     fun back() {
@@ -134,8 +132,20 @@ class LevyraAppModel internal constructor(
             }
         }
         if (destinationState.value == Destination.FOR_YOU) discoveryDeckController.close()
-        com.luc4n3x.levyra.desktop.app.DesktopCrashHandler.record("back ${destinationState.value} -> ${previousDestination.value}")
-        destinationState.value = previousDestination.value
+        com.luc4n3x.levyra.desktop.app.DesktopCrashHandler.record("back ${destinationState.value} -> ${destinationState.previous}")
+        val leaving = destinationState.value
+        destinationState.back()
+        if (leaving == Destination.COLLECTION && destinationState.value == Destination.NOW_PLAYING) {
+            catalogController.unparkCollection()
+        }
+    }
+
+    private fun keepCollectionForReturn() {
+        when (destinationState.value) {
+            Destination.COLLECTION -> catalogController.pushCollectionHistory()
+            Destination.NOW_PLAYING -> catalogController.parkCollection()
+            else -> catalogController.clearCollectionHistory()
+        }
     }
 
     fun openDiscoveryDeck() {
@@ -152,42 +162,36 @@ class LevyraAppModel internal constructor(
     }
 
     fun openCollection(ref: CollectionRef) {
-        if (destinationState.value == Destination.COLLECTION) {
-            catalogController.pushCollectionHistory()
-        } else {
-            catalogController.clearCollectionHistory()
-        }
+        keepCollectionForReturn()
         catalogController.openCollection(ref)
         navigate(Destination.COLLECTION)
     }
 
     fun openTrackList(ref: CollectionRef, tracks: List<Track>) {
-        if (destinationState.value == Destination.COLLECTION) {
-            catalogController.pushCollectionHistory()
-        } else {
-            catalogController.clearCollectionHistory()
-        }
+        keepCollectionForReturn()
         catalogController.showTracks(ref, tracks)
         navigate(Destination.COLLECTION)
     }
 
-    fun openTrendingArtist(name: String) {
-        val cached = soundtrackController.artistReferences.value[name.lowercase()]
+    fun openArtist(artist: CollectionRef) {
+        if (artist.url.isBlank()) openArtist(artist.title) else openCollection(artist)
+    }
+
+    fun openArtist(name: String) {
+        val clean = name.trim()
+        if (clean.isBlank()) return
+        val cached = soundtrackController.artistReferences.value[clean.lowercase()]
         if (cached != null) {
             openCollection(cached)
-        } else {
-            catalogController.clearCollectionHistory()
-            catalogController.openArtist(name)
-            navigate(Destination.COLLECTION)
+            return
         }
+        keepCollectionForReturn()
+        catalogController.openArtist(clean)
+        navigate(Destination.COLLECTION)
     }
 
     fun openCollectionFromUrl(url: String) {
-        if (destinationState.value == Destination.COLLECTION) {
-            catalogController.pushCollectionHistory()
-        } else {
-            catalogController.clearCollectionHistory()
-        }
+        keepCollectionForReturn()
         catalogController.openCollectionFromUrl(url) { navigate(Destination.COLLECTION) }
     }
 

@@ -84,6 +84,8 @@ class CatalogRepository(
         return search(name, SearchFilter.ARTISTS).collections.firstOrNull { desktopArtistIdentity(it.title) == identity }
     }
 
+    suspend fun creditedArtists(credit: String): List<CollectionRef> = resolveCreditedArtists(credit, ::findArtist)
+
     suspend fun artistBanner(name: String): String {
         val ref = findArtist(name) ?: return ""
         val id = ref.id.takeIf { it.startsWith("UC") } ?: CatalogMapper.collectionIdOf(ref.url).takeIf { it.startsWith("UC") } ?: return ""

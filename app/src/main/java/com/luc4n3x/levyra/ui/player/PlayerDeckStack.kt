@@ -267,7 +267,7 @@ internal fun PlayerStackDeck(
     artworkCap: Dp,
     stepDirection: Int,
     stageOverlay: Boolean,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -1173,7 +1173,7 @@ private fun StackHeadline(
     animated: Boolean,
     compact: Boolean,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current

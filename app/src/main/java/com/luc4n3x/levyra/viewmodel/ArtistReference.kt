@@ -1,17 +1,20 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.artistCredits
+import com.luc4n3x.levyra.domain.artistDisplayCandidates
+import com.luc4n3x.levyra.domain.artistIdentityKey
+import com.luc4n3x.levyra.domain.artistIdentityMatches
+import com.luc4n3x.levyra.domain.creditedArtistCandidates
+import com.luc4n3x.levyra.domain.isNavigableArtistName
+import com.luc4n3x.levyra.domain.resolveArtistCredit
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 internal data class ArtistReference(val name: String, val browseId: String)
-
-internal fun isNavigableArtistName(name: String): Boolean {
-    val clean = name.trim()
-    return clean.length >= 2 &&
-        !clean.equals("YouTube Music", ignoreCase = true) &&
-        !clean.equals("YouTube", ignoreCase = true)
-}
 
 private fun artistReferenceOfCredit(track: Track, artistIndex: Int): ArtistReference? {
     if (track.isLiveRadio()) return null
@@ -26,3 +29,61 @@ internal fun artistReferenceOf(track: Track): ArtistReference? =
 
 internal fun artistReferenceOf(track: Track, artistIndex: Int): ArtistReference? =
     artistReferenceOfCredit(track, artistIndex)
+
+internal fun hasPotentialMultipleArtists(track: Track): Boolean =
+    artistCredits(track.artist, track.artistBrowseIds).count { isNavigableArtistName(it.name) } >= 2 ||
+        creditedArtistCandidates(track.artist).count(::isNavigableArtistName) >= 2
+
+internal fun listedArtistHits(track: Track): List<ArtistHit> =
+    artistDisplayCandidates(track.artist)
+        .filter(::isNavigableArtistName)
+        .map { name -> unresolvedArtistHit(track, name) }
+
+private fun unresolvedArtistHit(track: Track, name: String, browseId: String = "") = ArtistHit(
+    name = name,
+    subscribers = "",
+    thumbnailUrl = "",
+    accentStart = track.accentStart,
+    accentEnd = track.accentEnd,
+    browseId = browseId
+)
+
+internal suspend fun resolvePlayerArtistHits(
+    track: Track,
+    resolveArtwork: Boolean,
+    findByBrowseId: suspend (browseId: String, name: String) -> ArtistHit?,
+    findByName: suspend (name: String) -> ArtistHit?
+): List<ArtistHit> {
+    if (track.isLiveRadio()) return emptyList()
+
+    val credits = artistCredits(track.artist, track.artistBrowseIds)
+        .filter { isNavigableArtistName(it.name) }
+    if (credits.size >= 2) {
+        val fallbacks = credits.map { credit -> unresolvedArtistHit(track, credit.name, credit.browseId) }
+        if (!resolveArtwork) return fallbacks
+
+        return coroutineScope {
+            fallbacks.map { fallback ->
+                async {
+                    val resolved = if (fallback.browseId.isNotBlank()) {
+                        findByBrowseId(fallback.browseId, fallback.name)
+                    } else {
+                        findByName(fallback.name)
+                    }
+                    resolved?.copy(
+                        name = fallback.name,
+                        browseId = fallback.browseId.ifBlank { resolved.browseId }
+                    ) ?: fallback
+                }
+            }.awaitAll()
+        }
+    }
+
+    if (!resolveArtwork) return emptyList()
+
+    return resolveArtistCredit(track.artist, unresolved = { name -> unresolvedArtistHit(track, name) }) { name ->
+        findByName(name)
+            ?.takeIf { hit -> artistIdentityMatches(hit.name, name) }
+            ?.copy(name = name)
+    }.distinctBy { hit -> hit.browseId.ifBlank { artistIdentityKey(hit.name) } }
+}
