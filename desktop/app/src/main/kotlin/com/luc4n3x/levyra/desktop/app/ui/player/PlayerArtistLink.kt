@@ -52,86 +52,47 @@ internal fun PlayerArtistSubtitle(
     centered: Boolean = false
 ) {
     if (track == null) return
-    val strings = LocalStrings.current
-    val severalArtists = remember(track.artist) { creditedArtistCandidates(track.artist).size > 1 }
-    var menuExpanded by remember(track.id, track.artist) { mutableStateOf(false) }
-    var artists by remember(track.id, track.artist) { mutableStateOf(emptyList<CollectionRef>()) }
-    val currentOnOpenArtist by rememberUpdatedState(onOpenArtist)
-
-    LaunchedEffect(track.id, track.artist, menuExpanded) {
-        if (!menuExpanded || artists.isNotEmpty()) return@LaunchedEffect
-        val resolved = resolveArtists(track.artist)
-        if (resolved.size > 1) {
-            artists = resolved
-        } else {
-            menuExpanded = false
-            resolved.firstOrNull()?.let { currentOnOpenArtist(it.title) }
-        }
-    }
-
     if (track.live || !isNavigableArtistName(track.artist)) {
-        if (track.displaySubtitle.isNotBlank()) {
-            Text(
-                text = track.displaySubtitle,
-                style = style,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = if (centered) TextAlign.Center else TextAlign.Start,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = modifier
-            )
-        }
+        StaticPlayerSubtitle(track.displaySubtitle, style, centered, modifier)
         return
     }
+    InteractivePlayerArtistSubtitle(track, style, onOpenArtist, resolveArtists, centered, modifier)
+}
 
-    val interaction = remember(track.id) { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredOrFocusedAsState()
-    val artistColor = if (hovered) {
-        MaterialTheme.colorScheme.onSurface
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
+@Composable
+private fun StaticPlayerSubtitle(
+    text: String,
+    style: TextStyle,
+    centered: Boolean,
+    modifier: Modifier = Modifier
+) {
+    if (text.isBlank()) return
+    Text(
+        text = text,
+        style = style,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
+    )
+}
 
+@Composable
+private fun InteractivePlayerArtistSubtitle(
+    track: Track,
+    style: TextStyle,
+    onOpenArtist: (String) -> Unit,
+    resolveArtists: suspend (String) -> List<CollectionRef>,
+    centered: Boolean,
+    modifier: Modifier = Modifier
+) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start
     ) {
-        Box {
-            Text(
-                text = track.artist,
-                style = style,
-                color = artistColor,
-                textDecoration = if (hovered) TextDecoration.Underline else TextDecoration.None,
-                textAlign = if (centered) TextAlign.Center else TextAlign.Start,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .hoverable(interaction)
-                    .clickable(
-                        interactionSource = interaction,
-                        indication = LevyraFocusIndication,
-                        role = Role.Button,
-                        onClickLabel = strings.openArtist,
-                        onClick = {
-                            if (severalArtists) menuExpanded = true else onOpenArtist(track.artist)
-                        }
-                    )
-            )
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = { menuExpanded = false },
-                modifier = Modifier
-                    .width(280.dp)
-                    .heightIn(max = 420.dp)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            ) {
-                PlayerArtistMenuItems(strings.openArtist, artists) { artist ->
-                    menuExpanded = false
-                    onOpenArtist(artist.title)
-                }
-            }
-        }
+        PlayerArtistButton(track, style, centered, onOpenArtist, resolveArtists)
         if (track.album.isNotBlank()) {
             Text(
                 text = " · ${track.album}",
@@ -141,6 +102,110 @@ internal fun PlayerArtistSubtitle(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
             )
+        }
+    }
+}
+
+@Composable
+private fun PlayerArtistButton(
+    track: Track,
+    style: TextStyle,
+    centered: Boolean,
+    onOpenArtist: (String) -> Unit,
+    resolveArtists: suspend (String) -> List<CollectionRef>
+) {
+    val strings = LocalStrings.current
+    val severalArtists = remember(track.artist) { creditedArtistCandidates(track.artist).size > 1 }
+    var menuExpanded by remember(track.id, track.artist) { mutableStateOf(false) }
+    var artists by remember(track.id, track.artist) { mutableStateOf(emptyList<CollectionRef>()) }
+    val interaction = remember(track.id) { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val colors = MaterialTheme.colorScheme
+
+    ResolvePlayerArtistsEffect(
+        track = track,
+        expanded = menuExpanded,
+        loaded = artists.isNotEmpty(),
+        resolveArtists = resolveArtists,
+        onResolved = { artists = it },
+        onSingle = { single ->
+            menuExpanded = false
+            single?.let { onOpenArtist(it.title) }
+        }
+    )
+
+    Box {
+        Text(
+            text = track.artist,
+            style = style,
+            color = if (hovered) colors.onSurface else colors.onSurfaceVariant,
+            textDecoration = if (hovered) TextDecoration.Underline else TextDecoration.None,
+            textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .hoverable(interaction)
+                .clickable(
+                    interactionSource = interaction,
+                    indication = LevyraFocusIndication,
+                    role = Role.Button,
+                    onClickLabel = strings.openArtist,
+                    onClick = {
+                        if (severalArtists) menuExpanded = true else onOpenArtist(track.artist)
+                    }
+                )
+        )
+        PlayerArtistMenu(
+            expanded = menuExpanded,
+            title = strings.openArtist,
+            artists = artists,
+            onDismiss = { menuExpanded = false },
+            onSelect = { artist ->
+                menuExpanded = false
+                onOpenArtist(artist.title)
+            }
+        )
+    }
+}
+
+@Composable
+private fun PlayerArtistMenu(
+    expanded: Boolean,
+    title: String,
+    artists: List<CollectionRef>,
+    onDismiss: () -> Unit,
+    onSelect: (CollectionRef) -> Unit
+) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismiss,
+        modifier = Modifier
+            .width(280.dp)
+            .heightIn(max = 420.dp)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+    ) {
+        PlayerArtistMenuItems(title, artists, onSelect)
+    }
+}
+
+@Composable
+private fun ResolvePlayerArtistsEffect(
+    track: Track,
+    expanded: Boolean,
+    loaded: Boolean,
+    resolveArtists: suspend (String) -> List<CollectionRef>,
+    onResolved: (List<CollectionRef>) -> Unit,
+    onSingle: (CollectionRef?) -> Unit
+) {
+    val currentOnResolved by rememberUpdatedState(onResolved)
+    val currentOnSingle by rememberUpdatedState(onSingle)
+    LaunchedEffect(track.id, track.artist, expanded) {
+        if (!expanded || loaded) return@LaunchedEffect
+        val resolved = resolveArtists(track.artist)
+        if (resolved.size > 1) {
+            currentOnResolved(resolved)
+        } else {
+            currentOnSingle(resolved.firstOrNull())
         }
     }
 }
