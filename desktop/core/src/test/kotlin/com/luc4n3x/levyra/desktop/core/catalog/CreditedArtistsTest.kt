@@ -25,6 +25,10 @@ class CreditedArtistsTest {
             listOf("Fred De Palma", "Anitta", "Emis Killa"),
             titles("Fred De Palma, Anitta & Emis Killa", "Anitta", "Emis Killa")
         )
+        assertEquals(
+            listOf("Fred De Palma", "Anitta", "Emis Killa", "Elodie"),
+            titles("Fred De Palma, Anitta & Emis Killa & Elodie", "Anitta", "Emis Killa", "Elodie")
+        )
     }
 
     @Test fun pairSplitsOnlyWhenBothArtistsExist() {

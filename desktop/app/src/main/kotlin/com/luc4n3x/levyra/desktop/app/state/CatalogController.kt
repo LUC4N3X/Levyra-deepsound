@@ -59,6 +59,7 @@ class CatalogController(
     private val searchState = MutableStateFlow(SearchUiState())
     private val collectionState = MutableStateFlow(CollectionUiState())
     private val collectionHistory = ArrayDeque<CollectionUiState>()
+    private var parkedCollection: CollectionUiState? = null
 
     private var suggestionJob: Job? = null
     private var searchJob: Job? = null
@@ -179,18 +180,35 @@ class CatalogController(
 
     fun clearCollectionHistory() {
         collectionHistory.clear()
+        parkedCollection = null
+    }
+
+    fun parkCollection() {
+        collectionHistory.clear()
+        parkedCollection = collectionState.value.takeIf { it.ref != null }
+    }
+
+    fun unparkCollection() {
+        val parked = parkedCollection ?: return
+        parkedCollection = null
+        cancelCollectionJobs()
+        restoreCollection(parked)
     }
 
     fun back(): Boolean {
         cancelCollectionJobs()
         val previous = collectionHistory.removeLastOrNull() ?: return false
+        restoreCollection(previous)
+        return true
+    }
+
+    private fun restoreCollection(previous: CollectionUiState) {
         val ref = previous.ref
         when {
             !previous.loading || ref == null -> collectionState.value = previous.copy(loadingMore = false)
             ref.kind == CollectionKind.ARTIST && ref.url.isBlank() -> openArtist(ref.title)
             else -> openCollection(ref)
         }
-        return true
     }
 
     fun openCollection(ref: CollectionRef) {

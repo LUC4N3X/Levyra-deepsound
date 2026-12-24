@@ -31,7 +31,31 @@ class CatalogControllerHistoryTest {
         assertRestarted(unresolvedArtist("Artist")) { openArtist("Artist") }
     }
 
-    private fun assertRestarted(ref: CollectionRef, open: CatalogController.() -> Unit) {
+    @Test fun theCollectionBehindNowPlayingSurvivesAnArtistVisit() = withController { controller, _ ->
+        val album = CollectionRef("album", "Album", url = "https://example.test/album", kind = CollectionKind.PLAYLIST)
+        controller.openCollection(album)
+        controller.parkCollection()
+        controller.openArtist("Other")
+
+        controller.unparkCollection()
+
+        assertEquals(album, controller.collection.value.ref)
+    }
+
+    private fun assertRestarted(ref: CollectionRef, open: CatalogController.() -> Unit) = withController { controller, loads ->
+        controller.open()
+        controller.pushCollectionHistory()
+        controller.openArtist("Other")
+        val startedBeforeBack = loads.started
+
+        assertTrue(controller.back())
+
+        assertEquals(ref, controller.collection.value.ref)
+        assertTrue(controller.collection.value.loading)
+        assertEquals(startedBeforeBack + 1, loads.started)
+    }
+
+    private fun withController(block: (CatalogController, SuspendedLoads) -> Unit) {
         val directory = Files.createTempDirectory("levyra-history-test")
         try {
             val loads = SuspendedLoads()
@@ -40,16 +64,7 @@ class CatalogControllerHistoryTest {
                 CatalogRepository(dispatcher = loads),
                 LibraryStore(JsonFileStore(directory.resolve("library.json"), LibraryData.serializer(), ::LibraryData))
             )
-            controller.open()
-            controller.pushCollectionHistory()
-            controller.openArtist("Other")
-            val startedBeforeBack = loads.started
-
-            assertTrue(controller.back())
-
-            assertEquals(ref, controller.collection.value.ref)
-            assertTrue(controller.collection.value.loading)
-            assertEquals(startedBeforeBack + 1, loads.started)
+            block(controller, loads)
         } finally {
             directory.toFile().deleteRecursively()
         }

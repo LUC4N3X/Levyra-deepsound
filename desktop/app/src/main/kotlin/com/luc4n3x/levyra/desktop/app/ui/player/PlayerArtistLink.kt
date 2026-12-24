@@ -130,8 +130,10 @@ private fun PlayerArtistButton(
         resolveArtists = resolveArtists,
         onResolved = { artists = it },
         onSingle = { single ->
-            menuExpanded = false
-            single?.let(onOpenArtist)
+            if (menuExpanded) {
+                menuExpanded = false
+                single?.let(onOpenArtist)
+            }
         }
     )
 

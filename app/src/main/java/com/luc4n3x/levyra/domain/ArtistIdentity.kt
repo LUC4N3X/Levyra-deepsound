@@ -116,7 +116,7 @@ internal fun artistDisplayCandidates(value: String): List<String> {
         .orEmpty()
 }
 
-internal fun joinedArtistCandidates(value: String): List<String> {
+internal fun joinedArtistCandidates(value: String, maxParts: Int = 2): List<String> {
     val clean = value.trim()
     if (clean.isBlank()) return emptyList()
     if (ARTIST_EXPLICIT_SEPARATOR.containsMatchIn(clean)) return emptyList()
@@ -124,10 +124,10 @@ internal fun joinedArtistCandidates(value: String): List<String> {
         .split(clean)
         .map(String::trim)
         .filter { it.length >= 2 }
-    if (parts.size != 2 || !parts.all { it.split(ARTIST_WHITESPACE).size <= 4 }) return emptyList()
+    if (parts.size !in 2..maxParts || !parts.all { it.split(ARTIST_WHITESPACE).size <= 4 }) return emptyList()
     return parts
         .distinctBy(::artistIdentityKey)
-        .takeIf { it.size == 2 }
+        .takeIf { it.size >= 2 }
         .orEmpty()
 }
 
@@ -142,19 +142,23 @@ internal suspend fun <T : Any> resolveArtistCredit(
     val names = creditedArtistCandidates(credit).filter(::isNavigableArtistName)
     if (names.size < 2) return emptyList()
     find(credit)?.let { return listOf(it) }
-    if (artistDisplayCandidates(credit).isEmpty()) return findArtistPair(credit, find)
+    if (artistDisplayCandidates(credit).isEmpty()) return findJoinedArtists(credit, maxParts = 2, find)
     return coroutineScope {
         names.map { name ->
             async {
                 find(name)?.let { listOf(it) }
-                    ?: findArtistPair(name, find).ifEmpty { listOf(unresolved(name)) }
+                    ?: findJoinedArtists(name, maxParts = Int.MAX_VALUE, find).ifEmpty { listOf(unresolved(name)) }
             }
         }.awaitAll().flatten()
     }
 }
 
-private suspend fun <T : Any> findArtistPair(credit: String, find: suspend (String) -> T?): List<T> = coroutineScope {
-    val found = joinedArtistCandidates(credit).map { name -> async { find(name) } }.awaitAll()
+private suspend fun <T : Any> findJoinedArtists(
+    credit: String,
+    maxParts: Int,
+    find: suspend (String) -> T?
+): List<T> = coroutineScope {
+    val found = joinedArtistCandidates(credit, maxParts).map { name -> async { find(name) } }.awaitAll()
     if (found.any { it == null }) emptyList() else found.filterNotNull()
 }
 
