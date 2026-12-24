@@ -97,11 +97,11 @@ internal fun LevyraTitleBar(
                 )
                 drawLine(
                     brush = Brush.horizontalGradient(
-                        0f to Color.Transparent,
+                        0f to LevyraBrand.cyan.copy(alpha = 0f),
                         0.2f to LevyraBrand.cyan.copy(alpha = 0.35f),
                         0.5f to LevyraBrand.violet.copy(alpha = 0.4f),
                         0.8f to LevyraBrand.pink.copy(alpha = 0.3f),
-                        1f to Color.Transparent
+                        1f to LevyraBrand.pink.copy(alpha = 0f)
                     ),
                     start = Offset(0f, size.height - 0.5f),
                     end = Offset(size.width, size.height - 0.5f),

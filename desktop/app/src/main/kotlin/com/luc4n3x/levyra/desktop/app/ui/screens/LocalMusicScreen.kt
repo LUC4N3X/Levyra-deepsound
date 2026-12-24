@@ -27,7 +27,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.state.LocalMusicUiState
@@ -72,7 +71,7 @@ fun LocalMusicScreen(
         )
     }
     val glow = remember(colors) {
-        Brush.verticalGradient(0f to colors.secondary.copy(alpha = 0.16f), 0.5f to colors.secondary.copy(alpha = 0.05f), 1f to Color.Transparent)
+        Brush.verticalGradient(0f to colors.secondary.copy(alpha = 0.16f), 0.5f to colors.secondary.copy(alpha = 0.05f), 1f to colors.secondary.copy(alpha = 0f))
     }
     MaterialTheme(colorScheme = softColors) {
         Box(modifier.fillMaxSize()) {

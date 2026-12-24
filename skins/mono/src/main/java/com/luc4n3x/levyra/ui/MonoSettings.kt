@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.ui
 
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -61,7 +60,7 @@ internal fun MonoSettingsHeader(onClose: () -> Unit) {
                 Brush.radialGradient(
                     0f to MonoDesign.accent.copy(alpha = 0.19f),
                     0.55f to MonoDesign.moodNight.copy(alpha = 0.08f),
-                    1f to Color.Transparent,
+                    1f to MonoDesign.moodNight.copy(alpha = 0f),
                     center = Offset(size.width * 0.16f, -size.height * 0.45f),
                     radius = size.width * 1.1f
                 ),

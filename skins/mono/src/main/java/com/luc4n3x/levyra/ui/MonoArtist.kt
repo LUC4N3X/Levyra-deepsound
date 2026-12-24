@@ -258,8 +258,8 @@ private fun MonoArtistHeader(
             Modifier.matchParentSize().drawWithCache {
                 val shade = Brush.verticalGradient(
                     0f to MonoDesign.base.copy(alpha = 0.55f),
-                    0.22f to Color.Transparent,
-                    0.5f to Color.Transparent,
+                    0.22f to MonoDesign.base.copy(alpha = 0f),
+                    0.5f to MonoDesign.base.copy(alpha = 0f),
                     0.82f to MonoDesign.base.copy(alpha = 0.78f),
                     1f to MonoDesign.base
                 )

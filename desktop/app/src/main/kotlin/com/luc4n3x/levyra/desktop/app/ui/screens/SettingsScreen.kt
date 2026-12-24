@@ -114,14 +114,14 @@ fun SettingsScreen(
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        listOf(SettingsGlow.copy(alpha = 0.55f), SettingsGlow.copy(alpha = 0.16f), Color.Transparent),
+                        listOf(SettingsGlow.copy(alpha = 0.55f), SettingsGlow.copy(alpha = 0.16f), SettingsGlow.copy(alpha = 0f)),
                         center = Offset(0f, 0f),
                         radius = size.maxDimension * 0.72f
                     )
                 )
                 drawRect(
                     Brush.radialGradient(
-                        listOf(SettingsGlowWarm.copy(alpha = 0.10f), Color.Transparent),
+                        listOf(SettingsGlowWarm.copy(alpha = 0.10f), SettingsGlowWarm.copy(alpha = 0f)),
                         center = Offset(size.width, size.height),
                         radius = size.maxDimension * 0.6f
                     )

@@ -178,3 +178,6 @@ Hard limits and traps found in Levyra Compose code.
 - `LevyraBlack`, `LevyraPanel` and `prismPageBackground` follow the active
   palette and are light on light themes: never treat them as black when
   judging a fade.
+- On Windows `footgun-scan --all` matches only top-level folders. `app/src`
+  becomes `app\src` and scans 0 files without an error, so pass `app desktop
+  modules providers skins` and check that each area reports files.

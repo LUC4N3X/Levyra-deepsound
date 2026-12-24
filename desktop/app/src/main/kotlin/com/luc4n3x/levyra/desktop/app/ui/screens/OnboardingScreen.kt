@@ -168,7 +168,7 @@ private fun OnboardingHero(step: OnboardingStep, appName: String, modifier: Modi
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        listOf(accent.copy(alpha = 0.34f), Color.Transparent),
+                        listOf(accent.copy(alpha = 0.34f), accent.copy(alpha = 0f)),
                         center = Offset(size.width * 0.5f, size.height * 0.46f),
                         radius = size.minDimension * 0.75f
                     )

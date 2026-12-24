@@ -42,7 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
@@ -71,7 +70,7 @@ fun LegalTermsScreen(language: AppLanguage, onAccept: () -> Unit, onDecline: () 
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        colors = listOf(colors.primary.copy(alpha = 0.20f), Color.Transparent),
+                        colors = listOf(colors.primary.copy(alpha = 0.20f), colors.primary.copy(alpha = 0f)),
                         center = Offset(size.width * 0.2f, 0f),
                         radius = size.width * 0.6f
                     )

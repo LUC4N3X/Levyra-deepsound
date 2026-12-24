@@ -107,7 +107,7 @@ fun CuratedPlaylistsScreen(
     Box(modifier.fillMaxSize()) {
         Box(
             Modifier.fillMaxWidth().height(420.dp)
-                .background(Brush.verticalGradient(0f to tone.copy(alpha = 0.40f), 0.55f to tone.copy(alpha = 0.10f), 1f to Color.Transparent))
+                .background(Brush.verticalGradient(0f to tone.copy(alpha = 0.40f), 0.55f to tone.copy(alpha = 0.10f), 1f to tone.copy(alpha = 0f)))
         )
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val columns = ((maxWidth - Gutter * 2 + CellGap) / (CellMin + CellGap)).toInt().coerceIn(2, 8)

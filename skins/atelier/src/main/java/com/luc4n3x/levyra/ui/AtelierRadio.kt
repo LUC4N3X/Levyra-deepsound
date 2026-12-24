@@ -363,7 +363,8 @@ private fun Modifier.atelierWalnut(): Modifier = drawWithCache {
     }
     val grainStroke = Stroke(0.8.dp.toPx())
     val sheen = Brush.linearGradient(
-        listOf(Color.White.copy(alpha = 0.10f), Color.Transparent, Color.Black.copy(alpha = 0.25f)),
+        0f to Color.White.copy(alpha = 0.10f), 0.5f to Color.White.copy(alpha = 0f),
+        0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.25f),
         start = Offset.Zero, end = Offset(size.width, size.height)
     )
     onDrawBehind {

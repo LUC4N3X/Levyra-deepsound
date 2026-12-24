@@ -464,12 +464,12 @@ private fun ScanSweep(modifier: Modifier) {
         val y = size.height * position
         val tail = 22.dp.toPx()
         drawRect(
-            Brush.verticalGradient(listOf(Color.Transparent, glow.copy(alpha = 0.10f)), startY = y - tail, endY = y),
+            Brush.verticalGradient(listOf(glow.copy(alpha = 0f), glow.copy(alpha = 0.10f)), startY = y - tail, endY = y),
             topLeft = Offset(0f, y - tail),
             size = Size(size.width, tail)
         )
         drawLine(
-            Brush.horizontalGradient(listOf(Color.Transparent, glow.copy(alpha = 0.85f), Color.Transparent)),
+            Brush.horizontalGradient(listOf(glow.copy(alpha = 0f), glow.copy(alpha = 0.85f), glow.copy(alpha = 0f))),
             Offset(0f, y), Offset(size.width, y), 2.dp.toPx(), StrokeCap.Round
         )
     }
