@@ -281,7 +281,7 @@ class HomeViewModel internal constructor(
     fun toggleFavorite(track: Track) = root.toggleFavorite(track)
     fun togglePlay() = root.togglePlay()
     private val _homeRefreshing = MutableStateFlow(false)
-    val homeRefreshing: StateFlow<Boolean> = _homeRefreshing
+    val homeRefreshing: StateFlow<Boolean> = _homeRefreshing.asStateFlow()
     private var homeVisible = false
 
     fun refreshHome(alsoAwait: suspend () -> Unit) {

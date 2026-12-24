@@ -168,3 +168,13 @@ Hard limits and traps found in Levyra Compose code.
   `app/build.gradle.kts` until they request 1.2.0 themselves.
 - Skins with their own lyric screen (Atelier, Qobuz style, Spotify style) do not inherit `KaraokeLyricLine`: any lyric feature (translation, romanization) must be wired into each of them, and Qobuz style has no options sheet, so its toggles sit on its own screen (issue #1700).
 - Re-saving a lyric version without network must start from the stored row for the same candidate: the version list holds the untranslated result, and saving it again erases the translation (issue #1700).
+
+## Gradient fades (footgun pass, 2026-12)
+
+- `Color.Transparent` is black at alpha 0, so a gradient stop next to a coloured
+  stop drags the fade through grey. Fade to `colour.copy(alpha = 0f)` of the
+  neighbouring stop; where the transparent stop sits between black and a theme
+  colour, split it into two stops at the same position.
+- `LevyraBlack`, `LevyraPanel` and `prismPageBackground` follow the active
+  palette and are light on light themes: never treat them as black when
+  judging a fade.

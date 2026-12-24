@@ -5,14 +5,14 @@ import androidx.media3.common.Player
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 
 class NoOpCastBackend : RemotePlaybackBackend {
     override val id: String = "noop"
     override val available: Boolean = false
 
-    private val _state = MutableStateFlow(RemotePlaybackState())
-    override val state: StateFlow<RemotePlaybackState> = _state
+    override val state: StateFlow<RemotePlaybackState> = MutableStateFlow(RemotePlaybackState()).asStateFlow()
 
     override fun devices(): Flow<List<RemoteDevice>> = flowOf(emptyList())
 
