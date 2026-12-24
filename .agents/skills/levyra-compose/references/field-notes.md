@@ -171,10 +171,13 @@ Hard limits and traps found in Levyra Compose code.
 
 ## Gradient fades (footgun pass, 2026-12)
 
-- `Color.Transparent` is black at alpha 0, so a gradient stop next to a coloured
-  stop drags the fade through grey. Fade to `colour.copy(alpha = 0f)` of the
-  neighbouring stop; where the transparent stop sits between black and a theme
-  colour, split it into two stops at the same position.
+- `Color.Transparent` in a Compose gradient does not drag the fade through grey.
+  Android and desktop interpolate premultiplied colours, so it draws the same
+  pixels as `colour.copy(alpha = 0f)`: measured difference 0 on API 26, on
+  API 37 (CPU and GPU) and on desktop Skia. Do not rewrite these stops, and ignore the footgun
+  scan hits about them.
+- Before a mechanical sweep, render one case before and after and compare the
+  pixels.
 - `LevyraBlack`, `LevyraPanel` and `prismPageBackground` follow the active
   palette and are light on light themes: never treat them as black when
   judging a fade.

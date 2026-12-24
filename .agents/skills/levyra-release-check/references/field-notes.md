@@ -54,7 +54,8 @@ Procedures that worked, and traps that cost time.
 - Skin sweep without tapping through settings: force-stop the debug app, append
   a `ui_skin` entry to `files/datastore/levyra_prefs.preferences_pb` (the last
   entry wins), copy it back with `run-as cp`, start the app. Save the original
-  file first and restore it afterwards.
+  file first. Before restoring it, force-stop the app again: the running process
+  keeps the sweep skin cached and its next settings write overwrites the file.
 - An empty crash buffer does not rule out an ANR: check `am_anr` in
   `logcat -b events` too. "failed to complete startup" next to `dvm_lock_sample`
   lines from `system_server` is an emulator stall, not an app hang.
