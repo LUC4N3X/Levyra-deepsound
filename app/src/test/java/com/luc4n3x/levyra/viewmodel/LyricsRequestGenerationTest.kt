@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.lyricsSelectionKey
+import com.luc4n3x.levyra.domain.LevyraIntelligenceSummary
 import com.luc4n3x.levyra.domain.LevyraLocalIntelligence
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.LyricsTranslationState
@@ -18,6 +19,8 @@ import com.luc4n3x.levyra.player.AdaptivePlaybackPolicy
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +32,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -40,6 +45,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
+import org.mockito.stubbing.Answer
 
 class LyricsRequestGenerationTest {
     @After
@@ -280,6 +286,50 @@ class LyricsRequestGenerationTest {
         }
     }
 
+    @Test
+    fun enteringLocalModeWhileAnalyzingKeepsTheAppliedTranslation() = runBlocking {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val selectionDao = TestSelectionDao()
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "prefixing"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation =
+                    LyricsBatchTranslation.Success(texts.map { "t:$it" })
+            }
+        )
+        val analysisStarted = CountDownLatch(1)
+        val releaseAnalysis = CountDownLatch(1)
+        val intelligence = mock(
+            LevyraLocalIntelligence::class.java,
+            Answer<Any?> {
+                analysisStarted.countDown()
+                releaseAnalysis.await(5L, TimeUnit.SECONDS)
+                LevyraIntelligenceSummary()
+            }
+        )
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        val controller = newController(scope, uiState, repository, intelligence)
+        try {
+            controller.selectVersion(chosenVersion())
+            assertTrue(analysisStarted.await(5L, TimeUnit.SECONDS))
+
+            LocalModePolicy.resetForTest(true)
+            controller.enterLocalMode(track)
+            releaseAnalysis.countDown()
+            withTimeout(5_000L) { scope.coroutineContext.job.children.toList().joinAll() }
+
+            assertEquals("t:Hola mundo", uiState.value.lyrics.single().translated)
+            assertTrue(selectionDao.get(selectionKey(track, translate = true))?.payload.orEmpty().contains("t:Hola mundo"))
+            assertEquals(1, selectionDao.upserts)
+        } finally {
+            releaseAnalysis.countDown()
+            scope.cancel()
+        }
+    }
+
     private class PausedBackend : LyricsTranslationBackend {
         val started = CompletableDeferred<Unit>()
         override val version = "paused"
@@ -308,25 +358,25 @@ class LyricsRequestGenerationTest {
     }
 
     private suspend fun startSelection(controller: LyricsController) {
-        controller.selectVersion(
-            LyricsRepository.LyricsVersion(
-                id = "cand-2",
-                title = "Song",
-                artist = "Artist",
-                album = "",
-                durationSec = 180L,
-                result = LyricsRepository.LyricsResult(
-                    synced = true,
-                    lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Hola mundo")),
-                    provider = "LRCLIB",
-                    confidence = 90,
-                    cached = false
-                ),
-                selected = false
-            )
-        )
+        controller.selectVersion(chosenVersion())
         withTimeout(5_000L) { pausedBackend.started.await() }
     }
+
+    private fun chosenVersion() = LyricsRepository.LyricsVersion(
+        id = "cand-2",
+        title = "Song",
+        artist = "Artist",
+        album = "",
+        durationSec = 180L,
+        result = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Hola mundo")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = false
+        ),
+        selected = false
+    )
 
     private fun selectionKey(track: Track, translate: Boolean) =
         lyricsSelectionKey(track.title, track.artist, track.durationMs / 1_000L, track.id, "en", translate)
@@ -384,7 +434,8 @@ class LyricsRequestGenerationTest {
     private fun newController(
         scope: CoroutineScope,
         uiState: MutableStateFlow<LevyraUiState>,
-        lyricsRepository: LyricsRepository
+        lyricsRepository: LyricsRepository,
+        localIntelligence: LevyraLocalIntelligence = LevyraLocalIntelligence()
     ) = LyricsController(
         scope = scope,
         uiState = uiState,
@@ -394,7 +445,7 @@ class LyricsRequestGenerationTest {
         playbackGeneration = PlaybackGenerationGuard(),
         queueEngine = mock(PersistentQueueEngine::class.java),
         adaptivePlaybackPolicy = mock(AdaptivePlaybackPolicy::class.java),
-        localIntelligence = LevyraLocalIntelligence(),
+        localIntelligence = localIntelligence,
         lyricsNetworkProfile = { LyricsNetworkProfile(connected = true, unmetered = true) }
     )
 
@@ -433,11 +484,13 @@ class LyricsRequestGenerationTest {
         private val rows = ConcurrentHashMap<String, LyricsSelectionEntity>()
         var onDelete: (() -> Unit)? = null
         var onGet: (suspend () -> Unit)? = null
+        var upserts = 0
         override suspend fun get(trackKey: String): LyricsSelectionEntity? {
             onGet?.invoke()
             return rows[trackKey]
         }
         override suspend fun upsert(entity: LyricsSelectionEntity) {
+            upserts++
             rows[entity.trackKey] = entity
         }
         override suspend fun delete(trackKey: String) {
