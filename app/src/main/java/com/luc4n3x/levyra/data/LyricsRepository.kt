@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.LyricsCacheDao
 import com.luc4n3x.levyra.data.local.LyricsCacheEntity
@@ -56,8 +57,9 @@ import timber.log.Timber
 class LyricsRepository(context: Context? = null) {
     private val appContext = context?.applicationContext
     private val preferences = appContext?.let(::LevyraPreferences)
-    private val lyricsCacheDao: LyricsCacheDao? = appContext?.let { LevyraDatabase.get(it).lyricsCacheDao() }
-    private val lyricsSelectionDao: LyricsSelectionDao? = appContext?.let { LevyraDatabase.get(it).lyricsSelectionDao() }
+    private val database: LevyraDatabase? = appContext?.let { LevyraDatabase.get(it) }
+    private val lyricsCacheDao: LyricsCacheDao? = database?.lyricsCacheDao()
+    private val lyricsSelectionDao: LyricsSelectionDao? = database?.lyricsSelectionDao()
     private val legacyCacheDir = appContext?.cacheDir?.let { File(it, "lyrics_pro") }
     private val youtubeTranscript = appContext?.let(::YoutubeTranscriptLyricsProvider)
     private val youtubeMusic = YoutubeMusicWatchRepository(appContext)
@@ -467,8 +469,11 @@ class LyricsRepository(context: Context? = null) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
             ?: return@withContext
         lyricsSelectionDao?.let { dao -> selectionKeys(query).forEach { dao.delete(it) } }
-        memoryRemove(query.key)
-        lyricsCacheDao?.delete(query.key)
+        listOf(translate, !translate).forEach { variant ->
+            val variantQuery = querySpec(title, artist, durationSec, album, videoId, languageCode, variant) ?: return@forEach
+            memoryRemove(variantQuery.key)
+            lyricsCacheDao?.delete(variantQuery.key)
+        }
     }
 
     suspend fun prefetch(
@@ -1417,21 +1422,24 @@ class LyricsRepository(context: Context? = null) {
         result: LyricsResult
     ) {
         val dao = lyricsSelectionDao ?: return
+        val db = database ?: return
         val now = System.currentTimeMillis()
         val (key, otherTranslationKey) = selectionKeys(query)
-        dao.replace(
-            LyricsSelectionEntity(
-                trackKey = key,
-                candidateId = candidateId,
-                provider = result.provider,
-                title = title,
-                artist = artist,
-                durationSec = durationSec,
-                payload = serializeResult(result),
-                updatedAt = now
-            ),
-            obsoleteKey = otherTranslationKey
-        )
+        db.withTransaction {
+            dao.replace(
+                LyricsSelectionEntity(
+                    trackKey = key,
+                    candidateId = candidateId,
+                    provider = result.provider,
+                    title = title,
+                    artist = artist,
+                    durationSec = durationSec,
+                    payload = serializeResult(result),
+                    updatedAt = now
+                ),
+                obsoleteKey = otherTranslationKey
+            )
+        }
         val count = dao.countProviderSelections()
         if (count > MAX_LYRICS_SELECTIONS) dao.deleteOldestProviderSelections(count - MAX_LYRICS_SELECTIONS)
         memoryPut(query.key, result, now)
