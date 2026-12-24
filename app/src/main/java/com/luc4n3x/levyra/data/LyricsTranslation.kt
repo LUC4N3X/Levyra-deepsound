@@ -160,7 +160,8 @@ internal fun lyricsTranslationStateFor(
     localMode: Boolean,
     lines: List<LyricLine>
 ): LyricsTranslationState {
-    if (!enabled || !localMode || state != LyricsTranslationState.DISABLED) return state
+    if (!enabled || !localMode) return state
+    if (state != LyricsTranslationState.DISABLED && state != LyricsTranslationState.PENDING) return state
     return if (lyricsFullyTranslated(lines)) LyricsTranslationState.PROVIDER else LyricsTranslationState.UNAVAILABLE
 }
 

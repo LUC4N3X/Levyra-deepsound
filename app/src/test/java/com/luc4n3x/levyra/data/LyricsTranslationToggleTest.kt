@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.data.local.findFirst
 import com.luc4n3x.levyra.data.local.replace
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.LyricsTranslationState
+import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.flow.toList
@@ -162,6 +163,48 @@ class LyricsTranslationToggleTest {
         assertTrue(cachedEmissions.single().cached)
         assertEquals(0, networkCalls.get())
         assertEquals(0, translationCalls.get())
+    }
+
+    @Test
+    fun lookupsThatChangeNothingLeaveTheSavedSelectionInPlace() = runBlocking {
+        val requests = AtomicInteger()
+        val selectionDao = FakeSelectionDao()
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            onlineLyricsText = OnlineLyricsTextService(
+                OkHttpClient.Builder()
+                    .addInterceptor {
+                        requests.incrementAndGet()
+                        throw IOException("offline")
+                    }
+                    .build()
+            )
+        )
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(
+                synced = true,
+                lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "また会う日まで")),
+                provider = "LRCLIB",
+                confidence = 90,
+                cached = true,
+                translationState = LyricsTranslationState.PENDING
+            )
+        )
+        val onKey = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = true)
+        val offKey = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = false)
+        val saved = entity(onKey, "selected-jp", payload)
+        selectionDao.upsert(saved)
+
+        repository.prefetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = true)
+
+        assertEquals(0, requests.get())
+        assertEquals(saved, selectionDao.get(onKey))
+
+        repository.fetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = false)
+
+        assertTrue(requests.get() > 0)
+        assertEquals(saved, selectionDao.get(onKey))
+        assertNull(selectionDao.get(offKey))
     }
 
     private fun entity(key: String, candidateId: String, payload: String = "") = LyricsSelectionEntity(

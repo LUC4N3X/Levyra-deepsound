@@ -4696,7 +4696,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         localLibrary.startMediaStoreObserver()
         refreshLocalLibraryAccess()
         updateWidget()
-        if (keepPlaying && _state.value.lyrics.isEmpty()) currentTrack?.let(lyricsController::fetch)
+        lyricsController.enterLocalMode(currentTrack.takeIf { keepPlaying })
     }
 
     private fun cancelOnlineWorkForLocalMode() {

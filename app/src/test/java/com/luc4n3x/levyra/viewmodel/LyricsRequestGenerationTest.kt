@@ -4,6 +4,7 @@ import android.content.Context
 import com.luc4n3x.levyra.data.LyricsBatchTranslation
 import com.luc4n3x.levyra.data.LyricsRepository
 import com.luc4n3x.levyra.data.LyricsTranslationBackend
+import com.luc4n3x.levyra.data.OnlineLyricsTextService
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
@@ -15,7 +16,9 @@ import com.luc4n3x.levyra.domain.LyricsTranslationState
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.AdaptivePlaybackPolicy
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
+import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +32,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -217,6 +221,62 @@ class LyricsRequestGenerationTest {
             assertEquals("Hola mundo", chosen.lyrics.single().text)
             assertEquals("cand-2", selectionDao.get(selectionKey(track, translate = false))?.candidateId)
             assertNull(selectionDao.get(selectionKey(track, translate = true)))
+        }
+    }
+
+    @Test
+    fun enteringLocalModeDuringSelectionKeepsTheChosenVersionOffline() = runBlocking {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val localModeRequests = AtomicInteger()
+        val selectionDao = TestSelectionDao()
+        val onlineText = OnlineLyricsTextService(
+            OkHttpClient.Builder()
+                .addInterceptor {
+                    if (LocalModePolicy.isEnabled()) localModeRequests.incrementAndGet()
+                    throw IOException("offline")
+                }
+                .build()
+        )
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            onlineLyricsText = onlineText,
+            translationBackend = pausedBackend
+        )
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        val controller = newController(scope, uiState, repository)
+        try {
+            controller.selectVersion(
+                LyricsRepository.LyricsVersion(
+                    id = "cand-2",
+                    title = track.title,
+                    artist = track.artist,
+                    album = "",
+                    durationSec = track.durationMs / 1_000L,
+                    result = LyricsRepository.LyricsResult(
+                        synced = true,
+                        lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "また会う日まで")),
+                        provider = "LRCLIB",
+                        confidence = 90,
+                        cached = false,
+                        translationState = LyricsTranslationState.PENDING
+                    ),
+                    selected = false
+                )
+            )
+            withTimeout(5_000L) { pausedBackend.started.await() }
+            LocalModePolicy.resetForTest(true)
+
+            controller.enterLocalMode(track)
+
+            val chosen = withTimeout(5_000L) { uiState.first { it.lyricsManualSelection } }
+            assertEquals("また会う日まで", chosen.lyrics.single().text)
+            assertEquals(LyricsTranslationState.UNAVAILABLE, chosen.lyricsTranslationState)
+            assertEquals("cand-2", selectionDao.get(selectionKey(track, translate = true))?.candidateId)
+            assertEquals(0, localModeRequests.get())
+        } finally {
+            scope.cancel()
         }
     }
 

@@ -362,7 +362,7 @@ class LyricsRepository private constructor(
         if (!needsLyricsEnrichmentRetry(restored, query)) return true
         val refreshed = applyTranslation(restored.copy(cached = false), query)
             .copy(cached = false, manualSelection = true)
-        if (!shouldUpgrade(restored, refreshed)) return true
+        if (refreshed == restored.copy(cached = false) || !shouldUpgrade(restored, refreshed)) return true
         persistSelection(
             query,
             selected.id,
@@ -398,8 +398,9 @@ class LyricsRepository private constructor(
         album: String = "",
         videoId: String = "",
         languageCode: String = "",
-        translate: Boolean = false
-    ): LyricsResult? = observe(title, artist, durationSec, album, videoId, languageCode, translate).lastOrNull()
+        translate: Boolean = false,
+        allowNetwork: Boolean = true
+    ): LyricsResult? = observe(title, artist, durationSec, album, videoId, languageCode, translate, allowNetwork).lastOrNull()
 
     suspend fun versions(
         title: String,
@@ -456,9 +457,11 @@ class LyricsRepository private constructor(
         videoId: String,
         languageCode: String,
         translate: Boolean,
-        version: LyricsVersion
+        version: LyricsVersion,
+        allowNetwork: Boolean = true
     ): LyricsResult? = withContext(Dispatchers.IO) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
+            ?.copy(online = allowNetwork)
             ?: return@withContext null
         val translated = applyTranslation(version.result, query)
         val stable = translated.copy(cached = false, manualSelection = true)
@@ -829,8 +832,10 @@ class LyricsRepository private constructor(
     }
 
     private fun needsLyricsEnrichmentRetry(result: LyricsResult, query: QuerySpec): Boolean =
-        needsLyricsTranslationRetry(result.translationState, query.translate) ||
-            (query.online && japaneseReadingTargets(result, query.languageCode).isNotEmpty())
+        query.online && (
+            needsLyricsTranslationRetry(result.translationState, query.translate) ||
+                japaneseReadingTargets(result, query.languageCode).isNotEmpty()
+            )
 
     private fun japaneseReadingTargets(result: LyricsResult, readerLanguage: String): List<Int> {
         if (onlineLyricsText == null) return emptyList()

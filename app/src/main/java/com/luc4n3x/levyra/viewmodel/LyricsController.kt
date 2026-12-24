@@ -189,9 +189,26 @@ internal class LyricsController(
     }
 
     fun applyTranslationSetting(track: Track) {
-        val change = pendingVersionChange?.takeIf { it.trackIdentity == playbackIdentity(track) }
+        val change = pendingVersionChangeFor(track)
         if (change != null) change.restart() else fetch(track)
     }
+
+    fun enterLocalMode(playingTrack: Track?) {
+        val change = playingTrack?.let(::pendingVersionChangeFor)
+        if (change != null) {
+            change.restart()
+            return
+        }
+        lyricsVersionsJob?.cancel()
+        lyricsVersionsGeneration++
+        pendingVersionChange = null
+        uiState.update { it.copy(lyricsVersionsLoading = false) }
+        clearStuckLoadingAndPending()
+        if (playingTrack != null && uiState.value.lyrics.isEmpty()) fetch(playingTrack)
+    }
+
+    private fun pendingVersionChangeFor(track: Track): PendingVersionChange? =
+        pendingVersionChange?.takeIf { it.trackIdentity == playbackIdentity(track) }
 
     private fun finishVersionChange(generation: Long, trackIdentity: String) {
         if (generation != lyricsVersionsGeneration) return
@@ -226,6 +243,7 @@ internal class LyricsController(
             try {
                 activeFetch?.join()
                 previousVersions?.join()
+                val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
                 val result = lyricsRepository.selectVersion(
                     title = track.title,
                     artist = track.artist,
@@ -234,7 +252,8 @@ internal class LyricsController(
                     videoId = youtubePlayableTrack(track)?.id.orEmpty(),
                     languageCode = uiState.value.languageCode,
                     translate = uiState.value.lyricsTranslationEnabled,
-                    version = version
+                    version = version,
+                    allowNetwork = !localMode
                 ) ?: return@launch
                 val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
                 if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
@@ -245,7 +264,7 @@ internal class LyricsController(
                         lyricsSections = result.sections,
                         lyricsSynced = result.synced,
                         lyricsProvider = result.provider,
-                        lyricsTranslationState = result.translationState,
+                        lyricsTranslationState = lyricsTranslationStateFor(result.translationState, it.lyricsTranslationEnabled, localMode, result.lines),
                         lyricsConfidence = result.confidence,
                         lyricsCached = result.cached,
                         lyricsManualSelection = true,

@@ -9,6 +9,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.LyricsRepository
+import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.player.PlaybackService
 import com.luc4n3x.levyra.ui.ambient.AmbientUiState
@@ -175,7 +176,8 @@ internal class AmbientSessionPresenter(
                         artist = artist,
                         durationSec = TimeUnit.MILLISECONDS.toSeconds(durationMs.coerceAtLeast(0L)),
                         videoId = mediaId,
-                        languageCode = preferences.languageCode()
+                        languageCode = preferences.languageCode(),
+                        allowNetwork = !LocalModePolicy.isEnabled()
                     )
                 }
             } catch (cancelled: CancellationException) {
