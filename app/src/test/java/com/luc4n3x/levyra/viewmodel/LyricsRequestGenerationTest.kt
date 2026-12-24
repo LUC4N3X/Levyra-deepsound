@@ -181,6 +181,14 @@ class LyricsRequestGenerationTest {
             controller.close()
 
             assertFalse(uiState.value.lyricsLoading)
+
+            val reopenedFetch = CompletableDeferred<Unit>()
+            selectionDao.onGet = {
+                reopenedFetch.complete(Unit)
+                awaitCancellation()
+            }
+            controller.open()
+            withTimeout(5_000L) { reopenedFetch.await() }
         }
     }
 
