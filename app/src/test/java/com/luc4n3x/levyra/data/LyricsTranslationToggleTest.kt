@@ -297,22 +297,28 @@ class LyricsTranslationToggleTest {
                 }
             }
         )
-        val payload = repository.serializeResult(
+        fun pending(text: String) = repository.serializeResult(
             LyricsRepository.LyricsResult(
                 synced = true,
-                lines = listOf(line),
+                lines = listOf(line.copy(text = text)),
                 provider = "LRCLIB",
                 confidence = 90,
                 cached = true,
                 translationState = LyricsTranslationState.PENDING
             )
         )
-        dao.upsert(entity(key, "older", payload))
-        newer = entity(key, "newer", payload)
+        dao.upsert(entity(key, "older", pending("Buenos dias")))
+        newer = entity(key, "newer", pending("Buenas noches"))
 
-        repository.fetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = true)
+        val returned = repository.fetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = true)
 
         assertEquals(newer, dao.get(key))
+        assertEquals("Buenas noches", returned?.lines?.single()?.text)
+
+        newer = null
+        repository.fetch("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "en", translate = true)
+
+        assertTrue(dao.get(key)?.payload.orEmpty().contains("t:Buenas noches"))
     }
 
     private fun entity(key: String, candidateId: String, payload: String = "") = LyricsSelectionEntity(

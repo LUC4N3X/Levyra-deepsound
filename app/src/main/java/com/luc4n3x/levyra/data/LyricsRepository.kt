@@ -363,17 +363,21 @@ class LyricsRepository private constructor(
         val refreshed = applyTranslation(restored.copy(cached = false), query)
             .copy(cached = false, manualSelection = true)
         if (refreshed == restored.copy(cached = false) || !shouldUpgrade(restored, refreshed)) return true
-        if (readSelection(query)?.id == selected.id) {
-            persistSelection(
-                query,
-                selected.id,
-                selected.title,
-                selected.artist,
-                selected.durationSec,
-                refreshed
-            )
+        val saved = persistSelection(
+            query,
+            selected.id,
+            selected.title,
+            selected.artist,
+            selected.durationSec,
+            refreshed,
+            replacing = selected.row
+        )
+        if (saved) {
+            emit(refreshed)
+            return true
         }
-        emit(refreshed)
+        val current = readSelection(query) ?: return false
+        emit(current.result)
         return true
     }
 
@@ -487,7 +491,7 @@ class LyricsRepository private constructor(
     ): Unit = withContext(Dispatchers.IO) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
             ?: return@withContext
-        lyricsSelectionDao?.let { dao -> selectionKeys(query).forEach { dao.delete(it) } }
+        lyricsSelectionDao?.let { dao -> inTransaction { selectionKeys(query).forEach { dao.delete(it) } } }
         listOf(translate, !translate).forEach { variant ->
             val variantQuery = querySpec(title, artist, durationSec, album, videoId, languageCode, variant) ?: return@forEach
             memoryRemove(variantQuery.key)
@@ -721,7 +725,8 @@ class LyricsRepository private constructor(
         val title: String,
         val artist: String,
         val durationSec: Long,
-        val result: LyricsResult
+        val result: LyricsResult,
+        val row: LyricsSelectionEntity
     )
 
     private suspend fun readSelection(query: QuerySpec, candidateId: String? = null): SelectedVersion? {
@@ -753,7 +758,8 @@ class LyricsRepository private constructor(
             title = entity.title,
             artist = entity.artist,
             durationSec = entity.durationSec,
-            result = result.copy(translationState = translationState)
+            result = result.copy(translationState = translationState),
+            row = entity
         )
     }
 
@@ -1447,33 +1453,42 @@ class LyricsRepository private constructor(
         title: String,
         artist: String,
         durationSec: Long,
-        result: LyricsResult
-    ) {
-        val dao = lyricsSelectionDao ?: return
+        result: LyricsResult,
+        replacing: LyricsSelectionEntity? = null
+    ): Boolean {
+        val dao = lyricsSelectionDao ?: return false
         val now = System.currentTimeMillis()
-        val (key, otherTranslationKey) = selectionKeys(query)
-        val replaceSelection: suspend () -> Unit = {
-            dao.replace(
-                LyricsSelectionEntity(
-                    trackKey = key,
-                    candidateId = candidateId,
-                    provider = result.provider,
-                    title = title,
-                    artist = artist,
-                    durationSec = durationSec,
-                    payload = serializeResult(result),
-                    updatedAt = now
-                ),
-                obsoleteKey = otherTranslationKey
-            )
+        val keys = selectionKeys(query)
+        val (key, otherTranslationKey) = keys
+        val saved = inTransaction {
+            val unchanged = replacing == null || dao.findFirst(keys) == replacing
+            if (unchanged) {
+                dao.replace(
+                    LyricsSelectionEntity(
+                        trackKey = key,
+                        candidateId = candidateId,
+                        provider = result.provider,
+                        title = title,
+                        artist = artist,
+                        durationSec = durationSec,
+                        payload = serializeResult(result),
+                        updatedAt = now
+                    ),
+                    obsoleteKey = otherTranslationKey
+                )
+            }
+            unchanged
         }
-        val db = database
-        if (db != null) db.withTransaction(replaceSelection) else replaceSelection()
+        if (!saved) return false
         val count = dao.countProviderSelections()
         if (count > MAX_LYRICS_SELECTIONS) dao.deleteOldestProviderSelections(count - MAX_LYRICS_SELECTIONS)
         memoryPut(query.key, result, now)
         persistPositive(query, result)
+        return true
     }
+
+    private suspend fun <R : Any> inTransaction(block: suspend () -> R): R =
+        database?.withTransaction(block) ?: block()
 
     private suspend fun persistNegative(query: QuerySpec) {
         val now = System.currentTimeMillis()
