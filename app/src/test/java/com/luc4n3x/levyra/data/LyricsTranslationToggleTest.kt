@@ -207,6 +207,46 @@ class LyricsTranslationToggleTest {
         assertNull(selectionDao.get(offKey))
     }
 
+    @Test
+    fun savingAVersionAgainOfflineKeepsItsTranslation() = runBlocking {
+        val repository = LyricsRepository.forTests(
+            selectionDao = FakeSelectionDao(),
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "prefixing"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation =
+                    LyricsBatchTranslation.Success(texts.map { "t:$it" })
+            }
+        )
+        val chosen = LyricsRepository.LyricsVersion(
+            id = "v1",
+            title = "Song",
+            artist = "Artist",
+            album = "",
+            durationSec = 180L,
+            result = LyricsRepository.LyricsResult(
+                synced = true,
+                lines = listOf(line),
+                provider = "LRCLIB",
+                confidence = 90,
+                cached = false
+            )
+        )
+
+        repository.selectVersion("Song", "Artist", 180L, "", "dQw4w9WgXcQ", "en", true, chosen)
+        repository.selectVersion("Song", "Artist", 180L, "", "dQw4w9WgXcQ", "en", true, chosen, allowNetwork = false)
+        val restored = repository.observe(
+            title = "Song",
+            artist = "Artist",
+            durationSec = 180L,
+            videoId = "dQw4w9WgXcQ",
+            languageCode = "en",
+            translate = true,
+            allowNetwork = false
+        ).toList()
+
+        assertEquals("t:Buenos dias", restored.single().lines.single().translated)
+    }
+
     private fun entity(key: String, candidateId: String, payload: String = "") = LyricsSelectionEntity(
         trackKey = key,
         candidateId = candidateId,

@@ -258,6 +258,7 @@ internal class LyricsController(
                 val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
                 if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
                 lyricsTrackId = trackIdentity
+                pendingVersionChange = null
                 uiState.update {
                     it.copy(
                         lyrics = result.lines,

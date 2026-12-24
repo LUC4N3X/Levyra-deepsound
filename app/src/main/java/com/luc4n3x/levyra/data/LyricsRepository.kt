@@ -463,7 +463,12 @@ class LyricsRepository private constructor(
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
             ?.copy(online = allowNetwork)
             ?: return@withContext null
-        val translated = applyTranslation(version.result, query)
+        val source = if (allowNetwork) {
+            version.result
+        } else {
+            readSelection(query)?.takeIf { it.id == version.id }?.result ?: version.result
+        }
+        val translated = applyTranslation(source, query)
         val stable = translated.copy(cached = false, manualSelection = true)
         persistSelection(query, version.id, version.title, version.artist, version.durationSec, stable)
         stable
