@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.domain.artistIdentityKey
 import com.luc4n3x.levyra.domain.artistIdentityMatches
 import com.luc4n3x.levyra.domain.creditedArtistCandidates
 import com.luc4n3x.levyra.domain.isNavigableArtistName
+import com.luc4n3x.levyra.domain.resolveArtistCredit
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -80,30 +81,9 @@ internal suspend fun resolvePlayerArtistHits(
 
     if (!resolveArtwork) return emptyList()
 
-    val candidates = creditedArtistCandidates(track.artist).filter(::isNavigableArtistName)
-    if (candidates.size < 2) return emptyList()
-
-    val exactCombinedArtist = findByName(track.artist)
-    if (exactCombinedArtist != null && artistIdentityMatches(exactCombinedArtist.name, track.artist)) {
-        return listOf(exactCombinedArtist)
-    }
-
-    val resolved = coroutineScope {
-        candidates.map { name ->
-            async {
-                findByName(name)
-                    ?.takeIf { hit -> artistIdentityMatches(hit.name, name) }
-                    ?.copy(name = name)
-            }
-        }.awaitAll()
-    }
-
-    val creditIsExplicitList = artistDisplayCandidates(track.artist).isNotEmpty()
-    if (!creditIsExplicitList && resolved.any { it == null }) return emptyList()
-
-    return candidates.mapIndexed { index, name ->
-        resolved[index] ?: unresolvedArtistHit(track, name)
+    return resolveArtistCredit(track.artist, unresolved = { name -> unresolvedArtistHit(track, name) }) { name ->
+        findByName(name)
+            ?.takeIf { hit -> artistIdentityMatches(hit.name, name) }
+            ?.copy(name = name)
     }.distinctBy { hit -> hit.browseId.ifBlank { artistIdentityKey(hit.name) } }
-        .takeIf { it.size >= 2 }
-        .orEmpty()
 }

@@ -37,6 +37,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
+import com.luc4n3x.levyra.desktop.core.catalog.unresolvedArtist
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.domain.creditedArtistCandidates
@@ -46,7 +47,7 @@ import com.luc4n3x.levyra.domain.isNavigableArtistName
 internal fun PlayerArtistSubtitle(
     track: Track?,
     style: TextStyle,
-    onOpenArtist: (String) -> Unit,
+    onOpenArtist: (CollectionRef) -> Unit,
     resolveArtists: suspend (String) -> List<CollectionRef>,
     modifier: Modifier = Modifier,
     centered: Boolean = false
@@ -82,7 +83,7 @@ private fun StaticPlayerSubtitle(
 private fun InteractivePlayerArtistSubtitle(
     track: Track,
     style: TextStyle,
-    onOpenArtist: (String) -> Unit,
+    onOpenArtist: (CollectionRef) -> Unit,
     resolveArtists: suspend (String) -> List<CollectionRef>,
     centered: Boolean,
     modifier: Modifier = Modifier
@@ -111,7 +112,7 @@ private fun PlayerArtistButton(
     track: Track,
     style: TextStyle,
     centered: Boolean,
-    onOpenArtist: (String) -> Unit,
+    onOpenArtist: (CollectionRef) -> Unit,
     resolveArtists: suspend (String) -> List<CollectionRef>
 ) {
     val strings = LocalStrings.current
@@ -130,7 +131,7 @@ private fun PlayerArtistButton(
         onResolved = { artists = it },
         onSingle = { single ->
             menuExpanded = false
-            single?.let { onOpenArtist(it.title) }
+            single?.let(onOpenArtist)
         }
     )
 
@@ -151,7 +152,7 @@ private fun PlayerArtistButton(
                     role = Role.Button,
                     onClickLabel = strings.openArtist,
                     onClick = {
-                        if (severalArtists) menuExpanded = true else onOpenArtist(track.artist)
+                        if (severalArtists) menuExpanded = true else onOpenArtist(unresolvedArtist(track.artist))
                     }
                 )
         )
@@ -162,7 +163,7 @@ private fun PlayerArtistButton(
             onDismiss = { menuExpanded = false },
             onSelect = { artist ->
                 menuExpanded = false
-                onOpenArtist(artist.title)
+                onOpenArtist(artist)
             }
         )
     }

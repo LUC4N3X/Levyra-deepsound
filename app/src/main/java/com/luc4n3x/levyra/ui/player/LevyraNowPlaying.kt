@@ -390,6 +390,7 @@ private fun LevyraNowPlayingContent(
     var showDeck by rememberSaveable { mutableStateOf(false) }
     var downloadRemovalTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     var showArtistPicker by remember(track?.id) { mutableStateOf(false) }
+    var artistPickerClosing by remember(track?.id) { mutableStateOf(false) }
     var openArtistPickerAfterActions by remember(track?.id) { mutableStateOf(false) }
     var playerArtistHits by remember(track?.id, track?.artist, track?.artistBrowseIds) {
         mutableStateOf(emptyList<ArtistHit>())
@@ -412,7 +413,7 @@ private fun LevyraNowPlayingContent(
         playerArtistHits = viewModel.playerArtistHits(activeTrack, resolveArtwork = false)
         playerArtistHits = viewModel.playerArtistHits(activeTrack, resolveArtwork = true)
         playerArtistHitsResolved = true
-        if (playerArtistHits.size < 2 && showArtistPicker) {
+        if (playerArtistHits.size < 2 && showArtistPicker && !artistPickerClosing) {
             showArtistPicker = false
             openSinglePlayerArtist(activeTrack)
         }
@@ -2076,9 +2077,14 @@ private fun LevyraNowPlayingContent(
                 animated = animated,
                 onArtistClick = { artist ->
                     showArtistPicker = false
+                    artistPickerClosing = false
                     viewModel.openArtist(artist)
                 },
-                onDismiss = { showArtistPicker = false }
+                onDismissStart = { artistPickerClosing = true },
+                onDismiss = {
+                    showArtistPicker = false
+                    artistPickerClosing = false
+                }
             )
         }
 

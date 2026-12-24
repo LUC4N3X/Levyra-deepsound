@@ -65,7 +65,7 @@ fun NowPlayingScreen(
     onJumpTo: (Int) -> Unit,
     modifier: Modifier = Modifier,
     outputLatencyOffsetMs: Int = 0,
-    onOpenArtist: (String) -> Unit = {},
+    onOpenArtist: (CollectionRef) -> Unit = {},
     resolveArtists: suspend (String) -> List<CollectionRef> = { emptyList() }
 ) {
     val upcomingListState = androidx.compose.foundation.lazy.rememberLazyListState()

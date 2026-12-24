@@ -13,7 +13,18 @@ class CreditedArtistsTest {
     }
 
     @Test fun listKeepsArtistsWithoutAMatch() {
-        assertEquals(listOf("Fred De Palma", "Anitta", "Emis Killa"), titles("Fred De Palma, Anitta & Emis Killa", "Anitta"))
+        assertEquals(listOf("Fred De Palma", "Anitta", "Emis Killa"), titles("Fred De Palma, Anitta, Emis Killa", "Anitta"))
+    }
+
+    @Test fun groupInsideAListStaysWhole() {
+        assertEquals(
+            listOf("Simon & Garfunkel", "Guest"),
+            titles("Simon & Garfunkel, Guest", "Simon & Garfunkel", "Simon", "Garfunkel", "Guest")
+        )
+        assertEquals(
+            listOf("Fred De Palma", "Anitta", "Emis Killa"),
+            titles("Fred De Palma, Anitta & Emis Killa", "Anitta", "Emis Killa")
+        )
     }
 
     @Test fun pairSplitsOnlyWhenBothArtistsExist() {

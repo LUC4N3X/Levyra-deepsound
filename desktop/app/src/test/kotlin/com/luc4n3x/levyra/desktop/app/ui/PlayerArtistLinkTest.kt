@@ -43,7 +43,7 @@ class PlayerArtistLinkTest {
                 val output = Files.createDirectories(Path.of("build", "previews"))
                 scene.render(SETTLED_NANOS).use { Files.write(output.resolve("artist-menu-$theme.png"), it.encodeToData()!!.bytes) }
                 scene.click("Anitta")
-                assertEquals(listOf("Anitta"), opened)
+                assertEquals(listOf("resolved:Anitta"), opened)
             }
         }
     }
@@ -63,7 +63,7 @@ class PlayerArtistLinkTest {
             scene.settle()
             scene.click("Tyler, The Creator")
             scene.settle()
-            assertEquals(listOf("Tyler, The Creator"), opened)
+            assertEquals(listOf("resolved:Tyler, The Creator"), opened)
             assertNull(scene.node("Tyler"))
         }
     }
@@ -77,8 +77,8 @@ class PlayerArtistLinkTest {
                             PlayerArtistSubtitle(
                                 track = Track("id", "Title", credit, "Album", videoUrl = ""),
                                 style = MaterialTheme.typography.bodyLarge,
-                                onOpenArtist = { opened += it },
-                                resolveArtists = { artists.map { CollectionRef(it, it, url = "", kind = CollectionKind.ARTIST) } }
+                                onOpenArtist = { opened += it.url.ifBlank { it.title } },
+                                resolveArtists = { artists.map { CollectionRef(it, it, url = "resolved:$it", kind = CollectionKind.ARTIST) } }
                             )
                         }
                     }

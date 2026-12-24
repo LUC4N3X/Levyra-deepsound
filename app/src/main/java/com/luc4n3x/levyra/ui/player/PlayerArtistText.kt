@@ -36,6 +36,9 @@ internal fun resolvePlayerArtistTapAction(
     return PlayerArtistTapAction.None
 }
 
+internal fun isPlayerArtistNavigable(track: Track): Boolean =
+    artistReferenceOf(track) != null || hasPotentialMultipleArtists(track)
+
 @Composable
 internal fun PlayerArtistText(
     track: Track,
@@ -47,7 +50,7 @@ internal fun PlayerArtistText(
     enabled: Boolean = true
 ) {
     val interactive = remember(enabled, track.id, track.artist, track.artistBrowseIds, track.source) {
-        enabled && artistReferenceOf(track) != null
+        enabled && isPlayerArtistNavigable(track)
     }
     val interactionSource = remember { MutableInteractionSource() }
 

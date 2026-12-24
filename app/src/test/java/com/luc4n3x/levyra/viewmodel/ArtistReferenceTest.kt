@@ -183,6 +183,26 @@ class ArtistReferenceTest {
     }
 
     @Test
+    fun `resolvePlayerArtistHits splits a pair inside a list only when it is not a group`() = runBlocking {
+        suspend fun names(credit: String, vararg known: String) = resolvePlayerArtistHits(
+            track = track(artist = credit, browseIds = listOf("UCfirst", "UCsecond")),
+            resolveArtwork = true,
+            findByBrowseId = { _, _ -> null },
+            findByName = { name -> artistHit(name, "UC$name").takeIf { name in known } }
+        ).map(ArtistHit::name)
+
+        assertEquals(
+            listOf("Simon & Garfunkel", "Guest"),
+            names("Simon & Garfunkel, Guest", "Simon & Garfunkel", "Simon", "Garfunkel", "Guest")
+        )
+        assertEquals(
+            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
+            names("Anirudh Ravichander, Dhanush & Jonita Gandhi", "Anirudh Ravichander", "Dhanush", "Jonita Gandhi")
+        )
+        assertEquals(listOf("Dhanush", "Jonita Gandhi"), names("Dhanush, Jonita Gandhi & Dhanush", "Dhanush", "Jonita Gandhi"))
+    }
+
+    @Test
     fun `listed artists cover explicit credits and never split a pair`() {
         assertEquals(
             listOf("Lady Gaga", "Bruno Mars"),

@@ -107,7 +107,7 @@ fun PlayerBar(
     onUpdateSettings: ((DesktopSettings) -> DesktopSettings) -> Unit,
     modifier: Modifier = Modifier,
     relaySlot: @Composable () -> Unit = {},
-    onOpenArtist: (String) -> Unit = {},
+    onOpenArtist: (CollectionRef) -> Unit = {},
     resolveArtists: suspend (String) -> List<CollectionRef> = { emptyList() }
 ) {
     val strings = LocalStrings.current

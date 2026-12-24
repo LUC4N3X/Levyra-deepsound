@@ -25,8 +25,11 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -164,17 +167,20 @@ internal fun PlayerArtistPickerSheet(
     surfaces: PlayerSurfaceTokens,
     animated: Boolean,
     onArtistClick: (ArtistHit) -> Unit,
+    onDismissStart: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val listedArtists by produceState(emptyList<ArtistHit>(), track.id, track.artist) {
+    var listedArtists by remember(track.id, track.artist) { mutableStateOf(emptyList<ArtistHit>()) }
+    LaunchedEffect(track.id, track.artist) {
         delay(PlayerArtistLookupPatienceMs)
-        value = listedArtistHits(track)
+        listedArtists = listedArtistHits(track)
     }
     val shownArtists = artists.ifEmpty { listedArtists }
     PlayerSheetFrame(
         surfaces = surfaces,
         animated = animated,
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        onDismissStart = onDismissStart
     ) { dismiss ->
         Column(
             modifier = Modifier

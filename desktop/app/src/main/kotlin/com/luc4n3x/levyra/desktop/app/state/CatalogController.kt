@@ -183,12 +183,14 @@ class CatalogController(
 
     fun back(): Boolean {
         cancelCollectionJobs()
-        val previous = collectionHistory.removeLastOrNull()
-        if (previous != null) {
-            collectionState.value = previous
-            return true
+        val previous = collectionHistory.removeLastOrNull() ?: return false
+        val ref = previous.ref
+        when {
+            !previous.loading || ref == null -> collectionState.value = previous.copy(loadingMore = false)
+            ref.kind == CollectionKind.ARTIST && ref.url.isBlank() -> openArtist(ref.title)
+            else -> openCollection(ref)
         }
-        return false
+        return true
     }
 
     fun openCollection(ref: CollectionRef) {

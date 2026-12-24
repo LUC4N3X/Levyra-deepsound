@@ -2,6 +2,9 @@ package com.luc4n3x.levyra.domain
 
 import java.text.Normalizer
 import java.util.Locale
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 // Precompiled: artist identity/segment helpers run per candidate in ranking and dedup loops.
 private val ARTIST_COMBINING_MARKS = Regex("""\p{M}+""")
@@ -104,25 +107,10 @@ fun isNavigableArtistName(name: String): Boolean {
 internal fun artistDisplayCandidates(value: String): List<String> {
     val clean = value.trim()
     if (clean.isBlank()) return emptyList()
-    val explicitParts = ARTIST_EXPLICIT_SEPARATOR
+    return ARTIST_EXPLICIT_SEPARATOR
         .split(clean)
         .map(String::trim)
         .filter { it.length >= 2 }
-    if (explicitParts.size < 2) return emptyList()
-    val hasListPunctuation = clean.contains(',') || clean.contains(';')
-    val expanded = if (hasListPunctuation) {
-        explicitParts.flatMap { part ->
-            val joined = ARTIST_JOINED_SEPARATOR.split(part).map(String::trim).filter { it.length >= 2 }
-            if (joined.size >= 2 && joined.all { it.split(ARTIST_WHITESPACE).size <= 4 }) {
-                joined
-            } else {
-                listOf(part)
-            }
-        }
-    } else {
-        explicitParts
-    }
-    return expanded
         .distinctBy(::artistIdentityKey)
         .takeIf { it.size >= 2 }
         .orEmpty()
@@ -145,6 +133,30 @@ internal fun joinedArtistCandidates(value: String): List<String> {
 
 fun creditedArtistCandidates(value: String): List<String> =
     artistDisplayCandidates(value).ifEmpty { joinedArtistCandidates(value) }
+
+internal suspend fun <T : Any> resolveArtistCredit(
+    credit: String,
+    unresolved: (String) -> T,
+    find: suspend (String) -> T?
+): List<T> {
+    val names = creditedArtistCandidates(credit).filter(::isNavigableArtistName)
+    if (names.size < 2) return emptyList()
+    find(credit)?.let { return listOf(it) }
+    if (artistDisplayCandidates(credit).isEmpty()) return findArtistPair(credit, find)
+    return coroutineScope {
+        names.map { name ->
+            async {
+                find(name)?.let { listOf(it) }
+                    ?: findArtistPair(name, find).ifEmpty { listOf(unresolved(name)) }
+            }
+        }.awaitAll().flatten()
+    }
+}
+
+private suspend fun <T : Any> findArtistPair(credit: String, find: suspend (String) -> T?): List<T> = coroutineScope {
+    val found = joinedArtistCandidates(credit).map { name -> async { find(name) } }.awaitAll()
+    if (found.any { it == null }) emptyList() else found.filterNotNull()
+}
 
 internal fun artistCredits(value: String, artistBrowseIds: List<String>): List<ArtistCredit> {
     val clean = value.trim()

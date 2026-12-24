@@ -89,3 +89,10 @@
   strings, as `filterFolders` does.
 - An `ImageComposeScene` preview needs a `Surface` around the screen. Without
   it the default content color is black and dark theme text disappears.
+
+## Collection history and navigation (PR #1704, 2026-12)
+
+- A collection history snapshot taken while it was still loading has no job
+  behind it. `CatalogController.back()` restarts that load.
+- `DestinationTrail` keeps the screen Now Playing was opened from, so a visit to
+  another screen and back still collapses the player.

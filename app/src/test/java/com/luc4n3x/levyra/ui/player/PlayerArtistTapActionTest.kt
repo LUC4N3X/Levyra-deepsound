@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui.player
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.Track
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlayerArtistTapActionTest {
@@ -16,6 +17,13 @@ class PlayerArtistTapActionTest {
             PlayerArtistTapAction.OpenPicker,
             resolvePlayerArtistTapAction(track = track, resolvedHits = hits, hitsResolved = true, localModeEnabled = false)
         )
+    }
+
+    @Test
+    fun `artist text stays tappable when only the first credit is too short to open`() {
+        val track = track(artist = "V, Jimin, RM", browseIds = listOf("UCv", "UCjimin", "UCrm"))
+
+        assertTrue(isPlayerArtistNavigable(track))
     }
 
     @Test

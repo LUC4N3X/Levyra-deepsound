@@ -109,10 +109,10 @@ class ArtistIdentityTest {
     }
 
     @Test
-    fun displayCandidatesSplitTrailingAmpersandInCommaList() {
+    fun displayCandidatesKeepAGroupInsideACommaList() {
         assertEquals(
-            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
-            artistDisplayCandidates("Anirudh Ravichander, Dhanush & Jonita Gandhi")
+            listOf("Simon & Garfunkel", "Guest"),
+            artistDisplayCandidates("Simon & Garfunkel, Guest")
         )
     }
 
@@ -136,7 +136,7 @@ class ArtistIdentityTest {
     @Test
     fun creditedCandidatesCoverListsAndPairsButNotSingleNames() {
         assertEquals(
-            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
+            listOf("Anirudh Ravichander", "Dhanush & Jonita Gandhi"),
             creditedArtistCandidates("Anirudh Ravichander, Dhanush & Jonita Gandhi")
         )
         assertEquals(listOf("Lady Gaga", "Bruno Mars"), creditedArtistCandidates("Lady Gaga & Bruno Mars"))
