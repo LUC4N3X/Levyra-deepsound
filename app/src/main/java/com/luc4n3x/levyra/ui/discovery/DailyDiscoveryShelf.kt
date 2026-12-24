@@ -304,8 +304,8 @@ private val DefaultDailyCardCorner = 24.dp
 private val DefaultDailyCardPressedCorner = 32.dp
 
 private fun defaultDailyScrim(base: Color): Brush = Brush.verticalGradient(
-    0f to base.copy(alpha = 0f),
-    0.42f to base.copy(alpha = 0f),
+    0f to Color.Transparent,
+    0.42f to Color.Transparent,
     0.72f to base.copy(alpha = 0.72f),
     1f to base.copy(alpha = 0.96f)
 )

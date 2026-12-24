@@ -209,7 +209,7 @@ internal fun MonoSearchEntry(viewModel: SearchViewModel, state: LevyraUiState, o
     }
     Column(
         Modifier.fillMaxSize().background(MonoDesign.base)
-            .background(Brush.verticalGradient(0f to MonoDesign.accent.copy(alpha = 0.09f), 0.18f to MonoDesign.moodNight.copy(alpha = 0.06f), 0.34f to MonoDesign.moodNight.copy(alpha = 0f)))
+            .background(Brush.verticalGradient(0f to MonoDesign.accent.copy(alpha = 0.09f), 0.18f to MonoDesign.moodNight.copy(alpha = 0.06f), 0.34f to Color.Transparent))
             .statusBarsPadding()
     ) {
         AnimatedVisibility(

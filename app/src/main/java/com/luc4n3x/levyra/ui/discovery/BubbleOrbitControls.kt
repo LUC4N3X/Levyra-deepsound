@@ -269,7 +269,7 @@ private fun OrbitDiagram(level: BubbleLevel, animated: Boolean, modifier: Modifi
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.matchParentSize()) {
             val maxRadius = size.minDimension / 2f - 4.dp.toPx()
-            drawCircle(Brush.radialGradient(listOf(scheme.primary.copy(alpha = 0.22f), scheme.primary.copy(alpha = 0f)), center, maxRadius), maxRadius)
+            drawCircle(Brush.radialGradient(listOf(scheme.primary.copy(alpha = 0.22f), Color.Transparent), center, maxRadius), maxRadius)
             for (index in 0..2) {
                 val radius = maxRadius * (0.42f + 0.29f * index)
                 val active = abs(index - ring) < 0.5f

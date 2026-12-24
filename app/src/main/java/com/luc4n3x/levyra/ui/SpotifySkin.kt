@@ -485,7 +485,7 @@ internal fun SpotifyBottomTabs(
             val reach = SpotifyDesign.miniHeight.toPx() + SpotifyDesign.dockGap.toPx() * 2
             drawRect(
                 Brush.verticalGradient(
-                    0f to SpotifyDesign.navScrim.copy(alpha = 0f), 0.35f to SpotifyDesign.navScrim.copy(alpha = 0.45f),
+                    0f to Color.Transparent, 0.35f to SpotifyDesign.navScrim.copy(alpha = 0.45f),
                     0.7f to SpotifyDesign.navScrim, 1f to SpotifyDesign.navScrim,
                     startY = -reach, endY = size.height
                 ),

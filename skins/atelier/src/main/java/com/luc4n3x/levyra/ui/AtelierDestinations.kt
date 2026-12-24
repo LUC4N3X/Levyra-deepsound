@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
@@ -248,7 +249,7 @@ private fun AtelierDestinationPoster(title: String, stamp: String, artwork: Stri
                     .border(1.dp, AtelierInk.copy(alpha = 0.5f))
             ) {
                 AtelierPrintImage(artwork, AtelierPosterFilter, title.take(1).uppercase(), Modifier.fillMaxSize().atelierAgedPrint())
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to AtelierInk.copy(alpha = 0f), 1f to AtelierInk.copy(alpha = 0.93f))))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to AtelierInk.copy(alpha = 0.93f))))
                 AtelierPosterStamp(stamp, Modifier.align(Alignment.TopStart).padding(14.dp))
                 Text(
                     title, fontFamily = AtelierSerif, fontWeight = FontWeight.Bold, fontSize = 42.sp, lineHeight = 44.sp,

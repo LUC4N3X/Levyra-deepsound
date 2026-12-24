@@ -382,7 +382,7 @@ private fun PrismOnAir(
             Box(Modifier.fillMaxSize().graphicsLayer { alpha = 0.55f }.blur(48.dp)) { RadioArtwork(station, 400.dp, RectangleShape) }
         }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.2f), Color.Black.copy(alpha = 0.85f)))))
-        Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(LevyraPink.copy(alpha = 0.16f), LevyraPink.copy(alpha = 0f)), center = Offset(0f, 0f), radius = 900f)))
+        Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(LevyraPink.copy(alpha = 0.16f), Color.Transparent), center = Offset(0f, 0f), radius = 900f)))
         if (loading) {
             LevyraLoadingIndicator(color = LevyraPink, modifier = Modifier.align(Alignment.Center).size(36.dp))
             return@Box

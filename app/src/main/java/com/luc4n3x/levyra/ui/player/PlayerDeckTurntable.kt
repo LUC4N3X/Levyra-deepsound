@@ -377,7 +377,7 @@ private fun Modifier.turntableBackdrop(tone: Color, amoled: Boolean): Modifier =
     )
     val glowCenter = Offset(size.width * TurntableGeometry.CenterX, size.width * 0.62f)
     drawCircle(
-        brush = Brush.radialGradient(listOf(tone.copy(alpha = 0.3f), tone.copy(alpha = 0f)), glowCenter, size.width * 0.78f),
+        brush = Brush.radialGradient(listOf(tone.copy(alpha = 0.3f), Color.Transparent), glowCenter, size.width * 0.78f),
         radius = size.width * 0.78f,
         center = glowCenter
     )
@@ -777,13 +777,13 @@ private fun DrawScope.drawTurntableSheen() {
     val radius = size.minDimension / 2f
     val label = radius * (TurntableGeometry.LabelRadius / TurntableGeometry.DiscRadius)
     val sheen = Brush.sweepGradient(
-        0.00f to Color.White.copy(alpha = 0f),
+        0.00f to Color.Transparent,
         0.08f to Color.White.copy(alpha = 0.14f),
-        0.16f to Color.White.copy(alpha = 0f),
-        0.50f to Color.White.copy(alpha = 0f),
+        0.16f to Color.Transparent,
+        0.50f to Color.Transparent,
         0.58f to Color.White.copy(alpha = 0.1f),
-        0.66f to Color.White.copy(alpha = 0f),
-        1.00f to Color.White.copy(alpha = 0f),
+        0.66f to Color.Transparent,
+        1.00f to Color.Transparent,
         center = center
     )
     rotate(-30f) {
@@ -840,7 +840,7 @@ private fun DrawScope.drawTurntableFittings(tone: Color, power: Float) {
         center.y - side * 0.468f * cos(lampAngle).toFloat()
     )
     clipPath(turntablePlinthPath(side)) {
-        drawCircle(Brush.radialGradient(listOf(lit.copy(alpha = 0.34f * power), lit.copy(alpha = 0f)), lamp, side * 0.16f), side * 0.16f, lamp)
+        drawCircle(Brush.radialGradient(listOf(lit.copy(alpha = 0.34f * power), Color.Transparent), lamp, side * 0.16f), side * 0.16f, lamp)
     }
     drawCircle(Color(0xFF1C1C21), side * 0.017f, lamp)
     drawCircle(lit.copy(alpha = 0.35f + 0.65f * power), side * 0.009f, lamp)
@@ -1169,7 +1169,7 @@ private fun TurntableStartButton(
                 drawCircle(Color.Black.copy(alpha = 0.5f), radius = size.toPx() / 2f, center = center + Offset(0f, size.toPx() * 0.06f))
                 if (power > 0f) {
                     drawCircle(
-                        Brush.radialGradient(listOf(halo.copy(alpha = 0.45f * power), halo.copy(alpha = 0f)), center, size.toPx() * 0.72f),
+                        Brush.radialGradient(listOf(halo.copy(alpha = 0.45f * power), Color.Transparent), center, size.toPx() * 0.72f),
                         radius = size.toPx() * 0.72f
                     )
                 }

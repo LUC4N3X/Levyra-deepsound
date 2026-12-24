@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -304,8 +305,8 @@ internal class AtelierComposedKit(
                 Modifier.matchParentSize().drawWithCache {
                     val fade = Brush.verticalGradient(
                         0f to AtelierDesign.room,
-                        0.2f to AtelierDesign.room.copy(alpha = 0f),
-                        0.62f to AtelierDesign.room.copy(alpha = 0f),
+                        0.2f to Color.Transparent,
+                        0.62f to Color.Transparent,
                         1f to AtelierDesign.room
                     )
                     onDrawBehind { drawRect(fade) }

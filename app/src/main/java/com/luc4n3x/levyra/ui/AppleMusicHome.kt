@@ -260,7 +260,7 @@ private fun AppleMusicHomeTitle(title: String, moreLabel: String, countryLabel: 
 private fun androidx.compose.foundation.layout.BoxScope.AppleMusicHomeTopChrome(statusBarTop: Dp, refreshing: Boolean, pullState: PullToRefreshState) {
     Box(
         Modifier.fillMaxWidth().height(statusBarTop + 12.dp)
-            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(AppleMusicDesign.background, AppleMusicDesign.background.copy(alpha = 0.92f), AppleMusicDesign.background.copy(alpha = 0f))))
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(AppleMusicDesign.background, AppleMusicDesign.background.copy(alpha = 0.92f), Color.Transparent)))
     )
     PullToRefreshDefaults.LoadingIndicator(
         state = pullState,

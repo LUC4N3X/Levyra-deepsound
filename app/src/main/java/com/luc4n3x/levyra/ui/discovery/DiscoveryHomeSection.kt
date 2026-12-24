@@ -590,7 +590,7 @@ private fun ExpressiveMaxDiscoveryTeaser(model: DiscoveryTeaserModel, spec: Home
         Box(Modifier.fillMaxWidth().height(heroSize + 120.dp)) {
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.radialGradient(listOf(accent.copy(alpha = if (LevyraIsLight) 0.16f else 0.28f), accent.copy(alpha = 0f)), radius = 900f)
+                    Brush.radialGradient(listOf(accent.copy(alpha = if (LevyraIsLight) 0.16f else 0.28f), Color.Transparent), radius = 900f)
                 )
             )
             Box(

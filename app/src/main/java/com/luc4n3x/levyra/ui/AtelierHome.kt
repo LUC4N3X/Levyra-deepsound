@@ -391,7 +391,7 @@ internal fun AtelierPerspectiveSleeve(
             .background(AtelierDesign.panel)
             .drawWithCache {
                 val sheen = Brush.linearGradient(
-                    0f to Color.White.copy(alpha = 0.14f), 0.5f to Color.White.copy(alpha = 0f), 0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.2f),
+                    listOf(Color.White.copy(alpha = 0.14f), Color.Transparent, Color.Black.copy(alpha = 0.2f)),
                     start = Offset.Zero,
                     end = Offset(size.width, size.height)
                 )
@@ -419,8 +419,8 @@ internal fun AtelierVinyl(track: Track?, modifier: Modifier) {
             )
             val sheen = Brush.sweepGradient(
                 listOf(
-                    Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0f),
-                    Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0f)
+                    Color.Transparent, Color.White.copy(alpha = 0.10f), Color.Transparent, Color.Transparent,
+                    Color.White.copy(alpha = 0.07f), Color.Transparent, Color.Transparent
                 ),
                 center = size.center
             )
@@ -680,7 +680,7 @@ private fun AtelierHomeHero(
                 val fade = Brush.verticalGradient(
                     0f to Color.Black.copy(alpha = 0.35f),
                     0.16f to Color.Transparent,
-                    0.62f to AtelierDesign.room.copy(alpha = 0f),
+                    0.62f to Color.Transparent,
                     1f to AtelierDesign.room
                 )
                 onDrawBehind { drawRect(fade) }

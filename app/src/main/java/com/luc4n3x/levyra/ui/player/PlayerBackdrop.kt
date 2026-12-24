@@ -78,7 +78,7 @@ private val AuroraScrimBrush = Brush.verticalGradient(
     0.55f to Color.Black.copy(alpha = 0.22f),
     1f to Color.Black.copy(alpha = 0.62f)
 )
-private val DuotoneHighlightColors = listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0f))
+private val DuotoneHighlightColors = listOf(Color.White.copy(alpha = 0.16f), Color.Transparent)
 
 @Composable
 internal fun PlayerBackdrop(
@@ -299,7 +299,7 @@ private fun DrawScope.drawAmbientGlow(color: Color, alpha: Float, focusY: Float,
     if (alpha <= 0f) return
     drawRect(
         Brush.radialGradient(
-            colors = listOf(color.copy(alpha = alpha), color.copy(alpha = alpha * 0.35f), color.copy(alpha = 0f)),
+            colors = listOf(color.copy(alpha = alpha), color.copy(alpha = alpha * 0.35f), Color.Transparent),
             center = Offset(size.width * 0.5f, size.height * focusY),
             radius = size.maxDimension * reach
         )
@@ -332,14 +332,14 @@ private fun DrawScope.drawAura(
     drawAmbientGlow(lead, 0.30f * strength, focusY, 0.68f)
     drawRect(
         Brush.radialGradient(
-            colors = listOf(trail.copy(alpha = 0.22f * strength), trail.copy(alpha = 0f)),
+            colors = listOf(trail.copy(alpha = 0.22f * strength), Color.Transparent),
             center = Offset(size.width * 0.08f, size.height * 0.86f),
             radius = size.maxDimension * 0.58f
         )
     )
     drawRect(
         Brush.radialGradient(
-            colors = listOf(lead.copy(alpha = 0.12f * strength), lead.copy(alpha = 0f)),
+            colors = listOf(lead.copy(alpha = 0.12f * strength), Color.Transparent),
             center = Offset(size.width * 0.96f, size.height * 0.58f),
             radius = size.maxDimension * 0.46f
         )
@@ -348,7 +348,7 @@ private fun DrawScope.drawAura(
         Brush.verticalGradient(
             colorStops = arrayOf(
                 0.00f to base.value.copy(alpha = 0.70f),
-                0.14f to base.value.copy(alpha = 0f),
+                0.14f to Color.Transparent,
                 0.50f to Color.Transparent,
                 0.72f to Color.Black.copy(alpha = 0.40f),
                 1.00f to Color.Black.copy(alpha = 0.86f)
@@ -371,7 +371,7 @@ private fun DrawScope.drawAuroraBackdrop(base: Color, palette: Array<Color>, pha
 private fun DrawScope.drawAuroraLobe(color: Color, center: Offset, radius: Float) {
     drawCircle(
         brush = Brush.radialGradient(
-            colors = listOf(color.copy(alpha = 0.9f), color.copy(alpha = 0.35f), color.copy(alpha = 0f)),
+            colors = listOf(color.copy(alpha = 0.9f), color.copy(alpha = 0.35f), Color.Transparent),
             center = center,
             radius = radius
         ),
@@ -399,7 +399,7 @@ private fun DrawScope.drawDuotoneBackdrop(base: Color, first: Color, second: Col
     )
     drawRect(
         Brush.verticalGradient(
-            0f to lerp(base, Color.Black, 0.2f).copy(alpha = 0f),
+            0f to Color.Transparent,
             0.5f to lerp(base, Color.Black, 0.2f).copy(alpha = 0.35f),
             1f to lerp(base, Color.Black, 0.5f).copy(alpha = 0.92f)
         )

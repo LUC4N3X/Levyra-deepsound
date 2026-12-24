@@ -215,14 +215,14 @@ internal fun PlayerFlowDeck(
                     Brush.radialGradient(
                         0f to glow.copy(alpha = ambient),
                         0.6f to glow.copy(alpha = ambient * 0.3f),
-                        1f to glow.copy(alpha = 0f),
+                        1f to Color.Transparent,
                         center = ambientCenter,
                         radius = ambientRadius
                     )
                 )
                 drawRect(
                     Brush.verticalGradient(
-                        FlowFloorStart to floor.copy(alpha = 0f),
+                        FlowFloorStart to Color.Transparent,
                         1f to floor,
                         startY = 0f,
                         endY = size.height
@@ -331,7 +331,7 @@ private fun FlowStage(
                     brush = Brush.radialGradient(
                         0f to glow.copy(alpha = light),
                         0.55f to glow.copy(alpha = light * 0.36f),
-                        1f to glow.copy(alpha = 0f),
+                        1f to Color.Transparent,
                         center = center,
                         radius = radius
                     ),
@@ -580,7 +580,7 @@ private fun FlowTransport(
                 .drawBehind {
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(hero.copy(alpha = FlowPlayHaloAlpha), hero.copy(alpha = 0f)),
+                            colors = listOf(hero.copy(alpha = FlowPlayHaloAlpha), Color.Transparent),
                             center = center,
                             radius = size.minDimension * FlowPlayHaloReach
                         ),

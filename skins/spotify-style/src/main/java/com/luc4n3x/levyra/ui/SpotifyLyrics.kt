@@ -243,7 +243,7 @@ private fun SpotifyLyricsBody(lines: List<LyricLine>, showTranslation: Boolean, 
         }
         Box(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp)
-                .background(Brush.verticalGradient(lerp(tone, Color.White, 0.06f).let { listOf(it.copy(alpha = 0f), it) }))
+                .background(Brush.verticalGradient(listOf(Color.Transparent, lerp(tone, Color.White, 0.06f))))
         )
     }
 }

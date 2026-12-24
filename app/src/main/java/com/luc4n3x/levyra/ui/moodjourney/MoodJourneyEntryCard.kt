@@ -307,7 +307,7 @@ private fun JourneyCoverCard(preset: MoodCurvePreset, label: String, style: Jour
                     val sunRadius = size.width * 0.052f
                     val sunCenter = front(peak).let { Offset(it.x.coerceIn(sunRadius * 2.5f, size.width - sunRadius * 2.5f), (it.y - sunRadius * 3f).coerceAtLeast(sunRadius * 2.5f)) }
                     val glow = Brush.radialGradient(
-                        listOf(Color.White.copy(alpha = 0.26f), Color.White.copy(alpha = 0f)),
+                        listOf(Color.White.copy(alpha = 0.26f), Color.Transparent),
                         center = sunCenter,
                         radius = sunRadius * 3.6f
                     )

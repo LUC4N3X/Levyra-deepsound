@@ -183,7 +183,7 @@ private fun QobuzStoryGradientCard(story: QobuzStory, copy: QobuzSkinCopy, width
             if (story.imageUrl.isNotBlank()) {
                 coil3.compose.AsyncImage(story.imageUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to base.copy(alpha = 0f), 1f to base)))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to base)))
         }
         Column(
             Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp),

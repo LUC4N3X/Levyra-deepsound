@@ -1108,7 +1108,7 @@ private fun DrawScope.drawTrendLine(
     }
     area.lineTo(size.width, size.height)
     area.close()
-    drawPath(area, Brush.verticalGradient(listOf(accent.copy(alpha = 0.28f), accent.copy(alpha = 0f))))
+    drawPath(area, Brush.verticalGradient(listOf(accent.copy(alpha = 0.28f), Color.Transparent)))
     drawPath(line, color = accent, style = Stroke(width = 3.2f, cap = StrokeCap.Round))
 }
 

@@ -1093,7 +1093,7 @@ internal fun HomeEditorialSpotlight(
                 .drawBehind {
                     drawRect(
                         Brush.radialGradient(
-                            colors = listOf(accentStart.copy(alpha = if (isLight) 0.10f else 0.14f), accentStart.copy(alpha = 0f)),
+                            colors = listOf(accentStart.copy(alpha = if (isLight) 0.10f else 0.14f), Color.Transparent),
                             center = Offset(size.width * 0.86f, size.height * 0.42f),
                             radius = size.width
                         )

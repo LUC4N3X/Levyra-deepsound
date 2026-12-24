@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
@@ -149,8 +150,8 @@ internal fun GlacierCuratedPlaylistsScreen(
         val headerIndices = remember(rows) { rows.withIndex().filter { it.value is GlacierCuratedRow.Header }.map { it.index + 2 } }
         Box(
             Modifier.fillMaxWidth().height(460.dp).drawBehind {
-                drawRect(Brush.verticalGradient(0f to glow.copy(alpha = 0.18f), 0.6f to glow.copy(alpha = 0.04f), 1f to glow.copy(alpha = 0f)))
-                drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.14f), glow.copy(alpha = 0f)), center = androidx.compose.ui.geometry.Offset(size.width * 0.85f, 0f), radius = size.width))
+                drawRect(Brush.verticalGradient(0f to glow.copy(alpha = 0.18f), 0.6f to glow.copy(alpha = 0.04f), 1f to Color.Transparent))
+                drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.14f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(size.width * 0.85f, 0f), radius = size.width))
             }
         )
         LazyColumn(
@@ -315,7 +316,7 @@ private fun GlacierCuratedCell(item: YoutubeMusicHomeItem, number: Int, modifier
             MonoArtwork(item.thumbnailUrl, Modifier.fillMaxSize())
             Box(
                 Modifier.align(Alignment.BottomStart).fillMaxWidth().height(44.dp)
-                    .background(Brush.verticalGradient(listOf(MonoDesign.void.copy(alpha = 0f), MonoDesign.void.copy(alpha = 0.62f))))
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, MonoDesign.void.copy(alpha = 0.62f))))
             )
             Text(
                 monoRank(number), style = monoRankStyle(12), color = MonoDesign.text,

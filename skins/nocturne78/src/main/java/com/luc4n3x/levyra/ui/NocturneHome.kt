@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -61,10 +62,10 @@ internal fun NocturneHomeHeader(
                     }
                 }
                 Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                    0f to p.black, 0.35f to p.black.copy(alpha = 0.8f), 1f to p.black.copy(alpha = 0f)
+                    0f to p.black, 0.35f to p.black.copy(alpha = 0.8f), 1f to Color.Transparent
                 )))
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to p.black.copy(alpha = 0.88f), 0.38f to p.black.copy(alpha = 0f),
+                    0f to p.black.copy(alpha = 0.88f), 0.38f to Color.Transparent,
                     0.72f to p.black.copy(alpha = 0.5f), 1f to p.black
                 )))
             }

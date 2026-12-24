@@ -148,8 +148,8 @@ internal fun DefaultSoundtrackCard(
                         drawRect(
                             Brush.verticalGradient(
                                 0f to canvas.copy(alpha = 0.2f),
-                                0.18f to canvas.copy(alpha = 0f),
-                                0.46f to canvas.copy(alpha = 0f),
+                                0.18f to Color.Transparent,
+                                0.46f to Color.Transparent,
                                 0.66f to canvas.copy(alpha = 0.3f),
                                 0.84f to canvas.copy(alpha = 0.68f),
                                 1f to canvas

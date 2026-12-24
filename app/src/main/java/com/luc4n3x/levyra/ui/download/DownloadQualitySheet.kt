@@ -503,7 +503,7 @@ private fun ArtworkGlow(track: Track, accent: Color) {
     val glow = Color(palette.start)
     Canvas(Modifier.size(104.dp)) {
         drawCircle(
-            brush = Brush.radialGradient(listOf(glow.copy(alpha = 0.45f), glow.copy(alpha = 0f))),
+            brush = Brush.radialGradient(listOf(glow.copy(alpha = 0.45f), Color.Transparent)),
             radius = size.minDimension / 2f
         )
     }

@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -221,7 +222,7 @@ private fun LevyraSupportPromptDialog(
                     modifier = Modifier
                         .size(184.dp)
                         .background(
-                            Brush.radialGradient(listOf(colors.primary.copy(alpha = 0.28f), colors.primary.copy(alpha = 0f))),
+                            Brush.radialGradient(listOf(colors.primary.copy(alpha = 0.28f), Color.Transparent)),
                             CircleShape
                         ),
                     contentAlignment = Alignment.Center

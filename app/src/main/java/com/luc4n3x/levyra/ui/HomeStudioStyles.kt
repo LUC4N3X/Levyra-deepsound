@@ -1401,7 +1401,7 @@ private fun ExpressiveSpotlight(
                             Brush.radialGradient(
                                 listOf(
                                     scheme.tertiary.copy(alpha = if (isLight) 0.045f else 0.07f),
-                                    scheme.tertiary.copy(alpha = 0f)
+                                    Color.Transparent
                                 )
                             )
                         )
@@ -1904,7 +1904,7 @@ private fun StudioExpressiveMaxBackdrop(
                         val secondaryCenter = Offset(size.width * 0.92f, size.height * 0.26f)
                         drawCircle(
                             brush = Brush.radialGradient(
-                                colors = listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0f)),
+                                colors = listOf(accent.copy(alpha = 0.24f), Color.Transparent),
                                 center = primaryCenter,
                                 radius = size.width * 0.92f
                             ),
@@ -1915,7 +1915,7 @@ private fun StudioExpressiveMaxBackdrop(
                             brush = Brush.radialGradient(
                                 colors = listOf(
                                     scheme.tertiary.copy(alpha = 0.12f),
-                                    scheme.tertiary.copy(alpha = 0f)
+                                    Color.Transparent
                                 ),
                                 center = secondaryCenter,
                                 radius = size.width * 0.68f
@@ -1989,7 +1989,7 @@ private fun StudioExpressiveMaxBackdrop(
                                         0f to canvas.copy(alpha = 0.92f),
                                         0.19f to canvas.copy(alpha = 0.56f),
                                         0.37f to canvas.copy(alpha = 0.04f),
-                                        0.60f to canvas.copy(alpha = 0f),
+                                        0.60f to Color.Transparent,
                                         0.79f to canvas.copy(alpha = 0.30f),
                                         1f to canvas.copy(alpha = 0.90f)
                                     )
@@ -2001,7 +2001,7 @@ private fun StudioExpressiveMaxBackdrop(
                                 .background(
                                     Brush.horizontalGradient(
                                         0f to canvas.copy(alpha = if (isLight) 0.12f else 0.22f),
-                                        0.48f to canvas.copy(alpha = 0f)
+                                        0.48f to Color.Transparent
                                     )
                                 )
                         )
@@ -2053,7 +2053,7 @@ internal fun StudioHomeBackdrop(
                         drawRect(
                             brush = Brush.verticalGradient(
                                 0f to tint.copy(alpha = 0.34f),
-                                1f to tint.copy(alpha = 0f),
+                                1f to Color.Transparent,
                                 endY = size.height * 0.5f
                             )
                         )
@@ -2072,13 +2072,13 @@ internal fun StudioHomeBackdrop(
                                 Brush.linearGradient(
                                     0f to accent.copy(alpha = strength),
                                     0.45f to accent.copy(alpha = 0.035f),
-                                    1f to accent.copy(alpha = 0f),
+                                    1f to Color.Transparent,
                                     start = Offset.Zero,
                                     end = Offset(size.width, size.height * 0.38f)
                                 )
                             } else {
                                 Brush.radialGradient(
-                                    colors = listOf(accent.copy(alpha = strength), accent.copy(alpha = 0f)),
+                                    colors = listOf(accent.copy(alpha = strength), Color.Transparent),
                                     center = Offset(size.width * 0.82f, size.height * 0.08f),
                                     radius = maxOf(size.width, size.height * 0.34f)
                                 )
@@ -2540,8 +2540,7 @@ private fun StudioFlowChart(
             .fillMaxWidth()
             .background(
                 Brush.horizontalGradient(
-                    0f to MaterialTheme.colorScheme.primary.copy(alpha = 0.10f), 0.5f to MaterialTheme.colorScheme.primary.copy(alpha = 0f),
-                    0.5f to MaterialTheme.colorScheme.tertiary.copy(alpha = 0f), 1f to MaterialTheme.colorScheme.tertiary.copy(alpha = 0.08f)
+                    listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f), Color.Transparent, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.08f))
                 )
             )
             .padding(vertical = 18.dp)
@@ -3430,7 +3429,7 @@ private fun MxBleedHero(
                         Brush.verticalGradient(
                             0.0f to seed.copy(alpha = if (isLight) 0.16f else 0.26f),
                             0.52f to secondarySeed.copy(alpha = if (isLight) 0.09f else 0.14f),
-                            1.0f to secondarySeed.copy(alpha = 0f)
+                            1.0f to Color.Transparent
                         )
                     )
                     .drawBehind {
@@ -3440,7 +3439,7 @@ private fun MxBleedHero(
                                 colors = listOf(
                                     seed.copy(alpha = if (isLight) 0.26f else 0.34f),
                                     scheme.tertiary.copy(alpha = if (isLight) 0.10f else 0.16f),
-                                    scheme.tertiary.copy(alpha = 0f)
+                                    Color.Transparent
                                 ),
                                 center = center,
                                 radius = size.width * 0.86f
@@ -3463,7 +3462,7 @@ private fun MxBleedHero(
                             listOf(
                                 seed.copy(alpha = if (isLight) 0.16f else 0.22f),
                                 scheme.tertiary.copy(alpha = if (isLight) 0.08f else 0.14f),
-                                scheme.tertiary.copy(alpha = 0f)
+                                Color.Transparent
                             )
                         )
                     )
@@ -3520,7 +3519,6 @@ private fun MxBleedHero(
                         Brush.verticalGradient(
                             0.0f to Color.Black.copy(alpha = if (isLight) 0.05f else 0.18f),
                             0.26f to Color.Transparent,
-                            0.26f to canvas.copy(alpha = 0f),
                             0.52f to canvas.copy(alpha = if (isLight) 0.12f else 0.18f),
                             0.78f to canvas.copy(alpha = if (isLight) 0.78f else 0.84f),
                             1.0f to canvas
@@ -3534,7 +3532,7 @@ private fun MxBleedHero(
                         Brush.horizontalGradient(
                             0.0f to canvas.copy(alpha = if (isLight) 0.52f else 0.60f),
                             0.40f to canvas.copy(alpha = if (isLight) 0.10f else 0.16f),
-                            0.76f to canvas.copy(alpha = 0f)
+                            0.76f to Color.Transparent
                         )
                     )
             )

@@ -108,7 +108,7 @@ internal fun SoundtrackHero(
                 .drawWithContent {
                     drawRect(
                         Brush.radialGradient(
-                            listOf(glow.copy(alpha = 0.30f), glow.copy(alpha = 0f)),
+                            listOf(glow.copy(alpha = 0.30f), Color.Transparent),
                             center = Offset(size.width * 0.78f, size.height * 0.38f),
                             radius = size.width * 0.62f
                         )
@@ -150,7 +150,7 @@ internal fun SoundtrackHero(
             }
             Box(
                 Modifier.fillMaxSize().drawBehind {
-                    drawRect(Brush.horizontalGradient(0f to canvas.copy(alpha = 0.82f), 0.5f to canvas.copy(alpha = 0.2f), 1f to canvas.copy(alpha = 0f)))
+                    drawRect(Brush.horizontalGradient(0f to canvas.copy(alpha = 0.82f), 0.5f to canvas.copy(alpha = 0.2f), 1f to Color.Transparent))
                 }
             )
         }

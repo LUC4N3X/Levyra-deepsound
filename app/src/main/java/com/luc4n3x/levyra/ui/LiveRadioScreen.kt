@@ -738,7 +738,7 @@ private fun RadioTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(18.dp)
-                .background(Brush.verticalGradient(listOf(barBottom, barBottom.copy(alpha = 0f))))
+                .background(Brush.verticalGradient(listOf(barBottom, Color.Transparent)))
         )
     }
 }

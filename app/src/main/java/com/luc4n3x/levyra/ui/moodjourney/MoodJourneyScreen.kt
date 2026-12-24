@@ -229,7 +229,7 @@ private fun MoodJourneyContent(
                 if (atelier) {
                     Modifier.drawBehind {
                         val center = Offset(size.width * (0.2f + 0.6f * mood.energy), 0f)
-                        drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.14f + 0.1f * mood.energy), glow.copy(alpha = 0f)), center = center, radius = size.width * 1.1f))
+                        drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.14f + 0.1f * mood.energy), Color.Transparent), center = center, radius = size.width * 1.1f))
                     }
                 } else {
                     Modifier.background(Brush.verticalGradient(0f to wash.copy(alpha = 0.55f), 0.45f to scheme.surface))
@@ -554,7 +554,7 @@ private fun DrawScope.drawTargetOnly(curve: MoodCurve, target: Path, frame: ArcF
     val stops = curve.normalized.mapIndexed { index, point ->
         index / (curve.normalized.size - 1f) to style.toneColor(point.energy, point.valence)
     }.toTypedArray()
-    drawPath(area, Brush.verticalGradient(listOf(style.toneColor(1f, 0.5f).copy(alpha = 0.24f), style.toneColor(1f, 0.5f).copy(alpha = 0f)), startY = frame.pad, endY = frame.floor))
+    drawPath(area, Brush.verticalGradient(listOf(style.toneColor(1f, 0.5f).copy(alpha = 0.24f), Color.Transparent), startY = frame.pad, endY = frame.floor))
     drawPath(target, Brush.horizontalGradient(*stops, startX = frame.pad, endX = frame.x(1f)), style = Stroke(width = style.stroke.toPx(), cap = StrokeCap.Round))
 }
 

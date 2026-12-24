@@ -205,10 +205,10 @@ internal fun PlayerYoutubeCommentsSheet(
                         .background(
                             Brush.horizontalGradient(
                                 listOf(
-                                    primary.copy(alpha = 0f),
+                                    Color.Transparent,
                                     primary.copy(alpha = 0.34f),
                                     secondary.copy(alpha = 0.28f),
-                                    secondary.copy(alpha = 0f)
+                                    Color.Transparent
                                 )
                             )
                         )

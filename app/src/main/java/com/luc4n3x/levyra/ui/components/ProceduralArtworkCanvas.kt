@@ -58,7 +58,7 @@ fun ProceduralArtworkCanvas(
                 drawPath(
                     path = path,
                     brush = Brush.radialGradient(
-                        colors = listOf(blob.color.copy(alpha = blob.alpha), blob.color.copy(alpha = 0f)),
+                        colors = listOf(blob.color.copy(alpha = blob.alpha), Color.Transparent),
                         center = Offset(centerX, centerY),
                         radius = radius * 1.2f
                     )

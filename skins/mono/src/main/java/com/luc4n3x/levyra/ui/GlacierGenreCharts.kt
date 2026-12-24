@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.lerp
@@ -96,8 +97,7 @@ private fun GlacierGenreChartCard(zone: ExploreZone, rank: Int, kicker: String, 
                 Modifier.fillMaxSize().background(
                     Brush.verticalGradient(
                         0f to MonoDesign.void.copy(alpha = 0.35f),
-                        0.38f to MonoDesign.void.copy(alpha = 0f),
-                        0.38f to deep.copy(alpha = 0f),
+                        0.38f to Color.Transparent,
                         0.62f to deep.copy(alpha = 0.35f),
                         1f to deep.copy(alpha = 0.92f)
                     )

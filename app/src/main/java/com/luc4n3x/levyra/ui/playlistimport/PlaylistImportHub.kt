@@ -174,7 +174,7 @@ fun PlaylistImportHub(
                         Modifier.background(
                             Brush.verticalGradient(
                                 0f to LevyraViolet.copy(alpha = 0.14f),
-                                0.45f to LevyraViolet.copy(alpha = 0f)
+                                0.45f to Color.Transparent
                             )
                         )
                     }

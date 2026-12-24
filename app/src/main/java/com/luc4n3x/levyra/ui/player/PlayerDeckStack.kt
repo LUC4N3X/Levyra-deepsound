@@ -399,7 +399,7 @@ private fun StackBackdrop(stack: StackMotion, base: Int, tone: Color, colors: Pa
                 )
                 drawRect(
                     Brush.radialGradient(
-                        colors = listOf(lerp(glow, Color.White, 0.18f).copy(alpha = 0.5f), glow.copy(alpha = 0.12f), glow.copy(alpha = 0f)),
+                        colors = listOf(lerp(glow, Color.White, 0.18f).copy(alpha = 0.5f), glow.copy(alpha = 0.12f), Color.Transparent),
                         center = Offset(size.width / 2f, size.height * 0.3f),
                         radius = size.width * 0.8f
                     )
@@ -1463,7 +1463,7 @@ private fun DrawScope.drawStackCardFinish(p: Float) {
     }
     val rim = 1.5.dp.toPx()
     drawRect(
-        brush = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.34f), 1f to Color.White.copy(alpha = 0f), endY = rim * 8f),
+        brush = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.34f), 1f to Color.Transparent, endY = rim * 8f),
         size = size.copy(height = rim * 8f)
     )
     drawRect(color = Color.Black.copy(alpha = 0.35f), topLeft = Offset(0f, size.height - rim), size = size.copy(height = rim))

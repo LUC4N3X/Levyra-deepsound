@@ -74,7 +74,7 @@ internal fun PrismSoundtrackHero(hero: StudioHero, playLabel: String) {
             }
         }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.42f to Color.Transparent, 0.78f to Color.Black.copy(alpha = 0.72f), 1f to Color.Black)))
-        Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(LevyraCyan.copy(alpha = 0f), LevyraCyan.copy(alpha = 0.26f), LevyraCyan.copy(alpha = 0f)), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(900f, 1400f))))
+        Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color.Transparent, LevyraCyan.copy(alpha = 0.26f), Color.Transparent), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(900f, 1400f))))
         Row(
             Modifier.align(Alignment.TopStart).padding(16.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)

@@ -330,7 +330,7 @@ private fun YouTubeMusicArtistHero(artist: ArtistProfile, height: Dp) {
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
                     0f to Color.Black.copy(alpha = 0.32f), 0.22f to Color.Transparent,
-                    0.62f to YouTubeMusicDesign.background.copy(alpha = 0f), 1f to YouTubeMusicDesign.background
+                    0.62f to Color.Transparent, 1f to YouTubeMusicDesign.background
                 )
             )
         )

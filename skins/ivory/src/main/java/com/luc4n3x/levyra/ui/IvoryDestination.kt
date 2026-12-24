@@ -138,7 +138,7 @@ private fun IvoryDestinationHero(
         AsyncImage(artwork, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().clearAndSetSemantics { })
         Box(
             Modifier.fillMaxSize().background(
-                Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 0.3f to Color.Transparent, 0.3f to LevyraBlack.copy(alpha = 0f), 0.6f to LevyraBlack.copy(alpha = 0.55f), 1f to LevyraBlack)
+                Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 0.3f to Color.Transparent, 0.6f to LevyraBlack.copy(alpha = 0.55f), 1f to LevyraBlack)
             )
         )
         IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(8.dp).size(48.dp).clip(CircleShape).background(IvoryDesign.onInk)) {

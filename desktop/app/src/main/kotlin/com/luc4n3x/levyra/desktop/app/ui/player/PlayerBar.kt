@@ -143,7 +143,7 @@ fun PlayerBar(
                     Brush.horizontalGradient(
                         0f to glow.copy(alpha = 0.22f),
                         0.38f to glow.copy(alpha = 0.06f),
-                        1f to glow.copy(alpha = 0f)
+                        1f to Color.Transparent
                     )
                 )
                 drawRect(Color.White.copy(alpha = 0.06f), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))

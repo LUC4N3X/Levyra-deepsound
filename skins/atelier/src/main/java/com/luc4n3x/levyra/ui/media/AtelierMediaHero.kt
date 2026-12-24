@@ -173,11 +173,11 @@ internal fun AtelierMediaHero(
                 val center = Offset(size.width / 2f, (topBarHeight + AtelierStageTop).toPx() + sleevePx / 2f)
                 val glow = Brush.radialGradient(
                     0f to halo.copy(alpha = 0.62f), 0.32f to halo.copy(alpha = 0.30f),
-                    0.62f to halo.copy(alpha = 0.09f), 1f to halo.copy(alpha = 0f),
+                    0.62f to halo.copy(alpha = 0.09f), 1f to Color.Transparent,
                     center = center, radius = sleevePx * 1.15f
                 )
                 val core = Brush.radialGradient(
-                    0f to AtelierDesign.accentBright.copy(alpha = 0.10f), 1f to AtelierDesign.accentBright.copy(alpha = 0f),
+                    0f to AtelierDesign.accentBright.copy(alpha = 0.10f), 1f to Color.Transparent,
                     center = center, radius = sleevePx * 0.62f
                 )
                 val floorCenter = Offset(center.x, center.y + sleevePx * 0.58f)
@@ -259,9 +259,9 @@ private fun AtelierSleeveStage(
                         0f to AtelierVinylCenter, 0.7f to AtelierVinylMid, 1f to AtelierVinylEdge, center = c, radius = r
                     )
                     val sheen = Brush.sweepGradient(
-                        0f to Color.White.copy(alpha = 0f), 0.08f to Color.White.copy(alpha = 0.12f), 0.16f to Color.White.copy(alpha = 0f),
-                        0.5f to Color.White.copy(alpha = 0f), 0.58f to Color.White.copy(alpha = 0.08f), 0.66f to Color.White.copy(alpha = 0f),
-                        1f to Color.White.copy(alpha = 0f), center = c
+                        0f to Color.Transparent, 0.08f to Color.White.copy(alpha = 0.12f), 0.16f to Color.Transparent,
+                        0.5f to Color.Transparent, 0.58f to Color.White.copy(alpha = 0.08f), 0.66f to Color.Transparent,
+                        1f to Color.Transparent, center = c
                     )
                     val label = Brush.radialGradient(
                         0f to AtelierDesign.accentBright, 1f to AtelierDesign.accent, center = c, radius = r * 0.34f
@@ -294,7 +294,7 @@ private fun AtelierSleeveStage(
                 Modifier.matchParentSize()
                     .drawWithCache {
                         val gloss = Brush.linearGradient(
-                            0f to Color.White.copy(alpha = 0.10f), 0.35f to Color.White.copy(alpha = 0f),
+                            0f to Color.White.copy(alpha = 0.10f), 0.35f to Color.Transparent,
                             0.75f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.18f),
                             start = Offset.Zero, end = Offset(size.width, size.height)
                         )

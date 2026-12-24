@@ -91,7 +91,7 @@ internal fun AtelierBottomTabs(
         AtelierTabOrder.mapNotNull { tab -> entries.firstOrNull { it.tab == tab } } + entries.filter { it.tab !in AtelierTabOrder }
     }
     Column(
-        modifier.fillMaxWidth().background(Brush.verticalGradient(0f to AtelierDesign.room.copy(alpha = 0f), 0.4f to AtelierDesign.room))
+        modifier.fillMaxWidth().background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to AtelierDesign.room))
             .padding(start = AtelierDesign.miniMargin, end = AtelierDesign.miniMargin, bottom = 6.dp)
     ) {
         val joined = com.luc4n3x.levyra.ui.atelier.AtelierStage.miniAttached

@@ -568,7 +568,7 @@ private fun DrawScope.drawOrbitField(
     val point = Offset(center.x + position.tilt * radius, center.y - position.contour * radius)
     drawCircle(
         brush = Brush.radialGradient(
-            colors = listOf(accent.copy(alpha = 0.10f + 0.22f * position.radius), accent.copy(alpha = 0f)),
+            colors = listOf(accent.copy(alpha = 0.10f + 0.22f * position.radius), Color.Transparent),
             center = point,
             radius = radius * 1.25f
         ),

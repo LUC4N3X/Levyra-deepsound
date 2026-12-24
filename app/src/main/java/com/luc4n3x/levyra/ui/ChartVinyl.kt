@@ -53,13 +53,13 @@ internal fun Modifier.chartVinyl(base: Color, sleeve: Color, label: Color, trave
     val grooveStart = radius * (VINYL_LABEL + 0.08f)
     val grooveStep = (radius * 0.94f - grooveStart) / VINYL_GROOVES
     val sheen = Brush.sweepGradient(
-        0f to Color.White.copy(alpha = 0f),
+        0f to Color.Transparent,
         0.08f to Color.White.copy(alpha = 0.16f),
-        0.16f to Color.White.copy(alpha = 0f),
-        0.5f to Color.White.copy(alpha = 0f),
+        0.16f to Color.Transparent,
+        0.5f to Color.Transparent,
         0.58f to Color.White.copy(alpha = 0.11f),
-        0.66f to Color.White.copy(alpha = 0f),
-        1f to Color.White.copy(alpha = 0f),
+        0.66f to Color.Transparent,
+        1f to Color.Transparent,
         center = rest
     )
     val wash = Brush.verticalGradient(listOf(lerp(base, label, 0.16f), lerp(base, Color.White, 0.03f)))

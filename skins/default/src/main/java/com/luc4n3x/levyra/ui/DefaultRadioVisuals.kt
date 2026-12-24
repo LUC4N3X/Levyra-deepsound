@@ -253,8 +253,8 @@ internal fun DefaultRadioDial(stations: List<RadioStation>, liveId: String?, onT
                     drawRect(
                         androidx.compose.ui.graphics.Brush.horizontalGradient(
                             0f to com.luc4n3x.levyra.ui.theme.LevyraBlack,
-                            0.14f to com.luc4n3x.levyra.ui.theme.LevyraBlack.copy(alpha = 0f),
-                            0.86f to com.luc4n3x.levyra.ui.theme.LevyraBlack.copy(alpha = 0f),
+                            0.14f to Color.Transparent,
+                            0.86f to Color.Transparent,
                             1f to com.luc4n3x.levyra.ui.theme.LevyraBlack
                         )
                     )

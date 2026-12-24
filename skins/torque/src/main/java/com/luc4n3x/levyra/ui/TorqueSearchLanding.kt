@@ -131,7 +131,7 @@ internal fun TorqueBrowseCard(title: String, artworkUrl: String, modifier: Modif
             artworkUrl, null, contentScale = ContentScale.Crop, onError = { failed = true },
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f).clearAndSetSemantics { }
         ) else Box(Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f).background(LevyraPanelSoft))
-        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.38f to LevyraPanel, 0.7f to LevyraPanel.copy(alpha = 0.55f), 1f to LevyraPanel.copy(alpha = 0f))))
+        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.38f to LevyraPanel, 0.7f to LevyraPanel.copy(alpha = 0.55f), 1f to Color.Transparent)))
         Text(
             title.uppercase(), color = LevyraText, fontSize = 14.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
             maxLines = 2, overflow = TextOverflow.Ellipsis,

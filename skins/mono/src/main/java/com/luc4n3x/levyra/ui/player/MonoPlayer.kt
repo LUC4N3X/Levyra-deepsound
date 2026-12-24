@@ -210,7 +210,7 @@ private fun MonoHero(track: Track, slots: PlayerDeckSlots, size: Dp, playing: Bo
                 val halo = 0.10f + 0.16f * lift
                 drawOval(
                     Brush.radialGradient(
-                        listOf(MonoDesign.accent.copy(alpha = halo), MonoDesign.accent.copy(alpha = 0f)),
+                        listOf(MonoDesign.accent.copy(alpha = halo), Color.Transparent),
                         center = Offset(this.size.width / 2f, this.size.height * 1.02f), radius = this.size.width * 0.62f
                     ),
                     topLeft = Offset(-this.size.width * 0.12f, this.size.height * 0.72f),
@@ -283,7 +283,7 @@ private fun MonoPlayerBackdrop(track: Track, playing: Boolean, motionSuspended: 
         )
         Box(
             Modifier.fillMaxSize().background(
-                Brush.verticalGradient(0.55f to MonoDesign.accent.copy(alpha = 0f), 1f to MonoDesign.accent.copy(alpha = 0.07f))
+                Brush.verticalGradient(0.55f to Color.Transparent, 1f to MonoDesign.accent.copy(alpha = 0.07f))
             )
         )
     }

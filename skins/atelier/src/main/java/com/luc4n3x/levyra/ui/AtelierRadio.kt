@@ -363,8 +363,7 @@ private fun Modifier.atelierWalnut(): Modifier = drawWithCache {
     }
     val grainStroke = Stroke(0.8.dp.toPx())
     val sheen = Brush.linearGradient(
-        0f to Color.White.copy(alpha = 0.10f), 0.5f to Color.White.copy(alpha = 0f),
-        0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.25f),
+        listOf(Color.White.copy(alpha = 0.10f), Color.Transparent, Color.Black.copy(alpha = 0.25f)),
         start = Offset.Zero, end = Offset(size.width, size.height)
     )
     onDrawBehind {
@@ -534,7 +533,7 @@ private fun AtelierTuningDial(
             .drawWithCache {
                 val paper = Brush.verticalGradient(listOf(AtelierPaper, Color(0xFFE2D4B6)))
                 val lamp = Brush.radialGradient(
-                    listOf(AtelierDialGlow.copy(alpha = 0.55f), AtelierDialGlow.copy(alpha = 0f)),
+                    listOf(AtelierDialGlow.copy(alpha = 0.55f), Color.Transparent),
                     center = Offset(size.width / 2f, size.height * 0.75f), radius = size.width * 0.6f
                 )
                 onDrawBehind {

@@ -254,7 +254,7 @@ fun LevyraAdaptiveDockSurface(
     }
     val frostBrush = remember(material) { Brush.verticalGradient(listOf(material.frostTop, material.frostBottom)) }
     val solidBrush = remember(material) { Brush.verticalGradient(listOf(material.solidTop, material.solidBottom)) }
-    val rimBrush = remember(material) { Brush.verticalGradient(0f to material.rim, 0.35f to material.rim.copy(alpha = 0f)) }
+    val rimBrush = remember(material) { Brush.verticalGradient(0f to material.rim, 0.35f to Color.Transparent) }
     val surfaceModifier = if (floatingPill) {
         modifier
             .padding(horizontal = DefaultDockPillInset)

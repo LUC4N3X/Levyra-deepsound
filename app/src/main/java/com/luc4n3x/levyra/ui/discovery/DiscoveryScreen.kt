@@ -327,7 +327,7 @@ private fun DiscoveryBackdropLayer(look: DiscoveryLook, card: DiscoveryCard?, an
     when (look.backdrop) {
         DiscoveryBackdrop.Wash -> Box(
             Modifier.fillMaxWidth().height(520.dp).background(
-                Brush.verticalGradient(0f to accent.copy(alpha = if (LevyraIsLight) 0.28f else 0.42f), 0.6f to accent.copy(alpha = 0.08f), 1f to accent.copy(alpha = 0f))
+                Brush.verticalGradient(0f to accent.copy(alpha = if (LevyraIsLight) 0.28f else 0.42f), 0.6f to accent.copy(alpha = 0.08f), 1f to Color.Transparent)
             )
         )
         DiscoveryBackdrop.Burst -> {
@@ -336,7 +336,7 @@ private fun DiscoveryBackdropLayer(look: DiscoveryLook, card: DiscoveryCard?, an
                     0f, 360f, infiniteRepeatable(tween(60_000, easing = LinearEasing), RepeatMode.Restart), label = "discovery-burst-value"
                 ).value
             } else 0f
-            Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(accent.copy(alpha = 0.32f), accent.copy(alpha = 0f)), radius = 1400f)))
+            Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(accent.copy(alpha = 0.32f), Color.Transparent), radius = 1400f)))
             Box(
                 Modifier.offset(x = 180.dp, y = (-60).dp).size(420.dp).graphicsLayer { rotationZ = spin }
                     .clip(MaterialShapes.SoftBurst.toShape()).background(scheme.tertiaryContainer.copy(alpha = 0.35f))
@@ -378,7 +378,7 @@ private fun DiscoveryBackdropLayer(look: DiscoveryLook, card: DiscoveryCard?, an
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.radialGradient(
-                        listOf(com.luc4n3x.levyra.ui.theme.LevyraPink.copy(alpha = 0.30f), com.luc4n3x.levyra.ui.theme.LevyraPink.copy(alpha = 0f)),
+                        listOf(com.luc4n3x.levyra.ui.theme.LevyraPink.copy(alpha = 0.30f), Color.Transparent),
                         center = androidx.compose.ui.geometry.Offset(0f, 0f), radius = 1400f
                     )
                 )
@@ -386,7 +386,7 @@ private fun DiscoveryBackdropLayer(look: DiscoveryLook, card: DiscoveryCard?, an
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.radialGradient(
-                        listOf(com.luc4n3x.levyra.ui.theme.LevyraViolet.copy(alpha = 0.22f), com.luc4n3x.levyra.ui.theme.LevyraViolet.copy(alpha = 0f)),
+                        listOf(com.luc4n3x.levyra.ui.theme.LevyraViolet.copy(alpha = 0.22f), Color.Transparent),
                         center = androidx.compose.ui.geometry.Offset(1400f, 2600f), radius = 1500f
                     )
                 )
@@ -402,7 +402,7 @@ private fun DiscoveryBackdropLayer(look: DiscoveryLook, card: DiscoveryCard?, an
         DiscoveryBackdrop.Aurora -> DefaultDiscoveryBackdrop(card, next, blend)
         DiscoveryBackdrop.Tonal -> Box(
             Modifier.fillMaxWidth().height(420.dp).background(
-                Brush.verticalGradient(listOf(lerp(scheme.surfaceContainer, scheme.primaryContainer, 0.5f), lerp(scheme.surfaceContainer, scheme.primaryContainer, 0.5f).copy(alpha = 0f)))
+                Brush.verticalGradient(listOf(lerp(scheme.surfaceContainer, scheme.primaryContainer, 0.5f), Color.Transparent))
             )
         )
     }
@@ -1020,7 +1020,7 @@ private fun GlacierRecord(card: DiscoveryCard, spinning: Boolean, modifier: Modi
                         groove -= radius * 0.035f
                     }
                     drawArc(
-                        Brush.sweepGradient(listOf(Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.06f), Color.White.copy(alpha = 0f)), center),
+                        Brush.sweepGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.10f), Color.Transparent, Color.White.copy(alpha = 0.06f), Color.Transparent), center),
                         0f, 360f, true
                     )
                     drawCircle(com.luc4n3x.levyra.ui.theme.MonoDesign.accent, radius * 0.36f, center)
@@ -1109,7 +1109,7 @@ private fun AtelierDiscoveryPoster(
             .border(1.dp, ink.copy(alpha = 0.5f))
     ) {
         DiscoveryArtwork(card, Modifier.fillMaxSize(), highRes = true)
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.42f to ink.copy(alpha = 0f), 1f to ink.copy(alpha = 0.94f))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.42f to Color.Transparent, 1f to ink.copy(alpha = 0.94f))))
         com.luc4n3x.levyra.ui.AtelierPosterStamp(discoveryReasonLabel(card, copy, music), Modifier.align(Alignment.TopStart).padding(14.dp))
         if (showsDistance(request)) BubbleDistanceBadge(card.distance, music, Color.Black.copy(alpha = 0.5f), paper, Modifier.align(Alignment.TopEnd).padding(14.dp))
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

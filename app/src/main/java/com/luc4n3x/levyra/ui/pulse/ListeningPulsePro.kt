@@ -102,7 +102,7 @@ fun ListeningPulseProCard(
                         colors = listOf(
                             LevyraCyan.copy(alpha = if (isDark) 0.08f else 0.05f),
                             LevyraViolet.copy(alpha = if (isDark) 0.04f else 0.02f),
-                            LevyraViolet.copy(alpha = 0f)
+                            Color.Transparent
                         ),
                         radius = 900f
                     )

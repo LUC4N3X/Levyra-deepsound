@@ -215,7 +215,7 @@ internal fun androidx.compose.ui.Modifier.atelierCarbon(): androidx.compose.ui.M
     val brush = androidx.compose.ui.graphics.ShaderBrush(
         androidx.compose.ui.graphics.ImageShader(AtelierCarbonWeave, androidx.compose.ui.graphics.TileMode.Repeated, androidx.compose.ui.graphics.TileMode.Repeated)
     )
-    val sheen = androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.White.copy(alpha = 0.05f), 0.5f to Color.White.copy(alpha = 0f), 0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.25f))
+    val sheen = androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.05f), Color.Transparent, Color.Black.copy(alpha = 0.25f)))
     onDrawBehind {
         drawRect(brush)
         drawRect(sheen)

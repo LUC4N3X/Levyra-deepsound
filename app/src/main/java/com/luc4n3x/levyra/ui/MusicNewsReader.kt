@@ -309,7 +309,7 @@ private fun NewsReaderHero(url: String, parallax: () -> Float) {
                 Brush.verticalGradient(
                     0f to Color.Black.copy(alpha = 0.42f),
                     0.2f to Color.Transparent,
-                    0.55f to background.copy(alpha = 0f),
+                    0.55f to Color.Transparent,
                     0.86f to background.copy(alpha = 0.82f),
                     1f to background
                 )

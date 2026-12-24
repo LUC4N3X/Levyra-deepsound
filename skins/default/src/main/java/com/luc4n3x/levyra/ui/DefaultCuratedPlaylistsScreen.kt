@@ -102,7 +102,7 @@ internal fun DefaultCuratedPlaylistsScreen(page: CuratedPageData, onOpen: (Playl
         Box(
             Modifier.fillMaxWidth().height(DefaultCuratedBackdrop)
                 .graphicsLayer { alpha = 1f - collapse * 0.65f }
-                .background(Brush.verticalGradient(0f to tone.copy(alpha = wash), 0.55f to tone.copy(alpha = wash * 0.25f), 1f to tone.copy(alpha = 0f)))
+                .background(Brush.verticalGradient(0f to tone.copy(alpha = wash), 0.55f to tone.copy(alpha = wash * 0.25f), 1f to Color.Transparent))
         )
         Column(Modifier.fillMaxSize()) {
             DefaultCuratedTopBar(page.title, { collapse }, onDismiss)

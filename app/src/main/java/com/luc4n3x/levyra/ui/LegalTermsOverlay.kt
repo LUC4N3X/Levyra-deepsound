@@ -57,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -121,14 +122,14 @@ private fun LegalTermsScreen(languageCode: String, onAccept: () -> Unit, onDecli
                 .drawBehind {
                     drawRect(
                         Brush.radialGradient(
-                            colors = listOf(colors.primary.copy(alpha = 0.22f), colors.primary.copy(alpha = 0f)),
+                            colors = listOf(colors.primary.copy(alpha = 0.22f), Color.Transparent),
                             center = Offset(size.width * 0.15f, 0f),
                             radius = size.width * 1.1f
                         )
                     )
                     drawRect(
                         Brush.radialGradient(
-                            colors = listOf(colors.tertiary.copy(alpha = 0.10f), colors.tertiary.copy(alpha = 0f)),
+                            colors = listOf(colors.tertiary.copy(alpha = 0.10f), Color.Transparent),
                             center = Offset(size.width, size.height * 0.55f),
                             radius = size.width * 0.8f
                         )

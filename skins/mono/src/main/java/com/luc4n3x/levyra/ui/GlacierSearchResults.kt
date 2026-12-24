@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
@@ -76,7 +77,7 @@ internal fun GlacierTopResultCard(
                 Brush.verticalGradient(0f to MonoDesign.surface.copy(alpha = 0.35f), 0.45f to MonoDesign.surface.copy(alpha = 0.85f), 1f to MonoDesign.surface)
             )
         )
-        Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), MonoDesign.accent.copy(alpha = 0f)))))
+        Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), Color.Transparent))))
         Column(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
             MonoOverline(strings.topResult, Modifier.padding(horizontal = 20.dp).padding(bottom = 12.dp), color = MonoDesign.accent)
             Row(

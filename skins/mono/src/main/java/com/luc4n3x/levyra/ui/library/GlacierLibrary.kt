@@ -117,7 +117,7 @@ internal fun GlacierFavoritesHero(favorites: List<Track>, onOpen: () -> Unit, on
                 drawRect(Brush.linearGradient(listOf(MonoDesign.raised, MonoDesign.surface), Offset.Zero, Offset(size.width, size.height)))
                 drawRect(
                     Brush.radialGradient(
-                        listOf(MonoDesign.accent.copy(alpha = 0.14f + 0.08f * glow.value), MonoDesign.accent.copy(alpha = 0f)),
+                        listOf(MonoDesign.accent.copy(alpha = 0.14f + 0.08f * glow.value), Color.Transparent),
                         center = Offset(size.width * 0.82f, size.height * 0.4f), radius = size.width * 0.7f
                     )
                 )
@@ -173,14 +173,14 @@ private fun GlacierSlab(icon: ImageVector, title: String, detail: String, tracks
         Box(
             Modifier.fillMaxSize().drawBehind {
                 drawRect(Brush.verticalGradient(0f to MonoDesign.base.copy(alpha = 0.15f), 0.55f to MonoDesign.base.copy(alpha = 0.78f), 1f to MonoDesign.base.copy(alpha = 0.96f)))
-                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.22f), MonoDesign.accent.copy(alpha = 0f)), center = Offset(size.width, 0f), radius = size.width))
+                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.22f), Color.Transparent), center = Offset(size.width, 0f), radius = size.width))
                 val step = 14.dp.toPx()
                 var x = -size.height
                 while (x < size.width) {
                     drawLine(Color.White.copy(alpha = 0.035f), Offset(x, size.height), Offset(x + size.height, 0f), 1.dp.toPx())
                     x += step
                 }
-                drawRect(Brush.horizontalGradient(0f to Color.White.copy(alpha = 0f), 0.5f to Color.White.copy(alpha = 0.16f), 1f to Color.White.copy(alpha = 0f)), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
+                drawRect(Brush.horizontalGradient(0f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.16f), 1f to Color.Transparent), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
             }.border(1.dp, MonoDesign.hairlineStrong, MonoDesign.panelShape)
         )
         Box(
@@ -217,7 +217,7 @@ internal fun GlacierSectionGrid(entries: List<LibrarySectionEntry>, onOpen: (Lib
         Modifier.fillMaxWidth().padding(top = 18.dp).clip(MonoDesign.panelShape)
             .drawBehind {
                 drawRect(Brush.verticalGradient(listOf(MonoDesign.raised, MonoDesign.surface)))
-                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.10f), MonoDesign.accent.copy(alpha = 0f)), center = Offset(0f, 0f), radius = size.width))
+                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.10f), Color.Transparent), center = Offset(0f, 0f), radius = size.width))
             }
             .border(1.dp, MonoDesign.hairline, MonoDesign.panelShape)
             .padding(vertical = 6.dp)

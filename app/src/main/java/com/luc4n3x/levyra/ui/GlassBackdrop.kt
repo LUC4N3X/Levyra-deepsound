@@ -468,7 +468,6 @@ private fun Modifier.legacyGlassFrost(
 
 private val LegacyGlassDepth = Brush.verticalGradient(
     0f to Color.White.copy(alpha = 0.07f),
-    0.22f to Color.White.copy(alpha = 0f),
     0.22f to Color.Transparent,
     1f to Color.Black.copy(alpha = 0.05f)
 )
@@ -664,7 +663,7 @@ fun Modifier.glassSurface(
     followsLook: Boolean = false
 ): Modifier {
     val sheen = if (highlightAlpha > 0f) {
-        Brush.verticalGradient(0f to Color.White.copy(alpha = highlightAlpha), 0.45f to Color.White.copy(alpha = 0f))
+        Brush.verticalGradient(0f to Color.White.copy(alpha = highlightAlpha), 0.45f to Color.Transparent)
     } else {
         null
     }

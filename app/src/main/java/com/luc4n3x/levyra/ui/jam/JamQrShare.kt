@@ -84,7 +84,7 @@ internal fun JamQrShare(invitation: String, sessionName: String, hostName: Strin
     BackHandler(onBack = onClose)
     Column(
         Modifier.fillMaxSize().background(background)
-            .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.16f), accent.copy(alpha = 0f), accent.copy(alpha = 0.04f))))
+            .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.16f), Color.Transparent, accent.copy(alpha = 0.04f))))
             .safeDrawingPadding().verticalScroll(rememberScrollState())
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

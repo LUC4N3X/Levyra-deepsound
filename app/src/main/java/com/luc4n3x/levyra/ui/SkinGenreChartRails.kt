@@ -258,7 +258,7 @@ private fun IvoryGenreChartCard(tile: GenreChartTile, onOpen: () -> Unit) {
     Column(Modifier.width(IvoryGenreSide).genreChartPress(tile, onOpen)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(IvoryDesign.coverShape).background(wash).clearAndSetSemantics { }) {
             tile.artwork?.let { url -> AsyncImage(url, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to wash.copy(alpha = 0f), 1f to wash.copy(alpha = 0.92f))))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to wash.copy(alpha = 0.92f))))
             Text(
                 tile.kicker, color = IvoryDesign.onInk, style = MaterialTheme.typography.labelMedium, maxLines = 1,
                 modifier = Modifier.align(Alignment.TopStart).padding(12.dp).clip(CircleShape).background(IvoryDesign.ink).padding(horizontal = 12.dp, vertical = 5.dp)

@@ -357,16 +357,16 @@ internal fun immersiveMediaGutter(width: Dp): Dp =
 
 private fun immersiveHeroScrim(base: Color, blurBand: Boolean): Brush = if (blurBand) {
     Brush.verticalGradient(
-        0f to base.copy(alpha = 0f),
-        0.48f to base.copy(alpha = 0f),
+        0f to Color.Transparent,
+        0.48f to Color.Transparent,
         0.70f to base.copy(alpha = 0.28f),
         0.88f to base.copy(alpha = 0.72f),
         1f to base
     )
 } else {
     Brush.verticalGradient(
-        0f to base.copy(alpha = 0f),
-        0.36f to base.copy(alpha = 0f),
+        0f to Color.Transparent,
+        0.36f to Color.Transparent,
         0.58f to base.copy(alpha = 0.50f),
         0.80f to base.copy(alpha = 0.88f),
         1f to base

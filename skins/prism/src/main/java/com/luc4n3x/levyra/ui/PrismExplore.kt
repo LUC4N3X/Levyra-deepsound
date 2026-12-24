@@ -55,7 +55,7 @@ private fun RowScope.PrismFacetMoodTile(label: String, portrait: String, active:
             AsyncImage(portrait, contentDescription = null, contentScale = ContentScale.Crop, onError = { onPortraitError() }, modifier = Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.82f))))
         } else {
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(PrismAccent.Tint.let { listOf(it, it.copy(alpha = 0f)) })))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PrismAccent.Tint, Color.Transparent))))
         }
         if (active) Box(Modifier.align(Alignment.TopEnd).padding(12.dp).size(10.dp).clip(CircleShape).background(PrismAccent.gradient()))
         Text(

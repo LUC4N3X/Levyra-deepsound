@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -154,7 +155,7 @@ internal fun SpotifyArtistAbout(imageUrl: String, name: String, audience: String
             if (imageUrl.isNotBlank()) {
                 Box(Modifier.fillMaxWidth().aspectRatio(1.35f)) {
                     StableRemoteArtwork(imageUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize(), highRes = true)
-                    Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to SpotifyDesign.highlight.copy(alpha = 0f), 1f to SpotifyDesign.highlight)))
+                    Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to SpotifyDesign.highlight)))
                 }
             }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
