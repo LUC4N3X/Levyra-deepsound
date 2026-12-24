@@ -200,7 +200,7 @@ internal val GlacierSlabShape = androidx.compose.foundation.shape.RoundedCornerS
 internal fun Modifier.glacierSlab(): Modifier = drawWithCache {
     val body = Brush.verticalGradient(listOf(MonoDesign.raised, MonoDesign.surface))
     val sheen = Brush.horizontalGradient(
-        0f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.10f), 1f to Color.Transparent
+        0f to Color.White.copy(alpha = 0f), 0.5f to Color.White.copy(alpha = 0.10f), 1f to Color.White.copy(alpha = 0f)
     )
     onDrawBehind {
         drawRect(body)
@@ -251,7 +251,7 @@ private fun MonoTabRow(
             val pool = 26.dp.toPx() + stretch * 0.5f
             drawOval(
                 Brush.radialGradient(
-                    listOf(MonoDesign.accent.copy(alpha = (0.20f + 0.06f * breath.value) * shown), Color.Transparent),
+                    listOf(MonoDesign.accent.copy(alpha = (0.20f + 0.06f * breath.value) * shown), MonoDesign.accent.copy(alpha = 0f)),
                     center = Offset(centre, size.height / 2f), radius = pool
                 ),
                 topLeft = Offset(centre - pool, size.height / 2f - pool),
@@ -329,14 +329,14 @@ internal fun GlacierMiniBackdrop(
         Modifier.fillMaxSize().drawWithCache {
             val body = Brush.verticalGradient(listOf(MonoDesign.raised, MonoDesign.surface))
             val tint = Brush.radialGradient(
-                0f to artworkColor.copy(alpha = 0.30f), 1f to Color.Transparent,
+                0f to artworkColor.copy(alpha = 0.30f), 1f to artworkColor.copy(alpha = 0f),
                 center = Offset(size.height * 0.6f, size.height / 2f), radius = size.width * 0.55f
             )
             val track = 2.dp.toPx()
             onDrawBehind {
                 drawRect(body)
                 drawRect(tint)
-                drawRect(Brush.horizontalGradient(0f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.08f), 1f to Color.Transparent), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
+                drawRect(Brush.horizontalGradient(0f to Color.White.copy(alpha = 0f), 0.5f to Color.White.copy(alpha = 0.08f), 1f to Color.White.copy(alpha = 0f)), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
                 if (!showProgress) return@onDrawBehind
                 val p = progress().coerceIn(0f, 1f)
                 val inset = 18.dp.toPx()

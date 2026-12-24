@@ -447,7 +447,7 @@ private fun JamOverlayContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp)
-                .background(Brush.verticalGradient(listOf(scrim, scrim.copy(alpha = 0.85f), Color.Transparent)))
+                .background(Brush.verticalGradient(listOf(scrim, scrim.copy(alpha = 0.85f), scrim.copy(alpha = 0f))))
                 .clearAndSetSemantics { }
         )
         if (sharing && jam.isHost && invitation != null) {
@@ -485,7 +485,7 @@ private fun AtelierJamBackdrop() {
             .clearAndSetSemantics { }
             .drawBehind {
                 drawCircle(
-                    Brush.radialGradient(listOf(accent.copy(alpha = 0.16f), Color.Transparent), center = Offset(size.width * 0.86f, size.height * 0.04f), radius = size.width * 0.9f),
+                    Brush.radialGradient(listOf(accent.copy(alpha = 0.16f), accent.copy(alpha = 0f)), center = Offset(size.width * 0.86f, size.height * 0.04f), radius = size.width * 0.9f),
                     radius = size.width * 0.9f,
                     center = Offset(size.width * 0.86f, size.height * 0.04f)
                 )

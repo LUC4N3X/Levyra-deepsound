@@ -644,7 +644,7 @@ private fun AmbientSpotlightGlow(color: Color, alpha: Float) {
                     colorStops = arrayOf(
                         0f to color.copy(alpha = GLOW_CORE_ALPHA),
                         0.5f to color.copy(alpha = GLOW_EDGE_ALPHA),
-                        1f to Color.Transparent
+                        1f to color.copy(alpha = 0f)
                     )
                 )
             )

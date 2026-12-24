@@ -221,7 +221,7 @@ internal fun MiniPlayer(
                             )
                         )
                         val sheen = Brush.verticalGradient(
-                            listOf(Color.White.copy(alpha = 0.07f), Color.Transparent)
+                            listOf(Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0f))
                         )
                         onDrawWithContent {
                             drawRect(fill)

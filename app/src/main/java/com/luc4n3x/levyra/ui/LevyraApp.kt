@@ -6944,8 +6944,8 @@ private fun ArtistHero(
                         Brush.verticalGradient(
                             colorStops = arrayOf(
                                 0f to statusProtection,
-                                0.18f to Color.Transparent,
-                                0.46f to Color.Transparent,
+                                0.18f to statusProtection.copy(alpha = 0f),
+                                0.46f to scrim.copy(alpha = 0f),
                                 0.68f to scrim.copy(alpha = heroScrim.middle),
                                 0.88f to scrim.copy(alpha = heroScrim.deep),
                                 1f to scrim.copy(alpha = heroScrim.end)
@@ -7377,7 +7377,7 @@ private fun SmartMusicProfileCard(profile: SmartMusicProfile, onPlayFlow: () -> 
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .background(Brush.linearGradient(listOf(LevyraCyan.copy(alpha = 0.16f), LevyraViolet.copy(alpha = 0.10f), Color.Transparent)))
+                    .background(Brush.linearGradient(listOf(LevyraCyan.copy(alpha = 0.16f), LevyraViolet.copy(alpha = 0.10f), LevyraViolet.copy(alpha = 0f))))
             )
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -7947,7 +7947,7 @@ private fun LyricsOverlay(
                         .fillMaxSize()
                         .background(
                             Brush.radialGradient(
-                                colors = listOf(accentStart.copy(alpha = 0.12f), Color.Transparent),
+                                colors = listOf(accentStart.copy(alpha = 0.12f), accentStart.copy(alpha = 0f)),
                                 radius = 1_250f
                             )
                         )
@@ -8709,7 +8709,7 @@ private fun LevyraBackground() {
                         colors = listOf(
                             LevyraNavigationBlue.copy(alpha = 0.10f),
                             LevyraNavigationBlue.copy(alpha = 0.03f),
-                            Color.Transparent
+                            LevyraNavigationBlue.copy(alpha = 0f)
                         ),
                         center = haloCenter,
                         radius = haloRadius
@@ -8720,7 +8720,7 @@ private fun LevyraBackground() {
                         colors = listOf(
                             LevyraHomeGlowViolet.copy(alpha = 0.07f),
                             LevyraHomeGlowViolet.copy(alpha = 0.02f),
-                            Color.Transparent
+                            LevyraHomeGlowViolet.copy(alpha = 0f)
                         ),
                         center = violetCenter,
                         radius = violetRadius
@@ -8745,7 +8745,7 @@ private fun LevyraBackground() {
                         colors = listOf(
                             LevyraNavigationBlue.copy(alpha = 0.13f),
                             LevyraNavigationBlue.copy(alpha = 0.04f),
-                            Color.Transparent
+                            LevyraNavigationBlue.copy(alpha = 0f)
                         ),
                         center = washCenter,
                         radius = washRadius
@@ -16690,7 +16690,8 @@ private fun PlayerImmersiveBackdrop(
                             colorStops = arrayOf(
                                 0.00f to animatedBase.copy(alpha = 0.90f),
                                 0.18f to animatedPrimary.copy(alpha = 0.26f),
-                                0.54f to Color.Transparent,
+                                0.54f to animatedPrimary.copy(alpha = 0f),
+                                0.54f to animatedSecondary.copy(alpha = 0f),
                                 0.78f to animatedSecondary.copy(alpha = 0.22f),
                                 1.00f to Color.Black.copy(alpha = 0.88f)
                             )
@@ -16700,7 +16701,7 @@ private fun PlayerImmersiveBackdrop(
                         Brush.radialGradient(
                             colors = listOf(
                                 animatedPrimary.copy(alpha = 0.20f),
-                                Color.Transparent
+                                animatedPrimary.copy(alpha = 0f)
                             ),
                             center = Offset(size.width * 0.20f, size.height * 0.16f),
                             radius = size.maxDimension * 0.82f
@@ -16859,7 +16860,7 @@ private fun PlayerCanvasFusionScrim(
                         0.00f to Color.Black.copy(alpha = 0.50f),
                         0.08f to Color.Black.copy(alpha = 0.25f),
                         0.16f to Color.Transparent,
-                        0.48f to Color.Transparent,
+                        0.48f to controlColor.copy(alpha = 0f),
                         0.60f to controlColor.copy(alpha = 0.35f),
                         0.72f to controlColor.copy(alpha = 0.72f),
                         0.84f to controlColor.copy(alpha = 0.94f),
@@ -17472,7 +17473,7 @@ private fun PlayerSimilarSongsSection(
                 .clip(LevyraPlayerDesign.ShapeMd)
                 .background(
                     Brush.horizontalGradient(
-                        listOf(accent.copy(alpha = 0.16f), Color.Transparent)
+                        listOf(accent.copy(alpha = 0.16f), accent.copy(alpha = 0f))
                     )
                 )
                 .heightIn(min = LevyraPlayerDesign.MinimumTouchTarget)
@@ -17508,7 +17509,7 @@ private fun PlayerSimilarSongsSection(
                                 listOf(
                                     accent.playerMix(Color.White, 0.35f),
                                     accent.copy(alpha = 0.45f),
-                                    Color.Transparent
+                                    accent.copy(alpha = 0f)
                                 )
                             ),
                             LevyraPlayerDesign.ShapePill
@@ -21509,7 +21510,7 @@ internal fun LevyraLogoMark(
                         colors = listOf(
                             LevyraCyan.copy(alpha = 0.24f),
                             LevyraViolet.copy(alpha = 0.16f),
-                            Color.Transparent
+                            LevyraViolet.copy(alpha = 0f)
                         )
                     ),
                     CircleShape
@@ -21526,8 +21527,8 @@ internal fun LevyraLogoMark(
                         colors = listOf(
                             LevyraCyan.copy(alpha = 0.9f),
                             LevyraViolet.copy(alpha = 0.5f),
-                            Color.Transparent,
-                            Color.Transparent
+                            LevyraViolet.copy(alpha = 0f),
+                            LevyraViolet.copy(alpha = 0f)
                         )
                     ),
                     shape = CircleShape
@@ -22718,7 +22719,7 @@ private fun SearchResultsHeader() {
                         listOf(
                             LevyraCyan.copy(alpha = 0.95f),
                             LevyraViolet.copy(alpha = 0.72f),
-                            Color.Transparent
+                            LevyraViolet.copy(alpha = 0f)
                         )
                     ),
                     RoundedCornerShape(99.dp)
@@ -22959,7 +22960,7 @@ private fun TopResultCard(
                             0f to utility.accent.copy(alpha = 0.22f),
                             0.35f to utility.accent.copy(alpha = 0.10f),
                             0.7f to utility.accent.copy(alpha = 0.03f),
-                            1f to Color.Transparent
+                            1f to utility.accent.copy(alpha = 0f)
                         )
                     } else {
                         Brush.verticalGradient(
@@ -25519,7 +25520,7 @@ private fun VideoGlassCard(
 
 private fun Modifier.bottomTabsScrim(morph: com.luc4n3x.levyra.ui.components.DockMorph?): Modifier = drawWithCache {
     val scrim = Brush.verticalGradient(
-        0f to Color.Transparent,
+        0f to LevyraBlack.copy(alpha = 0f),
         0.5f to LevyraBlack.copy(alpha = 0.34f),
         1f to LevyraBlack.copy(alpha = 0.72f),
         startY = 0f,

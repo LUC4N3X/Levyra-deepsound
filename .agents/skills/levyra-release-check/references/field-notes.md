@@ -51,6 +51,13 @@ Procedures that worked, and traps that cost time.
   1.3 with density 480-560.
 - `uiautomator dump` can return stale XML: delete the dump first, fall back to
   coordinates.
+- Skin sweep without tapping through settings: force-stop the debug app, append
+  a `ui_skin` entry to `files/datastore/levyra_prefs.preferences_pb` (the last
+  entry wins), copy it back with `run-as cp`, start the app. Save the original
+  file first and restore it afterwards.
+- An empty crash buffer does not rule out an ANR: check `am_anr` in
+  `logcat -b events` too. "failed to complete startup" next to `dvm_lock_sample`
+  lines from `system_server` is an emulator stall, not an app hang.
 - Instrumented tests that need the installed app: `am instrument` with a class
   filter; `connectedAndroidTest` uninstalls the app.
 

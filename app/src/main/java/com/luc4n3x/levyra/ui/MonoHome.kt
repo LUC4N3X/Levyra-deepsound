@@ -798,7 +798,7 @@ private val MonoQuoteHeight = 232.dp
 private fun MonoQuoteCard(quote: ComposedQuote, playLabel: String, modifier: Modifier) {
     Box(
         modifier.width(MonoQuoteWidth).height(MonoQuoteHeight).monoPanel()
-            .background(Brush.verticalGradient(0f to MonoDesign.accentGlow, 0.55f to Color.Transparent))
+            .background(Brush.verticalGradient(0f to MonoDesign.accentGlow, 0.55f to MonoDesign.accentGlow.copy(alpha = 0f)))
             .levyraPressable(onClick = quote.onOpen, role = Role.Button, pressedScale = LevyraPressScale.Surface, onClickLabel = quote.track.title)
     ) {
         Column(Modifier.fillMaxSize().padding(18.dp)) {
@@ -965,8 +965,8 @@ private fun MonoHomeContent(
                     alpha = if (first) 1f else 0f
                 }
                 .drawBehind {
-                    drawRect(Brush.verticalGradient(0f to glowColor.copy(alpha = 0.20f), 0.45f to glowColor.copy(alpha = 0.07f), 1f to Color.Transparent))
-                    drawRect(Brush.radialGradient(listOf(glowColor.copy(alpha = 0.16f), Color.Transparent), center = Offset(size.width * 0.15f, 0f), radius = size.width))
+                    drawRect(Brush.verticalGradient(0f to glowColor.copy(alpha = 0.20f), 0.45f to glowColor.copy(alpha = 0.07f), 1f to glowColor.copy(alpha = 0f)))
+                    drawRect(Brush.radialGradient(listOf(glowColor.copy(alpha = 0.16f), glowColor.copy(alpha = 0f)), center = Offset(size.width * 0.15f, 0f), radius = size.width))
                 }
         )
         val heroCard = (maxWidth * 0.56f).coerceIn(180.dp, 260.dp)
@@ -1328,8 +1328,8 @@ internal class MonoHomeKit(
                     }
                 }
                 Box(Modifier.matchParentSize().drawBehind {
-                    drawRect(Brush.horizontalGradient(0f to MonoDesign.base.copy(alpha = 0.7f), 0.5f to Color.Transparent))
-                    drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.12f), Color.Transparent), center = Offset(size.width * 0.85f, size.height * 0.35f), radius = size.width))
+                    drawRect(Brush.horizontalGradient(0f to MonoDesign.base.copy(alpha = 0.7f), 0.5f to MonoDesign.base.copy(alpha = 0f)))
+                    drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.12f), MonoDesign.accent.copy(alpha = 0f)), center = Offset(size.width * 0.85f, size.height * 0.35f), radius = size.width))
                 })
             }
             Column(

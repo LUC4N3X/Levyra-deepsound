@@ -69,7 +69,7 @@ fun LyricsAmbientBackdrop(
     }
     val glowBrush = remember(accentEnd) {
         Brush.radialGradient(
-            colors = listOf(accentEnd.copy(alpha = 0.26f), Color.Transparent),
+            colors = listOf(accentEnd.copy(alpha = 0.26f), accentEnd.copy(alpha = 0f)),
             center = Offset(Float.POSITIVE_INFINITY, 0f),
             radius = 1_400f
         )

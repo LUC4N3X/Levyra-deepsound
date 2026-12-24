@@ -363,7 +363,7 @@ private fun CinemaBackdrop(
                     val deep = lerp(tone, Color.Black, 0.78f)
                     val wash = lerp(tone, Color.Black, 0.6f).copy(alpha = 0.42f)
                     val light = Brush.radialGradient(
-                        colors = listOf(tone.copy(alpha = 0.2f), Color.Transparent),
+                        colors = listOf(tone.copy(alpha = 0.2f), tone.copy(alpha = 0f)),
                         center = Offset(size.width * 0.25f, size.height * 0.3f),
                         radius = size.maxDimension * 0.7f
                     )
@@ -582,7 +582,7 @@ private fun CinemaFeature(
                         val reach = size.maxDimension * 0.95f
                         drawCircle(
                             brush = Brush.radialGradient(
-                                colors = listOf(tone.copy(alpha = 0.4f), tone.copy(alpha = 0.1f), Color.Transparent),
+                                colors = listOf(tone.copy(alpha = 0.4f), tone.copy(alpha = 0.1f), tone.copy(alpha = 0f)),
                                 center = center.copy(y = center.y + size.height * 0.08f),
                                 radius = reach
                             ),
@@ -880,7 +880,7 @@ private fun DrawScope.drawCinemaSweep(progress: Float, pivot: Float, sheen: Colo
     val from = if (pivot == 0f) travel - band else size.width - travel - band
     drawRect(
         brush = Brush.horizontalGradient(
-            listOf(Color.Transparent, sheen, Color.Transparent),
+            listOf(sheen.copy(alpha = 0f), sheen, sheen.copy(alpha = 0f)),
             startX = from,
             endX = from + band * 2f
         ),

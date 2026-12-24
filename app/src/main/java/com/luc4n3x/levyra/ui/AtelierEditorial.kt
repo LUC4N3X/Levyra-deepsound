@@ -192,7 +192,7 @@ internal fun AtelierSoundtrackPoster(hero: StudioHero) {
                 ) {
                     Box(Modifier.fillMaxSize().border(1.dp, AtelierInk.copy(alpha = 0.5f))) {
                         AtelierPrintImage(artwork, AtelierPosterFilter, hero.track.artist.take(1), Modifier.fillMaxSize().atelierAgedPrint())
-                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.48f to Color.Transparent, 1f to AtelierInk.copy(alpha = 0.92f))))
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.48f to AtelierInk.copy(alpha = 0f), 1f to AtelierInk.copy(alpha = 0.92f))))
                         AtelierPosterStamp(hero.label, Modifier.align(Alignment.TopStart).padding(14.dp))
                         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(16.dp)) {
                             Text(
@@ -297,8 +297,8 @@ internal fun AtelierGazette(stories: List<MusicNewsStory>, statusTop: Dp, onOpen
                     Modifier.fillMaxSize().background(
                         Brush.verticalGradient(
                             0f to AtelierDesign.room.copy(alpha = 0.85f),
-                            0.28f to Color.Transparent,
-                            0.5f to Color.Transparent,
+                            0.28f to AtelierDesign.room.copy(alpha = 0f),
+                            0.5f to AtelierDesign.room.copy(alpha = 0f),
                             0.82f to AtelierDesign.room.copy(alpha = 0.88f),
                             1f to AtelierDesign.room
                         )
@@ -771,7 +771,7 @@ private fun AtelierSampleCard(track: Track, preview: Boolean, onOpen: () -> Unit
     ) {
         AtelierPrintImage(atelierCoverUrl(track), AtelierSleeveFilter, track.title.take(1).uppercase(), Modifier.fillMaxSize().atelierAgedPrint())
         if (preview) SpotifySamplePreview(track)
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to AtelierInk.copy(alpha = 0.92f))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to AtelierInk.copy(alpha = 0f), 1f to AtelierInk.copy(alpha = 0.92f))))
         Box(
             Modifier.align(Alignment.TopEnd).padding(8.dp).size(30.dp).clip(CircleShape)
                 .background(AtelierInk.copy(alpha = 0.6f)).border(1.dp, AtelierPaper.copy(alpha = 0.7f), CircleShape),
@@ -831,7 +831,7 @@ internal fun AtelierCrateDivider(title: String, artwork: String, modifier: Modif
                 artwork, AtelierSleeveFilter, title.take(1).uppercase(),
                 Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(1f)
             )
-            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0.35f to AtelierDesign.cabinet, 0.8f to Color.Transparent)))
+            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0.35f to AtelierDesign.cabinet, 0.8f to AtelierDesign.cabinet.copy(alpha = 0f))))
             Text(
                 title, fontFamily = AtelierSerif, fontWeight = FontWeight.Bold, fontSize = 17.sp, lineHeight = 20.sp, color = AtelierDesign.text,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,

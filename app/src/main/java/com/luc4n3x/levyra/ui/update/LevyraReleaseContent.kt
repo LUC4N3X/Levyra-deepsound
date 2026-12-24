@@ -263,12 +263,12 @@ private fun UpdateBanner(
                 val height = size.height
                 val sky = Brush.verticalGradient(0f to BrandNight, 0.62f to BrandNight.copy(alpha = 0.6f), 1f to palette.background)
                 val halo = Brush.radialGradient(
-                    colors = listOf(BrandViolet.copy(alpha = 0.20f), BrandBlue.copy(alpha = 0.06f), Color.Transparent),
+                    colors = listOf(BrandViolet.copy(alpha = 0.20f), BrandBlue.copy(alpha = 0.06f), BrandBlue.copy(alpha = 0f)),
                     center = Offset(width / 2f, height * 0.5f),
                     radius = width * 0.6f
                 )
                 val bars = Brush.horizontalGradient(listOf(BrandCyan, BrandBlue, BrandViolet, BrandMagenta))
-                val floor = Brush.verticalGradient(0.66f to Color.Transparent, 1f to palette.background)
+                val floor = Brush.verticalGradient(0.66f to palette.background.copy(alpha = 0f), 1f to palette.background)
                 val span = width * 0.9f
                 val step = span / SpectrumBars
                 val stroke = (step * 0.34f).coerceIn(1.dp.toPx(), 3.dp.toPx())
@@ -322,7 +322,7 @@ private fun UpdateBanner(
                         val band = size.width * 0.22f
                         drawRect(
                             brush = Brush.linearGradient(
-                                colors = listOf(Color.Transparent, Color.White.copy(alpha = 0.42f), Color.Transparent),
+                                colors = listOf(Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0f)),
                                 start = Offset(center - band, 0f),
                                 end = Offset(center + band, size.height)
                             ),

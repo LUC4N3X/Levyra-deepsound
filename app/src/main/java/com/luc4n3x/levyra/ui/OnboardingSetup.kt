@@ -559,21 +559,21 @@ private fun Modifier.setupAmbience(accent: Color, hero: () -> Float): Modifier =
         val strength = if (LevyraIsLight) 0.06f else 0.08f
         drawRect(
             Brush.radialGradient(
-                colors = listOf(SetupLavender.copy(alpha = strength * heroLevel), Color.Transparent),
+                colors = listOf(SetupLavender.copy(alpha = strength * heroLevel), SetupLavender.copy(alpha = 0f)),
                 center = Offset(size.width * 0.04f, size.height * 0.08f),
                 radius = size.maxDimension * 0.58f
             )
         )
         drawRect(
             Brush.radialGradient(
-                colors = listOf(SetupRose.copy(alpha = strength * 0.9f * heroLevel), Color.Transparent),
+                colors = listOf(SetupRose.copy(alpha = strength * 0.9f * heroLevel), SetupRose.copy(alpha = 0f)),
                 center = Offset(size.width * 0.98f, size.height * 0.30f),
                 radius = size.maxDimension * 0.5f
             )
         )
         drawRect(
             Brush.radialGradient(
-                colors = listOf(SetupPeach.copy(alpha = strength * 0.75f * heroLevel), Color.Transparent),
+                colors = listOf(SetupPeach.copy(alpha = strength * 0.75f * heroLevel), SetupPeach.copy(alpha = 0f)),
                 center = Offset(size.width * 0.5f, size.height * 1.02f),
                 radius = size.maxDimension * 0.6f
             )
@@ -582,13 +582,13 @@ private fun Modifier.setupAmbience(accent: Color, hero: () -> Float): Modifier =
     val stepLevel = 1f - heroLevel
     if (stepLevel <= 0f) return@drawBehind
     val glow = Brush.radialGradient(
-        colors = listOf(accent.copy(alpha = 0.26f * stepLevel), accent.copy(alpha = 0.06f * stepLevel), Color.Transparent),
+        colors = listOf(accent.copy(alpha = 0.26f * stepLevel), accent.copy(alpha = 0.06f * stepLevel), accent.copy(alpha = 0f)),
         center = Offset(size.width * 0.82f, size.height * 0.06f),
         radius = size.maxDimension * 0.62f
     )
     drawRect(glow)
     val depth = Brush.radialGradient(
-        colors = listOf(SetupLilac.copy(alpha = 0.12f * stepLevel), Color.Transparent),
+        colors = listOf(SetupLilac.copy(alpha = 0.12f * stepLevel), SetupLilac.copy(alpha = 0f)),
         center = Offset(size.width * 0.08f, size.height * 0.96f),
         radius = size.maxDimension * 0.55f
     )
@@ -685,7 +685,7 @@ private fun SetupHero(
                 .drawBehind {
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(accent.copy(alpha = 0.42f), Color.Transparent),
+                            colors = listOf(accent.copy(alpha = 0.42f), accent.copy(alpha = 0f)),
                             radius = this.size.minDimension * 0.82f
                         ),
                         radius = this.size.minDimension * 0.82f

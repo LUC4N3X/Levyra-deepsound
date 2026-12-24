@@ -406,8 +406,8 @@ internal fun SkinCategoryCard(title: String, artworkUrl: String, modifier: Modif
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
             )
         } else {
-            Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.32f to LevyraPanel, 0.62f to LevyraPanel.copy(alpha = 0.55f), 1f to Color.Transparent)))
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to LevyraCyan.copy(alpha = 0.18f))))
+            Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.32f to LevyraPanel, 0.62f to LevyraPanel.copy(alpha = 0.55f), 1f to LevyraPanel.copy(alpha = 0f))))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to LevyraCyan.copy(alpha = 0f), 1f to LevyraCyan.copy(alpha = 0.18f))))
             Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(0.62f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(title, color = LevyraText, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.3).sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Box(Modifier.width(24.dp).height(3.dp).background(PrismAccent.gradient(), RoundedCornerShape(2.dp)))

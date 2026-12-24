@@ -830,7 +830,7 @@ internal fun MorningResumePromptBanner(
                         listOf(
                             LevyraOrange.copy(alpha = 0.14f),
                             LevyraPink.copy(alpha = 0.08f),
-                            Color.Transparent
+                            LevyraPink.copy(alpha = 0f)
                         )
                     )
                 )
@@ -939,7 +939,7 @@ internal fun GentleWakeActiveAlarmCard(
                         listOf(
                             LevyraOrange.copy(alpha = 0.22f),
                             LevyraPink.copy(alpha = 0.10f),
-                            Color.Transparent
+                            LevyraPink.copy(alpha = 0f)
                         )
                     )
                 )
@@ -1236,7 +1236,7 @@ private fun GentleWakeSunriseBanner(
                     colors = listOf(
                         LevyraOrange.copy(alpha = 0.55f),
                         LevyraPink.copy(alpha = 0.18f),
-                        Color.Transparent
+                        LevyraPink.copy(alpha = 0f)
                     ),
                     center = sunCenter,
                     radius = sunRadius * 2.2f

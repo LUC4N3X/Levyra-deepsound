@@ -281,16 +281,16 @@ internal fun Modifier.vinylDisc(base: Color, tint: Color): Modifier = drawWithCa
     val groove = Stroke(width = 0.6.dp.toPx())
     val disc = lerp(base, tint, 0.07f)
     val sheen = Brush.sweepGradient(
-        0f to Color.Transparent,
+        0f to Color.White.copy(alpha = 0f),
         0.08f to Color.White.copy(alpha = 0.16f),
-        0.18f to Color.Transparent,
-        0.58f to Color.Transparent,
+        0.18f to Color.White.copy(alpha = 0f),
+        0.58f to Color.White.copy(alpha = 0f),
         0.66f to Color.White.copy(alpha = 0.07f),
-        0.74f to Color.Transparent,
-        1f to Color.Transparent,
+        0.74f to Color.White.copy(alpha = 0f),
+        1f to Color.White.copy(alpha = 0f),
         center = Offset(size.width / 2f, size.height / 2f)
     )
-    val lift = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.06f), Color.Transparent))
+    val lift = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.06f), Color.White.copy(alpha = 0f)))
     onDrawWithContent {
         drawRect(disc)
         DefaultLogoGrooves.forEachIndexed { index, share ->

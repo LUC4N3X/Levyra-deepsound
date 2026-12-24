@@ -68,7 +68,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toShape
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 
 sealed interface LevyraUpdatePhase {
@@ -119,7 +118,7 @@ fun LevyraUpdateBanner(
                     listOf(
                         LevyraCyan.copy(alpha = if (phase is LevyraUpdatePhase.Available) 0.16f else 0.10f),
                         LevyraViolet.copy(alpha = 0.10f),
-                        Color.Transparent
+                        LevyraViolet.copy(alpha = 0f)
                     )
                 )
             )

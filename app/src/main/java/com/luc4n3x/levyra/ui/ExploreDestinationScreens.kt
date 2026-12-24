@@ -1084,7 +1084,8 @@ private fun ExploreCollectionHero(
                 .background(
                     Brush.verticalGradient(
                         0f to headerColor.copy(alpha = 0.55f),
-                        0.35f to Color.Transparent,
+                        0.35f to headerColor.copy(alpha = 0f),
+                        0.35f to LevyraBlack.copy(alpha = 0f),
                         0.68f to LevyraBlack.copy(alpha = 0.62f),
                         1f to LevyraBlack
                     )

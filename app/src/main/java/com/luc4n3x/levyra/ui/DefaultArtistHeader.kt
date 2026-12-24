@@ -276,7 +276,7 @@ internal fun DefaultArtistHero(
         Brush.verticalGradient(
             0f to Color.Black.copy(alpha = 0.34f),
             0.16f to Color.Transparent,
-            0.5f to Color.Transparent,
+            0.5f to base.copy(alpha = 0f),
             0.78f to base.copy(alpha = 0.78f),
             1f to base
         )

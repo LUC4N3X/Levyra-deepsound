@@ -79,8 +79,8 @@ internal fun CenteredAlbumHero(
     )
     val fade = remember(colors.base) {
         Brush.verticalGradient(
-            0f to Color.Transparent,
-            0.45f to Color.Transparent,
+            0f to colors.base.copy(alpha = 0f),
+            0.45f to colors.base.copy(alpha = 0f),
             0.72f to colors.base.copy(alpha = 0.72f),
             1f to colors.base
         )

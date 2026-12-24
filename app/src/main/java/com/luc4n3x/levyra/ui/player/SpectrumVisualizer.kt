@@ -136,7 +136,7 @@ private class SpectrumPalette(accent: Color, light: Boolean) {
     val label = ink.copy(alpha = 0.55f)
     val peak = ink.copy(alpha = if (light) 0.75f else 0.92f)
     val barBrush = Brush.verticalGradient(listOf(bright, accent, accent.copy(alpha = 0.55f)))
-    val curveFill = Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Color.Transparent))
+    val curveFill = Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), accent.copy(alpha = 0f)))
     val curveStroke = Stroke(width = 2.2f, cap = StrokeCap.Round)
     val scopeGlow = Stroke(width = 6f, cap = StrokeCap.Round)
     val scopeLine = Stroke(width = 2f, cap = StrokeCap.Round)

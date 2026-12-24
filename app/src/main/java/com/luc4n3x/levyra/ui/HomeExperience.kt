@@ -174,7 +174,7 @@ private fun DrawScope.drawHomeBackdrop(
             colors = listOf(
                 primary.copy(alpha = if (isLight) 0.09f else 0.13f),
                 primary.copy(alpha = if (isLight) 0.025f else 0.035f),
-                Color.Transparent
+                primary.copy(alpha = 0f)
             ),
             center = primaryCenter,
             radius = primaryRadius
@@ -186,7 +186,7 @@ private fun DrawScope.drawHomeBackdrop(
         brush = Brush.radialGradient(
             colors = listOf(
                 secondary.copy(alpha = if (isLight) 0.045f else 0.065f),
-                Color.Transparent
+                secondary.copy(alpha = 0f)
             ),
             center = secondaryCenter,
             radius = secondaryRadius
@@ -198,7 +198,7 @@ private fun DrawScope.drawHomeBackdrop(
         brush = Brush.radialGradient(
             colors = listOf(
                 tertiary.copy(alpha = if (isLight) 0.028f else 0.04f),
-                Color.Transparent
+                tertiary.copy(alpha = 0f)
             ),
             center = tertiaryCenter,
             radius = tertiaryRadius

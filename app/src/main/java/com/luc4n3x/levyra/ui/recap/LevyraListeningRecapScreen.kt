@@ -378,7 +378,7 @@ private fun RecapHeroCard(
                         colors = listOf(
                             LevyraCyan.copy(alpha = if (isDark) 0.12f else 0.08f),
                             LevyraViolet.copy(alpha = if (isDark) 0.08f else 0.04f),
-                            Color.Transparent
+                            LevyraViolet.copy(alpha = 0f)
                         )
                     )
                 )

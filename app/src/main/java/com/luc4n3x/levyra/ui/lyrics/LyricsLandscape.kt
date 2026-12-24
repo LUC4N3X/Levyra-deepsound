@@ -173,7 +173,7 @@ internal fun LyricsLandscapeBackdrop(
                 .drawWithCache {
                     val artworkSideX = if (rtl) size.width * 0.78f else size.width * 0.22f
                     val glow = Brush.radialGradient(
-                        colors = listOf(accentStart.copy(alpha = 0.20f), accentEnd.copy(alpha = 0.06f), Color.Transparent),
+                        colors = listOf(accentStart.copy(alpha = 0.20f), accentEnd.copy(alpha = 0.06f), accentEnd.copy(alpha = 0f)),
                         center = Offset(artworkSideX, size.height * 0.46f),
                         radius = size.maxDimension * 0.55f
                     )
@@ -357,7 +357,7 @@ internal fun LyricsLandscapeChromeScrim(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.background(
             Brush.verticalGradient(
-                listOf(LyricsLandscapeBase.copy(alpha = 0.92f), LyricsLandscapeBase.copy(alpha = 0.55f), Color.Transparent)
+                listOf(LyricsLandscapeBase.copy(alpha = 0.92f), LyricsLandscapeBase.copy(alpha = 0.55f), LyricsLandscapeBase.copy(alpha = 0f))
             )
         )
     )

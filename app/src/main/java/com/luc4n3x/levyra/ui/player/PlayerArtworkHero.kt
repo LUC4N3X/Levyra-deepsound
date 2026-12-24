@@ -152,7 +152,7 @@ private fun Modifier.artworkGlow(staticPresentation: Boolean, glowColor: Color, 
             null
         } else {
             Brush.radialGradient(
-                colors = listOf(glowColor.copy(alpha = 1f), glowColor.copy(alpha = 0.32f), Color.Transparent),
+                colors = listOf(glowColor.copy(alpha = 1f), glowColor.copy(alpha = 0.32f), glowColor.copy(alpha = 0f)),
                 center = dropCenter,
                 radius = radius
             )

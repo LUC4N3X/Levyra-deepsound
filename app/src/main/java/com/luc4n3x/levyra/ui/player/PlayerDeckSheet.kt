@@ -408,7 +408,7 @@ private fun PlayerDeckFan(
                 val center = Offset(size.width / 2f, size.height * 0.44f)
                 drawCircle(
                     brush = Brush.radialGradient(
-                        colors = listOf(halo.copy(alpha = 0.42f), halo.copy(alpha = 0.12f), Color.Transparent),
+                        colors = listOf(halo.copy(alpha = 0.42f), halo.copy(alpha = 0.12f), halo.copy(alpha = 0f)),
                         center = center,
                         radius = reach
                     ),
@@ -499,10 +499,10 @@ private fun PlayerDeckFan(
                             val sweep = size.width * (0.2f + drift * 0.6f)
                             drawRect(
                                 brush = Brush.linearGradient(
-                                    0f to Color.Transparent,
+                                    0f to Color.White.copy(alpha = 0f),
                                     0.45f to Color.White.copy(alpha = 0.10f),
                                     0.55f to Color.White.copy(alpha = 0.03f),
-                                    1f to Color.Transparent,
+                                    1f to Color.White.copy(alpha = 0f),
                                     start = Offset(sweep - size.width * 0.6f, 0f),
                                     end = Offset(sweep + size.width * 0.6f, size.height * 0.55f)
                                 )
@@ -1004,7 +1004,7 @@ private fun TurntablePreview(track: Track, artworkUrl: String, accent: Color) {
             .background(Brush.verticalGradient(listOf(lerp(accent, Color(0xFF0B0B10), 0.7f), Color(0xFF0B0B10))))
             .drawBehind {
                 val glow = Offset(size.width * 0.47f, size.width * 0.62f)
-                drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = 0.28f), Color.Transparent), glow, size.width * 0.8f), size.width * 0.8f, glow)
+                drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = 0.28f), accent.copy(alpha = 0f)), glow, size.width * 0.8f), size.width * 0.8f, glow)
             }
     ) {
         Column(
@@ -1870,7 +1870,7 @@ private fun DrawScope.drawBackgroundPreview(mode: PlayerBackgroundMode, accent: 
                     end = Offset(size.width, size.height)
                 )
             )
-            drawRect(Brush.verticalGradient(listOf(Color.Transparent, deep.copy(alpha = 0.9f))))
+            drawRect(Brush.verticalGradient(listOf(deep.copy(alpha = 0f), deep.copy(alpha = 0.9f))))
         }
         PlayerBackgroundMode.Aurora -> {
             drawRect(deep)
@@ -1881,7 +1881,7 @@ private fun DrawScope.drawBackgroundPreview(mode: PlayerBackgroundMode, accent: 
             ).forEach { (color, anchor) ->
                 val center = Offset(size.width * anchor.x, size.height * anchor.y)
                 drawCircle(
-                    Brush.radialGradient(listOf(color.copy(alpha = 0.75f), Color.Transparent), center, size.width * 0.75f),
+                    Brush.radialGradient(listOf(color.copy(alpha = 0.75f), color.copy(alpha = 0f)), center, size.width * 0.75f),
                     radius = size.width * 0.75f,
                     center = center
                 )
@@ -1911,7 +1911,7 @@ private fun DrawScope.drawBackgroundPreview(mode: PlayerBackgroundMode, accent: 
         PlayerBackgroundMode.Dynamic -> {
             drawRect(deep)
             drawCircle(
-                Brush.radialGradient(listOf(accent.copy(alpha = 0.6f), Color.Transparent), Offset(size.width / 2f, size.height * 0.35f), size.width),
+                Brush.radialGradient(listOf(accent.copy(alpha = 0.6f), accent.copy(alpha = 0f)), Offset(size.width / 2f, size.height * 0.35f), size.width),
                 radius = size.width,
                 center = Offset(size.width / 2f, size.height * 0.35f)
             )

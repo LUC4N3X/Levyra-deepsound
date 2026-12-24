@@ -287,7 +287,7 @@ private fun ExploreFreshSpotlightPage(
         Brush.verticalGradient(
             0.00f to Color.Black.copy(alpha = 0.34f),
             0.22f to Color.Transparent,
-            0.48f to Color.Transparent,
+            0.48f to ink.copy(alpha = 0f),
             0.78f to ink.copy(alpha = 0.78f),
             1.00f to ink.copy(alpha = 0.96f)
         )

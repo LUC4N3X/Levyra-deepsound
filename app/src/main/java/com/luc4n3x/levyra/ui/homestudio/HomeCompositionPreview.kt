@@ -385,9 +385,9 @@ private fun DrawScope.drawIdiomBackdrop(idiom: HomePreviewIdiom, tones: HomePrev
     drawRect(tones.canvas)
     when (idiom) {
         HomePreviewIdiom.Spotify, HomePreviewIdiom.YouTubeMusic ->
-            drawRect(Brush.verticalGradient(listOf(tones.second.copy(alpha = 0.34f), Color.Transparent), endY = h * 0.34f), size = Size(w, h * 0.34f))
+            drawRect(Brush.verticalGradient(listOf(tones.second.copy(alpha = 0.34f), tones.second.copy(alpha = 0f)), endY = h * 0.34f), size = Size(w, h * 0.34f))
         HomePreviewIdiom.Prism ->
-            drawRect(Brush.verticalGradient(listOf(tones.accent.copy(alpha = 0.24f), Color.Transparent), endY = h * 0.5f), size = Size(w, h * 0.5f))
+            drawRect(Brush.verticalGradient(listOf(tones.accent.copy(alpha = 0.24f), tones.accent.copy(alpha = 0f)), endY = h * 0.5f), size = Size(w, h * 0.5f))
         HomePreviewIdiom.Expressive ->
             drawCircle(tones.second.copy(alpha = 0.14f), w * 0.48f, Offset(w * 0.9f, h * 0.05f))
         HomePreviewIdiom.Torque -> {
@@ -581,7 +581,7 @@ private fun DrawScope.prismHome(tones: HomePreviewTones) {
     val pad = w * 0.08f
     val inner = w - pad * 2
     val radius = 6.dp.toPx()
-    drawRect(Brush.verticalGradient(listOf(tones.accent.copy(alpha = 0.3f), Color.Transparent), endY = h * 0.55f), size = Size(w, h * 0.55f))
+    drawRect(Brush.verticalGradient(listOf(tones.accent.copy(alpha = 0.3f), tones.accent.copy(alpha = 0f)), endY = h * 0.55f), size = Size(w, h * 0.55f))
     pill(tones.text, pad, h * 0.07f, inner * 0.56f, h * 0.02f)
     drawRoundRect(
         Brush.linearGradient(listOf(tones.accent, tones.second), Offset(pad, h * 0.12f), Offset(pad + inner, h * 0.36f)),

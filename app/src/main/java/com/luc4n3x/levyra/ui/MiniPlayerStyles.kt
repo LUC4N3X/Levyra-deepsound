@@ -902,7 +902,7 @@ private fun Modifier.miniBackground(
         val alpha = tuning.opacity / 100f
         val solidAlpha = (alpha + 0.32f).coerceAtMost(0.96f)
         val sheen = Brush.verticalGradient(
-            listOf(Color.White.copy(alpha = if (capsule && !palette.onDark) 0.30f else 0.10f), Color.Transparent)
+            listOf(Color.White.copy(alpha = if (capsule && !palette.onDark) 0.30f else 0.10f), Color.White.copy(alpha = 0f))
         )
         if (glass != null) {
             glassFrost(
@@ -957,11 +957,11 @@ private fun Modifier.miniExpressiveFill(palette: MiniPlayerPalette, background: 
             )
         }
         val glow = Brush.radialGradient(
-            colors = listOf(palette.accent.copy(alpha = 0.30f), Color.Transparent),
+            colors = listOf(palette.accent.copy(alpha = 0.30f), palette.accent.copy(alpha = 0f)),
             center = Offset(size.height * 0.5f, size.height * 0.5f),
             radius = size.height * 1.6f
         )
-        val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.08f), Color.Transparent))
+        val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0f)))
         onDrawWithContent {
             drawRect(fill)
             drawRect(glow)

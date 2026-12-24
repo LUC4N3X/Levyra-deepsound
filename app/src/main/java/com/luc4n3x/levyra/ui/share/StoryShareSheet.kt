@@ -189,7 +189,7 @@ internal fun StoryShareSheet(
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(0f to glow.copy(alpha = 0.32f), 0.55f to glow.copy(alpha = 0.06f), 1f to Color.Transparent))
+                .background(Brush.verticalGradient(0f to glow.copy(alpha = 0.32f), 0.55f to glow.copy(alpha = 0.06f), 1f to glow.copy(alpha = 0f)))
         ) {
             Column(
                 modifier = Modifier
@@ -345,7 +345,7 @@ private fun StoryPreview(preview: Bitmap?, glow: Color, description: String) {
                 .drawBehind {
                     drawCircle(
                         brush = Brush.radialGradient(
-                            listOf(glow.copy(alpha = 0.45f), Color.Transparent),
+                            listOf(glow.copy(alpha = 0.45f), glow.copy(alpha = 0f)),
                             center = center,
                             radius = size.maxDimension * 0.75f
                         ),

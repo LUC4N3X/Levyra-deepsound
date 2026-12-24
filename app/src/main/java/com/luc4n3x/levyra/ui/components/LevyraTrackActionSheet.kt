@@ -790,10 +790,10 @@ private fun TrackActionDivider() {
             .background(
                 if (com.luc4n3x.levyra.ui.theme.LevyraIsSpotify) androidx.compose.ui.graphics.SolidColor(com.luc4n3x.levyra.ui.theme.SpotifyDesign.highlight) else Brush.horizontalGradient(
                     listOf(
-                        Color.Transparent,
+                        LevyraCyan.copy(alpha = 0f),
                         LevyraCyan.copy(alpha = 0.26f),
                         LevyraViolet.copy(alpha = 0.22f),
-                        Color.Transparent
+                        LevyraViolet.copy(alpha = 0f)
                     )
                 )
             )

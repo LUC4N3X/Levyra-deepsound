@@ -226,7 +226,7 @@ private fun Modifier.nightDeckContainer(
             brush = Brush.radialGradient(
                 0f to motion.sky.copy(alpha = light),
                 0.6f to motion.sky.copy(alpha = light * 0.3f),
-                1f to Color.Transparent,
+                1f to motion.sky.copy(alpha = 0f),
                 center = center,
                 radius = radius
             ),
@@ -235,7 +235,7 @@ private fun Modifier.nightDeckContainer(
         )
         drawRect(
             Brush.verticalGradient(
-                0.5f to Color.Transparent,
+                0.5f to motion.floor.copy(alpha = 0f),
                 1f to motion.floor,
                 startY = 0f,
                 endY = size.height
@@ -412,7 +412,7 @@ private fun NightStage(
                     brush = Brush.verticalGradient(
                         0f to sky.copy(alpha = alpha),
                         0.55f to sky.copy(alpha = alpha * 0.35f),
-                        1f to Color.Transparent,
+                        1f to sky.copy(alpha = 0f),
                         startY = arcCenter.y - radius,
                         endY = arcCenter.y
                     ),

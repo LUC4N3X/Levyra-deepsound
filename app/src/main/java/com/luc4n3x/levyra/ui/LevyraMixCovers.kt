@@ -168,7 +168,7 @@ private fun MixCoverCard(
             Box(Modifier.fillMaxSize().clip(coverShape).background(deep)) {
                 if (artworks.size >= 4) {
                     ArtworkMosaic(artworks)
-                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to deep.copy(alpha = 0.92f))))
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to deep.copy(alpha = 0f), 1f to deep.copy(alpha = 0.92f))))
                 } else {
                     GenerativeCover(index, shapes, tint, deep, cover.icon, onTint)
                 }

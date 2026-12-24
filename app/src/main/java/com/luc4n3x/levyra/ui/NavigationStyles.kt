@@ -467,7 +467,7 @@ internal fun StyledDockSurface(
             .clip(shape)
             .navBackground(tuning.background, colors, tuning.opacity, glass)
             .drawBehind {
-                if (wash.alpha > 0f) drawRect(Brush.verticalGradient(0f to wash, 0.5f to Color.Transparent))
+                if (wash.alpha > 0f) drawRect(Brush.verticalGradient(0f to wash, 0.5f to wash.copy(alpha = 0f)))
             }
             .then(if (style == NavStyle.YtMusic) Modifier else Modifier.border(LevyraPlayerDesign.Hairline, colors.rim, shape)),
         content = content
@@ -512,6 +512,7 @@ private fun Modifier.navLiquidGlass(
     val fallback = colors.surface.copy(alpha = maxOf(opacity / 100f, 0.92f))
     val sheen = Brush.verticalGradient(
         0f to Color.White.copy(alpha = if (colors.isLight) 0.42f else 0.13f),
+        0.42f to Color.White.copy(alpha = 0f),
         0.42f to Color.Transparent,
         1f to Color.Black.copy(alpha = if (colors.isLight) 0.03f else 0.10f)
     )
@@ -1171,7 +1172,7 @@ private fun DrawScope.drawSplitOrbMark(bloom: Float, filled: Boolean, colors: Na
         drawCircle(color = colors.indicator, radius = markRadius, alpha = presence)
         drawCircle(
             brush = Brush.verticalGradient(
-                listOf(Color.White.copy(alpha = if (colors.isLight) 0.30f else 0.10f), Color.Transparent),
+                listOf(Color.White.copy(alpha = if (colors.isLight) 0.30f else 0.10f), Color.White.copy(alpha = 0f)),
                 startY = center.y - markRadius,
                 endY = center.y + markRadius * 0.2f
             ),
@@ -1382,7 +1383,7 @@ private fun DrawScope.drawNavFloatingPill(
     drawRoundRect(color = colors.indicator, topLeft = topLeft, size = pillSize, cornerRadius = corner, alpha = alpha)
     drawRoundRect(
         brush = Brush.verticalGradient(
-            listOf(Color.White.copy(alpha = if (colors.isLight) 0.30f else 0.10f), Color.Transparent),
+            listOf(Color.White.copy(alpha = if (colors.isLight) 0.30f else 0.10f), Color.White.copy(alpha = 0f)),
             startY = topLeft.y,
             endY = topLeft.y + pillSize.height * 0.6f
         ),

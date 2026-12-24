@@ -17,7 +17,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.drawscope.translate
 import kotlinx.coroutines.delay
@@ -135,7 +134,7 @@ private fun LivingArtworkLegacySurface(
             val radius = size.maxDimension * 0.46f
             val brushes = colors.tones.map { tone ->
                 Brush.radialGradient(
-                    colors = listOf(tone.copy(alpha = 0.85f), Color.Transparent),
+                    colors = listOf(tone.copy(alpha = 0.85f), tone.copy(alpha = 0f)),
                     center = Offset.Zero,
                     radius = radius
                 )

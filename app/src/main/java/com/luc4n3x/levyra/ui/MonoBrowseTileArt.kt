@@ -50,7 +50,7 @@ private class MonoTileLook(val hue: Color, val seed: Int, val glacier: Boolean) 
 
     fun frost(size: Size): Brush? = if (glacier) {
         Brush.radialGradient(
-            listOf(MonoDesign.accent.copy(alpha = 0.28f), Color.Transparent),
+            listOf(MonoDesign.accent.copy(alpha = 0.28f), MonoDesign.accent.copy(alpha = 0f)),
             center = Offset(size.width * 0.86f, size.height * 0.1f),
             radius = size.width * 0.62f
         )

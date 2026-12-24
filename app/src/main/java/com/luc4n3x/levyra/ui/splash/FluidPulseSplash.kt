@@ -204,7 +204,7 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
                     halo = Brush.radialGradient(
                         0f to halo.copy(alpha = if (dark) 0.30f else 0.18f),
                         0.55f to halo.copy(alpha = if (dark) 0.08f else 0.05f),
-                        1f to Color.Transparent,
+                        1f to halo.copy(alpha = 0f),
                         center = center,
                         radius = side * 0.9f
                     ),
@@ -260,8 +260,8 @@ private fun DrawScope.drawBackdrop(t: Float, style: FluidPulseStyle) {
     val inner = ((hole - style.feather) / hole).coerceIn(0f, 0.999f)
     drawRect(
         Brush.radialGradient(
-            0f to Color.Transparent,
-            inner to Color.Transparent,
+            0f to style.background.copy(alpha = 0f),
+            inner to style.background.copy(alpha = 0f),
             1f to style.background,
             center = style.center,
             radius = hole

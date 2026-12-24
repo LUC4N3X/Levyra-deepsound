@@ -183,7 +183,7 @@ private fun SkinDeck(
     ) {
         Box(
             Modifier.fillMaxSize().drawBehind {
-                drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.55f), glow.copy(alpha = 0.12f), Color.Transparent), center = Offset(size.width / 2f, size.height * 0.46f), radius = size.width * 0.75f))
+                drawRect(Brush.radialGradient(listOf(glow.copy(alpha = 0.55f), glow.copy(alpha = 0.12f), glow.copy(alpha = 0f)), center = Offset(size.width / 2f, size.height * 0.46f), radius = size.width * 0.75f))
                 if (style.cutCorners) {
                     val step = 18.dp.toPx()
                     var x = -size.height

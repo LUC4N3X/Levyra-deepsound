@@ -144,12 +144,12 @@ internal fun HomeCollectionScreen(
     val nocturne = LevyraIsNocturne
     val spotify = LevyraIsSpotify
     val backdrop = remember(accentStart, accentEnd, nocturne, spotify) {
-        if (spotify) Brush.verticalGradient(0f to spotifyRadioPastel(accentStart), 0.5f to spotifyRadioPastel(accentStart).copy(alpha = 0.55f), 1f to Color.Transparent) else
+        if (spotify) Brush.verticalGradient(0f to spotifyRadioPastel(accentStart), 0.5f to spotifyRadioPastel(accentStart).copy(alpha = 0.55f), 1f to spotifyRadioPastel(accentStart).copy(alpha = 0f)) else
         if (nocturne) Brush.verticalGradient(listOf(Nocturne78Palette.black, Nocturne78Palette.black)) else
         Brush.verticalGradient(
             0f to accentStart.copy(alpha = 0.55f),
             0.45f to accentEnd.copy(alpha = 0.18f),
-            1f to Color.Transparent
+            1f to accentEnd.copy(alpha = 0f)
         )
     }
 
