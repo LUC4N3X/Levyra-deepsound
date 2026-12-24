@@ -5364,7 +5364,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         _state.update {
             it.copy(
                 lyricsTranslationEnabled = value,
-                lyricsTranslationState = LyricsTranslationState.DISABLED
+                lyricsTranslationState = if (value) LyricsTranslationState.PENDING else LyricsTranslationState.DISABLED
             )
         }
         _state.value.currentTrack?.let { track ->

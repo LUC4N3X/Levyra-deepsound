@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.data.LyricsPhraseOutcome
 import com.luc4n3x.levyra.data.LyricsPhraseSearchRepository
 import com.luc4n3x.levyra.data.LyricsRepository
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.data.lyricsTranslationStateFor
 import com.luc4n3x.levyra.domain.LevyraLocalIntelligence
 import com.luc4n3x.levyra.domain.LyricsPhraseMatcher
 import com.luc4n3x.levyra.domain.LyricsTranslationState
@@ -367,7 +368,7 @@ internal class LyricsController(
                             lyricsSections = result.sections,
                             lyricsSynced = result.synced,
                             lyricsProvider = result.provider,
-                            lyricsTranslationState = result.translationState,
+                            lyricsTranslationState = lyricsTranslationStateFor(result.translationState, it.lyricsTranslationEnabled, localMode, lines),
                             lyricsConfidence = result.confidence,
                             lyricsCached = result.cached,
                             lyricsManualSelection = result.manualSelection,
@@ -399,7 +400,7 @@ internal class LyricsController(
                                 lyricsSections = emptyList(),
                                 lyricsSynced = embedded.synced,
                                 lyricsProvider = embedded.provider,
-                                lyricsTranslationState = LyricsTranslationState.DISABLED,
+                                lyricsTranslationState = lyricsTranslationStateFor(LyricsTranslationState.DISABLED, it.lyricsTranslationEnabled, localMode, embedded.lines),
                                 lyricsConfidence = embedded.confidence,
                                 lyricsCached = true,
                                 lyricsManualSelection = false,
@@ -416,6 +417,10 @@ internal class LyricsController(
                 }
                 if (isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
                     uiState.update { it.copy(lyricsLoading = false) }
+                    if (!received && uiState.value.lyricsTranslationState == LyricsTranslationState.PENDING) {
+                        val unresolved = if (localMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+                        uiState.update { it.copy(lyricsTranslationState = unresolved) }
+                    }
                     if (!received && uiState.value.lyrics.isEmpty()) {
                         val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, emptyList()) }
                         val latestIdentity = uiState.value.currentTrack?.let(::playbackIdentity)

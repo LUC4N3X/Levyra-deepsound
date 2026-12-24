@@ -154,6 +154,21 @@ internal class LyricsTranslationCoordinator(
 private fun LyricLine.isTranslationEligible(): Boolean =
     !isMetadata && !isInstrumental && text.isNotBlank()
 
+internal fun lyricsTranslationStateFor(
+    state: LyricsTranslationState,
+    enabled: Boolean,
+    localMode: Boolean,
+    lines: List<LyricLine>
+): LyricsTranslationState {
+    if (!enabled || !localMode || state != LyricsTranslationState.DISABLED) return state
+    val eligible = lines.filter(LyricLine::isTranslationEligible)
+    return if (eligible.isNotEmpty() && eligible.all { it.translated.isNotBlank() }) {
+        LyricsTranslationState.PROVIDER
+    } else {
+        LyricsTranslationState.UNAVAILABLE
+    }
+}
+
 internal fun needsLyricsTranslationRetry(
     state: LyricsTranslationState,
     translationEnabled: Boolean

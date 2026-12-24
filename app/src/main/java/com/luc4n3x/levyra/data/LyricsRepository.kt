@@ -6,6 +6,8 @@ import com.luc4n3x.levyra.data.local.LyricsCacheDao
 import com.luc4n3x.levyra.data.local.LyricsCacheEntity
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
+import com.luc4n3x.levyra.data.local.findFirst
+import com.luc4n3x.levyra.data.local.replace
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.LyricSection
@@ -464,7 +466,7 @@ class LyricsRepository(context: Context? = null) {
     ): Unit = withContext(Dispatchers.IO) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
             ?: return@withContext
-        lyricsSelectionDao?.delete(selectionKey(query))
+        lyricsSelectionDao?.let { dao -> selectionKeys(query).forEach { dao.delete(it) } }
         memoryRemove(query.key)
         lyricsCacheDao?.delete(query.key)
     }
@@ -700,7 +702,7 @@ class LyricsRepository(context: Context? = null) {
 
     private suspend fun readSelection(query: QuerySpec): SelectedVersion? {
         val dao = lyricsSelectionDao ?: return null
-        val entity = runCatching { dao.get(selectionKey(query)) }
+        val entity = runCatching { dao.findFirst(selectionKeys(query)) }
             .onFailure { error ->
                 if (error is CancellationException) throw error
                 Timber.w(error, "Lyrics selection restore failed")
@@ -1416,9 +1418,10 @@ class LyricsRepository(context: Context? = null) {
     ) {
         val dao = lyricsSelectionDao ?: return
         val now = System.currentTimeMillis()
-        dao.upsert(
+        val (key, otherTranslationKey) = selectionKeys(query)
+        dao.replace(
             LyricsSelectionEntity(
-                trackKey = selectionKey(query),
+                trackKey = key,
                 candidateId = candidateId,
                 provider = result.provider,
                 title = title,
@@ -1426,7 +1429,8 @@ class LyricsRepository(context: Context? = null) {
                 durationSec = durationSec,
                 payload = serializeResult(result),
                 updatedAt = now
-            )
+            ),
+            obsoleteKey = otherTranslationKey
         )
         val count = dao.countProviderSelections()
         if (count > MAX_LYRICS_SELECTIONS) dao.deleteOldestProviderSelections(count - MAX_LYRICS_SELECTIONS)
@@ -1724,14 +1728,14 @@ class LyricsRepository(context: Context? = null) {
         return sha256(seed)
     }
 
-    private fun selectionKey(query: QuerySpec): String {
-        return lyricsSelectionKey(
+    private fun selectionKeys(query: QuerySpec): List<String> = listOf(query.translate, !query.translate).map { translate ->
+        lyricsSelectionKey(
             title = query.requestedTitle,
             artist = query.requestedArtist,
             durationSec = query.durationSec,
             videoId = query.videoId,
             languageCode = query.languageCode,
-            translate = query.translate
+            translate = translate
         )
     }
 
