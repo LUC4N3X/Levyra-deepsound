@@ -166,3 +166,4 @@ Hard limits and traps found in Levyra Compose code.
   "This input is not added to any dispatcher" there. Stable Activity and
   Compose still resolve 1.1.0, so keep the version constraint in
   `app/build.gradle.kts` until they request 1.2.0 themselves.
+- Skins with their own lyric screen (Atelier, Qobuz style, Spotify style) do not inherit `KaraokeLyricLine`: any lyric feature (translation, romanization) must be wired into each of them, and Qobuz style has no options sheet, so its toggles sit on its own screen (issue #1700).

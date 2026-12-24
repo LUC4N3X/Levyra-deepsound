@@ -26,6 +26,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
@@ -53,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.lyrics.lyricTextWithTranslation
 import com.luc4n3x.levyra.data.CUSTOM_LYRICS_PROVIDER
 import com.luc4n3x.levyra.ui.lyrics.AddCustomLyricsButton
 import com.luc4n3x.levyra.ui.lyrics.activeLyricIndex
@@ -72,6 +75,7 @@ internal fun QobuzLyricsScreen(
     onLineClick: (Int, LyricLine) -> Unit,
     onTogglePlay: () -> Unit,
     onAddLyrics: () -> Unit,
+    onToggleTranslation: () -> Unit,
     onClose: () -> Unit
 ) {
     val field by rememberSpotifyCoverTone(track, ::qobuzPlayerField)
@@ -109,7 +113,7 @@ internal fun QobuzLyricsScreen(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(field.copy(alpha = 1f), Color(0xFF2B2420))))
             .statusBarsPadding().navigationBarsPadding()
     ) {
-        QobuzLyricsHandle(onClose)
+        QobuzLyricsHandle(state.lyricsTranslationEnabled, onToggleTranslation, onClose)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             QobuzLyricsBody(state, lines, listState, active, onLineClick, onAddLyrics)
         }
@@ -118,12 +122,17 @@ internal fun QobuzLyricsScreen(
 }
 
 @Composable
-private fun QobuzLyricsHandle(onClose: () -> Unit) {
+private fun QobuzLyricsHandle(translating: Boolean, onToggleTranslation: () -> Unit, onClose: () -> Unit) {
     val strings = LocalLevyraStrings.current
     Box(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = strings.close, onClick = onClose).padding(vertical = 12.dp),
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = strings.close, onClick = onClose).padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center
-    ) { Box(Modifier.width(40.dp).height(5.dp).clip(RoundedCornerShape(50)).background(QobuzDesign.playerContentTertiary)) }
+    ) {
+        Box(Modifier.width(40.dp).height(5.dp).clip(RoundedCornerShape(50)).background(QobuzDesign.playerContentTertiary))
+        IconToggleButton(checked = translating, onCheckedChange = { onToggleTranslation() }, modifier = Modifier.align(Alignment.CenterEnd)) {
+            Icon(Icons.Rounded.Translate, strings.automaticTranslation, tint = if (translating) Color.White else QobuzDesign.playerContentTertiary)
+        }
+    }
 }
 
 @Composable
@@ -140,7 +149,7 @@ private fun BoxScope.QobuzLyricsBody(
         lines.isNotEmpty() -> LazyColumn(state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 240.dp)) {
             itemsIndexed(lines, key = { index, line -> "${line.startMs}-$index" }, contentType = { _, _ -> "QobuzLyrics-lines" }) { index, line ->
                 val current = index == active
-                val text = line.text.ifBlank { "~ ~ ~" }
+                val text = lyricTextWithTranslation(line, state.lyricsTranslationEnabled, "~ ~ ~")
                 Text(
                     text,
                     style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold),
