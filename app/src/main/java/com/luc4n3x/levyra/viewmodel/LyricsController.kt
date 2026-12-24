@@ -138,6 +138,7 @@ internal class LyricsController(
         lyricsVersionsGeneration++
         _customLyricsDraft.value = null
         uiState.update { it.copy(showLyrics = false) }
+        clearStuckLoadingAndPending()
     }
 
     fun loadVersions() {
@@ -181,6 +182,25 @@ internal class LyricsController(
         return lyricsJob?.also { it.cancel() }
     }
 
+    private fun clearStuckLoadingAndPending(finishingJob: Job? = null, localMode: Boolean = false) {
+        val fetchActive = lyricsJob != null && lyricsJob !== finishingJob && lyricsJob?.isActive == true
+        val versionsActive = lyricsVersionsJob != null && lyricsVersionsJob !== finishingJob && lyricsVersionsJob?.isActive == true
+        if (fetchActive || versionsActive) return
+        uiState.update { current ->
+            val nextTranslation = if (current.lyricsTranslationState == LyricsTranslationState.PENDING) {
+                val inLocalMode = localMode || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+                if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+            } else {
+                current.lyricsTranslationState
+            }
+            if (!current.lyricsLoading && nextTranslation == current.lyricsTranslationState) {
+                current
+            } else {
+                current.copy(lyricsLoading = false, lyricsTranslationState = nextTranslation)
+            }
+        }
+    }
+
     fun selectVersion(version: LyricsRepository.LyricsVersion) {
         val track = uiState.value.currentTrack ?: return
         val activeFetch = cancelActiveFetch()
@@ -188,46 +208,52 @@ internal class LyricsController(
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
         lyricsVersionsJob = scope.launch {
-            activeFetch?.join()
-            previousVersions?.join()
-            val result = lyricsRepository.selectVersion(
-                title = track.title,
-                artist = track.artist,
-                durationSec = track.durationMs / 1_000L,
-                album = track.album,
-                videoId = youtubePlayableTrack(track)?.id.orEmpty(),
-                languageCode = uiState.value.languageCode,
-                translate = uiState.value.lyricsTranslationEnabled,
-                version = version
-            ) ?: return@launch
-            val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
-            if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
-            lyricsTrackId = trackIdentity
-            uiState.update {
-                it.copy(
-                    lyrics = result.lines,
-                    lyricsSections = result.sections,
-                    lyricsSynced = result.synced,
-                    lyricsProvider = result.provider,
-                    lyricsTranslationState = result.translationState,
-                    lyricsConfidence = result.confidence,
-                    lyricsCached = result.cached,
-                    lyricsManualSelection = true,
-                    lyricsLoading = false,
-                    lyricsVersions = it.lyricsVersions.map { candidate ->
-                        candidate.copy(selected = candidate.id == version.id)
-                    }
+            try {
+                activeFetch?.join()
+                previousVersions?.join()
+                val result = lyricsRepository.selectVersion(
+                    title = track.title,
+                    artist = track.artist,
+                    durationSec = track.durationMs / 1_000L,
+                    album = track.album,
+                    videoId = youtubePlayableTrack(track)?.id.orEmpty(),
+                    languageCode = uiState.value.languageCode,
+                    translate = uiState.value.lyricsTranslationEnabled,
+                    version = version
+                ) ?: return@launch
+                val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
+                if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
+                lyricsTrackId = trackIdentity
+                uiState.update {
+                    it.copy(
+                        lyrics = result.lines,
+                        lyricsSections = result.sections,
+                        lyricsSynced = result.synced,
+                        lyricsProvider = result.provider,
+                        lyricsTranslationState = result.translationState,
+                        lyricsConfidence = result.confidence,
+                        lyricsCached = result.cached,
+                        lyricsManualSelection = true,
+                        lyricsLoading = false,
+                        lyricsVersions = it.lyricsVersions.map { candidate ->
+                            candidate.copy(selected = candidate.id == version.id)
+                        }
+                    )
+                }
+                PlaybackService.publishSystemLyrics(
+                    track = track,
+                    lines = result.lines,
+                    synced = result.synced,
+                    provider = result.provider
                 )
-            }
-            PlaybackService.publishSystemLyrics(
-                track = track,
-                lines = result.lines,
-                synced = result.synced,
-                provider = result.provider
-            )
-            val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, result.lines) }
-            if (generation == lyricsVersionsGeneration && uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
-                uiState.update { it.copy(intelligenceSummary = intelligence) }
+                val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, result.lines) }
+                if (generation == lyricsVersionsGeneration && uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
+                    uiState.update { it.copy(intelligenceSummary = intelligence) }
+                }
+            } finally {
+                if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
+                    clearStuckLoadingAndPending(finishingJob = coroutineContext[Job])
+                }
             }
         }
     }
@@ -239,20 +265,26 @@ internal class LyricsController(
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
         lyricsVersionsJob = scope.launch {
-            activeFetch?.join()
-            previousVersions?.join()
-            lyricsRepository.useAutomatic(
-                title = track.title,
-                artist = track.artist,
-                durationSec = track.durationMs / 1_000L,
-                album = track.album,
-                videoId = youtubePlayableTrack(track)?.id.orEmpty(),
-                languageCode = uiState.value.languageCode,
-                translate = uiState.value.lyricsTranslationEnabled
-            )
-            if (generation != lyricsVersionsGeneration || uiState.value.currentTrack?.let(::playbackIdentity) != trackIdentity) return@launch
-            uiState.update { it.copy(lyricsManualSelection = false, lyricsVersions = emptyList()) }
-            fetch(track)
+            try {
+                activeFetch?.join()
+                previousVersions?.join()
+                lyricsRepository.useAutomatic(
+                    title = track.title,
+                    artist = track.artist,
+                    durationSec = track.durationMs / 1_000L,
+                    album = track.album,
+                    videoId = youtubePlayableTrack(track)?.id.orEmpty(),
+                    languageCode = uiState.value.languageCode,
+                    translate = uiState.value.lyricsTranslationEnabled
+                )
+                if (generation != lyricsVersionsGeneration || uiState.value.currentTrack?.let(::playbackIdentity) != trackIdentity) return@launch
+                uiState.update { it.copy(lyricsManualSelection = false, lyricsVersions = emptyList()) }
+                fetch(track)
+            } finally {
+                if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
+                    clearStuckLoadingAndPending(finishingJob = coroutineContext[Job])
+                }
+            }
         }
     }
 

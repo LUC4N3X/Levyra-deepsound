@@ -104,6 +104,64 @@ class LyricsRequestGenerationTest {
         assertPendingResolvesOnCancel(switchToLocalMode = false, expected = LyricsTranslationState.FAILED)
     }
 
+    @Test
+    fun closingDuringVersionSelectionClearsPendingTranslationAndLoading() = runBlocking {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val enrichmentStarted = CompletableDeferred<Unit>()
+        val releaseEnrichment = CompletableDeferred<Unit>()
+        val selectionDao = TestSelectionDao()
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "paused"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+                    enrichmentStarted.complete(Unit)
+                    releaseEnrichment.await()
+                    return LyricsBatchTranslation.Success(texts.map { "Translated $it" })
+                }
+            }
+        )
+        val pending = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Buenos dias")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = true,
+            translationState = LyricsTranslationState.PENDING
+        )
+        val onKey = lyricsSelectionKey(track.title, track.artist, track.durationMs / 1_000L, track.id, "en", translate = true)
+        selectionDao.upsert(selectionEntity(onKey, repository.serializeResult(pending)))
+
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        val controller = newController(scope, uiState, repository)
+        try {
+            controller.fetch(track)
+            withTimeout(5_000L) { enrichmentStarted.await() }
+            withTimeout(5_000L) { uiState.first { it.lyricsTranslationState == LyricsTranslationState.PENDING } }
+
+            controller.selectVersion(
+                LyricsRepository.LyricsVersion(
+                    id = "cand-2",
+                    title = track.title,
+                    artist = track.artist,
+                    album = track.album,
+                    durationSec = track.durationMs / 1_000L,
+                    result = pending.copy(lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Hola mundo"))),
+                    selected = false
+                )
+            )
+            controller.close()
+
+            assertFalse(uiState.value.lyricsLoading)
+            assertEquals(LyricsTranslationState.FAILED, uiState.value.lyricsTranslationState)
+        } finally {
+            releaseEnrichment.complete(Unit)
+            scope.cancel()
+        }
+    }
+
     private suspend fun assertPendingResolvesOnCancel(
         switchToLocalMode: Boolean,
         expected: LyricsTranslationState
