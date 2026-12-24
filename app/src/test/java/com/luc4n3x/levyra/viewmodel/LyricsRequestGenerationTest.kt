@@ -1,15 +1,220 @@
 package com.luc4n3x.levyra.viewmodel
 
+import android.content.Context
+import com.luc4n3x.levyra.data.LyricsBatchTranslation
+import com.luc4n3x.levyra.data.LyricsRepository
+import com.luc4n3x.levyra.data.LyricsTranslationBackend
+import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.data.local.LyricsSelectionDao
+import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
+import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
+import com.luc4n3x.levyra.data.lyricsSelectionKey
+import com.luc4n3x.levyra.domain.LevyraLocalIntelligence
+import com.luc4n3x.levyra.domain.LyricLine
+import com.luc4n3x.levyra.domain.LyricsTranslationState
+import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.player.AdaptivePlaybackPolicy
+import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.mock
 
 class LyricsRequestGenerationTest {
+    @After
+    fun tearDown() {
+        LocalModePolicy.resetForTest(false)
+    }
+
     @Test
     fun translatedResultAppliesOnlyToTheCurrentGenerationAndTrack() {
         assertTrue(isCurrentLyricsRequest(7L, 7L, "track-a", "track-a"))
         assertFalse(isCurrentLyricsRequest(6L, 7L, "track-a", "track-a"))
         assertFalse(isCurrentLyricsRequest(7L, 7L, "track-a", "track-b"))
         assertFalse(isCurrentLyricsRequest(7L, 7L, "track-a", null))
+    }
+
+    @Test
+    fun automaticCancelsPausedEnrichmentBeforeClearingSelection() = runBlocking {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val enrichmentStarted = CompletableDeferred<Unit>()
+        val releaseEnrichment = CompletableDeferred<Unit>()
+        val selectionDao = TestSelectionDao()
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "paused"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+                    enrichmentStarted.complete(Unit)
+                    withContext(NonCancellable) { releaseEnrichment.await() }
+                    return LyricsBatchTranslation.Success(texts.map { "Translated $it" })
+                }
+            }
+        )
+        val initial = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Buenos dias")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = true,
+            translationState = LyricsTranslationState.DISABLED
+        )
+        val offKey = lyricsSelectionKey(track.title, track.artist, track.durationMs / 1_000L, track.id, "en", translate = false)
+        selectionDao.upsert(selectionEntity(offKey, repository.serializeResult(initial)))
+
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        val controller = newController(scope, uiState, repository)
+        try {
+            controller.fetch(track)
+            withTimeout(5_000L) { enrichmentStarted.await() }
+            withTimeout(5_000L) { uiState.first { it.lyricsManualSelection } }
+
+            selectionDao.onDelete = { LocalModePolicy.resetForTest(true) }
+            controller.useAutomatic()
+            assertFalse(selectionDao.isEmpty())
+            releaseEnrichment.complete(Unit)
+
+            withTimeout(5_000L) { uiState.first { !it.lyricsManualSelection } }
+            assertTrue(selectionDao.isEmpty())
+        } finally {
+            releaseEnrichment.complete(Unit)
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun cancelledFetchResolvesPendingTranslationState() = runBlocking {
+        assertPendingResolvesOnCancel(switchToLocalMode = true, expected = LyricsTranslationState.UNAVAILABLE)
+        assertPendingResolvesOnCancel(switchToLocalMode = false, expected = LyricsTranslationState.FAILED)
+    }
+
+    private suspend fun assertPendingResolvesOnCancel(
+        switchToLocalMode: Boolean,
+        expected: LyricsTranslationState
+    ) {
+        LocalModePolicy.resetForTest(false)
+        val track = sampleTrack()
+        val enrichmentStarted = CompletableDeferred<Unit>()
+        val releaseEnrichment = CompletableDeferred<Unit>()
+        val selectionDao = TestSelectionDao()
+        val repository = LyricsRepository.forTests(
+            selectionDao = selectionDao,
+            translationBackend = object : LyricsTranslationBackend {
+                override val version = "paused"
+                override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+                    enrichmentStarted.complete(Unit)
+                    releaseEnrichment.await()
+                    return LyricsBatchTranslation.Success(texts.map { "Translated $it" })
+                }
+            }
+        )
+        val pending = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "Buenos dias")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = true,
+            translationState = LyricsTranslationState.PENDING
+        )
+        val onKey = lyricsSelectionKey(track.title, track.artist, track.durationMs / 1_000L, track.id, "en", translate = true)
+        selectionDao.upsert(selectionEntity(onKey, repository.serializeResult(pending)))
+
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val uiState = MutableStateFlow(LevyraUiState(currentTrack = track, languageCode = "en", lyricsTranslationEnabled = true))
+        val controller = newController(scope, uiState, repository)
+        try {
+            controller.fetch(track)
+            withTimeout(5_000L) { enrichmentStarted.await() }
+            withTimeout(5_000L) { uiState.first { it.lyricsTranslationState == LyricsTranslationState.PENDING } }
+
+            if (switchToLocalMode) LocalModePolicy.resetForTest(true)
+            controller.cancelRequests()
+
+            val resolved = withTimeout(5_000L) { uiState.first { it.lyricsTranslationState != LyricsTranslationState.PENDING } }
+            assertEquals(expected, resolved.lyricsTranslationState)
+        } finally {
+            releaseEnrichment.complete(Unit)
+            scope.cancel()
+        }
+    }
+
+    private fun newController(
+        scope: CoroutineScope,
+        uiState: MutableStateFlow<LevyraUiState>,
+        lyricsRepository: LyricsRepository
+    ) = LyricsController(
+        scope = scope,
+        uiState = uiState,
+        context = mock(Context::class.java),
+        repository = mock(YoutubeMusicRepository::class.java),
+        lyricsRepository = lyricsRepository,
+        playbackGeneration = PlaybackGenerationGuard(),
+        queueEngine = mock(PersistentQueueEngine::class.java),
+        adaptivePlaybackPolicy = mock(AdaptivePlaybackPolicy::class.java),
+        localIntelligence = LevyraLocalIntelligence(),
+        lyricsNetworkProfile = { LyricsNetworkProfile(connected = true, unmetered = true) }
+    )
+
+    private fun sampleTrack() = Track(
+        id = "dQw4w9WgXcQ",
+        title = "Song",
+        artist = "Artist",
+        album = "",
+        durationMs = 180_000L,
+        streamUrl = "",
+        videoUrl = "",
+        thumbnailUrl = "",
+        largeThumbnailUrl = "",
+        source = "youtube",
+        moodTags = emptySet(),
+        energy = 0,
+        vocal = 0,
+        replayScore = 0,
+        cacheScore = 0,
+        accentStart = 0,
+        accentEnd = 0
+    )
+
+    private fun selectionEntity(key: String, payload: String) = LyricsSelectionEntity(
+        trackKey = key,
+        candidateId = "cand-1",
+        provider = "LRCLIB",
+        title = "Song",
+        artist = "Artist",
+        durationSec = 180L,
+        payload = payload,
+        updatedAt = 0L
+    )
+
+    private class TestSelectionDao : LyricsSelectionDao {
+        private val rows = ConcurrentHashMap<String, LyricsSelectionEntity>()
+        var onDelete: (() -> Unit)? = null
+        override suspend fun get(trackKey: String) = rows[trackKey]
+        override suspend fun upsert(entity: LyricsSelectionEntity) {
+            rows[entity.trackKey] = entity
+        }
+        override suspend fun delete(trackKey: String) {
+            rows.remove(trackKey)
+            onDelete?.invoke()
+        }
+        override suspend fun countProviderSelections() = rows.size
+        override suspend fun deleteOldestProviderSelections(count: Int) = Unit
+        fun isEmpty(): Boolean = rows.isEmpty()
     }
 }

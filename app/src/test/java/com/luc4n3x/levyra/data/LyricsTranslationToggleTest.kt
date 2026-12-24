@@ -1,14 +1,21 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.data.local.LyricsCacheDao
+import com.luc4n3x.levyra.data.local.LyricsCacheEntity
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
 import com.luc4n3x.levyra.data.local.findFirst
 import com.luc4n3x.levyra.data.local.replace
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.LyricsTranslationState
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LyricsTranslationToggleTest {
@@ -64,19 +71,143 @@ class LyricsTranslationToggleTest {
         )
     }
 
-    private fun entity(key: String, candidateId: String) = LyricsSelectionEntity(
+    @Test
+    fun localModeRestoresSelectedAndCachedJapaneseLyricsWithoutNetwork() = runBlocking {
+        val networkCalls = AtomicInteger()
+        val translationCalls = AtomicInteger()
+        val cacheDao = FakeCacheDao()
+        val selectionDao = FakeSelectionDao()
+        val onlineText = OnlineLyricsTextService(
+            OkHttpClient.Builder()
+                .addInterceptor {
+                    networkCalls.incrementAndGet()
+                    throw AssertionError("unexpected network call in local mode")
+                }
+                .build()
+        )
+        val backend = object : LyricsTranslationBackend {
+            override val version = "counting"
+            override suspend fun translate(texts: List<String>, targetLanguageTag: String): LyricsBatchTranslation {
+                translationCalls.incrementAndGet()
+                return LyricsBatchTranslation.Success(texts.map { "t:$it" })
+            }
+        }
+        val repository = LyricsRepository.forTests(
+            cacheDao = cacheDao,
+            selectionDao = selectionDao,
+            onlineLyricsText = onlineText,
+            translationBackend = backend
+        )
+        val japaneseResult = LyricsRepository.LyricsResult(
+            synced = true,
+            lines = listOf(LyricLine(startMs = 0L, endMs = 1_000L, text = "また会う日まで")),
+            provider = "LRCLIB",
+            confidence = 90,
+            cached = true,
+            translationState = LyricsTranslationState.ONLINE
+        )
+        val payload = repository.serializeResult(japaneseResult)
+        val onKey = lyricsSelectionKey("Song", "Artist", 180L, "dQw4w9WgXcQ", "en", translate = true)
+        selectionDao.upsert(entity(onKey, "selected-jp", payload))
+
+        val selectedEmissions = repository.observe(
+            title = "Song",
+            artist = "Artist",
+            durationSec = 180L,
+            videoId = "dQw4w9WgXcQ",
+            languageCode = "en",
+            translate = false,
+            allowNetwork = false
+        ).toList()
+
+        assertEquals(1, selectedEmissions.size)
+        assertTrue(selectedEmissions.single().manualSelection)
+        assertEquals(0, networkCalls.get())
+        assertEquals(0, translationCalls.get())
+
+        selectionDao.delete(onKey)
+        val now = System.currentTimeMillis()
+        cacheDao.upsert(
+            LyricsCacheEntity(
+                cacheKey = "cached-jp",
+                titleKey = LyricsMatcher.normalize("Song"),
+                artistKey = LyricsMatcher.normalize("Artist"),
+                durationBucket = 180L / 5L,
+                videoId = "dQw4w9WgXcQ",
+                languageCode = "en",
+                translate = false,
+                synced = true,
+                provider = "LRCLIB",
+                confidence = 90,
+                payload = payload,
+                negative = false,
+                createdAt = now,
+                updatedAt = now,
+                lastAccessedAt = now,
+                expiresAt = now + 60_000L
+            )
+        )
+
+        val cachedEmissions = repository.observe(
+            title = "Song",
+            artist = "Artist",
+            durationSec = 180L,
+            videoId = "dQw4w9WgXcQ",
+            languageCode = "en",
+            translate = false,
+            allowNetwork = false
+        ).toList()
+
+        assertEquals(1, cachedEmissions.size)
+        assertTrue(cachedEmissions.single().cached)
+        assertEquals(0, networkCalls.get())
+        assertEquals(0, translationCalls.get())
+    }
+
+    private fun entity(key: String, candidateId: String, payload: String = "") = LyricsSelectionEntity(
         trackKey = key,
         candidateId = candidateId,
         provider = "LRCLIB",
         title = "Song",
         artist = "Artist",
         durationSec = 180L,
-        payload = "",
+        payload = payload,
         updatedAt = 0L
     )
 
+    private class FakeCacheDao : LyricsCacheDao {
+        private val rows = ConcurrentHashMap<String, LyricsCacheEntity>()
+        override suspend fun get(cacheKey: String) = rows[cacheKey]
+        override suspend fun upsert(entity: LyricsCacheEntity) {
+            rows[entity.cacheKey] = entity
+        }
+        override suspend fun touch(cacheKey: String, timestamp: Long) = Unit
+        override suspend fun delete(cacheKey: String) {
+            rows.remove(cacheKey)
+        }
+        override suspend fun findBestPositive(
+            titleKey: String,
+            artistKey: String,
+            durationBucket: Long,
+            minimumDurationBucket: Long,
+            maximumDurationBucket: Long,
+            languageCode: String,
+            translate: Boolean
+        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate }
+        override suspend fun findBestPositiveForOffline(
+            titleKey: String,
+            artistKey: String,
+            durationBucket: Long,
+            minimumDurationBucket: Long,
+            maximumDurationBucket: Long
+        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }
+        override suspend fun deleteExpired(now: Long, positiveCutoff: Long) = Unit
+        override suspend fun count() = rows.size
+        override suspend fun deleteOldest(count: Int) = Unit
+    }
+
     private class FakeSelectionDao : LyricsSelectionDao {
-        private val rows = HashMap<String, LyricsSelectionEntity>()
+        private val rows = ConcurrentHashMap<String, LyricsSelectionEntity>()
         override suspend fun get(trackKey: String) = rows[trackKey]
         override suspend fun upsert(entity: LyricsSelectionEntity) {
             rows[entity.trackKey] = entity

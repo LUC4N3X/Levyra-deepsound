@@ -176,12 +176,20 @@ internal class LyricsController(
         }
     }
 
+    private fun cancelActiveFetch(): Job? {
+        lyricsRequestGeneration++
+        return lyricsJob?.also { it.cancel() }
+    }
+
     fun selectVersion(version: LyricsRepository.LyricsVersion) {
         val track = uiState.value.currentTrack ?: return
-        lyricsVersionsJob?.cancel()
+        val activeFetch = cancelActiveFetch()
+        val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
         lyricsVersionsJob = scope.launch {
+            activeFetch?.join()
+            previousVersions?.join()
             val result = lyricsRepository.selectVersion(
                 title = track.title,
                 artist = track.artist,
@@ -205,6 +213,7 @@ internal class LyricsController(
                     lyricsConfidence = result.confidence,
                     lyricsCached = result.cached,
                     lyricsManualSelection = true,
+                    lyricsLoading = false,
                     lyricsVersions = it.lyricsVersions.map { candidate ->
                         candidate.copy(selected = candidate.id == version.id)
                     }
@@ -225,10 +234,13 @@ internal class LyricsController(
 
     fun useAutomatic() {
         val track = uiState.value.currentTrack ?: return
-        lyricsVersionsJob?.cancel()
+        val activeFetch = cancelActiveFetch()
+        val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
         lyricsVersionsJob = scope.launch {
+            activeFetch?.join()
+            previousVersions?.join()
             lyricsRepository.useAutomatic(
                 title = track.title,
                 artist = track.artist,
@@ -417,8 +429,9 @@ internal class LyricsController(
                 }
                 if (isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
                     uiState.update { it.copy(lyricsLoading = false) }
-                    if (!received && uiState.value.lyricsTranslationState == LyricsTranslationState.PENDING) {
-                        val unresolved = if (localMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+                    if (uiState.value.lyricsTranslationState == LyricsTranslationState.PENDING) {
+                        val inLocalMode = localMode || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+                        val unresolved = if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
                         uiState.update { it.copy(lyricsTranslationState = unresolved) }
                     }
                     if (!received && uiState.value.lyrics.isEmpty()) {

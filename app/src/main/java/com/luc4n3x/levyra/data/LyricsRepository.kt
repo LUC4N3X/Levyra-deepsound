@@ -54,12 +54,20 @@ import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
 
-class LyricsRepository(context: Context? = null) {
+class LyricsRepository private constructor(
+    context: Context?,
+    cacheDaoOverride: LyricsCacheDao?,
+    selectionDaoOverride: LyricsSelectionDao?,
+    onlineLyricsTextOverride: OnlineLyricsTextService?,
+    translationBackendOverride: LyricsTranslationBackend?
+) {
+    constructor(context: Context? = null) : this(context, null, null, null, null)
+
     private val appContext = context?.applicationContext
     private val preferences = appContext?.let(::LevyraPreferences)
     private val database: LevyraDatabase? = appContext?.let { LevyraDatabase.get(it) }
-    private val lyricsCacheDao: LyricsCacheDao? = database?.lyricsCacheDao()
-    private val lyricsSelectionDao: LyricsSelectionDao? = database?.lyricsSelectionDao()
+    private val lyricsCacheDao: LyricsCacheDao? = cacheDaoOverride ?: database?.lyricsCacheDao()
+    private val lyricsSelectionDao: LyricsSelectionDao? = selectionDaoOverride ?: database?.lyricsSelectionDao()
     private val legacyCacheDir = appContext?.cacheDir?.let { File(it, "lyrics_pro") }
     private val youtubeTranscript = appContext?.let(::YoutubeTranscriptLyricsProvider)
     private val youtubeMusic = YoutubeMusicWatchRepository(appContext)
@@ -68,7 +76,7 @@ class LyricsRepository(context: Context? = null) {
         .readTimeout(4, TimeUnit.SECONDS)
         .callTimeout(5, TimeUnit.SECONDS)
         .build()
-    private val onlineLyricsText = appContext?.let {
+    private val onlineLyricsText = onlineLyricsTextOverride ?: appContext?.let {
         OnlineLyricsTextService(
             lyricsPlusClient.newBuilder()
                 .readTimeout(8, TimeUnit.SECONDS)
@@ -77,7 +85,8 @@ class LyricsRepository(context: Context? = null) {
         )
     }
     private val translationCoordinator = LyricsTranslationCoordinator(
-        onlineLyricsText?.let { online -> FallbackLyricsTranslationBackend(appContext?.let(::AndroidLyricsTranslationBackend), online) }
+        translationBackendOverride
+            ?: onlineLyricsText?.let { online -> FallbackLyricsTranslationBackend(appContext?.let(::AndroidLyricsTranslationBackend), online) }
     )
     private val lyricsPlus = LyricsPlusProvider(lyricsPlusClient)
     private val memoryLock = Any()
@@ -170,7 +179,7 @@ class LyricsRepository(context: Context? = null) {
         translate: Boolean = false,
         allowNetwork: Boolean = true
     ): Flow<LyricsResult> = observeQuery(
-        title, artist, durationSec, album, videoId, languageCode, translate, online = true, allowNetwork = allowNetwork
+        title, artist, durationSec, album, videoId, languageCode, translate, online = allowNetwork, allowNetwork = allowNetwork
     )
 
     private fun observeQuery(
@@ -820,8 +829,10 @@ class LyricsRepository(context: Context? = null) {
     }
 
     private fun needsLyricsEnrichmentRetry(result: LyricsResult, query: QuerySpec): Boolean =
-        needsLyricsTranslationRetry(result.translationState, query.translate) ||
-            (query.online && japaneseReadingTargets(result, query.languageCode).isNotEmpty())
+        query.online && (
+            needsLyricsTranslationRetry(result.translationState, query.translate) ||
+                japaneseReadingTargets(result, query.languageCode).isNotEmpty()
+            )
 
     private fun japaneseReadingTargets(result: LyricsResult, readerLanguage: String): List<Int> {
         if (onlineLyricsText == null) return emptyList()
@@ -1429,10 +1440,9 @@ class LyricsRepository(context: Context? = null) {
         result: LyricsResult
     ) {
         val dao = lyricsSelectionDao ?: return
-        val db = database ?: return
         val now = System.currentTimeMillis()
         val (key, otherTranslationKey) = selectionKeys(query)
-        db.withTransaction {
+        val replaceSelection: suspend () -> Unit = {
             dao.replace(
                 LyricsSelectionEntity(
                     trackKey = key,
@@ -1447,6 +1457,8 @@ class LyricsRepository(context: Context? = null) {
                 obsoleteKey = otherTranslationKey
             )
         }
+        val db = database
+        if (db != null) db.withTransaction(replaceSelection) else replaceSelection()
         val count = dao.countProviderSelections()
         if (count > MAX_LYRICS_SELECTIONS) dao.deleteOldestProviderSelections(count - MAX_LYRICS_SELECTIONS)
         memoryPut(query.key, result, now)
@@ -1830,6 +1842,19 @@ class LyricsRepository(context: Context? = null) {
     private fun encPath(value: String): String = value.split("/").joinToString("%2F") { enc(it) }
 
     companion object {
+        internal fun forTests(
+            cacheDao: LyricsCacheDao? = null,
+            selectionDao: LyricsSelectionDao? = null,
+            onlineLyricsText: OnlineLyricsTextService? = null,
+            translationBackend: LyricsTranslationBackend? = null
+        ): LyricsRepository = LyricsRepository(
+            context = null,
+            cacheDaoOverride = cacheDao,
+            selectionDaoOverride = selectionDao,
+            onlineLyricsTextOverride = onlineLyricsText,
+            translationBackendOverride = translationBackend
+        )
+
         internal const val CACHE_VERSION = 9
         private const val JAPANESE_READINGS_TIMEOUT_MS = 12_000L
         private const val NETEASE_API = "https://music.163.com/api"
