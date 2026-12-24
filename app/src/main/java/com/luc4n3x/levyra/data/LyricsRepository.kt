@@ -1,11 +1,14 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.LyricsCacheDao
 import com.luc4n3x.levyra.data.local.LyricsCacheEntity
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
+import com.luc4n3x.levyra.data.local.findFirst
+import com.luc4n3x.levyra.data.local.replace
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.LyricSection
@@ -51,11 +54,20 @@ import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
 
-class LyricsRepository(context: Context? = null) {
+class LyricsRepository private constructor(
+    context: Context?,
+    cacheDaoOverride: LyricsCacheDao?,
+    selectionDaoOverride: LyricsSelectionDao?,
+    onlineLyricsTextOverride: OnlineLyricsTextService?,
+    translationBackendOverride: LyricsTranslationBackend?
+) {
+    constructor(context: Context? = null) : this(context, null, null, null, null)
+
     private val appContext = context?.applicationContext
     private val preferences = appContext?.let(::LevyraPreferences)
-    private val lyricsCacheDao: LyricsCacheDao? = appContext?.let { LevyraDatabase.get(it).lyricsCacheDao() }
-    private val lyricsSelectionDao: LyricsSelectionDao? = appContext?.let { LevyraDatabase.get(it).lyricsSelectionDao() }
+    private val database: LevyraDatabase? = appContext?.let { LevyraDatabase.get(it) }
+    private val lyricsCacheDao: LyricsCacheDao? = cacheDaoOverride ?: database?.lyricsCacheDao()
+    private val lyricsSelectionDao: LyricsSelectionDao? = selectionDaoOverride ?: database?.lyricsSelectionDao()
     private val legacyCacheDir = appContext?.cacheDir?.let { File(it, "lyrics_pro") }
     private val youtubeTranscript = appContext?.let(::YoutubeTranscriptLyricsProvider)
     private val youtubeMusic = YoutubeMusicWatchRepository(appContext)
@@ -64,7 +76,7 @@ class LyricsRepository(context: Context? = null) {
         .readTimeout(4, TimeUnit.SECONDS)
         .callTimeout(5, TimeUnit.SECONDS)
         .build()
-    private val onlineLyricsText = appContext?.let {
+    private val onlineLyricsText = onlineLyricsTextOverride ?: appContext?.let {
         OnlineLyricsTextService(
             lyricsPlusClient.newBuilder()
                 .readTimeout(8, TimeUnit.SECONDS)
@@ -73,7 +85,8 @@ class LyricsRepository(context: Context? = null) {
         )
     }
     private val translationCoordinator = LyricsTranslationCoordinator(
-        onlineLyricsText?.let { online -> FallbackLyricsTranslationBackend(appContext?.let(::AndroidLyricsTranslationBackend), online) }
+        translationBackendOverride
+            ?: onlineLyricsText?.let { online -> FallbackLyricsTranslationBackend(appContext?.let(::AndroidLyricsTranslationBackend), online) }
     )
     private val lyricsPlus = LyricsPlusProvider(lyricsPlusClient)
     private val memoryLock = Any()
@@ -166,7 +179,7 @@ class LyricsRepository(context: Context? = null) {
         translate: Boolean = false,
         allowNetwork: Boolean = true
     ): Flow<LyricsResult> = observeQuery(
-        title, artist, durationSec, album, videoId, languageCode, translate, online = true, allowNetwork = allowNetwork
+        title, artist, durationSec, album, videoId, languageCode, translate, online = allowNetwork, allowNetwork = allowNetwork
     )
 
     private fun observeQuery(
@@ -349,16 +362,22 @@ class LyricsRepository(context: Context? = null) {
         if (!needsLyricsEnrichmentRetry(restored, query)) return true
         val refreshed = applyTranslation(restored.copy(cached = false), query)
             .copy(cached = false, manualSelection = true)
-        if (!shouldUpgrade(restored, refreshed)) return true
-        persistSelection(
+        if (refreshed == restored.copy(cached = false) || !shouldUpgrade(restored, refreshed)) return true
+        val saved = persistSelection(
             query,
             selected.id,
             selected.title,
             selected.artist,
             selected.durationSec,
-            refreshed
+            refreshed,
+            replacing = selected.row
         )
-        emit(refreshed)
+        if (saved) {
+            emit(refreshed)
+            return true
+        }
+        val current = readSelection(query) ?: return false
+        emit(current.result)
         return true
     }
 
@@ -385,8 +404,9 @@ class LyricsRepository(context: Context? = null) {
         album: String = "",
         videoId: String = "",
         languageCode: String = "",
-        translate: Boolean = false
-    ): LyricsResult? = observe(title, artist, durationSec, album, videoId, languageCode, translate).lastOrNull()
+        translate: Boolean = false,
+        allowNetwork: Boolean = true
+    ): LyricsResult? = observe(title, artist, durationSec, album, videoId, languageCode, translate, allowNetwork).lastOrNull()
 
     suspend fun versions(
         title: String,
@@ -443,11 +463,18 @@ class LyricsRepository(context: Context? = null) {
         videoId: String,
         languageCode: String,
         translate: Boolean,
-        version: LyricsVersion
+        version: LyricsVersion,
+        allowNetwork: Boolean = true
     ): LyricsResult? = withContext(Dispatchers.IO) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
+            ?.copy(online = allowNetwork)
             ?: return@withContext null
-        val translated = applyTranslation(version.result, query)
+        val source = if (allowNetwork) {
+            version.result
+        } else {
+            readSelection(query, version.id)?.result ?: version.result
+        }
+        val translated = applyTranslation(source, query)
         val stable = translated.copy(cached = false, manualSelection = true)
         persistSelection(query, version.id, version.title, version.artist, version.durationSec, stable)
         stable
@@ -464,9 +491,12 @@ class LyricsRepository(context: Context? = null) {
     ): Unit = withContext(Dispatchers.IO) {
         val query = querySpec(title, artist, durationSec, album, videoId, languageCode, translate)
             ?: return@withContext
-        lyricsSelectionDao?.delete(selectionKey(query))
-        memoryRemove(query.key)
-        lyricsCacheDao?.delete(query.key)
+        lyricsSelectionDao?.let { dao -> inTransaction { selectionKeys(query).forEach { dao.delete(it) } } }
+        listOf(translate, !translate).forEach { variant ->
+            val variantQuery = querySpec(title, artist, durationSec, album, videoId, languageCode, variant) ?: return@forEach
+            memoryRemove(variantQuery.key)
+            lyricsCacheDao?.delete(variantQuery.key)
+        }
     }
 
     suspend fun prefetch(
@@ -695,12 +725,14 @@ class LyricsRepository(context: Context? = null) {
         val title: String,
         val artist: String,
         val durationSec: Long,
-        val result: LyricsResult
+        val result: LyricsResult,
+        val row: LyricsSelectionEntity
     )
 
-    private suspend fun readSelection(query: QuerySpec): SelectedVersion? {
+    private suspend fun readSelection(query: QuerySpec, candidateId: String? = null): SelectedVersion? {
         val dao = lyricsSelectionDao ?: return null
-        val entity = runCatching { dao.get(selectionKey(query)) }
+        val keys = selectionKeys(query)
+        val entity = runCatching { dao.findFirst(keys) { candidateId == null || it.candidateId == candidateId } }
             .onFailure { error ->
                 if (error is CancellationException) throw error
                 Timber.w(error, "Lyrics selection restore failed")
@@ -715,12 +747,19 @@ class LyricsRepository(context: Context? = null) {
             runCatching { dao.delete(entity.trackKey) }
             return null
         }
+        val translationState = restoredSelectionTranslationState(
+            result.translationState,
+            query.translate,
+            savedWithOtherSetting = entity.trackKey != keys.first(),
+            lines = result.lines
+        )
         return SelectedVersion(
             id = entity.candidateId,
             title = entity.title,
             artist = entity.artist,
             durationSec = entity.durationSec,
-            result = result
+            result = result.copy(translationState = translationState),
+            row = entity
         )
     }
 
@@ -806,8 +845,10 @@ class LyricsRepository(context: Context? = null) {
     }
 
     private fun needsLyricsEnrichmentRetry(result: LyricsResult, query: QuerySpec): Boolean =
-        needsLyricsTranslationRetry(result.translationState, query.translate) ||
-            (query.online && japaneseReadingTargets(result, query.languageCode).isNotEmpty())
+        query.online && (
+            needsLyricsTranslationRetry(result.translationState, query.translate) ||
+                japaneseReadingTargets(result, query.languageCode).isNotEmpty()
+            )
 
     private fun japaneseReadingTargets(result: LyricsResult, readerLanguage: String): List<Int> {
         if (onlineLyricsText == null) return emptyList()
@@ -1412,27 +1453,42 @@ class LyricsRepository(context: Context? = null) {
         title: String,
         artist: String,
         durationSec: Long,
-        result: LyricsResult
-    ) {
-        val dao = lyricsSelectionDao ?: return
+        result: LyricsResult,
+        replacing: LyricsSelectionEntity? = null
+    ): Boolean {
+        val dao = lyricsSelectionDao ?: return false
         val now = System.currentTimeMillis()
-        dao.upsert(
-            LyricsSelectionEntity(
-                trackKey = selectionKey(query),
-                candidateId = candidateId,
-                provider = result.provider,
-                title = title,
-                artist = artist,
-                durationSec = durationSec,
-                payload = serializeResult(result),
-                updatedAt = now
-            )
-        )
+        val keys = selectionKeys(query)
+        val (key, otherTranslationKey) = keys
+        val saved = inTransaction {
+            val unchanged = replacing == null || dao.findFirst(keys) == replacing
+            if (unchanged) {
+                dao.replace(
+                    LyricsSelectionEntity(
+                        trackKey = key,
+                        candidateId = candidateId,
+                        provider = result.provider,
+                        title = title,
+                        artist = artist,
+                        durationSec = durationSec,
+                        payload = serializeResult(result),
+                        updatedAt = now
+                    ),
+                    obsoleteKey = otherTranslationKey
+                )
+            }
+            unchanged
+        }
+        if (!saved) return false
         val count = dao.countProviderSelections()
         if (count > MAX_LYRICS_SELECTIONS) dao.deleteOldestProviderSelections(count - MAX_LYRICS_SELECTIONS)
         memoryPut(query.key, result, now)
         persistPositive(query, result)
+        return true
     }
+
+    private suspend fun <R : Any> inTransaction(block: suspend () -> R): R =
+        database?.withTransaction(block) ?: block()
 
     private suspend fun persistNegative(query: QuerySpec) {
         val now = System.currentTimeMillis()
@@ -1724,14 +1780,14 @@ class LyricsRepository(context: Context? = null) {
         return sha256(seed)
     }
 
-    private fun selectionKey(query: QuerySpec): String {
-        return lyricsSelectionKey(
+    private fun selectionKeys(query: QuerySpec): List<String> = listOf(query.translate, !query.translate).map { translate ->
+        lyricsSelectionKey(
             title = query.requestedTitle,
             artist = query.requestedArtist,
             durationSec = query.durationSec,
             videoId = query.videoId,
             languageCode = query.languageCode,
-            translate = query.translate
+            translate = translate
         )
     }
 
@@ -1811,6 +1867,19 @@ class LyricsRepository(context: Context? = null) {
     private fun encPath(value: String): String = value.split("/").joinToString("%2F") { enc(it) }
 
     companion object {
+        internal fun forTests(
+            cacheDao: LyricsCacheDao? = null,
+            selectionDao: LyricsSelectionDao? = null,
+            onlineLyricsText: OnlineLyricsTextService? = null,
+            translationBackend: LyricsTranslationBackend? = null
+        ): LyricsRepository = LyricsRepository(
+            context = null,
+            cacheDaoOverride = cacheDao,
+            selectionDaoOverride = selectionDao,
+            onlineLyricsTextOverride = onlineLyricsText,
+            translationBackendOverride = translationBackend
+        )
+
         internal const val CACHE_VERSION = 9
         private const val JAPANESE_READINGS_TIMEOUT_MS = 12_000L
         private const val NETEASE_API = "https://music.163.com/api"

@@ -45,6 +45,7 @@ import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.lyrics.lyricTextWithTranslation
 import com.luc4n3x.levyra.ui.lyrics.activeLyricIndex
 import com.luc4n3x.levyra.ui.player.SpotifySeekbar
 import com.luc4n3x.levyra.ui.theme.SpotifyDesign
@@ -82,6 +83,7 @@ internal fun SpotifyLyricsOverlayScreen(
     SpotifyLyricsScreen(
         track = track,
         lines = lines,
+        showTranslation = state.lyricsTranslationEnabled,
         synced = state.lyricsSynced,
         loading = state.lyricsLoading,
         position = position,
@@ -101,6 +103,7 @@ internal fun SpotifyLyricsOverlayScreen(
 private fun SpotifyLyricsScreen(
     track: Track,
     lines: List<LyricLine>,
+    showTranslation: Boolean,
     synced: Boolean,
     loading: Boolean,
     position: () -> Long,
@@ -132,7 +135,7 @@ private fun SpotifyLyricsScreen(
                 }
                 Spacer(Modifier.size(56.dp))
             }
-            SpotifyLyricsBody(lines, synced, loading, active, listState, selectionMode, isSelected, animations, actions, tone, Modifier.weight(1f).fillMaxWidth())
+            SpotifyLyricsBody(lines, showTranslation, synced, loading, active, listState, selectionMode, isSelected, animations, actions, tone, Modifier.weight(1f).fillMaxWidth())
             SpotifyLyricsControls(positionMs, bufferedMs, durationMs, playing, resolving, selectionMode, actions)
         }
     }
@@ -141,6 +144,7 @@ private fun SpotifyLyricsScreen(
 @Composable
 private fun SpotifyLyricRow(
     line: LyricLine,
+    showTranslation: Boolean,
     current: Boolean,
     emphasized: Boolean,
     selected: Boolean,
@@ -154,7 +158,7 @@ private fun SpotifyLyricRow(
         if (animations) tween(300) else snap(), label = "spotify-lyric-color"
     )
     Text(
-        line.text,
+        lyricTextWithTranslation(line, showTranslation),
         color = color, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
@@ -209,7 +213,7 @@ private fun rememberSpotifyLyricScroll(active: Int, animations: Boolean): LazyLi
 }
 
 @Composable
-private fun SpotifyLyricsBody(lines: List<LyricLine>, synced: Boolean, loading: Boolean, active: Int, listState: LazyListState, selectionMode: Boolean, isSelected: (Int) -> Boolean, animations: Boolean, actions: SpotifyLyricsActions, tone: Color, modifier: Modifier) {
+private fun SpotifyLyricsBody(lines: List<LyricLine>, showTranslation: Boolean, synced: Boolean, loading: Boolean, active: Int, listState: LazyListState, selectionMode: Boolean, isSelected: (Int) -> Boolean, animations: Boolean, actions: SpotifyLyricsActions, tone: Color, modifier: Modifier) {
     val strings = LocalLevyraStrings.current
     Box(modifier) {
         when {
@@ -222,6 +226,7 @@ private fun SpotifyLyricsBody(lines: List<LyricLine>, synced: Boolean, loading: 
                 itemsIndexed(lines, key = { index, line -> "$index-${line.startMs}" }, contentType = { _, _ -> "SpotifyLyrics-lines" }) { index, line ->
                     SpotifyLyricRow(
                         line = line,
+                        showTranslation = showTranslation,
                         current = synced && index == active,
                         emphasized = !synced || index == active,
                         selected = selectionMode && isSelected(index),

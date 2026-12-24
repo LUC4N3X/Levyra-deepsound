@@ -4696,7 +4696,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         localLibrary.startMediaStoreObserver()
         refreshLocalLibraryAccess()
         updateWidget()
-        if (keepPlaying && _state.value.lyrics.isEmpty()) currentTrack?.let(lyricsController::fetch)
+        lyricsController.enterLocalMode(currentTrack.takeIf { keepPlaying })
     }
 
     private fun cancelOnlineWorkForLocalMode() {
@@ -5364,11 +5364,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         _state.update {
             it.copy(
                 lyricsTranslationEnabled = value,
-                lyricsTranslationState = LyricsTranslationState.DISABLED
+                lyricsTranslationState = if (value) LyricsTranslationState.PENDING else LyricsTranslationState.DISABLED
             )
         }
         _state.value.currentTrack?.let { track ->
-            lyricsController.fetch(track)
+            lyricsController.applyTranslationSetting(track)
             lyricsController.prefetchAround(track)
         }
     }

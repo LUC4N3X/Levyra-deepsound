@@ -7830,7 +7830,9 @@ private fun LyricsOverlay(
                 if (canShareLyrics) ::toggleShareMode else null
             )
         } else if (LevyraIsQobuz && track != null) {
-            QobuzLyricsScreen(state, track, visibleLyrics, lyricsPositionProvider, lyricsAnimationsEnabled, ::onLyricLineClick, onTogglePlay, onOpenCustomLyrics, onClose)
+            QobuzLyricsScreen(state, track, visibleLyrics, lyricsPositionProvider, lyricsAnimationsEnabled, ::onLyricLineClick, onTogglePlay, onOpenCustomLyrics, { onTranslation(!showTranslation) }, onClose) {
+                LyricsTranslationNotice(translationFeedback, visibleLyrics.isNotEmpty(), state.lyricsTranslationState == LyricsTranslationState.PENDING, onTranslationFeedback)
+            }
         } else if (LevyraIsSpotify && studioSettings.spotifyLyricsApplies() && track != null) {
             SpotifyLyricsOverlayScreen(
                 state, track, visibleLyrics, lyricsPositionProvider, selectionMode, selectedRange, lyricsAnimationsEnabled,
@@ -8653,34 +8655,6 @@ private fun lyricsTranslationFeedback(strings: LevyraStrings, state: LyricsTrans
     LyricsTranslationState.ON_DEVICE,
     LyricsTranslationState.ONLINE,
     LyricsTranslationState.SAME_LANGUAGE -> null
-}
-
-@Composable
-private fun LyricsTranslationStatus(label: String, working: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .clickable(enabled = !working, role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
-            .padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.Translate,
-            contentDescription = null,
-            tint = if (working) LevyraCyan else Color.White.copy(alpha = 0.78f),
-            modifier = Modifier.size(15.dp)
-        )
-        Text(
-            text = label,
-            color = Color.White.copy(alpha = 0.78f),
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
 }
 
 @Composable

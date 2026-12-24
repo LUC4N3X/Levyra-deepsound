@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.data.LyricsPhraseOutcome
 import com.luc4n3x.levyra.data.LyricsPhraseSearchRepository
 import com.luc4n3x.levyra.data.LyricsRepository
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.data.lyricsTranslationStateFor
 import com.luc4n3x.levyra.domain.LevyraLocalIntelligence
 import com.luc4n3x.levyra.domain.LyricsPhraseMatcher
 import com.luc4n3x.levyra.domain.LyricsTranslationState
@@ -30,6 +31,8 @@ internal data class LyricsNetworkProfile(
     val connected: Boolean,
     val unmetered: Boolean
 )
+
+private class PendingVersionChange(val trackIdentity: String, val restart: () -> Unit)
 
 internal class LyricsController(
     private val scope: CoroutineScope,
@@ -71,6 +74,7 @@ internal class LyricsController(
     private var lyricsTrackId: String = ""
     private var lyricsRequestGeneration = 0L
     private var lyricsVersionsGeneration = 0L
+    private var pendingVersionChange: PendingVersionChange? = null
     private val _customLyricsDraft = MutableStateFlow<CustomLyricsDraft?>(null)
     private var customLyricsSession = 0L
     val customDraft: StateFlow<CustomLyricsDraft?> = _customLyricsDraft.asStateFlow()
@@ -135,8 +139,10 @@ internal class LyricsController(
     fun close() {
         lyricsVersionsJob?.cancel()
         lyricsVersionsGeneration++
+        pendingVersionChange = null
         _customLyricsDraft.value = null
         uiState.update { it.copy(showLyrics = false) }
+        clearStuckLoadingAndPending()
     }
 
     fun loadVersions() {
@@ -145,6 +151,8 @@ internal class LyricsController(
         lyricsVersionsJob?.cancel()
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = null
+        clearStuckLoadingAndPending()
         uiState.update { it.copy(lyricsVersionsLoading = true) }
         lyricsVersionsJob = scope.launch {
             try {
@@ -175,71 +183,140 @@ internal class LyricsController(
         }
     }
 
+    private fun cancelActiveFetch(): Job? {
+        lyricsRequestGeneration++
+        return lyricsJob?.also { it.cancel() }
+    }
+
+    fun applyTranslationSetting(track: Track) {
+        val change = pendingVersionChangeFor(track)
+        if (change != null) change.restart() else fetch(track)
+    }
+
+    fun enterLocalMode(playingTrack: Track?) {
+        val change = playingTrack?.let(::pendingVersionChangeFor)
+        if (change != null) {
+            change.restart()
+            return
+        }
+        lyricsVersionsJob?.cancel()
+        lyricsVersionsGeneration++
+        pendingVersionChange = null
+        uiState.update { it.copy(lyricsVersionsLoading = false) }
+        clearStuckLoadingAndPending()
+        if (playingTrack != null && uiState.value.lyrics.isEmpty()) fetch(playingTrack)
+    }
+
+    private fun pendingVersionChangeFor(track: Track): PendingVersionChange? =
+        pendingVersionChange?.takeIf { it.trackIdentity == playbackIdentity(track) }
+
+    private fun finishVersionChange(generation: Long, trackIdentity: String) {
+        if (generation != lyricsVersionsGeneration) return
+        pendingVersionChange = null
+        if (uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) clearStuckLoadingAndPending()
+    }
+
+    private fun clearStuckLoadingAndPending() {
+        if (lyricsJob?.isActive == true || pendingVersionChange != null) return
+        uiState.update { current ->
+            val nextTranslation = if (current.lyricsTranslationState == LyricsTranslationState.PENDING) {
+                if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+            } else {
+                current.lyricsTranslationState
+            }
+            if (!current.lyricsLoading && nextTranslation == current.lyricsTranslationState) {
+                current
+            } else {
+                current.copy(lyricsLoading = false, lyricsTranslationState = nextTranslation)
+            }
+        }
+    }
+
     fun selectVersion(version: LyricsRepository.LyricsVersion) {
         val track = uiState.value.currentTrack ?: return
-        lyricsVersionsJob?.cancel()
+        val activeFetch = cancelActiveFetch()
+        val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = PendingVersionChange(trackIdentity) { selectVersion(version) }
         lyricsVersionsJob = scope.launch {
-            val result = lyricsRepository.selectVersion(
-                title = track.title,
-                artist = track.artist,
-                durationSec = track.durationMs / 1_000L,
-                album = track.album,
-                videoId = youtubePlayableTrack(track)?.id.orEmpty(),
-                languageCode = uiState.value.languageCode,
-                translate = uiState.value.lyricsTranslationEnabled,
-                version = version
-            ) ?: return@launch
-            val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
-            if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
-            lyricsTrackId = trackIdentity
-            uiState.update {
-                it.copy(
-                    lyrics = result.lines,
-                    lyricsSections = result.sections,
-                    lyricsSynced = result.synced,
-                    lyricsProvider = result.provider,
-                    lyricsTranslationState = result.translationState,
-                    lyricsConfidence = result.confidence,
-                    lyricsCached = result.cached,
-                    lyricsManualSelection = true,
-                    lyricsVersions = it.lyricsVersions.map { candidate ->
-                        candidate.copy(selected = candidate.id == version.id)
-                    }
+            try {
+                activeFetch?.join()
+                previousVersions?.join()
+                val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+                val result = lyricsRepository.selectVersion(
+                    title = track.title,
+                    artist = track.artist,
+                    durationSec = track.durationMs / 1_000L,
+                    album = track.album,
+                    videoId = youtubePlayableTrack(track)?.id.orEmpty(),
+                    languageCode = uiState.value.languageCode,
+                    translate = uiState.value.lyricsTranslationEnabled,
+                    version = version,
+                    allowNetwork = !localMode
+                ) ?: return@launch
+                val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
+                if (generation != lyricsVersionsGeneration || currentIdentity != trackIdentity) return@launch
+                lyricsTrackId = trackIdentity
+                pendingVersionChange = null
+                uiState.update {
+                    it.copy(
+                        lyrics = result.lines,
+                        lyricsSections = result.sections,
+                        lyricsSynced = result.synced,
+                        lyricsProvider = result.provider,
+                        lyricsTranslationState = lyricsTranslationStateFor(result.translationState, it.lyricsTranslationEnabled, localMode, result.lines),
+                        lyricsConfidence = result.confidence,
+                        lyricsCached = result.cached,
+                        lyricsManualSelection = true,
+                        lyricsLoading = false,
+                        lyricsVersions = it.lyricsVersions.map { candidate ->
+                            candidate.copy(selected = candidate.id == version.id)
+                        }
+                    )
+                }
+                PlaybackService.publishSystemLyrics(
+                    track = track,
+                    lines = result.lines,
+                    synced = result.synced,
+                    provider = result.provider
                 )
-            }
-            PlaybackService.publishSystemLyrics(
-                track = track,
-                lines = result.lines,
-                synced = result.synced,
-                provider = result.provider
-            )
-            val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, result.lines) }
-            if (generation == lyricsVersionsGeneration && uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
-                uiState.update { it.copy(intelligenceSummary = intelligence) }
+                val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, result.lines) }
+                if (generation == lyricsVersionsGeneration && uiState.value.currentTrack?.let(::playbackIdentity) == trackIdentity) {
+                    uiState.update { it.copy(intelligenceSummary = intelligence) }
+                }
+            } finally {
+                finishVersionChange(generation, trackIdentity)
             }
         }
     }
 
     fun useAutomatic() {
         val track = uiState.value.currentTrack ?: return
-        lyricsVersionsJob?.cancel()
+        val activeFetch = cancelActiveFetch()
+        val previousVersions = lyricsVersionsJob?.also { it.cancel() }
         val generation = ++lyricsVersionsGeneration
         val trackIdentity = playbackIdentity(track)
+        pendingVersionChange = PendingVersionChange(trackIdentity) { useAutomatic() }
         lyricsVersionsJob = scope.launch {
-            lyricsRepository.useAutomatic(
-                title = track.title,
-                artist = track.artist,
-                durationSec = track.durationMs / 1_000L,
-                album = track.album,
-                videoId = youtubePlayableTrack(track)?.id.orEmpty(),
-                languageCode = uiState.value.languageCode,
-                translate = uiState.value.lyricsTranslationEnabled
-            )
-            if (generation != lyricsVersionsGeneration || uiState.value.currentTrack?.let(::playbackIdentity) != trackIdentity) return@launch
-            uiState.update { it.copy(lyricsManualSelection = false, lyricsVersions = emptyList()) }
-            fetch(track)
+            try {
+                activeFetch?.join()
+                previousVersions?.join()
+                lyricsRepository.useAutomatic(
+                    title = track.title,
+                    artist = track.artist,
+                    durationSec = track.durationMs / 1_000L,
+                    album = track.album,
+                    videoId = youtubePlayableTrack(track)?.id.orEmpty(),
+                    languageCode = uiState.value.languageCode,
+                    translate = uiState.value.lyricsTranslationEnabled
+                )
+                if (generation != lyricsVersionsGeneration || uiState.value.currentTrack?.let(::playbackIdentity) != trackIdentity) return@launch
+                uiState.update { it.copy(lyricsManualSelection = false, lyricsVersions = emptyList()) }
+                fetch(track)
+            } finally {
+                finishVersionChange(generation, trackIdentity)
+            }
         }
     }
 
@@ -367,7 +444,7 @@ internal class LyricsController(
                             lyricsSections = result.sections,
                             lyricsSynced = result.synced,
                             lyricsProvider = result.provider,
-                            lyricsTranslationState = result.translationState,
+                            lyricsTranslationState = lyricsTranslationStateFor(result.translationState, it.lyricsTranslationEnabled, localMode, lines),
                             lyricsConfidence = result.confidence,
                             lyricsCached = result.cached,
                             lyricsManualSelection = result.manualSelection,
@@ -399,7 +476,7 @@ internal class LyricsController(
                                 lyricsSections = emptyList(),
                                 lyricsSynced = embedded.synced,
                                 lyricsProvider = embedded.provider,
-                                lyricsTranslationState = LyricsTranslationState.DISABLED,
+                                lyricsTranslationState = lyricsTranslationStateFor(LyricsTranslationState.DISABLED, it.lyricsTranslationEnabled, localMode, embedded.lines),
                                 lyricsConfidence = embedded.confidence,
                                 lyricsCached = true,
                                 lyricsManualSelection = false,
@@ -416,6 +493,11 @@ internal class LyricsController(
                 }
                 if (isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
                     uiState.update { it.copy(lyricsLoading = false) }
+                    if (uiState.value.lyricsTranslationState == LyricsTranslationState.PENDING) {
+                        val inLocalMode = localMode || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+                        val unresolved = if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
+                        uiState.update { it.copy(lyricsTranslationState = unresolved) }
+                    }
                     if (!received && uiState.value.lyrics.isEmpty()) {
                         val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, emptyList()) }
                         val latestIdentity = uiState.value.currentTrack?.let(::playbackIdentity)

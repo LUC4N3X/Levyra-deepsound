@@ -30,3 +30,4 @@
   finished before the flow emits the new rows. Read the ids again after the
   scan before deleting anything, as `confirmedLocalTrackIds` does. Query only
   the ids there, because full rows would bring back the #1604 memory use.
+- A write that enriches a stored row after a network call must compare the row and replace it inside one Room transaction, and return the newer row when the comparison fails (lyrics selections, issue #1700).

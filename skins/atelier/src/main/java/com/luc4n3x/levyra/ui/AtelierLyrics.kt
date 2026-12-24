@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.domain.LyricLine
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.lyrics.lyricTextWithTranslation
 import com.luc4n3x.levyra.ui.lyrics.activeLyricIndex
 import com.luc4n3x.levyra.ui.theme.AtelierDesign
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
@@ -165,7 +166,7 @@ private fun BoxScope.AtelierLyricsBody(
         ) {
             itemsIndexed(lines, key = { index, line -> "${line.startMs}-$index" }, contentType = { _, _ -> "AtelierLyrics-lines" }) { index, line ->
                 AtelierLyricLineRow(
-                    line, index == active, state.lyricsSynced || selectionMode, selectedRange?.contains(index) == true, animations,
+                    line, state.lyricsTranslationEnabled, index == active, state.lyricsSynced || selectionMode, selectedRange?.contains(index) == true, animations,
                     { onLineLongClick(index, line) }
                 ) { onLineClick(index, line) }
             }
@@ -183,7 +184,7 @@ private fun BoxScope.AtelierLyricsBody(
 
 @Composable
 private fun AtelierLyricLineRow(
-    line: LyricLine, current: Boolean, synced: Boolean, selected: Boolean, animations: Boolean,
+    line: LyricLine, showTranslation: Boolean, current: Boolean, synced: Boolean, selected: Boolean, animations: Boolean,
     onLongClick: () -> Unit, onClick: () -> Unit
 ) {
     val target = if (current || selected || !synced) AtelierDesign.text else AtelierDesign.textFaint
@@ -193,7 +194,7 @@ private fun AtelierLyricLineRow(
         label = "atelier-lyric-line"
     )
     Text(
-        line.text.ifBlank { AtelierLyricsInterludeMark },
+        lyricTextWithTranslation(line, showTranslation, AtelierLyricsInterludeMark),
         style = MaterialTheme.typography.headlineMedium,
         color = color,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 3.dp)
