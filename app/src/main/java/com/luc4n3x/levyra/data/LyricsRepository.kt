@@ -707,7 +707,8 @@ class LyricsRepository(context: Context? = null) {
 
     private suspend fun readSelection(query: QuerySpec): SelectedVersion? {
         val dao = lyricsSelectionDao ?: return null
-        val entity = runCatching { dao.findFirst(selectionKeys(query)) }
+        val keys = selectionKeys(query)
+        val entity = runCatching { dao.findFirst(keys) }
             .onFailure { error ->
                 if (error is CancellationException) throw error
                 Timber.w(error, "Lyrics selection restore failed")
@@ -722,12 +723,18 @@ class LyricsRepository(context: Context? = null) {
             runCatching { dao.delete(entity.trackKey) }
             return null
         }
+        val translationState = restoredSelectionTranslationState(
+            result.translationState,
+            query.translate,
+            savedWithOtherSetting = entity.trackKey != keys.first(),
+            lines = result.lines
+        )
         return SelectedVersion(
             id = entity.candidateId,
             title = entity.title,
             artist = entity.artist,
             durationSec = entity.durationSec,
-            result = result
+            result = result.copy(translationState = translationState)
         )
     }
 

@@ -47,6 +47,23 @@ class LyricsTranslationToggleTest {
         )
     }
 
+    @Test
+    fun partlyTranslatedSelectionFromTheOtherSettingIsTranslatedAgain() {
+        val partial = listOf(line.copy(translated = "Good morning"), LyricLine(startMs = 1_000L, endMs = 2_000L, text = "Buenas noches"))
+        assertEquals(
+            LyricsTranslationState.DISABLED,
+            restoredSelectionTranslationState(LyricsTranslationState.PROVIDER, translate = true, savedWithOtherSetting = true, lines = partial)
+        )
+        assertEquals(
+            LyricsTranslationState.PROVIDER,
+            restoredSelectionTranslationState(LyricsTranslationState.PROVIDER, translate = true, savedWithOtherSetting = false, lines = partial)
+        )
+        assertEquals(
+            LyricsTranslationState.PROVIDER,
+            restoredSelectionTranslationState(LyricsTranslationState.PROVIDER, translate = true, savedWithOtherSetting = true, lines = partial.map { it.copy(translated = "x") })
+        )
+    }
+
     private fun entity(key: String, candidateId: String) = LyricsSelectionEntity(
         trackKey = key,
         candidateId = candidateId,

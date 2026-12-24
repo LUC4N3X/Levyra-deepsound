@@ -161,13 +161,21 @@ internal fun lyricsTranslationStateFor(
     lines: List<LyricLine>
 ): LyricsTranslationState {
     if (!enabled || !localMode || state != LyricsTranslationState.DISABLED) return state
-    val eligible = lines.filter(LyricLine::isTranslationEligible)
-    return if (eligible.isNotEmpty() && eligible.all { it.translated.isNotBlank() }) {
-        LyricsTranslationState.PROVIDER
-    } else {
-        LyricsTranslationState.UNAVAILABLE
-    }
+    return if (lyricsFullyTranslated(lines)) LyricsTranslationState.PROVIDER else LyricsTranslationState.UNAVAILABLE
 }
+
+internal fun lyricsFullyTranslated(lines: List<LyricLine>): Boolean {
+    val eligible = lines.filter(LyricLine::isTranslationEligible)
+    return eligible.isNotEmpty() && eligible.all { it.translated.isNotBlank() }
+}
+
+internal fun restoredSelectionTranslationState(
+    state: LyricsTranslationState,
+    translate: Boolean,
+    savedWithOtherSetting: Boolean,
+    lines: List<LyricLine>
+): LyricsTranslationState =
+    if (translate && savedWithOtherSetting && !lyricsFullyTranslated(lines)) LyricsTranslationState.DISABLED else state
 
 internal fun needsLyricsTranslationRetry(
     state: LyricsTranslationState,
