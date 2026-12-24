@@ -8,9 +8,12 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
@@ -20,11 +23,15 @@ import com.luc4n3x.levyra.MainActivity
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import com.luc4n3x.levyra.ui.i18n.smartMusicCopy
 import com.luc4n3x.levyra.ui.theme.LevyraTheme
+import com.luc4n3x.levyra.ui.theme.LevyraThemeController
+import com.luc4n3x.levyra.ui.theme.LevyraThemes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
@@ -38,6 +45,7 @@ class DefaultDiscoveryStackDeviceTest {
         val model = DiscoveryTeaserModel(emptyList(), true, copy, smartMusicCopy("en")) { openCount.incrementAndGet() }
         val animationsEnabled = mutableStateOf(true)
         val overlayOpen = mutableStateOf(false)
+        val composedBackground = AtomicReference<Color>()
 
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             var density = 1f
@@ -48,6 +56,8 @@ class DefaultDiscoveryStackDeviceTest {
                         Box(Modifier.fillMaxSize()) {
                             LazyColumn {
                                 item(key = "home-discovery") {
+                                    val background = MaterialTheme.colorScheme.background
+                                    SideEffect { composedBackground.set(background) }
                                     DefaultDiscoveryStack(model, 16.dp, animationsEnabled.value)
                                 }
                             }
@@ -60,6 +70,13 @@ class DefaultDiscoveryStackDeviceTest {
             for (enabled in listOf(false, true, false)) {
                 scenario.onActivity { overlayOpen.value = true }
                 instrumentation.waitForIdleSync()
+                for (pureBlack in listOf(true, false)) {
+                    val previousBackground = composedBackground.get()
+                    scenario.onActivity { LevyraThemeController.apply(LevyraThemes.LEVYRA_AURA, pureBlack = pureBlack) }
+                    val deadline = SystemClock.uptimeMillis() + 5_000
+                    while (composedBackground.get() == previousBackground && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(16)
+                    assertNotEquals("Palette with pureBlack=$pureBlack was not composed", previousBackground, composedBackground.get())
+                }
                 scenario.onActivity { animationsEnabled.value = enabled }
                 scenario.moveToState(Lifecycle.State.CREATED)
                 scenario.moveToState(Lifecycle.State.RESUMED)
