@@ -53,11 +53,20 @@ ACTION_VERB = re.compile(
 )
 WRITING_SKILLS = frozenset(("inkblood", "technical-writing"))
 WRITING_RULES = tuple(pattern for name, pattern in RULES if name in WRITING_SKILLS)
+WRITING_SKILL_MENTION = re.compile(
+    r"(\b(?:with|using|via|con|usando)\s+(?:(?:the|la|skill)\s+)*(?:inkblood|unslop)\b)|\b(?:inkblood|unslop)\b",
+    re.IGNORECASE,
+)
+
+
+def requests_writing(clause: str) -> bool:
+    without_subject_mentions = WRITING_SKILL_MENTION.sub(r"\1", clause)
+    return any(rule.search(without_subject_mentions) for rule in WRITING_RULES)
 
 
 def requests_implementation(prompt: str) -> bool:
     return any(
-        ACTION_VERB.search(clause) and not any(rule.search(clause) for rule in WRITING_RULES)
+        ACTION_VERB.search(clause) and not requests_writing(clause)
         for clause in CLAUSE_SPLIT.split(prompt)
     )
 
