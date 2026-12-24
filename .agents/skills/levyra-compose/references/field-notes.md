@@ -20,7 +20,17 @@ Hard limits and traps found in Levyra Compose code.
 - In #1597, the release mapping showed a `RememberedCoroutineScope` in the
   Discovery hand's drag `Animatable` slot. The hand now records deltas in a
   `FloatState`. The draggable state coordinates the return animation with
-  the next gesture.
+  the next gesture. That change did not stop the crash: #1698 (3.2.13, also
+  Android 12) found the next slot, the drag lambda, in place of the
+  `FloatState`. Both reports fit a one-slot shift between the spread
+  animation and the end of the sway effect, probably on a palette change. The cause
+  of the extra slot is unknown: the release bytecode and the x86_64 native code
+  are correct, and API 31 x86_64 did not reproduce it. The remembered drag state
+  now comes first and the animations and the effect live in child composables.
+  Changing the type of the state that crashes only moves this failure.
+  A static slot count over the debug bytecode found no unbalanced branch in the
+  app's composables, the old hand included, so the compiled groups do not explain
+  the shift. The count does not follow calls made through composable lambdas.
 - Shadow elevation on concave expressive shapes caused a RenderThread ANR
   (`computeConcaveShadow`); avoid shadows on those shapes.
 - Use `absoluteOffset` where the offset must ignore RTL mirroring.

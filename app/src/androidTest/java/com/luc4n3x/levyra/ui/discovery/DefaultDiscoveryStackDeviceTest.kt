@@ -20,6 +20,8 @@ import com.luc4n3x.levyra.MainActivity
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import com.luc4n3x.levyra.ui.i18n.smartMusicCopy
 import com.luc4n3x.levyra.ui.theme.LevyraTheme
+import com.luc4n3x.levyra.ui.theme.LevyraThemeController
+import com.luc4n3x.levyra.ui.theme.LevyraThemes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -60,6 +62,10 @@ class DefaultDiscoveryStackDeviceTest {
             for (enabled in listOf(false, true, false)) {
                 scenario.onActivity { overlayOpen.value = true }
                 instrumentation.waitForIdleSync()
+                for (pureBlack in listOf(true, false)) {
+                    scenario.onActivity { LevyraThemeController.apply(LevyraThemes.LEVYRA_AURA, pureBlack = pureBlack) }
+                    instrumentation.waitForIdleSync()
+                }
                 scenario.onActivity { animationsEnabled.value = enabled }
                 scenario.moveToState(Lifecycle.State.CREATED)
                 scenario.moveToState(Lifecycle.State.RESUMED)

@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.ui.discovery
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
@@ -8,9 +9,10 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.DraggableState
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +35,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -97,18 +98,11 @@ private fun rememberHandColors(accent: Color): HandColors {
 
 @Composable
 internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, animationsEnabled: Boolean) {
-    val colors = rememberHandColors(discoveryAccent(model.lead))
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val spread = animateFloatAsState(
-        targetValue = if (pressed) HAND_SPREAD_PRESSED else 1f,
-        animationSpec = if (animationsEnabled) spring(dampingRatio = 0.6f, stiffness = 500f) else snap(),
-        label = "discovery-hand-spread"
-    )
-    val sway = rememberHandSway(animationsEnabled)
     val dragOffset = remember { mutableFloatStateOf(0f) }
+    val dragState = remember { DraggableState { delta -> dragOffset.floatValue += delta } }
+    val interaction = remember { MutableInteractionSource() }
+    val colors = rememberHandColors(discoveryAccent(model.lead))
     val openPx = with(LocalDensity.current) { HandOpenDistance.toPx() }
-    val dragState = rememberDraggableState { delta -> dragOffset.floatValue += delta }
     Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
         val medallion = homeSectionMedallion(HOME_MEDALLION_DISCOVERY)
         LevyraSectionHeader(
@@ -153,15 +147,14 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
                 .padding(start = 10.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DiscoveryHand(model, spread, sway, dragOffset)
+            DiscoveryHand(model, interaction, dragOffset, animationsEnabled)
             DiscoveryHandCopy(model, colors, Modifier.weight(1f).padding(start = 8.dp))
         }
     }
 }
 
 @Composable
-private fun rememberHandSway(animationsEnabled: Boolean): State<Float> {
-    val sway = remember { Animatable(0f) }
+private fun HandSwayEffect(sway: Animatable<Float, AnimationVector1D>, animationsEnabled: Boolean) {
     LaunchedEffect(animationsEnabled) {
         if (!animationsEnabled) {
             sway.snapTo(0f)
@@ -173,11 +166,23 @@ private fun rememberHandSway(animationsEnabled: Boolean): State<Float> {
         }
         sway.animateTo(0f, tween(HAND_SWAY_MILLIS, easing = FastOutSlowInEasing))
     }
-    return sway.asState()
 }
 
 @Composable
-private fun DiscoveryHand(model: DiscoveryTeaserModel, spread: State<Float>, sway: State<Float>, dragOffset: FloatState) {
+private fun DiscoveryHand(
+    model: DiscoveryTeaserModel,
+    interaction: InteractionSource,
+    dragOffset: FloatState,
+    animationsEnabled: Boolean
+) {
+    val sway = remember { Animatable(0f) }
+    val pressed by interaction.collectIsPressedAsState()
+    val spread = animateFloatAsState(
+        targetValue = if (pressed) HAND_SPREAD_PRESSED else 1f,
+        animationSpec = if (animationsEnabled) spring(dampingRatio = 0.6f, stiffness = 500f) else snap(),
+        label = "discovery-hand-spread"
+    )
+    HandSwayEffect(sway, animationsEnabled)
     Box(Modifier.width(HandWidth).height(HandCoverSize + 20.dp), contentAlignment = Alignment.Center) {
         HandSlots.forEach { slot ->
             val card = model.card(slot.index)
