@@ -45,9 +45,9 @@ class PstackAutoRouteTests(unittest.TestCase):
         )
 
     def test_writing_selects_single_upstream_skill(self) -> None:
-        self.assertEqual("unslop", pick_skill("Scrivi descrizione PR"))
-        self.assertEqual("unslop", pick_skill("Scrivi un annuncio per 4PDA"))
-        self.assertEqual("unslop", pick_skill("Rewrite the release notes"))
+        self.assertEqual("inkblood", pick_skill("Scrivi descrizione PR"))
+        self.assertEqual("inkblood", pick_skill("Scrivi un annuncio per 4PDA"))
+        self.assertEqual("inkblood", pick_skill("Rewrite the release notes"))
         self.assertEqual("technical-writing", pick_skill("Riscrivi il README"))
         self.assertEqual("technical-writing", pick_skill("Write technical documentation for the player"))
 
@@ -67,15 +67,21 @@ class PstackAutoRouteTests(unittest.TestCase):
         self.assertIsNone(
             pick_skill("Risolvi il bug del player e scrivi la descrizione PR")
         )
-        self.assertEqual("unslop", pick_skill("Update the PR description"))
+        self.assertEqual("inkblood", pick_skill("Update the PR description"))
         self.assertEqual("technical-writing", pick_skill("Write technical documentation for the player"))
 
     def test_implementation_is_judged_per_clause(self) -> None:
         self.assertIsNone(pick_skill("Update the playback code and write the PR description afterward"))
         self.assertIsNone(pick_skill("Aggiorna il codice del player e poi scrivi la descrizione PR"))
-        self.assertEqual("unslop", pick_skill("Fix typos in the release notes"))
-        self.assertEqual("unslop", pick_skill("Add a line to the changelog"))
-        self.assertEqual("unslop", pick_skill("Remove the extra sentence from the release notes"))
+        self.assertEqual("inkblood", pick_skill("Fix typos in the release notes"))
+        self.assertIsNone(pick_skill("Add inkblood routing tests to the CI workflow"))
+        self.assertIsNone(pick_skill("Fix the security check in the inkblood workflow"))
+        self.assertIsNone(pick_skill("Correggi il routing di inkblood"))
+        self.assertEqual("inkblood", pick_skill("Write this with inkblood"))
+        self.assertEqual("inkblood", pick_skill("Scrivi questo con la skill inkblood"))
+        self.assertEqual("inkblood", pick_skill("Inkblood this paragraph"))
+        self.assertEqual("inkblood", pick_skill("Add a line to the changelog"))
+        self.assertEqual("inkblood", pick_skill("Remove the extra sentence from the release notes"))
         self.assertEqual("technical-writing", pick_skill("Aggiorna il README"))
 
     def test_mentioned_commands_are_not_invoked(self) -> None:
@@ -87,8 +93,9 @@ class PstackAutoRouteTests(unittest.TestCase):
         )
         self.assertEqual(
             "",
-            context_for("Do not use `/pstack:unslop`; rewrite the release notes", self.skill_root),
+            context_for("Do not use `/pstack:technical-writing`; rewrite the documentation", self.skill_root),
         )
+        self.assertEqual("inkblood", pick_skill("Do not use `/pstack:unslop`; rewrite the release notes"))
 
     def test_installed_registry_and_real_cache_are_required(self) -> None:
         self.assertEqual(self.skill_root, installed_root(self.config, self.project))
@@ -111,9 +118,9 @@ class PstackAutoRouteTests(unittest.TestCase):
 
     def test_one_skill_per_prompt_and_missing_skill_fallback(self) -> None:
         selected = context_for("Scrivi descrizione PR", self.skill_root)
-        self.assertIn("pstack unslop", selected)
-        self.assertIn("Do not also invoke the pstack plugin copy of unslop", selected)
-        self.assertIn(".agents/skills/unslop/SKILL.md", selected.replace("\\", "/"))
+        self.assertIn("repository inkblood", selected)
+        self.assertIn("Do not also invoke pstack unslop", selected)
+        self.assertIn(".agents/skills/inkblood/SKILL.md", selected.replace("\\", "/"))
         self.assertNotIn("pstack technical-writing", selected)
         self.assertEqual("", context_for("Fix the playback crash", self.skill_root))
         self.assertEqual("", context_for("Scrivi descrizione PR", None))

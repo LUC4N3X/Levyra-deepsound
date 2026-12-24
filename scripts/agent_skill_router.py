@@ -52,13 +52,13 @@ ROUTES = (
     route("levyra-ci-workflows", "CI, Gradle/Kotlin tooling, or build performance", r"github actions|\bworkflow\b|\bci\b|fdroid|f-droid|\bgradle\b|\bagp\b|\bksp\b|kotlin(?: compiler| plugin| toolchain| version)|(?:upgrade|update|bump|migrat).{0,24}\bkotlin\b|\bkotlin\b.{0,24}(?:gradle|compiler|ksp|toolchain)|build performance|slow build|build lento|configuration cache|build cache|compile time|compilation time|build logic|gradle\.properties|artifact"),
     route("levyra-security-review", "security, privacy, trust-boundary, or supply-chain review", r"security|sicurezz|secret|segret|credential|cookie|auth|ssrf|redirect|permission|permess|privacy|\bmime\b|keystore|vulnerab|exploit|threat model|trust boundary|attack surface|dependency|dipendenz|supply.?chain|workflow permission|action pin|signature|checksum|integrity|update security|path traversal|injection|cve|token leak|data leak|" + ANDROID_COMPONENT_RE.pattern),
     route("levyra-pr-review", "final branch, commit, diff, or pull-request review", r"review|revision|pull request|\bpr\b|merge|\bdiff\b|commit review|branch review|before merging|prima di merg"),
-    route("unslop", "pull request description", r"(?:open|create|draft|prepare|write|update|edit|rewrite|publish|apr|crea|prepara|scriv|aggiorn|modific|riscriv).{0,40}(?:pull request|\bpr\b)|(?:pull request|\bpr\b).{0,30}(?:description|body|descrizion)"),
+    route("inkblood", "pull request description", r"(?:open|create|draft|prepare|write|update|edit|rewrite|publish|apr|crea|prepara|scriv|aggiorn|modific|riscriv).{0,40}(?:pull request|\bpr\b)|(?:pull request|\bpr\b).{0,30}(?:description|body|descrizion)"),
     route("levyra-release-check", "runtime, pre-merge, or release validation", r"release|rilasci|versionname|versioncode|app version|release version|versione (?:app|release)|\bapk\b|signing|firma|tag\b|publish|pubblic|emulator|emulatore|physical device|device test|test dispositivo|\badb\b|connectedcheck|smoke test|runtime verification|runtime validation|verifica runtime|pre.?merge"),
     route("levyra-android-reverse-engineering", "Android artifact decompilation, compiled API extraction, or binary analysis", r"decompil|reverse[ -]?engineer|jadx|smali|bundletool|apktool|binary analysis|r8 metadata|kotlin metadata recovery|(?:apk|xapk|aab|dex|jar|aar).{0,40}(?:analy[sz]|inspect|extract|decompil)|(?:analy[sz]|inspect|extract|decompil).{0,40}(?:apk|xapk|aab|dex|jar|aar)|extract.{0,30}(?:api|endpoint).{0,30}(?:apk|xapk|aab|dex|jar|aar)"),
 )
 
 AUTOMATED_MARKERS = ("<github-webhook-activity", "<untrusted_external_data", "<system-reminder")
-DEFERRED_SKILLS = {"levyra-pr-review", "unslop", "levyra-release-check"}
+DEFERRED_SKILLS = {"levyra-pr-review", "inkblood", "levyra-release-check"}
 CORE_RULE_SKILLS = {"levyra-context-efficiency"}
 
 
@@ -104,7 +104,7 @@ def route_prompt(prompt: str) -> list[tuple[str, str]]:
         "levyra-android-reverse-engineering": 0, "levyra-design-taste": 0, "levyra-openclaw-orchestrator": 0,
         "levyra-r8-proguard": 1, "levyra-security-review": 1, "levyra-android-performance": 1, "levyra-compose": 1, "levyra-desktop": 1,
         "levyra-player": 1, "levyra-extractor": 1, "levyra-database": 1, "levyra-ci-workflows": 1, "levyra-project-manager": 1,
-        "levyra-real-engineering": 2, "levyra-pr-review": 3, "levyra-release-check": 3, "unslop": 4,
+        "levyra-real-engineering": 2, "levyra-pr-review": 3, "levyra-release-check": 3, "inkblood": 4,
     }
     if ANDROID_COMPONENT_RE.search(text):
         priority["levyra-security-review"] = -1

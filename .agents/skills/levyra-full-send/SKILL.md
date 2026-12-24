@@ -76,7 +76,7 @@ When the CLI is missing, signed out, out of quota, or cannot finish a review, ru
 
 ## Open the PR
 
-Write the title and body yourself. Use the PR body format in the root `AGENTS.md` owner rules. Otherwise fill the complete `.github/pull_request_template.md`, and leave unperformed checks unmarked. Put `Closes #<n>` in the body when an issue exists. Make one pass over the title and body with `unslop`, after reading the skill in full. Add no AI usage line.
+Write the title and body yourself. Use the PR body format in the root `AGENTS.md` owner rules. Otherwise fill the complete `.github/pull_request_template.md`, and leave unperformed checks unmarked. Put `Closes #<n>` in the body when an issue exists. Make one pass over the title and body with `inkblood`, after reading the skill in full. Add no AI usage line.
 
 Open the PR against `main`, ready for review.
 

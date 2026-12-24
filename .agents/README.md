@@ -98,7 +98,7 @@ active task matches them; never preload the whole tree.
 - `levyra-real-engineering`
 - `levyra-release-check`
 - `levyra-security-review`
-- `unslop` (pstack rules plus Levyra additions; the one writing pass)
+- `inkblood` (the one writing pass; replaces `unslop`)
 - `ponytail` (vendored MIT upstream; mandatory for every code edit, outside the two-skill cap)
 
 ## Optional pstack plugin
@@ -108,7 +108,7 @@ The official pstack marketplace is declared and enabled in
 by Claude Code rather than duplicated under `.agents/skills/`. Their installation enables the Claude Code prompt hook to select one fitting
 pstack skill automatically, but it never preloads the entire plugin. Use one
 primary workflow per phase, never multiple equivalent skills from pstack, Levyra,
-or other marketplaces. For prose, use the repository `unslop` skill as the one writing pass, or
+or other marketplaces. For prose, use the repository `inkblood` skill as the one writing pass, or
 `pstack:technical-writing` for substantial technical documentation. See
 `docs/ai/PSTACK_INTEGRATION.md` for selection rules and setup instructions.
 The two-skill phase cap is a ceiling, not an instruction to fill two slots.

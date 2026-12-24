@@ -6,6 +6,8 @@ precedence = "override"
 SPDX-FileCopyrightText = [
   "2026 Lauren Tan",
   "2025 Siqi Chen",
+  "2026 Peter Yang",
+  "2026 Conor Bronsdon",
   "2026 LUC4N3X",
 ]
 SPDX-License-Identifier = "MIT"

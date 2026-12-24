@@ -268,12 +268,12 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         ):
             with self.subTest(prompt=prompt):
                 context = route(prompt)
-                self.assertIn("unslop", context)
+                self.assertIn("inkblood", context)
                 self.assertIn("levyra-pr-review", context)
 
     def test_installed_pstack_writing_is_single_phase(self) -> None:
         context = route("Update the PR description", with_pstack=True)
-        self.assertIn("pstack unslop", context)
+        self.assertIn("repository inkblood", context)
         self.assertNotIn("Mandatory skill load", context)
         self.assertNotIn("levyra-pr-review", context)
 
@@ -283,7 +283,7 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             with_pstack=True,
         )
         self.assertIn("levyra-player", context)
-        self.assertNotIn("pstack unslop", context)
+        self.assertNotIn("repository inkblood", context)
         context = route("Riscrivi il README", with_pstack=True)
         self.assertIn("pstack technical-writing", context)
 
@@ -305,7 +305,7 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         self.assertIn("levyra-player", context)
         for deferred in (
             "levyra-pr-review",
-            "unslop",
+            "inkblood",
             "levyra-release-check",
             "levyra-context-efficiency",
         ):
