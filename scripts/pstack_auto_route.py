@@ -54,7 +54,7 @@ ACTION_VERB = re.compile(
 WRITING_SKILLS = frozenset(("inkblood", "technical-writing"))
 WRITING_RULES = tuple(pattern for name, pattern in RULES if name in WRITING_SKILLS)
 WRITING_SKILL_MENTION = re.compile(
-    r"(\b(?:with|using|via|con|usando)\s+(?:(?:the|la|skill)\s+)*(?:inkblood|unslop)\b)|\b(?:inkblood|unslop)\b",
+    r"(\b(?:with|using|via|con|usando)\s+(?:(?:the|la|skill)\s+)*[`\u0027\"]*(?:inkblood|unslop)\b)|\b(?:inkblood|unslop)\b",
     re.IGNORECASE,
 )
 
