@@ -149,7 +149,7 @@ private fun SpotifyLyricsPreviewCard(track: Track, preview: PlayerLyricsPreview,
             }
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(56.dp)
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, surface)))
+                    .background(Brush.verticalGradient(listOf(surface.copy(alpha = 0f), surface)))
             )
         }
         Spacer(Modifier.height(16.dp))

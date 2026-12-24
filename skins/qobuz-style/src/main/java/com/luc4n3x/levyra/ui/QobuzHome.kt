@@ -397,7 +397,7 @@ private fun QobuzWelcomeArt(modifier: Modifier) {
         drawRect(Brush.radialGradient(listOf(Color(0xFFFF3FD0), Color(0x00FF3FD0)), center = at(0.92f, 0.62f, 0.10f, 0.12f, 0f), radius = size.width * 0.75f))
         drawRect(Brush.radialGradient(listOf(Color(0xFFB9F3FF), Color(0x009B6BFF)), center = at(0.32f, 0.45f, 0.14f, 0.10f, 2.1f), radius = size.width * 0.55f))
         drawRect(Brush.radialGradient(listOf(Color(0xFFFFE680), Color(0x00FFE680)), center = at(0.62f, 0.05f, 0.12f, 0.08f, 4.2f), radius = size.width * 0.55f))
-        drawRect(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color(0x99150A2A)))
+        drawRect(Brush.verticalGradient(0.6f to Color(0x00150A2A), 1f to Color(0x99150A2A)))
     }
 }
 

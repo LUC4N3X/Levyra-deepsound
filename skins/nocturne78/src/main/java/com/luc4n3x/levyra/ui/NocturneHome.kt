@@ -62,10 +62,10 @@ internal fun NocturneHomeHeader(
                     }
                 }
                 Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                    0f to p.black, 0.35f to p.black.copy(alpha = 0.8f), 1f to Color.Transparent
+                    0f to p.black, 0.35f to p.black.copy(alpha = 0.8f), 1f to p.black.copy(alpha = 0f)
                 )))
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to p.black.copy(alpha = 0.88f), 0.38f to Color.Transparent,
+                    0f to p.black.copy(alpha = 0.88f), 0.38f to p.black.copy(alpha = 0f),
                     0.72f to p.black.copy(alpha = 0.5f), 1f to p.black
                 )))
             }

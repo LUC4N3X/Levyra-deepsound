@@ -98,6 +98,7 @@ private fun GlacierGenreChartCard(zone: ExploreZone, rank: Int, kicker: String, 
                     Brush.verticalGradient(
                         0f to MonoDesign.void.copy(alpha = 0.35f),
                         0.38f to Color.Transparent,
+                        0.38f to deep.copy(alpha = 0f),
                         0.62f to deep.copy(alpha = 0.35f),
                         1f to deep.copy(alpha = 0.92f)
                     )

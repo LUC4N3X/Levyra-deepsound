@@ -126,7 +126,7 @@ internal fun GlacierCollectionScreen(
     Box(Modifier.fillMaxSize().background(MonoDesign.base)) {
         Box(
             Modifier.fillMaxWidth().height(520.dp).drawBehind {
-                drawRect(Brush.verticalGradient(0f to glow.copy(alpha = 0.22f), 0.55f to glow.copy(alpha = 0.06f), 1f to Color.Transparent))
+                drawRect(Brush.verticalGradient(0f to glow.copy(alpha = 0.22f), 0.55f to glow.copy(alpha = 0.06f), 1f to glow.copy(alpha = 0f)))
             }
         )
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = top + 56.dp, bottom = bottomInset + 24.dp)) {

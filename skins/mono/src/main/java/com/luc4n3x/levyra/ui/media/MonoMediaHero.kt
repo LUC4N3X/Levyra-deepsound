@@ -108,7 +108,7 @@ internal fun MonoMediaHero(
             val radius = coverPx * 1.05f
             val halo = Brush.radialGradient(
                 0f to glow.copy(alpha = 0.55f), 0.45f to glow.copy(alpha = 0.22f),
-                0.75f to glow.copy(alpha = 0.06f), 1f to Color.Transparent,
+                0.75f to glow.copy(alpha = 0.06f), 1f to glow.copy(alpha = 0f),
                 center = center, radius = radius
             )
             onDrawBehind {

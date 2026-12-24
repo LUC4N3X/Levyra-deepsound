@@ -103,7 +103,7 @@ internal fun QobuzMixArt(variant: Int, modifier: Modifier) {
                 }
             }
         }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to colors[0].copy(alpha = 0.9f))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to colors[0].copy(alpha = 0f), 1f to colors[0].copy(alpha = 0.9f))))
     }
 }
 

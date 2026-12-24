@@ -533,7 +533,7 @@ private fun AtelierTuningDial(
             .drawWithCache {
                 val paper = Brush.verticalGradient(listOf(AtelierPaper, Color(0xFFE2D4B6)))
                 val lamp = Brush.radialGradient(
-                    listOf(AtelierDialGlow.copy(alpha = 0.55f), Color.Transparent),
+                    listOf(AtelierDialGlow.copy(alpha = 0.55f), AtelierDialGlow.copy(alpha = 0f)),
                     center = Offset(size.width / 2f, size.height * 0.75f), radius = size.width * 0.6f
                 )
                 onDrawBehind {

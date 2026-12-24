@@ -183,7 +183,7 @@ internal fun MonoRadioRow(
         Modifier.fillMaxWidth().heightIn(min = 68.dp)
             .drawBehind {
                 if (playing) {
-                    drawRect(Brush.horizontalGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), Color.Transparent)))
+                    drawRect(Brush.horizontalGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), MonoDesign.accent.copy(alpha = 0f))))
                     drawRect(MonoDesign.accent, size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height))
                 }
             }
@@ -345,7 +345,7 @@ internal fun MonoRadioTuner(
                     .clip(MonoDesign.pillShape).background(MonoDesign.accent)
             )
             Box(Modifier.matchParentSize().drawBehind {
-                drawRect(Brush.horizontalGradient(0f to MonoDesign.base, 0.2f to Color.Transparent, 0.8f to Color.Transparent, 1f to MonoDesign.base))
+                drawRect(Brush.horizontalGradient(0f to MonoDesign.base, 0.2f to MonoDesign.base.copy(alpha = 0f), 0.8f to MonoDesign.base.copy(alpha = 0f), 1f to MonoDesign.base))
             })
         }
     }
@@ -384,7 +384,7 @@ internal fun MonoRadioGlow() {
     Box(
         Modifier.fillMaxWidth().height(MonoRadioGlowHeight)
             .drawBehind {
-                drawRect(Brush.verticalGradient(0f to MonoDesign.accent.copy(alpha = 0.24f), 0.45f to MonoDesign.accent.copy(alpha = 0.08f), 1f to Color.Transparent))
+                drawRect(Brush.verticalGradient(0f to MonoDesign.accent.copy(alpha = 0.24f), 0.45f to MonoDesign.accent.copy(alpha = 0.08f), 1f to MonoDesign.accent.copy(alpha = 0f)))
             }
     )
 }

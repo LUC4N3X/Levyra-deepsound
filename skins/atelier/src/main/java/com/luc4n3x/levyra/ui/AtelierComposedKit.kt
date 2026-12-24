@@ -305,8 +305,8 @@ internal class AtelierComposedKit(
                 Modifier.matchParentSize().drawWithCache {
                     val fade = Brush.verticalGradient(
                         0f to AtelierDesign.room,
-                        0.2f to Color.Transparent,
-                        0.62f to Color.Transparent,
+                        0.2f to AtelierDesign.room.copy(alpha = 0f),
+                        0.62f to AtelierDesign.room.copy(alpha = 0f),
                         1f to AtelierDesign.room
                     )
                     onDrawBehind { drawRect(fade) }

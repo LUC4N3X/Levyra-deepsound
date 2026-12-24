@@ -32,7 +32,7 @@ internal fun PrismAtmosphere(modifier: Modifier = Modifier) {
     val palette = LevyraActivePalette
     val wash = PrismAccent.wash(palette.isLight)
     Box(modifier.fillMaxSize().background(palette.black).drawWithCache {
-        val top = Brush.verticalGradient(listOf(wash.copy(alpha = wash.alpha * 0.6f), Color.Transparent), endY = size.height * 0.32f)
+        val top = Brush.verticalGradient(listOf(wash.copy(alpha = wash.alpha * 0.6f), wash.copy(alpha = 0f)), endY = size.height * 0.32f)
         onDrawBehind { drawRect(top) }
     })
 }
@@ -46,9 +46,9 @@ internal fun PrismPlayerAtmosphere(modifier: Modifier = Modifier) {
     }
     val wash = PrismAccent.wash(palette.isLight)
     Box(modifier.fillMaxSize().background(palette.black).drawWithCache {
-        val fall = Brush.verticalGradient(listOf(wash, wash.copy(alpha = wash.alpha * 0.35f), Color.Transparent), endY = size.height * 0.72f)
+        val fall = Brush.verticalGradient(listOf(wash, wash.copy(alpha = wash.alpha * 0.35f), wash.copy(alpha = 0f)), endY = size.height * 0.72f)
         val halo = Brush.radialGradient(
-            listOf(palette.violet.copy(alpha = if (palette.isLight) 0.05f else 0.10f), Color.Transparent),
+            listOf(palette.violet.copy(alpha = if (palette.isLight) 0.05f else 0.10f), palette.violet.copy(alpha = 0f)),
             center = Offset(size.width * 0.5f, size.height * 0.3f), radius = size.width * 0.8f
         )
         onDrawBehind { drawRect(fall); drawRect(halo) }

@@ -59,8 +59,8 @@ internal fun MonoPulseCard(pulse: ListeningPulse, onOpen: () -> Unit) {
             .clip(MonoDesign.panelShape)
             .drawBehind {
                 drawRect(Brush.linearGradient(listOf(MonoDesign.raised, MonoDesign.surface), Offset.Zero, Offset(size.width, size.height)))
-                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), Color.Transparent), center = Offset(size.width, 0f), radius = size.width * 0.9f))
-                drawRect(Brush.horizontalGradient(0f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.10f), 1f to Color.Transparent), size = Size(size.width, 1.dp.toPx()))
+                drawRect(Brush.radialGradient(listOf(MonoDesign.accent.copy(alpha = 0.14f), MonoDesign.accent.copy(alpha = 0f)), center = Offset(size.width, 0f), radius = size.width * 0.9f))
+                drawRect(Brush.horizontalGradient(0f to Color.White.copy(alpha = 0f), 0.5f to Color.White.copy(alpha = 0.10f), 1f to Color.White.copy(alpha = 0f)), size = Size(size.width, 1.dp.toPx()))
             }
             .border(1.dp, MonoDesign.hairline, MonoDesign.panelShape)
             .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Surface, onClickLabel = strings.listeningInsights)

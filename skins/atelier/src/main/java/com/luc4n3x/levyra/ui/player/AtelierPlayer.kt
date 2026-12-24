@@ -784,8 +784,8 @@ private fun AtelierSceneProjection(
             .graphicsLayer { alpha = ProjectionStrength * AtelierStageClock.scrim(AtelierStage.expansion().coerceIn(0f, 1f)) }
             .drawWithContent {
                 drawContent()
-                drawRect(Brush.verticalGradient(0f to room.copy(alpha = 0.55f), 0.22f to Color.Transparent, 0.7f to Color.Transparent, 1f to room))
-                drawRect(Brush.horizontalGradient(0f to room.copy(alpha = 0.45f), 0.18f to Color.Transparent, 0.82f to Color.Transparent, 1f to room.copy(alpha = 0.45f)))
+                drawRect(Brush.verticalGradient(0f to room.copy(alpha = 0.55f), 0.22f to room.copy(alpha = 0f), 0.7f to room.copy(alpha = 0f), 1f to room))
+                drawRect(Brush.horizontalGradient(0f to room.copy(alpha = 0.45f), 0.18f to room.copy(alpha = 0f), 0.82f to room.copy(alpha = 0f), 1f to room.copy(alpha = 0.45f)))
             }
     ) {
         if (hasCanvas) {

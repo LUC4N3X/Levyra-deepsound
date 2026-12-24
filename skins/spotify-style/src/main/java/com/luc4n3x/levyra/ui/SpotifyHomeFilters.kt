@@ -130,7 +130,7 @@ internal fun SpotifyHomeFilterBar(
         }
         Box(
             Modifier.padding(start = 40.dp).width(12.dp).fillMaxHeight()
-                .background(Brush.horizontalGradient(listOf(SpotifyDesign.base, Color.Transparent)))
+                .background(Brush.horizontalGradient(listOf(SpotifyDesign.base, SpotifyDesign.base.copy(alpha = 0f))))
         )
         Box(
             Modifier.align(Alignment.CenterStart).padding(start = 8.dp).size(48.dp).clip(CircleShape)
