@@ -71,6 +71,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.ArtworkPalette
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import kotlin.math.roundToInt
 import com.luc4n3x.levyra.desktop.app.util.Format
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerMode
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerState
@@ -105,7 +106,9 @@ fun PlayerBar(
     settings: DesktopSettings,
     onUpdateSettings: ((DesktopSettings) -> DesktopSettings) -> Unit,
     modifier: Modifier = Modifier,
-    relaySlot: @Composable () -> Unit = {}
+    relaySlot: @Composable () -> Unit = {},
+    onOpenArtist: (String) -> Unit = {},
+    resolveArtists: suspend (String) -> List<CollectionRef> = { emptyList() }
 ) {
     val strings = LocalStrings.current
     val accent = LocalAccentColor.current
@@ -177,12 +180,11 @@ fun PlayerBar(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Text(
-                            text = track?.displaySubtitle.orEmpty(),
+                        PlayerArtistSubtitle(
+                            track = track,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            onOpenArtist = onOpenArtist,
+                            resolveArtists = resolveArtists
                         )
                         if (state.unavailableReason.isNotBlank()) {
                             Text(state.unavailableReason, style = MaterialTheme.typography.labelSmall,

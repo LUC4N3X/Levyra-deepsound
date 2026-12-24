@@ -84,7 +84,7 @@ internal fun PlayerExpressiveDeck(
     compact: Boolean,
     scrollable: Boolean,
     gutter: Dp,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -308,7 +308,7 @@ private fun ExpressiveHeadline(
     isFavorite: Boolean,
     animated: Boolean,
     compact: Boolean,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier
 ) {

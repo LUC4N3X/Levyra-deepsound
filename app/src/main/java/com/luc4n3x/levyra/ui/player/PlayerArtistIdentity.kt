@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,19 +15,26 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,13 +42,16 @@ import androidx.compose.ui.zIndex
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.artwork.SeamlessArtworkImage
+import com.luc4n3x.levyra.ui.searchArtistAudienceDetail
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
+import com.luc4n3x.levyra.viewmodel.listedArtistHits
+import kotlinx.coroutines.delay
 
 private const val PlayerArtistAvatarLimit = 2
 private val PlayerTopArtistAvatarSize = 46.dp
 private val PlayerTopArtistAvatarStep = 34.dp
-private val PlayerArtistPickerAvatar = 78.dp
-private val PlayerArtistPickerCardWidth = 118.dp
+private val PlayerArtistPickerAvatar = 56.dp
+private const val PlayerArtistLookupPatienceMs = 2_000L
 
 @Composable
 internal fun PlayerTopArtistCluster(
@@ -152,9 +163,14 @@ internal fun PlayerArtistPickerSheet(
     title: String,
     surfaces: PlayerSurfaceTokens,
     animated: Boolean,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: (ArtistHit) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val listedArtists by produceState(emptyList<ArtistHit>(), track.id, track.artist) {
+        delay(PlayerArtistLookupPatienceMs)
+        value = listedArtistHits(track)
+    }
+    val shownArtists = artists.ifEmpty { listedArtists }
     PlayerSheetFrame(
         surfaces = surfaces,
         animated = animated,
@@ -163,17 +179,20 @@ internal fun PlayerArtistPickerSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = LevyraPlayerDesign.Gutter)
                 .padding(bottom = LevyraPlayerDesign.SpaceXl),
             verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceLg)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceXs)) {
+            Column(
+                modifier = Modifier.padding(horizontal = LevyraPlayerDesign.Gutter),
+                verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceXs)
+            ) {
                 Text(
                     text = title,
                     color = surfaces.content,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.4).sp
+                    letterSpacing = (-0.4).sp,
+                    modifier = Modifier.semantics { heading() }
                 )
                 Text(
                     text = track.artist,
@@ -184,7 +203,7 @@ internal fun PlayerArtistPickerSheet(
                 )
             }
 
-            if (artists.isEmpty()) {
+            if (shownArtists.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -198,20 +217,24 @@ internal fun PlayerArtistPickerSheet(
                     )
                 }
             } else {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd)
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = LevyraPlayerDesign.GutterCompact)
+                        .clip(LevyraPlayerDesign.ShapeMd),
+                    verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.DockGap)
                 ) {
                     itemsIndexed(
-                        items = artists,
+                        items = shownArtists,
                         key = { index, artist -> artist.browseId.ifBlank { "$index:${artist.name}" } },
                         contentType = { _, _ -> "PlayerArtistIdentity-artists" }
-                    ) { index, artist ->
-                        PlayerArtistPickerCard(
+                    ) { _, artist ->
+                        PlayerArtistPickerRow(
                             artist = artist,
                             surfaces = surfaces,
                             onClick = {
                                 dismiss()
-                                onArtistClick(index)
+                                onArtistClick(artist)
                             }
                         )
                     }
@@ -222,48 +245,68 @@ internal fun PlayerArtistPickerSheet(
 }
 
 @Composable
-private fun PlayerArtistPickerCard(
+private fun PlayerArtistPickerRow(
     artist: ArtistHit,
     surfaces: PlayerSurfaceTokens,
     onClick: () -> Unit
 ) {
-    Column(
+    val audience = searchArtistAudienceDetail(artist.subscribers)
+    Row(
         modifier = Modifier
-            .width(PlayerArtistPickerCardWidth)
-            .clip(LevyraPlayerDesign.ShapeMd)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(LevyraPlayerDesign.DockInnerCorner))
             .background(surfaces.controlQuiet)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(
-                horizontal = LevyraPlayerDesign.SpaceMd,
-                vertical = LevyraPlayerDesign.SpaceLg
+                horizontal = LevyraPlayerDesign.SpaceLg,
+                vertical = LevyraPlayerDesign.SpaceMd
             ),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd)
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceLg)
     ) {
         Box(
             modifier = Modifier
                 .size(PlayerArtistPickerAvatar)
                 .clip(CircleShape)
                 .background(surfaces.control)
-                .border(1.dp, surfaces.content.copy(alpha = 0.14f), CircleShape)
         ) {
             SeamlessArtworkImage(
                 url = artist.thumbnailUrl,
-                contentDescription = artist.name,
+                contentDescription = null,
                 modifier = Modifier.fillMaxSize()
             ) {
-                PlayerArtistInitial(artist.name, surfaces, 24.sp)
+                PlayerArtistInitial(artist.name, surfaces, 20.sp)
             }
         }
-        Text(
-            text = artist.name,
-            color = surfaces.content,
-            fontSize = 13.sp,
-            lineHeight = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceXxs)
+        ) {
+            Text(
+                text = artist.name,
+                color = surfaces.content,
+                fontSize = 16.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (audience.isNotBlank()) {
+                Text(
+                    text = audience,
+                    color = surfaces.contentMuted,
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = surfaces.contentMuted,
+            modifier = Modifier.size(LevyraPlayerDesign.DockGlyph)
         )
     }
 }

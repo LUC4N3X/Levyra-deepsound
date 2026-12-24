@@ -94,17 +94,57 @@ internal fun canonicalArtistBrowseIds(values: Iterable<String>): List<String> =
 
 internal data class ArtistCredit(val name: String, val browseId: String)
 
+fun isNavigableArtistName(name: String): Boolean {
+    val clean = name.trim()
+    return clean.length >= 2 &&
+        !clean.equals("YouTube Music", ignoreCase = true) &&
+        !clean.equals("YouTube", ignoreCase = true)
+}
+
 internal fun artistDisplayCandidates(value: String): List<String> {
     val clean = value.trim()
     if (clean.isBlank()) return emptyList()
-    return ARTIST_EXPLICIT_SEPARATOR
+    val explicitParts = ARTIST_EXPLICIT_SEPARATOR
         .split(clean)
         .map(String::trim)
         .filter { it.length >= 2 }
+    if (explicitParts.size < 2) return emptyList()
+    val hasListPunctuation = clean.contains(',') || clean.contains(';')
+    val expanded = if (hasListPunctuation) {
+        explicitParts.flatMap { part ->
+            val joined = ARTIST_JOINED_SEPARATOR.split(part).map(String::trim).filter { it.length >= 2 }
+            if (joined.size >= 2 && joined.all { it.split(ARTIST_WHITESPACE).size <= 4 }) {
+                joined
+            } else {
+                listOf(part)
+            }
+        }
+    } else {
+        explicitParts
+    }
+    return expanded
         .distinctBy(::artistIdentityKey)
         .takeIf { it.size >= 2 }
         .orEmpty()
 }
+
+internal fun joinedArtistCandidates(value: String): List<String> {
+    val clean = value.trim()
+    if (clean.isBlank()) return emptyList()
+    if (ARTIST_EXPLICIT_SEPARATOR.containsMatchIn(clean)) return emptyList()
+    val parts = ARTIST_JOINED_SEPARATOR
+        .split(clean)
+        .map(String::trim)
+        .filter { it.length >= 2 }
+    if (parts.size != 2 || !parts.all { it.split(ARTIST_WHITESPACE).size <= 4 }) return emptyList()
+    return parts
+        .distinctBy(::artistIdentityKey)
+        .takeIf { it.size == 2 }
+        .orEmpty()
+}
+
+fun creditedArtistCandidates(value: String): List<String> =
+    artistDisplayCandidates(value).ifEmpty { joinedArtistCandidates(value) }
 
 internal fun artistCredits(value: String, artistBrowseIds: List<String>): List<ArtistCredit> {
     val clean = value.trim()

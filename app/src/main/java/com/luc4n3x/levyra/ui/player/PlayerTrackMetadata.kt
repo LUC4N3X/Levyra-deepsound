@@ -69,7 +69,7 @@ internal fun PlayerTrackMetadata(
     compact: Boolean,
     openArtistLabel: String,
     favoritesLabel: String,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
     moreLabel: String = "",

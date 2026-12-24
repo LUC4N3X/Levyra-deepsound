@@ -131,6 +131,7 @@ kotlin {
             androidTestSourceRoots.forEach { srcDir(it) }
             include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")
             include("com/luc4n3x/levyra/core/LevyraSourceRoots.kt")
+            include("com/luc4n3x/levyra/domain/ArtistIdentityTest.kt")
             include("com/luc4n3x/levyra/domain/PlaylistTrackSortTest.kt")
             include("com/luc4n3x/levyra/domain/FluidMotionTest.kt")
             include("com/luc4n3x/levyra/domain/MotionPresetTest.kt")

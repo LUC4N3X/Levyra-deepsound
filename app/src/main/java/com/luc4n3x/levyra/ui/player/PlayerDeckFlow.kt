@@ -178,7 +178,7 @@ internal fun PlayerFlowDeck(
     gutter: Dp,
     artworkCap: Dp,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onShuffle: () -> Unit,
     onPrevious: () -> Unit,
@@ -413,7 +413,7 @@ private fun FlowHeadline(
     animated: Boolean,
     compact: Boolean,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onAddToPlaylist: (() -> Unit)?,
     modifier: Modifier = Modifier

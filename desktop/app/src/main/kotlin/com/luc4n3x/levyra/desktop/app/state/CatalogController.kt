@@ -208,6 +208,8 @@ class CatalogController(
         collectionState.value = CollectionUiState(ref = ref, page = CatalogPage(tracks = tracks))
     }
 
+    suspend fun creditedArtists(credit: String): List<CollectionRef> = catalog.creditedArtists(credit)
+
     fun openArtist(name: String) {
         cancelCollectionJobs()
         collectionState.value = CollectionUiState(

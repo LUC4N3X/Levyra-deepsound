@@ -1,8 +1,12 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.isNavigableArtistName
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ArtistReferenceTest {
@@ -94,6 +98,107 @@ class ArtistReferenceTest {
         assertEquals(false, isNavigableArtistName("youtube music"))
         assertEquals(true, isNavigableArtistName("U2"))
     }
+
+    @Test
+    fun `resolvePlayerArtistHits returns structured credits immediately before artwork resolves`() = runBlocking {
+        val track = track(
+            artist = "Luis Fonsi, Daddy Yankee",
+            browseIds = listOf("UCfonsi", "UCyankee")
+        )
+
+        val immediate = resolvePlayerArtistHits(
+            track = track,
+            resolveArtwork = false,
+            findByBrowseId = { _, _ -> error("must not fetch artwork") },
+            findByName = { error("must not fetch by name") }
+        )
+
+        assertEquals(listOf("Luis Fonsi", "Daddy Yankee"), immediate.map(ArtistHit::name))
+        assertEquals(listOf("UCfonsi", "UCyankee"), immediate.map(ArtistHit::browseId))
+    }
+
+    @Test
+    fun `resolvePlayerArtistHits keeps all explicit artists when one lookup misses`() = runBlocking {
+        val track = track(artist = "Anirudh Ravichander, Dhanush, Jonita Gandhi")
+
+        val resolved = resolvePlayerArtistHits(
+            track = track,
+            resolveArtwork = true,
+            findByBrowseId = { _, _ -> null },
+            findByName = { name ->
+                when (name) {
+                    "Anirudh Ravichander" -> artistHit("Anirudh Ravichander", "UCanirudh")
+                    "Dhanush" -> artistHit("Dhanush", "UCdhanush")
+                    else -> null
+                }
+            }
+        )
+
+        assertEquals(
+            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
+            resolved.map(ArtistHit::name)
+        )
+        assertEquals(listOf("UCanirudh", "UCdhanush", ""), resolved.map(ArtistHit::browseId))
+    }
+
+    @Test
+    fun `resolvePlayerArtistHits returns the exact combined artist instead of splitting it`() = runBlocking {
+        val track = track(artist = "Tyler, The Creator")
+
+        val resolved = resolvePlayerArtistHits(
+            track = track,
+            resolveArtwork = true,
+            findByBrowseId = { _, _ -> null },
+            findByName = { name ->
+                if (name == "Tyler, The Creator") artistHit("Tyler, The Creator", "UCtyler") else null
+            }
+        )
+
+        assertEquals(listOf("UCtyler"), resolved.map(ArtistHit::browseId))
+    }
+
+    @Test
+    fun `resolvePlayerArtistHits resolves verified ampersand collaboration and protects bands`() = runBlocking {
+        val collab = resolvePlayerArtistHits(
+            track = track(artist = "Lady Gaga & Bruno Mars"),
+            resolveArtwork = true,
+            findByBrowseId = { _, _ -> null },
+            findByName = { name ->
+                when (name) {
+                    "Lady Gaga" -> artistHit("Lady Gaga", "UCgaga")
+                    "Bruno Mars" -> artistHit("Bruno Mars", "UCbruno")
+                    else -> null
+                }
+            }
+        )
+        assertEquals(listOf("Lady Gaga", "Bruno Mars"), collab.map(ArtistHit::name))
+
+        val offlineBand = resolvePlayerArtistHits(
+            track = track(artist = "Simon & Garfunkel"),
+            resolveArtwork = true,
+            findByBrowseId = { _, _ -> null },
+            findByName = { null }
+        )
+        assertTrue(offlineBand.isEmpty())
+    }
+
+    @Test
+    fun `listed artists cover explicit credits and never split a pair`() {
+        assertEquals(
+            listOf("Lady Gaga", "Bruno Mars"),
+            listedArtistHits(track(artist = "Lady Gaga, Bruno Mars")).map(ArtistHit::name)
+        )
+        assertTrue(listedArtistHits(track(artist = "Simon & Garfunkel")).isEmpty())
+    }
+
+    private fun artistHit(name: String, browseId: String) = ArtistHit(
+        name = name,
+        subscribers = "",
+        thumbnailUrl = "",
+        accentStart = 0,
+        accentEnd = 0,
+        browseId = browseId
+    )
 
     private fun track(
         id: String = "track-1",

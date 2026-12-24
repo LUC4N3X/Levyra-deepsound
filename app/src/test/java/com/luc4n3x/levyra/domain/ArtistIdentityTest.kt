@@ -109,6 +109,42 @@ class ArtistIdentityTest {
     }
 
     @Test
+    fun displayCandidatesSplitTrailingAmpersandInCommaList() {
+        assertEquals(
+            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
+            artistDisplayCandidates("Anirudh Ravichander, Dhanush & Jonita Gandhi")
+        )
+    }
+
+    @Test
+    fun displayCandidatesKeepDuoIntactWithFeaturingCredit() {
+        assertEquals(
+            listOf("Simon & Garfunkel", "Guest"),
+            artistDisplayCandidates("Simon & Garfunkel feat. Guest")
+        )
+    }
+
+    @Test
+    fun joinedCandidatesSplitTwoArtistAmpersandCreditsOnly() {
+        assertEquals(
+            listOf("Lady Gaga", "Bruno Mars"),
+            joinedArtistCandidates("Lady Gaga & Bruno Mars")
+        )
+        assertTrue(joinedArtistCandidates("Fred De Palma, Anitta").isEmpty())
+    }
+
+    @Test
+    fun creditedCandidatesCoverListsAndPairsButNotSingleNames() {
+        assertEquals(
+            listOf("Anirudh Ravichander", "Dhanush", "Jonita Gandhi"),
+            creditedArtistCandidates("Anirudh Ravichander, Dhanush & Jonita Gandhi")
+        )
+        assertEquals(listOf("Lady Gaga", "Bruno Mars"), creditedArtistCandidates("Lady Gaga & Bruno Mars"))
+        assertTrue(creditedArtistCandidates("Queen").isEmpty())
+        assertTrue(creditedArtistCandidates(" ").isEmpty())
+    }
+
+    @Test
     fun realArtistNamesRemainEligible() {
         assertTrue(isArtistShelfNameEligible("Annalisa"))
         assertTrue(isArtistShelfNameEligible("Samurai Jay"))

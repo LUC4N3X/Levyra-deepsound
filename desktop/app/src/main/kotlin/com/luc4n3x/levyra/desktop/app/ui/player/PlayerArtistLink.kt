@@ -1,0 +1,183 @@
+package com.luc4n3x.levyra.desktop.app.ui.player
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
+import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
+import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.domain.creditedArtistCandidates
+import com.luc4n3x.levyra.domain.isNavigableArtistName
+
+@Composable
+internal fun PlayerArtistSubtitle(
+    track: Track?,
+    style: TextStyle,
+    onOpenArtist: (String) -> Unit,
+    resolveArtists: suspend (String) -> List<CollectionRef>,
+    modifier: Modifier = Modifier,
+    centered: Boolean = false
+) {
+    if (track == null) return
+    val strings = LocalStrings.current
+    val severalArtists = remember(track.artist) { creditedArtistCandidates(track.artist).size > 1 }
+    var menuExpanded by remember(track.id, track.artist) { mutableStateOf(false) }
+    var artists by remember(track.id, track.artist) { mutableStateOf(emptyList<CollectionRef>()) }
+    val currentOnOpenArtist by rememberUpdatedState(onOpenArtist)
+
+    LaunchedEffect(track.id, track.artist, menuExpanded) {
+        if (!menuExpanded || artists.isNotEmpty()) return@LaunchedEffect
+        val resolved = resolveArtists(track.artist)
+        if (resolved.size > 1) {
+            artists = resolved
+        } else {
+            menuExpanded = false
+            resolved.firstOrNull()?.let { currentOnOpenArtist(it.title) }
+        }
+    }
+
+    if (track.live || !isNavigableArtistName(track.artist)) {
+        if (track.displaySubtitle.isNotBlank()) {
+            Text(
+                text = track.displaySubtitle,
+                style = style,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = modifier
+            )
+        }
+        return
+    }
+
+    val interaction = remember(track.id) { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val artistColor = if (hovered) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start
+    ) {
+        Box {
+            Text(
+                text = track.artist,
+                style = style,
+                color = artistColor,
+                textDecoration = if (hovered) TextDecoration.Underline else TextDecoration.None,
+                textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .hoverable(interaction)
+                    .clickable(
+                        interactionSource = interaction,
+                        indication = LevyraFocusIndication,
+                        role = Role.Button,
+                        onClickLabel = strings.openArtist,
+                        onClick = {
+                            if (severalArtists) menuExpanded = true else onOpenArtist(track.artist)
+                        }
+                    )
+            )
+            DropdownMenu(
+                expanded = menuExpanded,
+                onDismissRequest = { menuExpanded = false },
+                modifier = Modifier
+                    .width(280.dp)
+                    .heightIn(max = 420.dp)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            ) {
+                PlayerArtistMenuItems(strings.openArtist, artists) { artist ->
+                    menuExpanded = false
+                    onOpenArtist(artist.title)
+                }
+            }
+        }
+        if (track.album.isNotBlank()) {
+            Text(
+                text = " · ${track.album}",
+                style = style,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlayerArtistMenuItems(
+    title: String,
+    artists: List<CollectionRef>,
+    onSelect: (CollectionRef) -> Unit
+) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 6.dp)
+    )
+    if (artists.isEmpty()) {
+        Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+        }
+    }
+    artists.forEach { artist ->
+        DropdownMenuItem(
+            text = {
+                Text(
+                    text = artist.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+            },
+            leadingIcon = {
+                Artwork(url = artist.artworkUrl, modifier = Modifier.size(40.dp), cornerRadius = 20.dp, iconSize = 18.dp)
+            },
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            onClick = { onSelect(artist) }
+        )
+    }
+}

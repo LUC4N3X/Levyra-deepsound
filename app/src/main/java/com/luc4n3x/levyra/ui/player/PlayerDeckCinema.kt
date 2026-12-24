@@ -192,7 +192,7 @@ internal fun PlayerCinemaDeck(
     gutter: Dp,
     artworkCap: Dp,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onPrevious: () -> Unit,
     onTogglePlay: () -> Unit,
@@ -391,7 +391,7 @@ private fun CinemaCredits(
     surfaces: PlayerSurfaceTokens,
     animated: Boolean,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current
@@ -564,7 +564,7 @@ private fun CinemaFeature(
     compact: Boolean,
     artworkCap: Dp,
     stepDirection: Int,
-    onArtistClick: (Int) -> Unit,
+    onArtistClick: () -> Unit,
     headlineModifier: Modifier
 ) {
     val strings = LocalLevyraStrings.current
