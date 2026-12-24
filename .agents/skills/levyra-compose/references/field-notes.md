@@ -172,10 +172,12 @@ Hard limits and traps found in Levyra Compose code.
 ## Gradient fades (footgun pass, 2026-12)
 
 - `Color.Transparent` in a Compose gradient does not drag the fade through grey.
-  Android and desktop interpolate premultiplied colours, so it draws the same
-  pixels as `colour.copy(alpha = 0f)`: measured difference 0 on API 26, on
-  API 37 (CPU and GPU) and on desktop Skia. Do not rewrite these stops, and ignore the footgun
-  scan hits about them.
+  Raw Skia interpolates unpremultiplied by default, but Android's gradient
+  shaders and Compose desktop (`GradientStyle(isPremul = true)`) interpolate
+  premultiplied, so it draws the same pixels as `colour.copy(alpha = 0f)`.
+  Linear, radial and sweep, same background: maximum channel difference 0 with
+  `android.graphics` shaders on API 26 and 37, and with Compose desktop 1.11.1.
+  Do not rewrite these stops, and ignore the footgun scan hits about them.
 - Before a mechanical sweep, render one case before and after and compare the
   pixels.
 - `LevyraBlack`, `LevyraPanel` and `prismPageBackground` follow the active

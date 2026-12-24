@@ -57,8 +57,9 @@ Procedures that worked, and traps that cost time.
   file first. Before restoring it, force-stop the app again: the running process
   keeps the sweep skin cached and its next settings write overwrites the file.
 - An empty crash buffer does not rule out an ANR: check `am_anr` in
-  `logcat -b events` too. "failed to complete startup" next to `dvm_lock_sample`
-  lines from `system_server` is an emulator stall, not an app hang.
+  `logcat -b events` too. `dvm_lock_sample` lines from `system_server` next to
+  "failed to complete startup" suggest a stalled emulator but do not prove it:
+  read the ANR trace and repeat the cold start before ruling out the app.
 - Instrumented tests that need the installed app: `am instrument` with a class
   filter; `connectedAndroidTest` uninstalls the app.
 
