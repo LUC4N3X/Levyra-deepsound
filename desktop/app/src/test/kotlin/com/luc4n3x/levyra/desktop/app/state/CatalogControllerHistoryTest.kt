@@ -31,15 +31,29 @@ class CatalogControllerHistoryTest {
         assertRestarted(unresolvedArtist("Artist")) { openArtist("Artist") }
     }
 
-    @Test fun theCollectionBehindNowPlayingSurvivesAnArtistVisit() = withController { controller, _ ->
+    @Test fun theCollectionBehindNowPlayingSurvivesAnArtistVisit() = withController { controller, loads ->
         val album = CollectionRef("album", "Album", url = "https://example.test/album", kind = CollectionKind.PLAYLIST)
         controller.openCollection(album)
         controller.parkCollection()
         controller.openArtist("Other")
+        val startedBeforeReturn = loads.started
 
         controller.unparkCollection()
 
         assertEquals(album, controller.collection.value.ref)
+        assertEquals(startedBeforeReturn + 1, loads.started)
+    }
+
+    @Test fun aUrlStillLoadingBehindNowPlayingIsLoadedAgain() = withController { controller, loads ->
+        controller.openCollectionFromUrl("https://example.test/list") {}
+        controller.parkCollection()
+        controller.openArtist("Other")
+        val startedBeforeReturn = loads.started
+
+        controller.unparkCollection()
+
+        assertEquals("https://example.test/list", controller.collection.value.sourceUrl)
+        assertEquals(startedBeforeReturn + 1, loads.started)
     }
 
     private fun assertRestarted(ref: CollectionRef, open: CatalogController.() -> Unit) = withController { controller, loads ->

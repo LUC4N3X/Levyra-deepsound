@@ -44,7 +44,8 @@ data class CollectionUiState(
     val loadingMore: Boolean = false,
     val error: String = "",
     val description: String = "",
-    val metadata: String = ""
+    val metadata: String = "",
+    val sourceUrl: String = ""
 ) {
     val canLoadMore: Boolean get() = page.cursor != null && !loadingMore && !loading
 }
@@ -173,9 +174,7 @@ class CatalogController(
     }
 
     fun pushCollectionHistory() {
-        if (collectionState.value.ref != null) {
-            collectionHistory.addLast(collectionState.value)
-        }
+        collectionState.value.takeIf { it.restorable }?.let(collectionHistory::addLast)
     }
 
     fun clearCollectionHistory() {
@@ -185,7 +184,7 @@ class CatalogController(
 
     fun parkCollection() {
         collectionHistory.clear()
-        parkedCollection = collectionState.value.takeIf { it.ref != null }
+        parkedCollection = collectionState.value.takeIf { it.restorable }
     }
 
     fun unparkCollection() {
@@ -205,7 +204,8 @@ class CatalogController(
     private fun restoreCollection(previous: CollectionUiState) {
         val ref = previous.ref
         when {
-            !previous.loading || ref == null -> collectionState.value = previous.copy(loadingMore = false)
+            !previous.loading -> collectionState.value = previous.copy(loadingMore = false)
+            ref == null -> openCollectionFromUrl(previous.sourceUrl) {}
             ref.kind == CollectionKind.ARTIST && ref.url.isBlank() -> openArtist(ref.title)
             else -> openCollection(ref)
         }
@@ -245,7 +245,7 @@ class CatalogController(
         val trimmed = url.trim()
         if (trimmed.isEmpty()) return
         cancelCollectionJobs()
-        collectionState.value = CollectionUiState(loading = true)
+        collectionState.value = CollectionUiState(loading = true, sourceUrl = trimmed)
         onOpened()
         collectionJob = scope.launch {
             loadCollection { catalog.collectionFromUrl(trimmed) }
@@ -351,6 +351,8 @@ class CatalogController(
             )
         }
     }
+
+    private val CollectionUiState.restorable: Boolean get() = ref != null || sourceUrl.isNotEmpty()
 
     private fun cancelSearchJobs() {
         searchJob?.cancel()
