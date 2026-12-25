@@ -69,7 +69,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import com.luc4n3x.levyra.data.ArtworkFetchPriority
 import com.luc4n3x.levyra.data.LevyraArtworkCache
+import com.luc4n3x.levyra.ui.artwork.SEAMLESS_ARTWORK_CROSSFADE_MS
 import com.luc4n3x.levyra.domain.LevyraCanvasQuality
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.motion.MotionArtwork
@@ -228,8 +233,16 @@ private fun AuraStaticArtwork(artworkUrl: String) {
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         if (canBlur) {
+            val context = LocalContext.current
+            val backdrop = remember(context, artworkUrl) {
+                ImageRequest.Builder(context)
+                    .data(LevyraArtworkCache.large(artworkUrl))
+                    .apply { extras.set(ArtworkFetchPriority, true) }
+                    .crossfade(SEAMLESS_ARTWORK_CROSSFADE_MS)
+                    .build()
+            }
             BlurredArtwork(
-                model = LevyraArtworkCache.large(artworkUrl),
+                model = backdrop,
                 radius = 80.dp,
                 modifier = Modifier
                     .fillMaxSize()

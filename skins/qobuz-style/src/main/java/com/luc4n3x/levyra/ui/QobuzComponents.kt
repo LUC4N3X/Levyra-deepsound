@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -403,9 +404,7 @@ internal fun qobuzTagPalette(identity: String): Pair<Color, Color> =
 
 private fun Modifier.cardWidth(width: Dp): Modifier = if (width == Dp.Unspecified) fillMaxWidth() else width(width)
 
-internal fun Density.qobuzGridCellWidth(gridWidthPx: Int, columns: Int = 0): Dp {
-    val gap = QobuzDesign.itemGap.roundToPx()
-    val available = gridWidthPx - QobuzDesign.gutter.roundToPx() * 2
-    val count = if (columns > 0) columns else maxOf((available + gap) / (QobuzDesign.gridCard.roundToPx() + gap), 1)
-    return ((available - gap * (count - 1)) / count).toDp()
-}
+internal fun Density.qobuzGridCellWidth(gridWidthPx: Int, cells: GridCells): Dp =
+    with(cells) {
+        calculateCrossAxisCellSizes(gridWidthPx - QobuzDesign.gutter.roundToPx() * 2, QobuzDesign.itemGap.roundToPx())
+    }.first().toDp()

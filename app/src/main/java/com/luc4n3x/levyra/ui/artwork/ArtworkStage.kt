@@ -120,7 +120,7 @@ internal fun seamlessFallbackPlacement(phase: SeamlessArtworkPhase, bridged: Boo
         SeamlessArtworkPhase.Failed -> SeamlessFallbackPlacement.Above
     }
 
-private const val SEAMLESS_ARTWORK_CROSSFADE_MS = 280
+internal const val SEAMLESS_ARTWORK_CROSSFADE_MS = 280
 private const val SEAMLESS_ARTWORK_BRIDGE_MS = 900L
 private const val SEAMLESS_ARTWORK_FALLBACK_FADE_MS = 220
 

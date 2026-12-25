@@ -27,7 +27,7 @@ internal class EditorialCoverInterceptor : Interceptor {
         val (source, fallback) = (chain.request.data as? String)?.let(EditorialPickCovers::sourceOf) ?: return chain.proceed()
         val request = chain.request.newBuilder()
             .data(source)
-            .transformations(EditorialBadgeRemoval(hardwareOutput = chain.request.allowHardware))
+            .transformations(editorialTransformations(chain.request.transformations, chain.request.allowHardware))
             .build()
         val result = chain.withRequest(request).proceed()
         if (result !is ErrorResult || fallback.isBlank()) return result
@@ -35,7 +35,10 @@ internal class EditorialCoverInterceptor : Interceptor {
     }
 }
 
-internal class EditorialBadgeRemoval(private val hardwareOutput: Boolean) : Transformation() {
+internal fun editorialTransformations(following: List<Transformation>, allowHardware: Boolean): List<Transformation> =
+    listOf(EditorialBadgeRemoval(hardwareOutput = allowHardware && following.isEmpty())) + following
+
+internal class EditorialBadgeRemoval(val hardwareOutput: Boolean) : Transformation() {
     override val cacheKey: String = "levyra-editorial-badge-v1"
 
     override suspend fun transform(input: Bitmap, size: Size): Bitmap {

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.artwork
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.os.Build
 import androidx.compose.foundation.layout.Box
@@ -35,6 +36,7 @@ import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.domain.artworkBlurPlan
 import com.luc4n3x.levyra.domain.blurredArtwork
 import com.luc4n3x.levyra.domain.coverCrop
+import kotlin.coroutines.EmptyCoroutineContext
 
 internal class ArtworkBlurTransformation(
     private val areaWidth: Int,
@@ -76,28 +78,34 @@ internal fun BlurredArtwork(
     area: DpSize = DpSize.Unspecified
 ) {
     val context = LocalContext.current
+    val memory = remember { SeamlessArtworkMemory() }
     val transformationsAllowed = remember(context) {
         LevyraArtworkCache.memoryDeviceProfile(context).bitmapTransformationsAllowed
     }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !transformationsAllowed) {
+        val request = remember(context, model) {
+            model?.let { artworkRequest(context, it).placeholderMemoryCacheKey(memory.lastKey).build() }
+        }
         AsyncImage(
-            model = model,
+            model = request,
             contentDescription = null,
             modifier = modifier.blur(radius, if (unbounded) BlurredEdgeTreatment.Unbounded else BlurredEdgeTreatment.Rectangle),
             contentScale = ContentScale.Crop,
             alpha = alpha,
-            colorFilter = colorFilter
+            colorFilter = colorFilter,
+            onSuccess = { memory.lastKey = it.result.memoryCacheKey }
         )
         return
     }
     val bounds = if (unbounded) modifier else modifier.clipToBounds()
     if (area.isSpecified) {
         val areaPx = with(LocalDensity.current) { IntSize(area.width.roundToPx(), area.height.roundToPx()) }
-        Box(bounds) { BlurredArtworkLayer(model, radius, areaPx.width, areaPx.height, alpha, colorFilter, unbounded) }
+        Box(bounds) { BlurredArtworkLayer(model, memory, radius, areaPx.width, areaPx.height, alpha, colorFilter, unbounded) }
     } else {
         BoxWithConstraints(bounds) {
             BlurredArtworkLayer(
                 model = model,
+                memory = memory,
                 radius = radius,
                 areaWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else 0,
                 areaHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else 0,
@@ -112,6 +120,7 @@ internal fun BlurredArtwork(
 @Composable
 private fun BoxScope.BlurredArtworkLayer(
     model: Any?,
+    memory: SeamlessArtworkMemory,
     radius: Dp,
     areaWidth: Int,
     areaHeight: Int,
@@ -121,20 +130,19 @@ private fun BoxScope.BlurredArtworkLayer(
 ) {
     val context = LocalContext.current
     val radiusPx = with(LocalDensity.current) { radius.toPx() }
-    val memory = remember { SeamlessArtworkMemory() }
     val plan = remember(areaWidth, areaHeight, radiusPx, unbounded) {
         artworkBlurPlan(areaWidth, areaHeight, radiusPx, unbounded)
     }
     if (plan == null || model == null) return
     val request = remember(context, model, plan, areaWidth, areaHeight) {
-        val builder = if (model is ImageRequest) model.newBuilder() else ImageRequest.Builder(context).data(model)
-        builder
+        artworkRequest(context, model)
             .size(plan.width, plan.height)
             .precision(Precision.INEXACT)
             .scale(Scale.FILL)
             .apply { extras.set(ArtworkTierOverride, ArtworkTier.Thumbnail) }
             .transformations(ArtworkBlurTransformation(areaWidth, areaHeight, radiusPx, unbounded))
             .placeholderMemoryCacheKey(memory.lastKey)
+            .interceptorCoroutineContext(EmptyCoroutineContext)
             .build()
     }
     val spillX = areaWidth * plan.margin / plan.width
@@ -152,3 +160,6 @@ private fun BoxScope.BlurredArtworkLayer(
         }
     )
 }
+
+private fun artworkRequest(context: Context, model: Any): ImageRequest.Builder =
+    if (model is ImageRequest) model.newBuilder() else ImageRequest.Builder(context).data(model)

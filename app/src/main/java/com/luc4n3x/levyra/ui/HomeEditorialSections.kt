@@ -913,8 +913,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraType
 @Composable
 private fun HomeSpotlightBlur(artworkUrl: String, layerAlpha: Float) {
     val density = LocalDensity.current
-    var width by rememberSaveable { mutableIntStateOf(0) }
-    var height by rememberSaveable { mutableIntStateOf(0) }
+    val configuration = LocalConfiguration.current
+    var width by rememberSaveable(configuration.screenWidthDp, configuration.screenHeightDp) { mutableIntStateOf(0) }
+    var height by rememberSaveable(configuration.screenWidthDp, configuration.screenHeightDp) { mutableIntStateOf(0) }
     Box(Modifier.fillMaxSize().onSizeChanged { width = it.width; height = it.height }) {
         if (width > 0 && height > 0) {
             BlurredArtwork(

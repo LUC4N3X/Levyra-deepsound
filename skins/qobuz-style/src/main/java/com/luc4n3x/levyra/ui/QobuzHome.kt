@@ -717,9 +717,10 @@ private fun QobuzSeeAllScreen(
                 }
             }
             else -> BoxWithConstraints {
-                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth) }
+                val columns = GridCells.Adaptive(QobuzDesign.gridCard)
+                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth, columns) }
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(QobuzDesign.gridCard),
+                    columns = columns,
                     contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 16.dp, bottom = bottomInset + 24.dp),
                     horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
                     verticalArrangement = Arrangement.spacedBy(24.dp)
@@ -868,9 +869,10 @@ private fun QobuzCategoryScreen(category: ExploreCategory, actions: QobuzHomeAct
                 androidx.compose.material3.CircularProgressIndicator(color = QobuzDesign.textAccent)
             }
             else -> BoxWithConstraints {
-                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth, columns = 2) }
+                val columns = GridCells.Fixed(2)
+                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth, columns) }
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = columns,
                     contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 20.dp, bottom = bottomInset + 24.dp),
                     horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
                     verticalArrangement = Arrangement.spacedBy(24.dp)
