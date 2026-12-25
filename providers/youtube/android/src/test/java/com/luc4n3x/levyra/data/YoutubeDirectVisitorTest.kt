@@ -64,10 +64,20 @@ class YoutubeDirectVisitorTest {
         assertFalse(blockCurrentVisitor())
         assertEquals(3, fetches)
 
-        directVisitor.confirm()
+        directVisitor.confirm(SHARED, directVisitor.current(SHARED))
 
         assertTrue(blockCurrentVisitor())
         assertEquals(4, fetches)
+    }
+
+    @Test
+    fun lateSuccessOfAReplacedVisitorDoesNotRestoreTheReplacements() {
+        repeat(3) { blockCurrentVisitor() }
+
+        directVisitor.confirm(SHARED, visitor(2))
+
+        assertFalse(blockCurrentVisitor())
+        assertEquals(3, fetches)
     }
 
     @Test

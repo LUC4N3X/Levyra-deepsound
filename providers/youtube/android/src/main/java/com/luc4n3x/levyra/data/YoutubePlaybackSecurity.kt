@@ -133,7 +133,8 @@ internal class YoutubePlaybackSecurity private constructor(
     fun replaceBlockedVisitor(visitorData: String): Boolean =
         directVisitor.replaceBlocked(readCachedSession().visitorData, visitorData)
 
-    fun confirmDirectVisitor() = directVisitor.confirm()
+    fun confirmDirectVisitor(visitorData: String) =
+        directVisitor.confirm(readCachedSession().visitorData, visitorData)
 
     private fun readCachedSession(): YoutubeGuestSession = synchronized(sessionStateLock) {
         YoutubeGuestSession(

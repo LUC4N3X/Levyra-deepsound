@@ -3558,7 +3558,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             verdict == StreamProbeVerdict.Confirmed &&
             confirmedStreamClients.confirm(identity.clientName, scope, videoId) &&
             identity.clientName == DIRECT_VISITOR_CLIENT
-        ) playbackSecurity.confirmDirectVisitor()
+        ) playbackSecurity.confirmDirectVisitor(visitorData)
         return verdict
     }
 

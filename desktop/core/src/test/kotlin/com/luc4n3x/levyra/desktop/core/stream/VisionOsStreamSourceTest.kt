@@ -48,11 +48,33 @@ class VisionOsStreamSourceTest {
     }
 
     @Test
-    fun secondBlockedVisitorEndsTheAttempt() {
+    fun secondBlockedVisitorEndsTheAttemptAndIsNotReused() {
         assertThrows(java.io.IOException::class.java) {
             source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Forbidden }
         }
         assertEquals(listOf("visitor1", "visitor2"), sentVisitors)
+
+        source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Confirmed }
+        assertEquals("visitor3", sentVisitors.last())
+    }
+
+    @Test
+    fun lateRefusalOfTheOldVisitorKeepsTheNewOne() {
+        val verify = { url: String ->
+            if ("visitor1" in url) StreamProbeVerdict.Forbidden else StreamProbeVerdict.Confirmed
+        }
+        var overlapping = true
+
+        source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { url ->
+            if (overlapping) {
+                overlapping = false
+                source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first(), verify)
+            }
+            verify(url)
+        }
+
+        assertEquals(listOf("visitor1", "visitor1", "visitor2", "visitor2"), sentVisitors)
+        assertEquals(2, issuedVisitors)
     }
 
     @Test

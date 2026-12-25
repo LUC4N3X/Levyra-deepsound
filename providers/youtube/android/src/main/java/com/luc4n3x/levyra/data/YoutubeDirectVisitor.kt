@@ -37,15 +37,17 @@ internal class YoutubeDirectVisitor(
     }
 
     @Synchronized
-    fun confirm() {
-        replacements = 0
+    fun confirm(sharedVisitor: String, confirmed: String) {
+        if (visitorIdentity(current(sharedVisitor)) == visitorIdentity(confirmed)) replacements = 0
     }
 
     private suspend fun fetchReplacement() {
         try {
             val fresh = fetchVisitor()
-            synchronized(this) { replacements++ }
-            prefs.edit().putString(KEY_DIRECT_VISITOR_DATA, fresh).apply()
+            synchronized(this) {
+                prefs.edit().putString(KEY_DIRECT_VISITOR_DATA, fresh).apply()
+                replacements++
+            }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
