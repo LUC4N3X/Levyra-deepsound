@@ -22,14 +22,11 @@ TITLE_BAR_CENTER = 20
 AUTOSAVE_SECONDS = 15
 MOUSE_DOWN, MOUSE_UP, MOUSE_MOVED, MOUSE_DRAGGED = 1, 2, 5, 6
 CLICK_COUNT_FIELD = 1
-PLAY_KEY = """
-ObjC.import('Cocoa')
-for (const state of [0xA, 0xB]) {
-    const event = $.NSEvent.otherEventWithTypeLocationModifierFlagsTimestampWindowNumberContextSubtypeData1Data2(
-        14, $.NSMakePoint(0, 0), state << 8, 0, 0, $(), 8, (16 << 16) | (state << 8), -1)
-    $.CGEventPost(0, event.CGEvent)
-}
-"""
+SYSTEM_DEFINED_EVENT = 14
+MEDIA_KEY_SUBTYPE = 8
+PLAY_KEY = 16
+KEY_DOWN, KEY_UP = 0xA, 0xB
+TOGGLE_COMMAND = 2
 
 
 class Point(ctypes.Structure):
@@ -41,6 +38,32 @@ GRAPHICS.CGEventCreateMouseEvent.restype = ctypes.c_void_p
 GRAPHICS.CGEventCreateMouseEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint32, Point, ctypes.c_uint32]
 GRAPHICS.CGEventSetIntegerValueField.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int64]
 GRAPHICS.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
+ctypes.CDLL('/System/Library/Frameworks/AppKit.framework/AppKit')
+OBJC = ctypes.CDLL('/usr/lib/libobjc.dylib')
+OBJC.objc_getClass.restype = OBJC.sel_registerName.restype = ctypes.c_void_p
+
+
+def objc_send(target, selector, *arguments, types=()):
+    signature = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, *types)
+    return signature(('objc_msgSend', OBJC))(target, OBJC.sel_registerName(selector.encode()), *arguments)
+
+
+def press_play_key():
+    for state in (KEY_DOWN, KEY_UP):
+        event = objc_send(
+            OBJC.objc_getClass(b'NSEvent'),
+            'otherEventWithType:location:modifierFlags:timestamp:windowNumber:context:subtype:data1:data2:',
+            SYSTEM_DEFINED_EVENT, Point(0, 0), state << 8, 0, 0, None, MEDIA_KEY_SUBTYPE, PLAY_KEY << 16 | state << 8, -1,
+            types=(ctypes.c_ulong, Point, ctypes.c_ulong, ctypes.c_double, ctypes.c_long, ctypes.c_void_p,
+                   ctypes.c_short, ctypes.c_long, ctypes.c_long))
+        GRAPHICS.CGEventPost(0, objc_send(event, 'CGEvent'))
+        time.sleep(0.05)
+
+
+def send_toggle_command():
+    remote = ctypes.CDLL('/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote')
+    remote.MRMediaRemoteSendCommand.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
+    print('MediaRemote accepted the command:', remote.MRMediaRemoteSendCommand(TOGGLE_COMMAND, None) & 0xFF, flush=True)
 
 
 def run(*command, **options):
@@ -138,24 +161,35 @@ def show_now_playing():
 
 def check_media_key(session):
     show_now_playing()
-    run('osascript', '-l', 'JavaScript', '-e', PLAY_KEY)
-    time.sleep(3)
-    screenshot('media-key-paused')
-    paused = session.stat().st_mtime_ns
-    time.sleep(AUTOSAVE_SECONDS + 3)
-    assert session.stat().st_mtime_ns == paused, 'The play key left playback running'
-    print('PASS: play key paused playback', flush=True)
-    run('osascript', '-l', 'JavaScript', '-e', PLAY_KEY)
-    wait_for_autosave(session, 'play key resumed playback')
+    failures = []
+    for route, press in {'play key': press_play_key, 'toggle command': send_toggle_command}.items():
+        press()
+        time.sleep(3)
+        screenshot(route.replace(' ', '-'))
+        paused = session.stat().st_mtime_ns
+        time.sleep(AUTOSAVE_SECONDS + 3)
+        if session.stat().st_mtime_ns != paused:
+            failures.append(f'The {route} left playback running')
+            print(f'FAIL: {failures[-1]}', flush=True)
+            continue
+        print(f'PASS: {route} paused playback', flush=True)
+        press()
+        wait_for_autosave(session, f'{route} resumed playback')
+    if failures:
+        with (EVIDENCE / 'media-log.txt').open('w') as output:
+            subprocess.run(['log', 'show', '--last', '3m', '--info', '--debug', '--predicate',
+                            'process IN {"mediaremoted", "rcd", "Levyra"} AND subsystem CONTAINS[c] "media"'],
+                           stdout=output, stderr=subprocess.STDOUT, timeout=120)
+    return failures
 
 
 def check_quit_save(session):
     wait_for_autosave(session, 'playback kept saving after the window came back')
-    seen = time.monotonic()
+    autosaved = session.stat().st_mtime
     before = json.loads(session.read_text())['positionMs']
     time.sleep(5)
     quit_app()
-    assert time.monotonic() - seen < AUTOSAVE_SECONDS - 1, 'Quit was too slow to rule out another autosave'
+    assert time.time() - autosaved < AUTOSAVE_SECONDS, 'Quit was too slow to rule out another autosave'
     after = json.loads(session.read_text())['positionMs']
     assert after >= before + 3_000, f'Quit left the session at {after} ms after the {before} ms autosave'
     print(f'PASS: quit saved {after} ms, past the {before} ms autosave', flush=True)
@@ -276,11 +310,12 @@ def main(dmg):
             wait_for_autosave(session, 'space started playback')
             placed = check_window()
             check_reopen(placed)
-            check_media_key(session)
+            failures = check_media_key(session)
             check_quit_save(session)
             relaunch(settings, placed, 'light', themeMode='LIGHT')
             relaunch(settings, placed, 'ocean-icon', appIcon='ocean')
             check_update(dmg, placed)
+            assert not failures, failures
         except Exception:
             save_diagnostics()
             raise
