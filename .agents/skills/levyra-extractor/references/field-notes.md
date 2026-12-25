@@ -82,7 +82,8 @@ Verified lessons from resolver, catalog and provider work.
   VISIONOS, with no difference between visitors issued to WEB and to VISIONOS. One
   gated visitor failed 39 of 40 songs while a clean one served all 40. About 1
   song in 40 is exempt and answers 206 for a gated visitor too, so a single
-  confirmed song does not prove that the visitor is clean.
+  confirmed song does not prove that the visitor is clean. `ConfirmedStreamClients`
+  therefore skips later probes only after two different songs are confirmed.
 - `responseContext.visitorData` changes text in the first one or two player
   responses but keeps the same visitor ID, which is the first 17 characters. The
   gate follows the ID. Compare visitors with `visitorIdentity`, never by the

@@ -571,7 +571,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val resolveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val singleFlight = PlaybackSingleFlight<String, Track>(resolveScope)
     private val recentStreamProbes = RecentStreamProbes()
-    private val confirmedStreamClients = RecentStreamProbes(ttlMs = CONFIRMED_STREAM_CLIENT_TTL_MS)
+    private val confirmedStreamClients = ConfirmedStreamClients(ttlMs = CONFIRMED_STREAM_CLIENT_TTL_MS)
     private val youtubeRateLimit = YoutubeRateLimitCooldown()
     private val clientHealth = ConcurrentHashMap<String, ClientHealth>()
     private val failedPlaybackUrls = ConcurrentHashMap<String, Long>()
@@ -3544,18 +3544,21 @@ class PlaybackResolver private constructor(private val context: Context) {
     private suspend fun probeClientAudio(
         url: String,
         identity: YoutubeStreamClientIdentity,
-        visitorData: String
+        visitorData: String,
+        videoId: String
     ): StreamProbeVerdict {
         val scope = streamClientScope(visitorData)
-        confirmedStreamClients.recall(identity.clientName, scope)?.let { confirmed ->
-            recentStreamProbes.remember(url, confirmed, streamProbeScope())
-            return confirmed
+        if (confirmedStreamClients.isTrusted(identity.clientName, scope)) {
+            recentStreamProbes.remember(url, StreamProbeVerdict.Confirmed, streamProbeScope())
+            return StreamProbeVerdict.Confirmed
         }
         val verdict = verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)
-        if (verdict == StreamProbeVerdict.Confirmed) {
-            confirmedStreamClients.remember(identity.clientName, verdict, scope)
-            if (identity.clientName == DIRECT_VISITOR_CLIENT) playbackSecurity.confirmDirectVisitor()
-        }
+        if (verdict == StreamProbeVerdict.Forbidden) confirmedStreamClients.forget(identity.clientName)
+        if (
+            verdict == StreamProbeVerdict.Confirmed &&
+            confirmedStreamClients.confirm(identity.clientName, scope, videoId) &&
+            identity.clientName == DIRECT_VISITOR_CLIENT
+        ) playbackSecurity.confirmDirectVisitor()
         return verdict
     }
 
@@ -3887,6 +3890,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }.sortedByDescending { it.second }
 
             var visitorBlocked = false
+            var audioConfirmed = false
             val bestAudio = firstPlayableAudio(
                 candidates = audioCandidates,
                 stopAtFirstFailure = isVideoMode,
@@ -3901,7 +3905,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                     if (preferMp4Audio) {
                         StreamProbeVerdict.Confirmed
                     } else {
-                        probeClientAudio(url, clientIdentity, session.visitorData).also { verdict ->
+                        probeClientAudio(url, clientIdentity, session.visitorData, sourceVideoId).also { verdict ->
+                            audioConfirmed = verdict == StreamProbeVerdict.Confirmed
                             if (verdict == StreamProbeVerdict.Forbidden && profile.clientName == DIRECT_VISITOR_CLIENT) {
                                 visitorBlocked = playbackSecurity.replaceBlockedVisitor(session.visitorData)
                             }
@@ -3962,10 +3967,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                     muxedCandidates = muxedCandidates,
                     videoOnlyCandidates = videoOnlyCandidates,
                     hasSeparateAudio = bestAudioUrl.isNotBlank(),
-                    separateAudioConfirmed = confirmedStreamClients.recall(
-                        clientIdentity.clientName,
-                        streamClientScope(session.visitorData)
-                    ) != null,
+                    separateAudioConfirmed = audioConfirmed,
                     identity = clientIdentity
                 )
                 val hls = if (selection == null) {
