@@ -1,7 +1,7 @@
 # Levyra Architecture
 
 - **Shared version:** `levyraVersionName` in root `gradle.properties`, currently `3.2.13`
-- **Platforms:** Android 8.0+ in `app/`, and Windows and Linux x64 in `desktop/`
+- **Platforms:** Android 8.0+ in `app/`, and Windows x64, Linux x64 and macOS in `desktop/`
 - **Core stack:** Kotlin, Jetpack Compose, Compose Multiplatform, AndroidX Media3, libVLC, Room, DataStore, WorkManager, OkHttp, Coil
 
 ---
@@ -291,7 +291,7 @@ Candidates are ranked before JavaScript runs, so only the chosen format pays the
 
 `providers/youtube/player-analysis/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p providers/youtube/player-analysis test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
 
-`YoutubePlayerCipher.kt` holds the candidate mapping, export injection and QuickJS self-test that Android and desktop both compile. On Windows and Linux, `LocalStreamDecoder` in `desktop/core` downloads the current player script, analyzes it, checks it with the shared probes and keeps the working script in `cache/player`. It refreshes every hour in the background while the previous player keeps answering, and it uses a player only if its probe results match the remote decoder, or if the remote cannot be reached and never rejected that player. It has no config registry and no WebView. When it cannot decode a value, `YoutubeApiDecoder` falls back to the remote decoder.
+`YoutubePlayerCipher.kt` holds the candidate mapping, export injection and QuickJS self-test that Android and desktop both compile. On Windows, Linux and macOS, `LocalStreamDecoder` in `desktop/core` downloads the current player script, analyzes it, checks it with the shared probes and keeps the working script in `cache/player`. It refreshes every hour in the background while the previous player keeps answering, and it uses a player only if its probe results match the remote decoder, or if the remote cannot be reached and never rejected that player. It has no config registry and no WebView. When it cannot decode a value, `YoutubeApiDecoder` falls back to the remote decoder.
 
 `AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [providers/youtube/player-analysis/README.md](../providers/youtube/player-analysis/README.md).
 
@@ -476,7 +476,7 @@ Unison, implemented in `JamController` and `LanJamHostTransport`, keeps the acti
 
 ### 12.2.1 Relay device handoff and remote control
 
-Relay complements Unison. Unison keeps several devices listening together; Relay moves one playback session between devices and lets one device control another. The shared core lives in `feature/relay/Relay*.kt` and is compiled into Desktop through the `desktop/core` include pattern, so Android, Windows and Linux run the same protocol, crypto and engine code.
+Relay complements Unison. Unison keeps several devices listening together; Relay moves one playback session between devices and lets one device control another. The shared core lives in `feature/relay/Relay*.kt` and is compiled into Desktop through the `desktop/core` include pattern, so Android, Windows, Linux and macOS run the same protocol, crypto and engine code.
 
 - **Discovery:** DNS-SD service `_relaymusic._tcp` with TXT keys `id`, `name`, `platform` and `v`. Android uses `NsdManager` (`AndroidRelayDiscovery`); Desktop uses JmDNS on up to four site-local IPv4 interfaces (`JmdnsRelayDiscovery`). No accounts, cloud or relay servers.
 - **Transport:** TCP with 4-byte length-prefixed frames (1 MiB cap). The host accepts only loopback, private, link-local, ULA and CGNAT peers, caps eight controllers plus four concurrent handshakes, and polls the local player every 500 ms only while a controller is connected.
@@ -494,7 +494,7 @@ Relay complements Unison. Unison keeps several devices listening together; Relay
 
 ## 13. Levyra Desktop architecture
 
-Levyra Desktop shares `LevyraExtractor`, the localization catalog and `levyraVersionName` with Android while running natively on Windows and Linux with **JDK 21**, **Compose Multiplatform** and **libVLC**.
+Levyra Desktop shares `LevyraExtractor`, the localization catalog and `levyraVersionName` with Android while running natively on Windows, Linux and macOS with **JDK 21**, **Compose Multiplatform** and **libVLC**.
 
 ### 13.1 Single instance and OS integration
 
@@ -555,7 +555,7 @@ modules/                      Shared engines and Gradle library modules
 ├── automix/                  AutoMix engine shared by Android and desktop (included build)
 └── automix-native/           AutoMix ONNX Runtime build and model export scripts
 
-desktop/                      Windows and Linux client (JDK 21, Compose Multiplatform)
+desktop/                      Windows, Linux and macOS client (JDK 21, Compose Multiplatform)
 ├── app/                      UI screens, mini player, OS media keys / MPRIS, MSI updater
 ├── core/                     StreamResolver, HQ/FLAC matching, tag readers, stores, account sync
 └── player/                   libVLC playback wrapper
@@ -595,4 +595,4 @@ Every new change should keep these invariants intact:
 - Network, database, file and decoder work stays off the UI thread.
 - Fallback and decorative subsystems such as motion artwork never delay audible playback.
 - Cached Home and Library content stays visible during refreshes instead of flashing shimmer placeholders.
-- New user-facing features ship across Android, Windows and Linux in the same change unless platform-bounded, with regression tests covering resolver, sync or navigation behavior.
+- New user-facing features ship across Android, Windows, Linux and macOS in the same change unless platform-bounded, with regression tests covering resolver, sync or navigation behavior.

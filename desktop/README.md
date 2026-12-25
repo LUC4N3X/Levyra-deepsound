@@ -249,7 +249,7 @@ cmake --build desktop/build/levyrajs
 cmake --install desktop/build/levyrajs --prefix desktop/app/resources/windows-x64
 ```
 
-On Linux, drop the `-G` option and use `desktop/app/resources/linux-x64` as the prefix. CI builds the Linux library on Ubuntu 22.04 so it loads on glibc 2.35 and later.
+On Linux, drop the `-G` option and use `desktop/app/resources/linux-x64` as the prefix. CI builds the Linux library on Ubuntu 22.04 so it loads on glibc 2.35 and later. On macOS, drop `-G` too, add `-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0`, and use `desktop/app/resources/macos-arm64` or `desktop/app/resources/macos-x64`.
 
 ## Local Data
 

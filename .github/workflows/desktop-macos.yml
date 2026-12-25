@@ -24,6 +24,10 @@ on:
       - "providers/*/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/test/resources/**"
       - "providers/youtube/extractor/**"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerCipher.kt"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerConfigVerification.kt"
+      - "providers/youtube/js-runtime/**"
+      - "providers/youtube/player-analysis/**"
       - "modules/nexus/**"
       - "modules/automix/**"
       - "vendor/quickjs-ng/**"
@@ -60,6 +64,11 @@ jobs:
           java-version: "21"
       - name: Install VLC
         run: brew install --cask vlc
+      - name: Build the local YouTube decoder library
+        run: |
+          cmake -S providers/youtube/js-runtime/src/main/cpp -B desktop/build/levyrajs -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          cmake --build desktop/build/levyrajs
+          cmake --install desktop/build/levyrajs --prefix desktop/app/resources/macos-${{ matrix.arch }}
       - name: Turn off timer coalescing on the virtual Mac
         run: sudo sysctl -w kern.timer.coalescing_enabled=0
       - name: Test the shared app with native macOS audio
@@ -102,6 +111,11 @@ jobs:
           java-version: "21"
       - name: Install VLC
         run: brew install --cask vlc
+      - name: Build the local YouTube decoder library
+        run: |
+          cmake -S providers/youtube/js-runtime/src/main/cpp -B desktop/build/levyrajs -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          cmake --build desktop/build/levyrajs
+          cmake --install desktop/build/levyrajs --prefix desktop/app/resources/macos-${{ matrix.arch }}
       - name: Build the DMG
         working-directory: desktop
         run: ./gradlew --stacktrace packageReleaseDmg
