@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.getValue
 import com.luc4n3x.levyra.ui.playerMix
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.theme.LevyraIsNocturne
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import androidx.compose.foundation.shape.CutCornerShape
@@ -41,7 +42,7 @@ import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.SolidColor
@@ -132,6 +133,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -518,7 +520,7 @@ private fun PlayerDeckFan(
                                 scaleY = previewScale
                             }
                     ) {
-                        PlayerDeckPreview(mode, track, artworkUrl, accent, volumeBar)
+                        PlayerDeckPreview(mode, track, artworkUrl, accent, volumeBar, DpSize(DeckPreviewDesignWidth, previewHeight))
                         DeckScreenChrome()
                     }
                 }
@@ -594,11 +596,12 @@ private fun PlayerDeckPreview(
     track: Track,
     artworkUrl: String,
     accent: Color,
-    volumeBar: Boolean
+    volumeBar: Boolean,
+    screen: DpSize
 ) {
     when (mode) {
-        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent, volumeBar)
-        PlayerVisualMode.Cinema -> CinemaPreview(track, artworkUrl, accent)
+        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent, volumeBar, screen)
+        PlayerVisualMode.Cinema -> CinemaPreview(track, artworkUrl, accent, screen)
         PlayerVisualMode.Artwork -> TurntablePreview(track, artworkUrl, accent)
         PlayerVisualMode.Expressive -> ExpressivePreview(track, artworkUrl, accent)
         PlayerVisualMode.Pulse -> PulsePreview(track, artworkUrl, accent)
@@ -618,7 +621,9 @@ private fun PreviewDot(color: Color) {
 private fun DeckArtwork(
     track: Track,
     artworkUrl: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    blur: Dp = 0.dp,
+    screen: DpSize = DpSize.Unspecified
 ) {
     val context = LocalContext.current
     val url = artworkUrl.ifBlank { track.thumbnailUrl }
@@ -632,7 +637,9 @@ private fun DeckArtwork(
             Brush.linearGradient(listOf(Color(track.accentStart), Color(track.accentEnd)))
         )
     ) {
-        if (url.isNotBlank()) {
+        if (url.isNotBlank() && blur > 0.dp) {
+            BlurredArtwork(request, blur, Modifier.fillMaxSize(), area = screen)
+        } else if (url.isNotBlank()) {
             AsyncImage(
                 model = request,
                 contentDescription = null,
@@ -925,12 +932,14 @@ private fun PreviewFadedArtwork(track: Track, artworkUrl: String, fraction: Floa
 }
 
 @Composable
-private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, volumeBar: Boolean) {
+private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, volumeBar: Boolean, screen: DpSize) {
     val ink = Color.White
     Box(modifier = Modifier.fillMaxSize().background(lerp(accent, Color.Black, 0.4f))) {
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
+            blur = 22.dp,
+            screen = screen,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -938,7 +947,6 @@ private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, vo
                     scaleY = 1.6f
                     alpha = 0.85f
                 }
-                .blur(22.dp)
         )
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.32f))))
         PreviewFadedArtwork(track, artworkUrl, 0.58f)
@@ -1236,15 +1244,17 @@ private fun EmberPreview(track: Track, artworkUrl: String, accent: Color) {
 }
 
 @Composable
-private fun CinemaPreview(track: Track, artworkUrl: String, accent: Color) {
+private fun CinemaPreview(track: Track, artworkUrl: String, accent: Color, screen: DpSize) {
     val ink = Color.White
     Box(modifier = Modifier.fillMaxSize()) {
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
+            blur = 11.dp,
+            screen = screen,
             modifier = Modifier
                 .fillMaxSize()
-                .blur(14.dp)
+                .clipToBounds()
                 .graphicsLayer {
                     scaleX = 1.3f
                     scaleY = 1.3f

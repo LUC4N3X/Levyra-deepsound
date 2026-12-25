@@ -54,7 +54,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -353,11 +352,10 @@ private fun androidx.compose.foundation.layout.BoxScope.DefaultRadioOnAirGlow(st
                 )
             }
     ) {
-        coil3.compose.AsyncImage(
+        com.luc4n3x.levyra.ui.artwork.BlurredArtwork(
             model = station.safeFaviconUrl,
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.38f }.blur(90.dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle)
+            radius = 90.dp,
+            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.38f }
         )
     }
 }

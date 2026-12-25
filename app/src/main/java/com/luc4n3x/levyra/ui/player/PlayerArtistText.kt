@@ -4,7 +4,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -16,6 +20,19 @@ import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.viewmodel.artistReferenceOf
 import com.luc4n3x.levyra.viewmodel.hasPotentialMultipleArtists
+
+@Stable
+internal class PlayerArtistPickerState {
+    var visible by mutableStateOf(false)
+    var closing by mutableStateOf(false)
+    var openAfterActions by mutableStateOf(false)
+}
+
+@Stable
+internal class PlayerArtistHits {
+    var list by mutableStateOf(emptyList<ArtistHit>())
+    var resolved by mutableStateOf(false)
+}
 
 internal enum class PlayerArtistTapAction {
     None,

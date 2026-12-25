@@ -39,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
@@ -47,14 +46,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.state.CollectionUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.BlurredArtwork
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.EmptyState
 import com.luc4n3x.levyra.desktop.app.ui.components.ErrorBanner
@@ -200,10 +198,9 @@ private fun CollectionHero(
     BoxWithConstraints(modifier = modifier.fillMaxWidth().clipToBounds().background(canvas)) {
         val coverSize = (maxWidth * CoverShare).coerceIn(CoverMinSize, CoverMaxSize)
         if (request != null) {
-            AsyncImage(
-                model = request,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
+            BlurredArtwork(
+                request = request,
+                radius = BackdropBlur,
                 modifier = Modifier
                     .matchParentSize()
                     .graphicsLayer {
@@ -211,7 +208,6 @@ private fun CollectionHero(
                         scaleY = BackdropZoom
                         alpha = BackdropAlpha
                     }
-                    .blur(BackdropBlur)
             )
         }
         Box(

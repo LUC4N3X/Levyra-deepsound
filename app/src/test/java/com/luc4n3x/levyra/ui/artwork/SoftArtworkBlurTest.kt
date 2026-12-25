@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.artwork
 
+import com.luc4n3x.levyra.domain.softBlurPixels
 import com.luc4n3x.levyra.ui.media.blurRadiusCap
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

@@ -72,6 +72,7 @@ import com.luc4n3x.levyra.domain.isExcludableArtist
 import androidx.compose.runtime.key
 import com.luc4n3x.levyra.ui.components.LevyraPlayPauseGlyph
 import com.luc4n3x.levyra.ui.artwork.ArtworkBackdropWash
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.components.LevyraAdaptiveDockSurface
 import com.luc4n3x.levyra.ui.components.LocalDockMorph
 import com.luc4n3x.levyra.ui.components.dockMorphHeight
@@ -16662,14 +16663,13 @@ private fun PlayerImmersiveBackdrop(
                         .crossfade(false)
                         .build()
                 }
-                AsyncImage(
+                BlurredArtwork(
                     model = ambientImageRequest,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
+                    radius = 46.dp,
                     colorFilter = ambientColorFilter,
                     modifier = Modifier
                         .fillMaxSize()
-                        .blur(52.dp)
+                        .clipToBounds()
                         .graphicsLayer {
                             scaleX = 1.12f
                             scaleY = 1.12f
