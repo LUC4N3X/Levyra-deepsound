@@ -215,7 +215,7 @@ fun main(args: Array<String>) {
                 }).also { it.start() }
             } else null
             val macMedia = if (mediaKeysEnabled && DesktopPlatform.isMac) {
-                MacNowPlaying(container.playbackController).also { it.start() }
+                MacNowPlaying(container.playbackController, container.appModel.relayController.playerState).also { it.start() }
             } else null
             val mediaKeys = if (mediaKeysEnabled) {
                 WindowsMediaKeys { action ->

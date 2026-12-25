@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -28,12 +29,15 @@ import kotlinx.coroutines.swing.Swing
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 
-internal class MacNowPlaying(private val controller: PlaybackController) : AutoCloseable {
+internal class MacNowPlaying(
+    private val controller: PlaybackController,
+    private val playback: StateFlow<PlaybackUiState>
+) : AutoCloseable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val commands = mapOf(
         "togglePlayPauseCommand" to command { controller.togglePlayPause() },
-        "playCommand" to command { if (!controller.state.value.playbackRequested) controller.togglePlayPause() },
-        "pauseCommand" to command { if (controller.state.value.playbackRequested) controller.togglePlayPause() },
+        "playCommand" to command { if (!playback.value.playbackRequested) controller.togglePlayPause() },
+        "pauseCommand" to command { if (playback.value.playbackRequested) controller.togglePlayPause() },
         "stopCommand" to command { controller.stop() },
         "nextTrackCommand" to command { controller.next(automatic = false) },
         "previousTrackCommand" to command { controller.previous() },
@@ -51,17 +55,17 @@ internal class MacNowPlaying(private val controller: PlaybackController) : AutoC
             }
         }
         scope.launch {
-            controller.state.map { it.current?.artworkUrl.orEmpty() }.distinctUntilChanged().collectLatest { url ->
+            playback.map { it.current?.artworkUrl.orEmpty() }.distinctUntilChanged().collectLatest { url ->
                 val png = url.takeIf(String::isNotBlank)?.let { loadArtwork(it) }
                 MacRuntime.onMainThread { MacArtwork.show(png) }
-                publish(controller.state.value)
+                publish(playback.value)
             }
         }
         scope.launch {
             merge(
                 controller.seekEvents.map { },
-                controller.state.map { it.copy(positionMs = 0L, sleepRemainingMs = 0L) }.distinctUntilChanged().map { }
-            ).collect { publish(controller.state.value) }
+                playback.map { it.copy(positionMs = it.positionMs / POSITION_REFRESH_MS, sleepRemainingMs = 0L) }.distinctUntilChanged().map { }
+            ).collect { publish(playback.value) }
         }
     }
 
@@ -118,6 +122,7 @@ internal class MacNowPlaying(private val controller: PlaybackController) : AutoC
     private companion object {
         const val MILLIS_PER_SECOND = 1_000.0
         const val ARTWORK_PIXELS = 600
+        const val POSITION_REFRESH_MS = 5_000L
         const val SUCCESS = 0L
         const val PLAYING = 1L
         const val PAUSED = 2L
