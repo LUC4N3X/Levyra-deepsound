@@ -36,7 +36,6 @@ import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import com.luc4n3x.levyra.feature.relay.RelayRepeat
-import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicLong
@@ -113,7 +112,7 @@ class PlaybackController(
     private val transitionLock = Any()
     private val sponsorSkipTracker = SponsorSkipTracker()
     private val listenTracker = ListenTracker(elapsedMillis)
-    private val unsavedListens = ConcurrentHashMap<Pair<String, Long>, ListeningEventRecord>()
+    private val unsavedListens = UnsavedListens(libraryStore::updateListenedTime)
     private val sponsorSegments = AtomicReference<List<SponsorSegment>>(emptyList())
 
     private var player: AudioPlayer? = null
@@ -1631,27 +1630,13 @@ class PlaybackController(
 
     private fun saveListenedTime(event: ListeningEventRecord?) {
         if (event == null) return
-        keepUntilSaved(event)
-        playerScope.launch { writeUnsavedListens() }
+        unsavedListens.add(event)
+        playerScope.launch { unsavedListens.write() }
     }
 
     private fun writeListenedTime(event: ListeningEventRecord?) {
-        if (event != null) keepUntilSaved(event)
-        writeUnsavedListens()
-    }
-
-    private fun keepUntilSaved(event: ListeningEventRecord) {
-        unsavedListens[event.trackId to event.startedAt] = event
-    }
-
-    private fun writeUnsavedListens() {
-        synchronized(unsavedListens) {
-            unsavedListens.values.removeIf { event ->
-                runCatching { libraryStore.updateListenedTime(event) }.onFailure { error ->
-                    System.getLogger("Levyra.Desktop").log(System.Logger.Level.WARNING, "Listening time not saved", error)
-                }.isSuccess
-            }
-        }
+        if (event != null) unsavedListens.add(event)
+        unsavedListens.write()
     }
 
     private fun persistSession() {

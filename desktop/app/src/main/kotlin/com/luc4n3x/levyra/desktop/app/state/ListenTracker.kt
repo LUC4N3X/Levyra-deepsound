@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.state
 
 import com.luc4n3x.levyra.desktop.core.storage.ListeningEventRecord
+import java.util.concurrent.ConcurrentHashMap
 
 internal class ListenTracker(private val elapsedMillis: () -> Long) {
     private var event: ListeningEventRecord? = null
@@ -57,5 +58,24 @@ internal class ListenTracker(private val elapsedMillis: () -> Long) {
 
     private companion object {
         const val MAX_TICK_MS = 2_000L
+    }
+}
+
+internal class UnsavedListens(private val save: (ListeningEventRecord) -> Unit) {
+    private val longestByPlay = ConcurrentHashMap<Pair<String, Long>, ListeningEventRecord>()
+
+    fun add(event: ListeningEventRecord) {
+        longestByPlay.merge(event.trackId to event.startedAt, event) { kept, added ->
+            if (added.durationMs > kept.durationMs) added else kept
+        }
+    }
+
+    @Synchronized
+    fun write() {
+        longestByPlay.values.removeIf { event ->
+            runCatching { save(event) }.onFailure { error ->
+                System.getLogger("Levyra.Desktop").log(System.Logger.Level.WARNING, "Listening time not saved", error)
+            }.isSuccess
+        }
     }
 }
