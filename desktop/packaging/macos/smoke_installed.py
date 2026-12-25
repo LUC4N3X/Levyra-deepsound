@@ -258,7 +258,7 @@ def install(dmg):
     run('codesign', '--verify', '--deep', '--strict', str(APP))
     assert run('lipo', '-archs', str(LAUNCHER)) == os.uname().machine, 'Launcher architecture does not match this Mac'
     assert (APP / 'Contents/app/resources/liblevyrajs.dylib').is_file(), 'The local decoder library is missing'
-    assert b'<string>io.github.LUC4N3X.Levyra</string>' in (APP / 'Contents/Info.plist').read_bytes(), 'The updater would not recognize this app'
+    assert re.search(rb'<key>CFBundleIdentifier</key>\s*<string>io\.github\.LUC4N3X\.Levyra</string>', (APP / 'Contents/Info.plist').read_bytes()), 'The updater would not recognize this app'
     with (APP / 'Contents/Info.plist').open('rb') as source:
         print(f"PASS: installed {plistlib.load(source)['CFBundleShortVersionString']} for {os.uname().machine}", flush=True)
 

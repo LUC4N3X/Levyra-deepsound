@@ -491,9 +491,11 @@ exit ${'$'}process.ExitCode
     }
 }
 
+private val levyraBundleIdentifier = Regex("<key>CFBundleIdentifier</key>\\s*<string>io\\.github\\.LUC4N3X\\.Levyra</string>")
+
 internal fun isLevyraBundle(app: Path): Boolean {
     val plist = app.resolve("Contents/Info.plist")
-    return Files.isRegularFile(plist) && "<string>io.github.LUC4N3X.Levyra</string>" in Files.readString(plist, Charsets.ISO_8859_1)
+    return Files.isRegularFile(plist) && levyraBundleIdentifier.containsMatchIn(Files.readString(plist, Charsets.ISO_8859_1))
 }
 
 internal object DesktopVersion {
