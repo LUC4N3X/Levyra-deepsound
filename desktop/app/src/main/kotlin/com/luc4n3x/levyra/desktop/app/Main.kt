@@ -176,7 +176,14 @@ fun main(args: Array<String>) {
         }
 
         LaunchedEffect(Unit) {
-            MacDesktopIntegration.install(onReopen = ::showMainWindow, onQuit = ::quit)
+            MacDesktopIntegration.install(
+                onReopen = ::showMainWindow,
+                onOpenLink = { payload ->
+                    showMainWindow()
+                    routeLink(payload)
+                },
+                onQuit = ::quit
+            )
         }
 
         LaunchedEffect(instanceManager) {

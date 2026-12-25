@@ -242,6 +242,21 @@ compose.desktop {
                 bundleID = "io.github.LUC4N3X.Levyra"
                 appCategory = "public.app-category.music"
                 minimumSystemVersion = "11.0"
+                infoPlist {
+                    extraKeysRawXml = """
+                        <key>CFBundleURLTypes</key>
+                        <array>
+                            <dict>
+                                <key>CFBundleURLName</key>
+                                <string>io.github.LUC4N3X.Levyra</string>
+                                <key>CFBundleURLSchemes</key>
+                                <array>
+                                    <string>levyra</string>
+                                </array>
+                            </dict>
+                        </array>
+                    """.trimIndent()
+                }
             }
 
             windows {

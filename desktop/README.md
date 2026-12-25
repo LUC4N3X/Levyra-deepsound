@@ -1,6 +1,6 @@
 # Levyra Desktop
 
-Levyra's shared desktop client for Windows and Linux, written in Kotlin with Compose Multiplatform.
+Levyra's shared desktop client for Windows, Linux and macOS, written in Kotlin with Compose Multiplatform.
 
 It shares the Android project's YouTube extractor (`providers/youtube/extractor`), reuses the same localization catalog, and plays audio through libvlc.
 
@@ -29,7 +29,7 @@ It shares the Android project's YouTube extractor (`providers/youtube/extractor`
 - `levyra://` protocol support and direct opening of YouTube and YouTube Music links
 - Automatic Windows update checks with SHA-256 verification
 - Local crash reports that can be copied directly from the error dialog
-- Artwork-derived accent color, light and dark themes, and a coordinated Windows title bar
+- Artwork-derived accent color, light and dark themes, and Levyra's own title bar on Windows and macOS
 - Official Levyra icon in the window, tray, sidebar, and installer
 
 ## First Launch
@@ -88,7 +88,7 @@ Levyra keeps only one active instance. A second launch does not initialize the L
 
 ## Deep Links
 
-On Windows, Levyra registers the user-level `levyra://` protocol without requiring administrator privileges.
+On Windows, Levyra registers the user-level `levyra://` protocol without requiring administrator privileges. On macOS the installed app declares the protocol.
 
 Examples:
 
@@ -102,7 +102,7 @@ Direct YouTube, YouTube Music, and `youtu.be` URLs are also accepted. When Levyr
 
 ## Windows Updates
 
-Android, Windows, and Linux read `levyraVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
+Android, Windows, Linux, and macOS read `levyraVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
 
 Levyra checks shared release tags and recognizes legacy Desktop release tags. When a newer version is available, Levyra:
 
@@ -189,7 +189,7 @@ desktop/
   core/      models, YouTube extractor, stream resolution, downloads, and persistence
   player/    audio-player abstraction, libvlc implementation, and playback queue
   app/       Compose UI, onboarding, Library, lifecycle, updates, and Windows packaging
-  packaging/ Windows icon used by jpackage
+  packaging/ icons and package checks for each platform
 ```
 
 - `core` does not depend on Compose. It is pure Kotlin/JVM and contains testable application logic.
@@ -239,7 +239,7 @@ High-quality matching, provider priority, validation, and provider implementatio
 
 ## Local Data
 
-Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%\Levyra` on Windows:
+Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%\Levyra` on Windows and `~/Library/Application Support/Levyra` on macOS:
 
 | Path | Contents |
 |---|---|
@@ -273,6 +273,8 @@ Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%
 | `Esc` | close the mini player |
 
 The hardware media keys (play/pause, next, previous, stop) are registered system wide on Windows while `globalMediaKeys` is enabled, so playback stays controllable when Levyra is in the tray or behind another window. Windows assigns each media key to a single process: if another player already owns them, Levyra keeps working with its in-window shortcuts.
+
+On macOS `⌘` works in place of `Ctrl`, except with `M` and `Q`, which macOS keeps for itself.
 
 The complete list is also shown in Settings, under the keyboard shortcuts section.
 
@@ -377,16 +379,15 @@ for the same architecture in `/Applications`. The app is not notarized, so the f
 launch needs System Settings, Privacy & Security, Open Anyway.
 
 Data lives in `~/Library/Application Support/Levyra`. The Dock icon reopens a window
-closed to the menu bar, and quitting from the menu saves the session first. Shortcuts
-use Command as well as Control, except the combinations macOS owns such as Command-Q.
+closed to the menu bar, and quitting from the menu saves the session first.
 
 Linked accounts are encrypted with a key kept in that same folder and readable only by
 your user, not in the Keychain, so leave the folder out of backups you share. Install a
 DMG only from a run a maintainer started on `main`: pull request runs build DMGs too, but
 only for testing.
 
-In-app updates, system media keys, Now Playing controls, `levyra://` links and browser
-sign-in import do not work on macOS yet.
+In-app updates, system media keys, Now Playing controls and browser sign-in import do
+not work on macOS yet.
 
 CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
-and reopens the window, quits through the macOS quit event and starts the app again.
+and reopens the window, opens a `levyra://` link, quits through the macOS quit event and starts the app again.

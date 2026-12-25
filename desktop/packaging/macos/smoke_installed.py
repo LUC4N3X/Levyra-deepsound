@@ -102,12 +102,13 @@ def check_window():
 
 def check_reopen(placed):
     process = run('pgrep', '-f', str(LAUNCHER))
-    system_events(f'click (first button of {WINDOW} whose subrole is "AXCloseButton")')
-    wait_for(lambda: system_events('count windows of process "Levyra"') == '0', 'close button hid the window', 10)
-    run('open', str(APP))
-    wait_for(lambda: frame() == placed, 'reopening the app restored the window', 15)
-    assert run('pgrep', '-f', str(LAUNCHER)) == process, 'Reopening started another process'
-    screenshot('reopened')
+    for target, name in {str(APP): 'reopened', 'levyra://search?q=levyra': 'link'}.items():
+        system_events(f'click (first button of {WINDOW} whose subrole is "AXCloseButton")')
+        wait_for(lambda: system_events('count windows of process "Levyra"') == '0', 'close button hid the window', 10)
+        run('open', target)
+        wait_for(lambda: frame() == placed, f'opening {target} restored the window', 15)
+        assert run('pgrep', '-f', str(LAUNCHER)) == process, f'Opening {target} started another process'
+        screenshot(name)
 
 
 def check_quit_save(session):
