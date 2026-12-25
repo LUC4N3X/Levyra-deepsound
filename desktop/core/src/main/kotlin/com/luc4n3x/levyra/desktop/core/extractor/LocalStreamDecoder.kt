@@ -123,17 +123,15 @@ class LocalStreamDecoder(
     }
 
     internal suspend fun refresh() {
-        val hash = fetchPlayerHash()
         val current = active
-        if (current?.hash != hash) {
-            val next = openCached(hash) ?: openAnalyzed(hash)
-            try {
-                if (agreesWithRemote(next)) replaceActive(next)
-            } finally {
-                if (active !== next) next.engine.close()
-            }
-        } else if (!agreesWithRemote(current)) {
-            replaceActive(null)
+        if (current != null && !agreesWithRemote(current)) replaceActive(null)
+        val hash = fetchPlayerHash()
+        if (current?.hash == hash) return
+        val next = openCached(hash) ?: openAnalyzed(hash)
+        try {
+            if (agreesWithRemote(next)) replaceActive(next)
+        } finally {
+            if (active !== next) next.engine.close()
         }
     }
 
@@ -264,7 +262,7 @@ class LocalStreamDecoder(
             val temporary = cacheDirectory.resolve("$hash.js.tmp")
             temporary.writeText(script)
             Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-            cacheDirectory.listDirectoryEntries("*.{js,rejected}").filterNot { it.name.startsWith(hash) }.forEach(Files::deleteIfExists)
+            cacheDirectory.listDirectoryEntries("*.js").filter { it.name != target.name }.forEach(Files::deleteIfExists)
         } catch (error: IOException) {
             LOG.log(System.Logger.Level.WARNING, "YouTube player cache write failed", error)
         }

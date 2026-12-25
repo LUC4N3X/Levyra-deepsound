@@ -178,11 +178,43 @@ class LocalStreamDecoderTest {
     }
 
     @Test
+    fun rejectionSurvivesCachingAnotherPlayer() = runBlocking {
+        remote = { signatures, parameters -> BatchDecodeResult(signatures.associateWith { it.drop(1) }, rotated(parameters)) }
+        decoder().refresh()
+        remote = { _, _ -> throw ParsingException("offline") }
+        currentHash = SECOND_PLAYER
+        decoder().refresh()
+        published = null
+
+        currentHash = FIRST_PLAYER
+        decoder().refresh()
+
+        assertNull(published)
+    }
+
+    @Test
+    fun unconfirmedPlayerIsCheckedAgainWhenItsReplacementIsUnusable() = runBlocking {
+        val decoder = decoder()
+        decoder.refresh()
+        assertSame(decoder, published)
+        currentHash = SECOND_PLAYER
+        playerScript = player(signature = "a.fail()")
+        remote = { signatures, _ -> BatchDecodeResult(signatures.associateWith(String::reversed), mapOf("x" to "y")) }
+
+        assertThrows(ParsingException::class.java) { runBlocking { decoder.refresh() } }
+
+        assertNull(published)
+    }
+
+    @Test
     fun wrongPlayerIsDroppedEvenWhenTheRejectionCannotBeSaved() = runBlocking {
         val decoder = decoder()
         decoder.refresh()
         cache.toFile().deleteRecursively()
-        remote = { signatures, _ -> BatchDecodeResult(signatures.associateWith(String::reversed), mapOf("x" to "y")) }
+        remote = { signatures, _ ->
+            remote = { _, _ -> throw ParsingException("offline") }
+            BatchDecodeResult(signatures.associateWith(String::reversed), mapOf("x" to "y"))
+        }
 
         decoder.refresh()
 
