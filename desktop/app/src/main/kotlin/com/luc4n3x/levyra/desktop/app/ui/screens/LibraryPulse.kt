@@ -43,6 +43,7 @@ import androidx.compose.ui.zIndex
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.core.storage.HistoryEntry
+import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.ListeningEventRecord
 import com.luc4n3x.levyra.domain.ListeningGenreBreakdown
 import com.luc4n3x.levyra.domain.ListeningGenreSample
@@ -99,7 +100,8 @@ private fun recentPulseEvents(
         PulseEvent(event.trackId, event.startedAt, event.durationMs, event.genre)
     }
     val lastTracked = listeningEvents.groupingBy { it.trackId }.fold(0L) { latest, event -> maxOf(latest, event.startedAt) }
-    val fromHistory = recentHistory.filter { it.playedAt > (lastTracked[it.track.id] ?: 0L) }.map { entry ->
+    val oldestTracked = if (listeningEvents.size < LibraryStore.MAX_LISTENING_EVENTS) 0L else listeningEvents.minOf { it.startedAt }
+    val fromHistory = recentHistory.filter { it.playedAt > (lastTracked[it.track.id] ?: oldestTracked) }.map { entry ->
         PulseEvent(entry.track.id, entry.playedAt, entry.track.durationMs.coerceAtLeast(0L), entry.track.genre)
     }
     return fromEvents + fromHistory

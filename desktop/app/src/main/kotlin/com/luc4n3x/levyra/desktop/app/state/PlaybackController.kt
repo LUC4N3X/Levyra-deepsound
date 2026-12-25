@@ -1290,8 +1290,9 @@ class PlaybackController(
         }
         advanced.current?.let { track ->
             startSponsorBlockWatch(track)
-            saveListenedTime(listenTracker.finish())
+            writeListenedTime(listenTracker.finish())
             listenTracker.begin(libraryStore.recordPlayback(track))
+            listenTracker.tick()
         }
         persistSession()
     }
@@ -1405,6 +1406,7 @@ class PlaybackController(
             prefetchJob?.cancel()
             runCatching { player?.stop() }
         }
+        saveListenedTime(listenTracker.pause())
         internalState.update { state ->
             state.copy(
                 status = if (settled) PlaybackStatus.PAUSED else PlaybackStatus.IDLE,
@@ -1494,11 +1496,14 @@ class PlaybackController(
             is PlayerEvent.Playing -> {
                 consecutiveFailures = 0
                 applySpeed(settingsStore.current.playbackSpeed)
+                listenTracker.tick()
                 internalState.update { state -> state.copy(status = PlaybackStatus.PLAYING) }
             }
 
-            is PlayerEvent.Paused ->
+            is PlayerEvent.Paused -> {
+                saveListenedTime(listenTracker.pause())
                 internalState.update { state -> state.copy(status = PlaybackStatus.PAUSED) }
+            }
 
             is PlayerEvent.Stopped -> Unit
 
@@ -1517,19 +1522,21 @@ class PlaybackController(
 
             is PlayerEvent.Failed -> handleFailure(event.reason)
 
-            is PlayerEvent.TimeChanged -> {
-                pendingResumeMs = event.positionMs
-                if (internalState.value.status == PlaybackStatus.PLAYING) listenTracker.tick()
-                internalState.update { state -> state.copy(positionMs = event.positionMs) }
-                maybeSkipSponsorSegment(event.positionMs)
-                maybePrefetchNext()
-                maybePrepareHandoff()
-            }
+            is PlayerEvent.TimeChanged -> handleTimeChanged(event.positionMs)
 
             is PlayerEvent.LengthChanged -> if (event.durationMs > 0L) {
                 internalState.update { state -> state.copy(durationMs = event.durationMs) }
             }
         }
+    }
+
+    private fun handleTimeChanged(positionMs: Long) {
+        pendingResumeMs = positionMs
+        if (internalState.value.status == PlaybackStatus.PLAYING) listenTracker.tick()
+        internalState.update { state -> state.copy(positionMs = positionMs) }
+        maybeSkipSponsorSegment(positionMs)
+        maybePrefetchNext()
+        maybePrepareHandoff()
     }
 
     private fun markOutgoingFinishedDuringTransition(): Boolean = synchronized(transitionLock) {

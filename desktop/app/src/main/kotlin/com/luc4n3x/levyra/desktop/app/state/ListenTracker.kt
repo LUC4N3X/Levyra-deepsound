@@ -32,7 +32,7 @@ internal class ListenTracker(private val elapsedMillis: () -> Long) {
 
     @Synchronized
     fun pause(): ListeningEventRecord? {
-        lastTickMs = null
+        stopClock()
         return takeUnsaved(1L)
     }
 
@@ -45,9 +45,14 @@ internal class ListenTracker(private val elapsedMillis: () -> Long) {
 
     @Synchronized
     fun finish(): ListeningEventRecord? {
+        stopClock()
         active = false
-        lastTickMs = null
         return event?.takeIf { listenedMs > 0L }?.copy(durationMs = listenedMs)
+    }
+
+    private fun stopClock() {
+        if (lastTickMs != null) tick()
+        lastTickMs = null
     }
 
     private companion object {

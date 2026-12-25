@@ -226,6 +226,36 @@ class PlaybackRecoveryTest {
         assertEquals(listOf("two" to 3_000L, "one" to 15_000L), events.map { it.trackId to it.durationMs })
     }
 
+    @Test fun listenedTimeCoversBothEndsOfEachPlayedStretchAndNoPause() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        suspend fun playFor900ms() {
+            player.events.emit(PlayerEvent.Playing)
+            runCurrent()
+            advanceTimeBy(500)
+            player.events.emit(PlayerEvent.TimeChanged(500))
+            runCurrent()
+            advanceTimeBy(400)
+        }
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            playFor900ms()
+            player.events.emit(PlayerEvent.Paused)
+            runCurrent()
+            advanceTimeBy(700)
+            playFor900ms()
+            controller.togglePlayPause()
+            runCurrent()
+            assertEquals(PlaybackStatus.PAUSED, controller.state.value.status)
+            advanceTimeBy(700)
+            playFor900ms()
+        } finally { controller.shutdown() }
+
+        assertEquals(2_700L, LibraryStore.create(paths).current.listeningEvents.single().durationMs)
+    }
+
     @Test fun aSongRecoveredAfterAStreamFailureStaysOnePlay() = runTest {
         val player = FakePlayer()
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
@@ -260,9 +290,11 @@ class PlaybackRecoveryTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val controller = controller(backgroundScope, player, FakeResolver(), paths, preload = true, crossfadeMs = 4_000,
             elapsedMillis = { testScheduler.currentTime })
+        val startedAt: Long
         try {
             controller.playTracks(listOf(track("one"), track("two")))
             runCurrent()
+            startedAt = testScheduler.currentTime
             player.events.emit(PlayerEvent.Playing)
             player.events.emit(PlayerEvent.TimeChanged(190_000))
             runCurrent()
@@ -278,7 +310,7 @@ class PlaybackRecoveryTest {
 
         val events = LibraryStore.create(paths).current.listeningEvents
         assertEquals(listOf("two", "one"), events.map { it.trackId })
-        assertEquals(3_000L, events.first().durationMs)
+        assertEquals(testScheduler.currentTime - startedAt, events.sumOf { it.durationMs })
         assertTrue(events.last().durationMs in 9_500L..10_500L)
     }
 

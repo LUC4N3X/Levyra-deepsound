@@ -25,8 +25,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -63,6 +65,7 @@ internal class ListeningSessionController(
     private var listenSessionPersistJob: Job? = null
     private var listeningRecapJob: Job? = null
     private var listeningDnaJob: Job? = null
+    private val genreLookups = SupervisorJob(scope.coroutineContext[Job])
 
     fun beginListenSession(track: Track) {
         flushListenSession()
@@ -109,7 +112,7 @@ internal class ListeningSessionController(
             scrobbling.scrobble(session.track, session.startedAt, session.listenedMs)
             listeningPulseStore.record(session.track, session.listenedMs, session.completed, session.startedAt)
             refreshListeningPulse()
-            backfillGenre(session.track)
+            scope.launch(genreLookups + Dispatchers.IO) { backfillGenre(session.track) }
         }
     }
 
@@ -123,6 +126,10 @@ internal class ListeningSessionController(
         } catch (error: Exception) {
             Timber.w(error, "Listening genre lookup failed")
         }
+    }
+
+    fun cancelGenreLookups() {
+        genreLookups.cancelChildren()
     }
 
     fun flushListenSessionBlocking() {
