@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.extractor
 
 import com.luc4n3x.levyra.js.QuickJsEngine
+import java.io.IOException
 import java.nio.file.Files
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
@@ -40,6 +41,7 @@ import org.schabi.newpipe.extractor.services.youtube.YoutubeJavaScriptDecoder
 class LocalStreamDecoderTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val cache = Files.createTempDirectory("levyra-decoder")
+    private val decoders = mutableListOf<LocalStreamDecoder>()
     private val requests = CopyOnWriteArrayList<String>()
     private var currentHash = FIRST_PLAYER
     private var playerScript = player()
@@ -53,6 +55,7 @@ class LocalStreamDecoderTest {
 
     @After
     fun cleanUp() {
+        runBlocking { decoders.forEach { it.release() } }
         scope.cancel()
         cache.toFile().deleteRecursively()
     }
@@ -160,6 +163,42 @@ class LocalStreamDecoderTest {
     }
 
     @Test
+    fun rejectedPlayerStaysOutAfterARestartWithTheRemoteDecoderDown() = runBlocking {
+        remote = { signatures, parameters -> BatchDecodeResult(signatures.associateWith { it.drop(1) }, rotated(parameters)) }
+        decoder().refresh()
+        remote = { _, _ -> throw ParsingException("offline") }
+
+        val restarted = decoder()
+        restarted.refresh()
+        assertNull(published)
+
+        remote = { signatures, parameters -> BatchDecodeResult(signatures.associateWith(String::reversed), rotated(parameters)) }
+        restarted.refresh()
+        assertSame(restarted, published)
+    }
+
+    @Test
+    fun wrongPlayerIsDroppedEvenWhenTheRejectionCannotBeSaved() = runBlocking {
+        val decoder = decoder()
+        decoder.refresh()
+        cache.toFile().deleteRecursively()
+        remote = { signatures, _ -> BatchDecodeResult(signatures.associateWith(String::reversed), mapOf("x" to "y")) }
+
+        decoder.refresh()
+
+        assertNull(published)
+    }
+
+    @Test
+    fun scriptRedirectedAwayFromYoutubeIsNeverUsed() = runBlocking {
+        servedFrom = "https://example.com/base.js"
+
+        assertThrows(IOException::class.java) { runBlocking { decoder().refresh() } }
+
+        assertNull(published)
+    }
+
+    @Test
     fun confirmedPlayerIsNotCheckedAgain() = runBlocking {
         var checks = 0
         remote = { signatures, parameters ->
@@ -246,9 +285,10 @@ class LocalStreamDecoderTest {
 
     private fun decoder() = LocalStreamDecoder(
         scope, cache, client, { _, signatures, parameters -> remote(signatures, parameters) }, { published = it }
-    )
+    ).also { decoders += it }
 
     private var onPlayerDownload: () -> Unit = {}
+    private var servedFrom: String? = null
 
     private val client = OkHttpClient.Builder().addInterceptor { chain ->
         val url = chain.request().url.toString()
@@ -259,7 +299,7 @@ class LocalStreamDecoderTest {
             onPlayerDownload()
             playerScript
         }
-        Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+        Response.Builder().request(servedFrom?.let { chain.request().newBuilder().url(it).build() } ?: chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
             .body(body.toResponseBody("text/javascript".toMediaType())).build()
     }.build()
 

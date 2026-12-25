@@ -98,9 +98,11 @@ class LocalStreamDecoder(
         try {
             refreshForever()
         } finally {
-            withContext(NonCancellable) { replaceActive(null) }
+            release()
         }
     }
+
+    internal suspend fun release() = withContext(NonCancellable) { replaceActive(null) }
 
     private suspend fun refreshForever() {
         while (true) {
@@ -157,11 +159,17 @@ class LocalStreamDecoder(
                 null
             }
         }
-        val remote = withTimeoutOrNull(REMOTE_CHECK_TIMEOUT_MS) { answer.await() } ?: return true
+        val rejection = cacheDirectory.resolve("${player.hash}.rejected")
+        val remote = withTimeoutOrNull(REMOTE_CHECK_TIMEOUT_MS) { answer.await() } ?: return !Files.exists(rejection)
         player.confirmedByRemote = remote.signatures == player.probes.signatures &&
             remote.nParameters == player.probes.nParameters
         if (!player.confirmedByRemote) {
             LOG.log(System.Logger.Level.WARNING, "Local and remote decoders disagree on player ${player.hash}, using the remote one")
+        }
+        try {
+            if (player.confirmedByRemote) Files.deleteIfExists(rejection) else Files.write(rejection, ByteArray(0))
+        } catch (error: IOException) {
+            LOG.log(System.Logger.Level.WARNING, "Remote verdict on player ${player.hash} could not be saved", error)
         }
         return player.confirmedByRemote
     }
@@ -239,9 +247,11 @@ class LocalStreamDecoder(
         val request = Request.Builder().url(url).header("User-Agent", ExtractorHttp.DESKTOP_USER_AGENT).build()
         return client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code} for $url")
-            val source = response.body.source()
-            if (source.request(maxBytes + 1)) throw IOException("Response exceeded $maxBytes bytes for $url")
-            source.readUtf8()
+            val source = response.request.url
+            if (!source.isHttps || source.host != "www.youtube.com") throw IOException("$url was redirected to ${source.host}")
+            val body = response.body.source()
+            if (body.request(maxBytes + 1)) throw IOException("Response exceeded $maxBytes bytes for $url")
+            body.readUtf8()
         }
     }
 
@@ -254,7 +264,7 @@ class LocalStreamDecoder(
             val temporary = cacheDirectory.resolve("$hash.js.tmp")
             temporary.writeText(script)
             Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-            cacheDirectory.listDirectoryEntries("*.js").filter { it.name != target.name }.forEach(Files::deleteIfExists)
+            cacheDirectory.listDirectoryEntries("*.{js,rejected}").filterNot { it.name.startsWith(hash) }.forEach(Files::deleteIfExists)
         } catch (error: IOException) {
             LOG.log(System.Logger.Level.WARNING, "YouTube player cache write failed", error)
         }

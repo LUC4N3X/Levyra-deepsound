@@ -105,7 +105,7 @@ public final class YoutubeApiDecoder {
                 final String decodedValue = "sig".equals(paramType)
                         ? result.getSignatures().get(value) : result.getNParameters().get(value);
                 requireTransformed(value, decodedValue, "Local decoder", paramType);
-                DECODE_CACHE.put(cacheKey, decodedValue);
+                cacheIfCurrent(decoder, () -> DECODE_CACHE.put(cacheKey, decodedValue));
                 return decodedValue;
             } catch (final CancellationException error) {
                 throw error;
@@ -161,9 +161,20 @@ public final class YoutubeApiDecoder {
     }
 
     public static void setLocalDecoder(@Nullable final YoutubeJavaScriptDecoder decoder) {
-        localDecoder = decoder;
-        clearCache();
+        synchronized (DECODE_CACHE) {
+            localDecoder = decoder;
+            clearCache();
+        }
         YoutubeJavaScriptPlayerManager.clearPlayerMetadataCache();
+    }
+
+    private static void cacheIfCurrent(@Nonnull final YoutubeJavaScriptDecoder decoder,
+                                       @Nonnull final Runnable cacheWrite) {
+        synchronized (DECODE_CACHE) {
+            if (localDecoder == decoder) {
+                cacheWrite.run();
+            }
+        }
     }
 
     @Nullable
@@ -199,7 +210,8 @@ public final class YoutubeApiDecoder {
             try {
                 final BatchDecodeResult local = decoder.decodeBatch(
                         playerId, signatures, nParameters);
-                cacheBatchResult(playerId, local, signatures, nParameters);
+                cacheIfCurrent(decoder,
+                        () -> cacheBatchResult(playerId, local, signatures, nParameters));
                 requireComplete(local.getSignatures(), signatures, "signature");
                 requireComplete(local.getNParameters(), nParameters, "n parameter");
                 return local;
