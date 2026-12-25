@@ -97,6 +97,7 @@ internal class YoutubePlaybackSecurity private constructor(
     private val tokenGenerator = YoutubeWebPoTokenGenerator(appContext, httpClient)
 
     private val warmScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val directVisitor = YoutubeDirectVisitor(prefs, warmScope, ::fetchVisitorData)
     private val lastWarmAtMs = AtomicLong(0L)
 
     fun warmUp() {
@@ -124,6 +125,17 @@ internal class YoutubePlaybackSecurity private constructor(
         return readCachedSession()
     }
 
+    fun directSession(): YoutubeGuestSession {
+        val shared = cachedSession()
+        return shared.copy(visitorData = directVisitor.current(shared.visitorData))
+    }
+
+    fun replaceBlockedVisitor(visitorData: String): Boolean =
+        directVisitor.replaceBlocked(readCachedSession().visitorData, visitorData)
+
+    fun confirmDirectVisitor(visitorData: String) =
+        directVisitor.confirm(readCachedSession().visitorData, visitorData)
+
     private fun readCachedSession(): YoutubeGuestSession = synchronized(sessionStateLock) {
         YoutubeGuestSession(
             visitorData = prefs.getString(KEY_VISITOR_DATA, "").orEmpty(),
@@ -147,11 +159,12 @@ internal class YoutubePlaybackSecurity private constructor(
         persistSession(fresh, cached.generation + 1L)
     }
 
-    fun observeVisitorData(visitorData: String) {
+    fun observeVisitorData(visitorData: String, sentVisitorData: String) {
         if (visitorData.isBlank()) return
         val changed = synchronized(sessionStateLock) {
             val current = prefs.getString(KEY_VISITOR_DATA, "").orEmpty()
             if (current == visitorData) return@synchronized false
+            if (!acceptsObservedVisitor(current, sentVisitorData)) return@synchronized false
             val generation = prefs.getLong(KEY_GENERATION, 0L) + 1L
             prefs.edit()
                 .putString(KEY_VISITOR_DATA, visitorData)
@@ -231,6 +244,7 @@ internal class YoutubePlaybackSecurity private constructor(
                     val nextGeneration = latestGeneration + 1L
                     prefs.edit()
                         .remove(KEY_VISITOR_DATA)
+                        .remove(KEY_DIRECT_VISITOR_DATA)
                         .putLong(KEY_GENERATION, nextGeneration)
                         .putLong(KEY_LAST_ROTATION, now)
                         .apply()
