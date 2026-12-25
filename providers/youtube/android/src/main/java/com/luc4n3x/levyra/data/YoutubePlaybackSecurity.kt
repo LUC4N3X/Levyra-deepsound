@@ -95,6 +95,7 @@ internal class YoutubePlaybackSecurity private constructor(
     private val failureCount = AtomicInteger(0)
     private val failureGeneration = AtomicLong(-1L)
     private val tokenGenerator = YoutubeWebPoTokenGenerator(appContext, httpClient)
+    private val blockedVisitors = BlockedVisitorPolicy()
 
     private val warmScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lastWarmAtMs = AtomicLong(0L)
@@ -124,6 +125,31 @@ internal class YoutubePlaybackSecurity private constructor(
         return readCachedSession()
     }
 
+    fun directSession(): YoutubeGuestSession {
+        val shared = cachedSession()
+        val direct = prefs.getString(KEY_DIRECT_VISITOR_DATA, "").orEmpty()
+        return if (direct.isBlank()) shared else shared.copy(visitorData = direct)
+    }
+
+    fun replaceBlockedVisitor(visitorData: String): Boolean {
+        val action = blockedVisitors.onBlocked(directSession().visitorData, visitorData)
+        if (action != BlockedVisitorAction.REPLACE) return action == BlockedVisitorAction.WAIT
+        warmScope.launch {
+            try {
+                prefs.edit().putString(KEY_DIRECT_VISITOR_DATA, fetchVisitorData()).apply()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Timber.w(error, "Blocked guest visitor could not be replaced")
+            } finally {
+                blockedVisitors.onReplacementFinished()
+            }
+        }
+        return true
+    }
+
+    fun confirmDirectVisitor() = blockedVisitors.onConfirmed()
+
     private fun readCachedSession(): YoutubeGuestSession = synchronized(sessionStateLock) {
         YoutubeGuestSession(
             visitorData = prefs.getString(KEY_VISITOR_DATA, "").orEmpty(),
@@ -147,11 +173,14 @@ internal class YoutubePlaybackSecurity private constructor(
         persistSession(fresh, cached.generation + 1L)
     }
 
-    fun observeVisitorData(visitorData: String) {
+    fun observeVisitorData(visitorData: String, sentVisitorData: String) {
         if (visitorData.isBlank()) return
         val changed = synchronized(sessionStateLock) {
             val current = prefs.getString(KEY_VISITOR_DATA, "").orEmpty()
             if (current == visitorData) return@synchronized false
+            if (sentVisitorData.isNotBlank() && visitorIdentity(sentVisitorData) != visitorIdentity(current)) {
+                return@synchronized false
+            }
             val generation = prefs.getLong(KEY_GENERATION, 0L) + 1L
             prefs.edit()
                 .putString(KEY_VISITOR_DATA, visitorData)
@@ -231,6 +260,7 @@ internal class YoutubePlaybackSecurity private constructor(
                     val nextGeneration = latestGeneration + 1L
                     prefs.edit()
                         .remove(KEY_VISITOR_DATA)
+                        .remove(KEY_DIRECT_VISITOR_DATA)
                         .putLong(KEY_GENERATION, nextGeneration)
                         .putLong(KEY_LAST_ROTATION, now)
                         .apply()
@@ -339,6 +369,7 @@ internal class YoutubePlaybackSecurity private constructor(
 
     companion object {
         private const val KEY_VISITOR_DATA = "visitor_data"
+        private const val KEY_DIRECT_VISITOR_DATA = "direct_visitor_data"
         private const val KEY_GENERATION = "generation"
         private const val KEY_UPDATED_AT = "updated_at"
         private const val KEY_LAST_ROTATION = "last_rotation"
@@ -875,6 +906,40 @@ internal object PoTokenReplacementPolicy {
     ): Boolean {
         if (!hasReplacement || !replacementMatches || !replacementUsable) return false
         return !hasActive || activeDiscarded || !activeMatches || !activeUsable
+    }
+}
+
+private const val VISITOR_IDENTITY_CHARS = 17
+private const val MAX_VISITOR_REPLACEMENTS = 3
+
+internal fun visitorIdentity(visitorData: String): String = visitorData.take(VISITOR_IDENTITY_CHARS)
+
+internal enum class BlockedVisitorAction { REPLACE, WAIT, BLAME_CLIENT }
+
+internal class BlockedVisitorPolicy {
+    private var replacing = false
+    private var replacements = 0
+
+    @Synchronized
+    fun onBlocked(current: String, blocked: String): BlockedVisitorAction = when {
+        blocked.isBlank() -> BlockedVisitorAction.BLAME_CLIENT
+        replacing || visitorIdentity(current) != visitorIdentity(blocked) -> BlockedVisitorAction.WAIT
+        replacements >= MAX_VISITOR_REPLACEMENTS -> BlockedVisitorAction.BLAME_CLIENT
+        else -> {
+            replacing = true
+            replacements++
+            BlockedVisitorAction.REPLACE
+        }
+    }
+
+    @Synchronized
+    fun onReplacementFinished() {
+        replacing = false
+    }
+
+    @Synchronized
+    fun onConfirmed() {
+        replacements = 0
     }
 }
 

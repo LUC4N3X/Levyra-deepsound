@@ -197,6 +197,45 @@ class YoutubePlaybackSecurityCoordinatorTest {
     }
 
     @Test
+    fun visitorIdentitySurvivesARefreshedTimestamp() {
+        val first = "Cgs1NDVWSzdIYWx6ZyjarutaaMgoKAklUEgQaAgAe"
+        val refreshed = "Cgs1NDVWSzdIYWx6ZyjbrutaaMgoKAklUEgQaAgAe%3D%3D"
+        val other = "Cgs3NnRPNUZMUDVjUSjarutaaMgoKAklUEgQaAgAe"
+
+        assertEquals(visitorIdentity(first), visitorIdentity(refreshed))
+        assertFalse(visitorIdentity(first) == visitorIdentity(other))
+    }
+
+    @Test
+    fun blockedVisitorIsReplacedOnceWhileParallelSongsWait() {
+        val policy = BlockedVisitorPolicy()
+
+        assertEquals(BlockedVisitorAction.REPLACE, policy.onBlocked("blocked", "blocked"))
+        assertEquals(BlockedVisitorAction.WAIT, policy.onBlocked("blocked", "blocked"))
+        policy.onReplacementFinished()
+        assertEquals(BlockedVisitorAction.WAIT, policy.onBlocked("fresh", "blocked"))
+        assertEquals(BlockedVisitorAction.REPLACE, policy.onBlocked("fresh", "fresh"))
+    }
+
+    @Test
+    fun replacementsStopWhenEveryVisitorIsBlockedAndResumeAfterAConfirmedStream() {
+        val policy = BlockedVisitorPolicy()
+        repeat(3) { attempt ->
+            assertEquals(BlockedVisitorAction.REPLACE, policy.onBlocked("visitor$attempt", "visitor$attempt"))
+            policy.onReplacementFinished()
+        }
+
+        assertEquals(BlockedVisitorAction.BLAME_CLIENT, policy.onBlocked("visitor3", "visitor3"))
+        policy.onConfirmed()
+        assertEquals(BlockedVisitorAction.REPLACE, policy.onBlocked("visitor3", "visitor3"))
+    }
+
+    @Test
+    fun missingVisitorIsNeverBlamedForABlockedStream() {
+        assertEquals(BlockedVisitorAction.BLAME_CLIENT, BlockedVisitorPolicy().onBlocked("", ""))
+    }
+
+    @Test
     fun ownedCancellationArmsBackoffButScopeShutdownDoesNot() {
         assertTrue(
             PoTokenBuildFailurePolicy.shouldArmBackoff(

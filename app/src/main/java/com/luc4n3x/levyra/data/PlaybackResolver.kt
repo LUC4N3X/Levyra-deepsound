@@ -244,11 +244,13 @@ internal enum class StreamProbeVerdict(val playable: Boolean) {
     Confirmed(true),
     Inconclusive(true),
     Unavailable(false),
-    Rejected(false)
+    Rejected(false),
+    Forbidden(false)
 }
 
 internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleBytes: Int): StreamProbeVerdict {
     if (code == 429 || code in 500..599) return StreamProbeVerdict.Unavailable
+    if (code == 403) return StreamProbeVerdict.Forbidden
     if (code !in 200..299) return StreamProbeVerdict.Rejected
     val type = contentType.lowercase()
     if (type.contains("text/html") || type.contains("application/json")) return StreamProbeVerdict.Rejected
@@ -281,8 +283,9 @@ internal suspend fun <T> firstPlayableAudio(
 ): Pair<T, String>? {
     for (candidate in candidates) {
         val url = urlOf(candidate) ?: continue
-        if (probe(url).playable) return candidate to url
-        if (stopAtFirstFailure) return null
+        val verdict = probe(url)
+        if (verdict.playable) return candidate to url
+        if (stopAtFirstFailure || verdict == StreamProbeVerdict.Forbidden) return null
     }
     return null
 }
@@ -3541,13 +3544,18 @@ class PlaybackResolver private constructor(private val context: Context) {
     private suspend fun probeClientAudio(
         url: String,
         identity: YoutubeStreamClientIdentity,
-        visitorData: String,
-        isVideoMode: Boolean
+        visitorData: String
     ): StreamProbeVerdict {
         val scope = streamClientScope(visitorData)
-        if (isVideoMode) confirmedStreamClients.recall(identity.clientName, scope)?.let { return it }
+        confirmedStreamClients.recall(identity.clientName, scope)?.let { confirmed ->
+            recentStreamProbes.remember(url, confirmed, streamProbeScope())
+            return confirmed
+        }
         val verdict = verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)
-        if (verdict == StreamProbeVerdict.Confirmed) confirmedStreamClients.remember(identity.clientName, verdict, scope)
+        if (verdict == StreamProbeVerdict.Confirmed) {
+            confirmedStreamClients.remember(identity.clientName, verdict, scope)
+            if (identity.clientName == DIRECT_VISITOR_CLIENT) playbackSecurity.confirmDirectVisitor()
+        }
         return verdict
     }
 
@@ -3612,7 +3620,7 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     private fun streamProbeScope(): String = "${resolverGeneration.get()}:${activeNetworkKey()}"
 
-    private fun streamClientScope(visitorData: String): String = "${streamProbeScope()}:$visitorData"
+    private fun streamClientScope(visitorData: String): String = "${streamProbeScope()}:${visitorIdentity(visitorData)}"
 
     private fun activeNetworkKey(): String {
         val network = runCatching { connectivityManager?.activeNetwork?.networkHandle }.getOrNull() ?: 0L
@@ -3761,10 +3769,10 @@ class PlaybackResolver private constructor(private val context: Context) {
             .takeIf(youtubeVideoIdRegex::matches)
             ?: throw YoutubePlayerRequestException(null, "Identità video YouTube assente o non valida")
         val sourceVideoUrl = "https://www.youtube.com/watch?v=$sourceVideoId"
-        val session = if (profile.requiresPoToken) {
-            playbackSecurity.currentSession()
-        } else {
-            playbackSecurity.cachedSession()
+        val session = when {
+            profile.requiresPoToken -> playbackSecurity.currentSession()
+            profile.clientName == DIRECT_VISITOR_CLIENT -> playbackSecurity.directSession()
+            else -> playbackSecurity.cachedSession()
         }
         val poTokens = if (profile.requiresPoToken) playbackSecurity.poTokensForPlayback(sourceVideoId, session) else null
         val signatureTimestamp = if (profile.clientName.startsWith("WEB")) {
@@ -3827,7 +3835,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             root.optJSONObject("responseContext")
                 ?.optString("visitorData")
                 ?.takeIf { it.isNotBlank() }
-                ?.let(playbackSecurity::observeVisitorData)
+                ?.let { playbackSecurity.observeVisitorData(it, session.visitorData) }
             val playability = root.optJSONObject("playabilityStatus")
             val status = playability?.optString("status").orEmpty()
             if (status.isNotBlank() && status != "OK") {
@@ -3878,6 +3886,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
             }.sortedByDescending { it.second }
 
+            var visitorBlocked = false
             val bestAudio = firstPlayableAudio(
                 candidates = audioCandidates,
                 stopAtFirstFailure = isVideoMode,
@@ -3892,7 +3901,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                     if (preferMp4Audio) {
                         StreamProbeVerdict.Confirmed
                     } else {
-                        probeClientAudio(url, clientIdentity, session.visitorData, isVideoMode)
+                        probeClientAudio(url, clientIdentity, session.visitorData).also { verdict ->
+                            if (verdict == StreamProbeVerdict.Forbidden && profile.clientName == DIRECT_VISITOR_CLIENT) {
+                                visitorBlocked = playbackSecurity.replaceBlockedVisitor(session.visitorData)
+                            }
+                        }
                     }
                 }
             )
@@ -4086,7 +4099,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                             profile.clientName,
                             YoutubeStreamingDataShape.of(streamingData)
                         )
-                        throw YoutubePlayerRequestException(null, "Nessuno stream video compatibile disponibile")
+                        throw YoutubePlayerRequestException(
+                            null,
+                            "Nessuno stream video compatibile disponibile",
+                            YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked }
+                        )
                     }
                 }
             }
@@ -4102,6 +4119,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                     sabrDelivery != null
                 )
                 throw YoutubePlayerRequestException(null, "URL streaming assente",
+                    YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked },
                     noPlayableStream = status == "OK" && audioCandidates.isEmpty() && sabrCandidates.isEmpty()
                         && streamingData.optString("hlsManifestUrl").isBlank()
                         && streamingData.optString("dashManifestUrl").isBlank())
@@ -5083,6 +5101,8 @@ class PlaybackBlockedException(
 ) : IllegalStateException(message)
 
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
+
+private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
 
 private val PROGRESSIVE_STREAM_CLIENTS = setOf("VISIONOS", "ANDROID_VR")
 

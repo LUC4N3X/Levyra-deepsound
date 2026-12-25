@@ -71,7 +71,7 @@ class YoutubeStreamNetworkPolicyTest {
     }
 
     @Test
-    fun probeServerRejectionIsRejected() {
+    fun probeForbiddenResponseIsReportedAsForbidden() {
         val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
         server.createContext("/audio") { exchange ->
             exchange.sendResponseHeaders(403, -1)
@@ -86,7 +86,33 @@ class YoutubeStreamNetworkPolicyTest {
                 isAllowed = { it.host == "127.0.0.1" }
             )
 
-            assertEquals(StreamProbeVerdict.Rejected, verdict)
+            assertEquals(StreamProbeVerdict.Forbidden, verdict)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun probeReadsOnlyTheStreamTail() {
+        val ranges = mutableListOf<String>()
+        val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
+        server.createContext("/audio") { exchange ->
+            ranges += exchange.requestHeaders.getFirst("Range")
+            exchange.sendResponseHeaders(206, 32)
+            exchange.responseBody.use { it.write(ByteArray(32)) }
+        }
+        server.start()
+        try {
+            listOf("?clen=5956710", "?clen=4000", "").forEach { query ->
+                val verdict = probeDirectAudioUrlFast(
+                    url = "http://127.0.0.1:${server.address.port}/audio$query",
+                    client = OkHttpClient(),
+                    isFresh = { true },
+                    isAllowed = { it.host == "127.0.0.1" }
+                )
+                assertEquals(StreamProbeVerdict.Confirmed, verdict)
+            }
+            assertEquals(listOf("bytes=5948518-5956709", "bytes=0-8191", "bytes=0-8191"), ranges)
         } finally {
             server.stop(0)
         }

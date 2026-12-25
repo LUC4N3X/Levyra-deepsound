@@ -25,7 +25,12 @@ import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.stream.AudioStream
 import org.schabi.newpipe.extractor.stream.StreamInfo
 
-internal enum class StreamProbeVerdict { Confirmed, Rejected, Inconclusive }
+internal enum class StreamProbeVerdict(val playable: Boolean) {
+    Confirmed(true),
+    Inconclusive(true),
+    Rejected(false),
+    Forbidden(false)
+}
 
 internal fun streamProbeFailureVerdict(error: Throwable): StreamProbeVerdict = when (error) {
     is java.net.UnknownServiceException, is javax.net.ssl.SSLPeerUnverifiedException -> StreamProbeVerdict.Rejected
@@ -131,7 +136,9 @@ class YoutubeStreamResolver(
 
     private fun fetch(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
         try {
-            visionOs.resolve(track, quality, codec) { !isRejected(it) && verifyDirectAudioUrlFast(it) }?.let { return it }
+            visionOs.resolve(track, quality, codec) { url ->
+                if (isRejected(url)) StreamProbeVerdict.Rejected else verifyDirectAudioUrlFast(url)
+            }?.let { return it }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {
@@ -152,7 +159,7 @@ class YoutubeStreamResolver(
             rankedCandidates = rankedCandidates,
             isRejected = ::isRejected,
             isFresh = ::isFreshPlaybackUrl,
-            verify = ::verifyDirectAudioUrlFast
+            verify = { url -> verifyDirectAudioUrlFast(url).playable }
         )
         val selected = resolution.candidate ?: when (resolution.failure) {
             CandidateResolutionFailure.RESOLVE_FAILED -> throw StreamResolutionException(
@@ -183,19 +190,8 @@ class YoutubeStreamResolver(
         )
     }
 
-    private fun verifyDirectAudioUrlFast(url: String): Boolean {
-        val initial = probeDirectAudioUrlFast(
-            url = url,
-            client = streamProbeClient,
-            isFresh = ::isFreshPlaybackUrl
-        )
-        if (initial != StreamProbeVerdict.Confirmed) return initial == StreamProbeVerdict.Inconclusive
-        val parsed = url.toHttpUrlOrNull() ?: return false
-        val length = parsed.queryParameter("clen")?.toLongOrNull() ?: return true
-        if (length <= 1_048_576L) return true
-        return probeDirectAudioUrlFast(url, streamProbeClient, ::isFreshPlaybackUrl, startOffset = 1_048_576L) !=
-            StreamProbeVerdict.Rejected
-    }
+    private fun verifyDirectAudioUrlFast(url: String): StreamProbeVerdict =
+        probeDirectAudioUrlFast(url, streamProbeClient, ::isFreshPlaybackUrl)
 
     private fun isFreshPlaybackUrl(url: String): Boolean {
         val expiresAt = expiryOf(url)
@@ -242,16 +238,17 @@ internal fun probeDirectAudioUrlFast(
     url: String,
     client: OkHttpClient,
     isFresh: (String) -> Boolean,
-    isAllowed: (HttpUrl) -> Boolean = YoutubeStreamNetworkPolicy::isAllowedUrl,
-    startOffset: Long = 0L
+    isAllowed: (HttpUrl) -> Boolean = YoutubeStreamNetworkPolicy::isAllowedUrl
 ): StreamProbeVerdict {
     var target = url.toHttpUrlOrNull() ?: return StreamProbeVerdict.Rejected
+    val contentLength = target.queryParameter("clen")?.toLongOrNull() ?: 0L
+    val tailOffset = (contentLength - STREAM_PROBE_BYTES).coerceAtLeast(0L)
     repeat(MAX_PROBE_REDIRECTS + 1) { redirectCount ->
         if (!isFresh(target.toString()) || !isAllowed(target)) return StreamProbeVerdict.Rejected
         val request = Request.Builder()
             .url(target)
             .get()
-            .header("Range", "bytes=$startOffset-${startOffset + 8191L}")
+            .header("Range", "bytes=$tailOffset-${tailOffset + STREAM_PROBE_BYTES - 1}")
             .header("Accept", "*/*")
             .header("Accept-Encoding", "identity")
             .header("User-Agent", YoutubeStreamIdentity.forUrl(target.toString())?.userAgent ?: ExtractorHttp.YOUTUBE_STREAM_USER_AGENT)
@@ -265,6 +262,7 @@ internal fun probeDirectAudioUrlFast(
             return streamProbeFailureVerdict(error)
         }
         response.use {
+            if (it.code == 403) return StreamProbeVerdict.Forbidden
             if (it.code in PROBE_REJECT_CODES) return StreamProbeVerdict.Rejected
             if (it.code in 300..399) {
                 val redirected = it.header("Location")?.let(target::resolve) ?: return StreamProbeVerdict.Rejected
@@ -291,4 +289,5 @@ internal fun probeDirectAudioUrlFast(
 }
 
 private const val MAX_PROBE_REDIRECTS = 3
-private val PROBE_REJECT_CODES = setOf(403, 404, 410, 416, 429)
+private const val STREAM_PROBE_BYTES = 8_192L
+private val PROBE_REJECT_CODES = setOf(404, 410, 416, 429)
