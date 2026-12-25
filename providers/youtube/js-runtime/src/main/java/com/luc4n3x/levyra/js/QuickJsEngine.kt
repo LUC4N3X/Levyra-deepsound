@@ -85,9 +85,17 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
         private const val THREAD_STACK_BYTES = 16L * 1024L * 1024L
         private const val NO_CANCEL_TOKEN = -1L
         private const val CANCEL_ALL_TOKEN = 0L
-        private val libraryLoaded: Result<Unit> by lazy { runCatching { System.loadLibrary("levyrajs") } }
+        const val LIBRARY_PATH_PROPERTY = "levyra.js.library"
+        private val libraryLoaded: Result<Unit> by lazy { runCatching { loadNativeLibrary() } }
 
         val isAvailable: Boolean get() = libraryLoaded.isSuccess
+        val loadFailure: Throwable? get() = libraryLoaded.exceptionOrNull()
+
+        @Suppress("UnsafeDynamicallyLoadedCode")
+        private fun loadNativeLibrary() {
+            val path = System.getProperty(LIBRARY_PATH_PROPERTY)
+            if (path == null) System.loadLibrary("levyrajs") else System.load(path)
+        }
 
         suspend fun create(memoryLimitBytes: Long, stackLimitBytes: Long, threadName: String): QuickJsEngine {
             require(stackLimitBytes in 1 until THREAD_STACK_BYTES)
