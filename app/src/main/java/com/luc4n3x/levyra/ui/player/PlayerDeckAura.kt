@@ -69,11 +69,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import com.luc4n3x.levyra.data.ArtworkFetchPriority
+import com.luc4n3x.levyra.data.LevyraArtworkCache
+import com.luc4n3x.levyra.ui.artwork.SEAMLESS_ARTWORK_CROSSFADE_MS
 import com.luc4n3x.levyra.domain.LevyraCanvasQuality
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.motion.MotionArtwork
 import com.luc4n3x.levyra.ui.MotionArtworkLayer
 import com.luc4n3x.levyra.ui.MotionArtworkPresentation
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.artwork.LivingArtworkColors
 import com.luc4n3x.levyra.ui.artwork.SeamlessArtworkImage
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
@@ -94,8 +101,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.BlurredEdgeTreatment
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
 import kotlinx.coroutines.flow.StateFlow
@@ -228,16 +233,24 @@ private fun AuraStaticArtwork(artworkUrl: String) {
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         if (canBlur) {
-            SeamlessArtworkImage(
-                url = artworkUrl,
+            val context = LocalContext.current
+            val backdrop = remember(context, artworkUrl) {
+                ImageRequest.Builder(context)
+                    .data(LevyraArtworkCache.large(artworkUrl))
+                    .apply { extras.set(ArtworkFetchPriority, true) }
+                    .crossfade(SEAMLESS_ARTWORK_CROSSFADE_MS)
+                    .build()
+            }
+            BlurredArtwork(
+                model = backdrop,
+                radius = 80.dp,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
                         alpha = 0.72f
                         compositingStrategy = CompositingStrategy.ModulateAlpha
                     }
-                    .blur(80.dp, BlurredEdgeTreatment.Rectangle)
-            ) {}
+            )
             Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f)))
         }
         SeamlessArtworkImage(

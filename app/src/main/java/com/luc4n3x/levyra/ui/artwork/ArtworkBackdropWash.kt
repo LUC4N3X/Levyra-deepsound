@@ -8,17 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.luc4n3x.levyra.data.LevyraArtworkCache
@@ -79,10 +75,10 @@ internal fun ArtworkBackdropWash(
     }
     Box(modifier = modifier.drawBehind { drawRect(base) }) {
         if (canBlur) {
-            AsyncImage(
+            BlurredArtwork(
                 model = request,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
+                radius = blurRadius,
+                unbounded = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(washFraction)
@@ -91,7 +87,6 @@ internal fun ArtworkBackdropWash(
                         scaleY = overscale
                         alpha = imageAlpha
                     }
-                    .blur(blurRadius, BlurredEdgeTreatment.Unbounded)
             )
         }
         Box(modifier = Modifier.fillMaxSize().drawBehind { drawRect(scrim) })

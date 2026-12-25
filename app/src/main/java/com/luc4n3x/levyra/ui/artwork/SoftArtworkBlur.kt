@@ -19,6 +19,7 @@ import coil3.request.transformations
 import coil3.size.Size
 import coil3.transform.Transformation
 import com.luc4n3x.levyra.data.LevyraArtworkCache
+import com.luc4n3x.levyra.domain.softBlurPixels
 import kotlin.math.roundToInt
 
 internal class SoftArtworkBlurTransformation(
@@ -42,52 +43,6 @@ internal class SoftArtworkBlurTransformation(
         other is SoftArtworkBlurTransformation && other.widthPx == widthPx && other.radius == radius
 
     override fun hashCode(): Int = 31 * widthPx + radius
-}
-
-internal fun softBlurPixels(pixels: IntArray, width: Int, height: Int, radius: Int, passes: Int) {
-    if (radius <= 0 || width <= 0 || height <= 0) return
-    val scratch = IntArray(pixels.size)
-    repeat(passes) {
-        runningMeanPass(pixels, scratch, lines = height, length = width, lineStride = width, step = 1, radius = radius)
-        runningMeanPass(scratch, pixels, lines = width, length = height, lineStride = 1, step = width, radius = radius)
-    }
-}
-
-private fun runningMeanPass(
-    source: IntArray,
-    target: IntArray,
-    lines: Int,
-    length: Int,
-    lineStride: Int,
-    step: Int,
-    radius: Int
-) {
-    val window = radius * 2 + 1
-    for (line in 0 until lines) {
-        val origin = line * lineStride
-        fun at(index: Int): Int = source[origin + index.coerceIn(0, length - 1) * step]
-        var alpha = 0
-        var red = 0
-        var green = 0
-        var blue = 0
-        for (offset in -radius..radius) {
-            val color = at(offset)
-            alpha += color ushr 24
-            red += (color shr 16) and 0xFF
-            green += (color shr 8) and 0xFF
-            blue += color and 0xFF
-        }
-        for (index in 0 until length) {
-            target[origin + index * step] =
-                (alpha / window shl 24) or (red / window shl 16) or (green / window shl 8) or blue / window
-            val outgoing = at(index - radius)
-            val incoming = at(index + radius + 1)
-            alpha += (incoming ushr 24) - (outgoing ushr 24)
-            red += ((incoming shr 16) and 0xFF) - ((outgoing shr 16) and 0xFF)
-            green += ((incoming shr 8) and 0xFF) - ((outgoing shr 8) and 0xFF)
-            blue += (incoming and 0xFF) - (outgoing and 0xFF)
-        }
-    }
 }
 
 @Composable

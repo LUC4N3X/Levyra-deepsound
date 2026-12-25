@@ -8,7 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.draw.blur
+import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -57,7 +57,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.data.qobuz.QobuzAlbum
@@ -251,10 +253,7 @@ internal fun QobuzPlaylistCard(
             if (cover != null) {
                 cover(QobuzDesign.cardShape)
             } else if (playlist.imageUrl.isNotBlank()) {
-                coil3.compose.AsyncImage(
-                    playlist.imageUrl, null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().blur(18.dp), alpha = 0.55f
-                )
+                com.luc4n3x.levyra.ui.artwork.BlurredArtwork(playlist.imageUrl, 18.dp, Modifier.fillMaxSize(), alpha = 0.55f, area = DpSize(width, width))
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x33000000), Color(0x99000000)))))
                 QobuzArtworkBox(
                     playlist.imageUrl,
@@ -404,3 +403,8 @@ internal fun qobuzTagPalette(identity: String): Pair<Color, Color> =
     QobuzTagGradients[(identity.lowercase().hashCode() and Int.MAX_VALUE) % QobuzTagGradients.size]
 
 private fun Modifier.cardWidth(width: Dp): Modifier = if (width == Dp.Unspecified) fillMaxWidth() else width(width)
+
+internal fun Density.qobuzGridCellWidth(gridWidthPx: Int, cells: GridCells): Dp =
+    with(cells) {
+        calculateCrossAxisCellSizes(gridWidthPx - QobuzDesign.gutter.roundToPx() * 2, QobuzDesign.itemGap.roundToPx())
+    }.first().toDp()

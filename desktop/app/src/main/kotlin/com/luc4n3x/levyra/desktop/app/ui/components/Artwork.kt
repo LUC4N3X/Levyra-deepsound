@@ -48,14 +48,7 @@ internal fun Artwork(
     Box(
         modifier = modifier
             .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(
-                        LevyraBrand.deepBlue,
-                        MaterialTheme.colorScheme.surfaceContainerHighest
-                    )
-                )
-            ),
+            .background(artworkFallbackBrush()),
         contentAlignment = Alignment.Center
     ) {
         if (request == null || unavailable) {
@@ -76,6 +69,10 @@ internal fun Artwork(
         }
     }
 }
+
+@Composable
+internal fun artworkFallbackBrush(): Brush =
+    Brush.linearGradient(listOf(LevyraBrand.deepBlue, MaterialTheme.colorScheme.surfaceContainerHighest))
 
 @Composable
 internal fun rememberArtworkRequest(url: String, artworkTier: ArtworkTier? = null): ImageRequest? {
