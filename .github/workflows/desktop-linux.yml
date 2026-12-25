@@ -24,6 +24,10 @@ on:
       - "providers/*/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/test/resources/**"
       - "providers/youtube/extractor/**"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerCipher.kt"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerConfigVerification.kt"
+      - "providers/youtube/js-runtime/**"
+      - "providers/youtube/player-analysis/**"
       - "modules/nexus/**"
       - "modules/automix/**"
       - "vendor/quickjs-ng/**"
@@ -88,6 +92,14 @@ jobs:
           sudo apt-get install -y rpm fakeroot libvlc5 vlc-bin vlc-plugin-base xvfb dbus-x11 pulseaudio pulseaudio-utils desktop-file-utils libglib2.0-bin fonts-noto-core fonts-noto-cjk
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=levyra_test
+      - name: Build the local YouTube decoder library
+        run: |
+          docker run --rm -v "$PWD:/src" -v "$JAVA_HOME:/jdk:ro" -e JAVA_HOME=/jdk -w /src ubuntu:22.04 bash -euc '
+            apt-get update
+            apt-get install -y --no-install-recommends cmake gcc libc6-dev make
+            cmake -S providers/youtube/js-runtime/src/main/cpp -B /tmp/levyrajs -DCMAKE_BUILD_TYPE=Release
+            cmake --build /tmp/levyrajs
+            cmake --install /tmp/levyrajs --prefix desktop/app/resources/linux-x64'
       - name: Test the shared app with native Linux audio
         working-directory: desktop
         env:
@@ -96,7 +108,9 @@ jobs:
         run: dbus-run-session -- xvfb-run -a ./gradlew --stacktrace assemble check
       - name: Build DEB, RPM and portable app image
         working-directory: desktop
-        run: ./gradlew --stacktrace createReleaseDistributable packageReleaseDeb packageReleaseRpm
+        run: |
+          ./gradlew --stacktrace createReleaseDistributable packageReleaseDeb packageReleaseRpm
+          test -f app/build/compose/binaries/main-release/app/Levyra/lib/app/resources/liblevyrajs.so
       - name: Prepare checksummed Linux downloads
         run: python3 desktop/packaging/linux/prepare_assets.py
       - name: Install and smoke test the actual DEB

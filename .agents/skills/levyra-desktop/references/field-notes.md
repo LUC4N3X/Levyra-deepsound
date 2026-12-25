@@ -112,3 +112,22 @@
 - A launched write can still be queued when the next song starts, and
   `shutdown()` cancels it. Finished plays wait in `unsavedListens` until a write
   succeeds, and `shutdown()` writes what is left.
+
+## Local YouTube decoder (2026-12)
+
+- `LocalStreamDecoder` matched the synced registry on 45 of 45 real player
+  scripts, cold and from its disk cache. Preparing a new player takes about
+  2 s on a desktop PC, so `keepReady` does it in the background and the previous
+  player keeps answering. A caller never waits: not ready means remote.
+- The local self-test accepts a wrong value that looks right. Before a player is
+  used, its probe results are compared with the remote decoder. A mismatch keeps
+  the remote decoder; an unreachable remote is asked again at the next refresh.
+- With `api.pipepipe.dev` blocked and no local decoder, public tracks still
+  played: VISIONOS and ANDROID_VR URLs carried no `n`. The decoder is a safety
+  net for clients that need `n` or `sig`, not a fix for a visible failure.
+- Made-for-kids videos did not resolve on desktop with or without it: VISIONOS
+  answers `UNPLAYABLE` and the extractor returns no direct audio URL.
+- A file built on Ubuntu 24.04 can need glibc 2.38. Building in `ubuntu:22.04`
+  keeps the requirement at 2.35.
+- The analyzer regexes are quadratic on one very long identifier. Pad fake
+  player scripts with spaced text, or the test hits the 7 s limit.

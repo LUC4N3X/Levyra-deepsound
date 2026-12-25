@@ -265,9 +265,9 @@ public final class YoutubeApiDecoder {
     }
 
     @Nonnull
-    private static BatchDecodeResult decodeBatchRemote(@Nonnull final String playerId,
-                                                       @Nullable final List<String> signatureParams,
-                                                       @Nullable final List<String> nParams)
+    public static BatchDecodeResult decodeBatchRemote(@Nonnull final String playerId,
+                                                      @Nullable final List<String> signatureParams,
+                                                      @Nullable final List<String> nParams)
             throws ParsingException {
         final boolean hasSigs = signatureParams != null && !signatureParams.isEmpty();
         final boolean hasNs = nParams != null && !nParams.isEmpty();

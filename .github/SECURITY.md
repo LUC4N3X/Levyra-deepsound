@@ -115,7 +115,7 @@ See the [Last.fm authentication specification](https://www.last.fm/api/authspec)
 
 - [Scrobbling.kt](../app/src/main/java/com/luc4n3x/levyra/feature/scrobbling/Scrobbling.kt)
 - [SpotifyArtistArtworkRepository.kt](../providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/SpotifyArtistArtworkRepository.kt)
-- [YoutubeLocalDecoder.kt](../providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt)
+- [YoutubePlayerCipher.kt](../providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerCipher.kt)
 
 </details>
 

@@ -24,6 +24,11 @@ on:
       - "providers/*/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/test/resources/**"
       - "providers/youtube/extractor/**"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerCipher.kt"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubePlayerConfigVerification.kt"
+      - "providers/youtube/js-runtime/**"
+      - "providers/youtube/player-analysis/**"
+      - "vendor/quickjs-ng/**"
       - ".github/workflows/desktop-windows.yml"
   push:
     branches:
@@ -154,6 +159,18 @@ jobs:
           }
           if (-not $bin) { throw "WiX Toolset 3 non disponibile sul runner" }
           Add-Content -Path $env:GITHUB_PATH -Value $bin
+      - name: Build the local YouTube decoder library
+        shell: bash
+        run: |
+          cmake -S providers/youtube/js-runtime/src/main/cpp -B desktop/build/levyrajs -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake --build desktop/build/levyrajs
+          cmake --install desktop/build/levyrajs --prefix desktop/app/resources/windows-x64
+      - name: Test the local YouTube decoder on Windows
+        shell: pwsh
+        working-directory: desktop
+        env:
+          LEVYRA_NATIVE_SMOKE: "1"
+        run: .\gradlew.bat --stacktrace :core:test --tests "*LocalStreamDecoderTest"
       - name: Build portable distribution
         shell: pwsh
         working-directory: desktop
@@ -209,6 +226,9 @@ jobs:
           if ($install.ExitCode -ne 0) { throw "MSI install failed with exit code $($install.ExitCode)" }
           if (-not (Test-Path -LiteralPath (Join-Path $installDir "Levyra.exe") -PathType Leaf)) {
             throw "Levyra.exe missing from the MSI installation"
+          }
+          if (-not (Test-Path -LiteralPath (Join-Path $installDir "app/resources/levyrajs.dll") -PathType Leaf)) {
+            throw "levyrajs.dll missing from the MSI installation"
           }
       - name: Upload MSI smoke test log
         if: always()

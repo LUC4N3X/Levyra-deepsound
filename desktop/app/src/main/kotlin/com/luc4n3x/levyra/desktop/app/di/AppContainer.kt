@@ -41,6 +41,7 @@ import com.luc4n3x.levyra.desktop.core.stream.DirectStreamResolver
 import com.luc4n3x.levyra.desktop.core.charts.ChartsRepository
 import com.luc4n3x.levyra.desktop.core.charts.EditorialCatalog
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRuntime
+import com.luc4n3x.levyra.desktop.core.extractor.LocalStreamDecoder
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalLibraryStore
 import com.luc4n3x.levyra.desktop.core.lyrics.LyricsRepository
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
@@ -293,6 +294,9 @@ class AppContainer {
 
     init {
         scope.launch { youtubeMusicAccounts.load() }
+        scope.launch(Dispatchers.IO) {
+            LocalStreamDecoder.run(scope, paths.root.resolve("cache/player"), bundledResource(System.mapLibraryName("levyrajs")))
+        }
         relayController.start()
         val playlistSyncRequests = Channel<Unit>(Channel.CONFLATED)
         scope.launch {
@@ -355,10 +359,12 @@ class AppContainer {
     companion object {
         private const val PLAYLIST_SYNC_DEBOUNCE_MS = 2_000L
         private const val PLAYLIST_SYNC_REFRESH_MS = 15 * 60_000L
-        fun bundledVlcDirectory(): Path? {
+        fun bundledVlcDirectory(): Path? = bundledResource("vlc")
+
+        private fun bundledResource(name: String): Path? {
             val resources = System.getProperty("compose.application.resources.dir").orEmpty()
             if (resources.isBlank()) return null
-            return Paths.get(resources, "vlc")
+            return Paths.get(resources, name)
         }
     }
 }
