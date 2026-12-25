@@ -135,11 +135,16 @@ def relaunch(settings, placed, name, **changes):
 
 
 def save_diagnostics():
+    commands = {'failure': ['screencapture', '-x', str(EVIDENCE / 'failure.png')]}
     for process in subprocess.run(['pgrep', '-f', str(LAUNCHER)], capture_output=True, text=True).stdout.split():
-        for tool, command in {'threads': ['jstack', '-l', process], 'native': ['sample', process, '3']}.items():
-            output = subprocess.run(command, capture_output=True, text=True, timeout=60).stdout
-            (EVIDENCE / f'{tool}-{process}.txt').write_text(output)
-    screenshot('failure')
+        commands[f'threads-{process}'] = ['jstack', '-l', process]
+        commands[f'native-{process}'] = ['sample', process, '3']
+    for name, command in commands.items():
+        with (EVIDENCE / f'{name}.txt').open('w') as output:
+            try:
+                subprocess.run(command, stdout=output, stderr=subprocess.STDOUT, timeout=60)
+            except (OSError, subprocess.SubprocessError) as error:
+                print(f'Diagnostic {name} unavailable: {error}', flush=True)
 
 
 def running():
