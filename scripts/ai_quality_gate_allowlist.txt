@@ -426,3 +426,4 @@ desktop/app/src/main/launcher-icons/levyra_icon_onyx.png
 desktop/app/src/main/launcher-icons/levyra_icon_porcelain.png
 desktop/app/src/main/launcher-icons/levyra_icon_rose.png
 desktop/app/src/main/launcher-icons/levyra_icon_violet.png
+desktop/packaging/macos/levyra.icns

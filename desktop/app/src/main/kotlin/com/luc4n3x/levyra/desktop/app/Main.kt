@@ -171,6 +171,10 @@ fun main(args: Array<String>) {
             onDispose { instanceManager.close() }
         }
 
+        LaunchedEffect(Unit) {
+            MacDesktopIntegration.install(onReopen = ::showMainWindow, onQuit = ::quit)
+        }
+
         LaunchedEffect(instanceManager) {
             instanceManager.requests.collect { payload ->
                 showMainWindow()

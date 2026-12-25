@@ -1,0 +1,102 @@
+name: Desktop macOS Build
+
+on:
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "gradle.properties"
+      - "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "providers/*/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackConcurrency.kt"
+      - "providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt"
+      - "providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt"
+      - "app/src/main/java/com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt"
+      - "app/src/main/java/com/luc4n3x/levyra/ui/theme/LevyraTypeRhythm.kt"
+      - "app/src/main/java/com/luc4n3x/levyra/update/AppUpdateProgress.kt"
+      - "app/src/main/java/com/luc4n3x/levyra/update/ReleaseHighlights.kt"
+      - "app/src/main/res/drawable*/onboarding_levyra_brand.*"
+      - "app/src/main/java/com/luc4n3x/levyra/domain/**"
+      - "providers/*/android/src/main/java/com/luc4n3x/levyra/domain/**"
+      - "app/src/main/java/com/luc4n3x/levyra/ui/i18n/**"
+      - "providers/tidal/android/src/main/java/com/luc4n3x/levyra/player/offline/TidalDashFlac.kt"
+      - "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "app/src/test/java/com/luc4n3x/levyra/core/LevyraSourceRoots.kt"
+      - "providers/*/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "app/src/test/resources/**"
+      - "providers/youtube/extractor/**"
+      - "modules/nexus/**"
+      - "modules/automix/**"
+      - "vendor/quickjs-ng/**"
+      - ".github/workflows/desktop-macos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }} package and native playback
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-26
+          - arch: x64
+            runner: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install VLC
+        run: brew install --cask vlc
+      - name: Test the shared app with native macOS audio
+        working-directory: desktop
+        env:
+          LEVYRA_NATIVE_SMOKE: "1"
+        run: ./gradlew --stacktrace assemble check
+      - name: Build the DMG
+        working-directory: desktop
+        run: ./gradlew --stacktrace packageReleaseDmg
+      - name: Prepare the checksummed macOS download
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^levyraVersionName=//p' gradle.properties | tr -d '\r')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$ ]]
+          package="LEVYRA-macOS-$version-$ARCH.dmg"
+          mkdir -p desktop/build/macos-assets
+          cp desktop/app/build/compose/binaries/main-release/dmg/*.dmg "desktop/build/macos-assets/$package"
+          cd desktop/build/macos-assets
+          shasum -a 256 "$package" | tee "$package.sha256"
+      - name: Install and smoke test the actual DMG
+        run: python3 desktop/packaging/macos/smoke_installed.py desktop/build/macos-assets/*.dmg
+      - name: Upload the macOS package
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-macOS-${{ matrix.arch }}
+          path: desktop/build/macos-assets/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-macOS-${{ matrix.arch }}-test-evidence
+          path: |
+            desktop/core/build/reports/tests/
+            desktop/player/build/reports/tests/
+            desktop/app/build/reports/tests/
+            desktop/build/macos-smoke/
+          retention-days: 14

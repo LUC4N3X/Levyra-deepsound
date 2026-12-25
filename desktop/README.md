@@ -356,3 +356,31 @@ DEB on Ubuntu and the real RPM in a Fedora container, and checks each installed 
 through MPRIS: local WAV playback, seek, pause/resume, track switching, second launch,
 exit and reopening. Real GNOME/KDE Wayland, tray extensions and hardware media keys
 still need desktop-session acceptance checks.
+
+## macOS packages
+
+macOS uses the same application, UI, translations and playback owners as Windows
+and Linux. The package is experimental: `desktop-macos.yml` builds it, but it is not
+attached to releases yet. Each Mac architecture needs its own build, made on that
+architecture with JDK 21:
+
+```bash
+brew install --cask vlc
+cd desktop
+./gradlew assemble check
+./gradlew packageReleaseDmg
+```
+
+Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
+Levyra to Applications. Install [VLC](https://www.videolan.org/vlc/download-macosx.html)
+for the same architecture in `/Applications`. The app is not notarized, so the first
+launch needs System Settings, Privacy & Security, Open Anyway.
+
+Data lives in `~/Library/Application Support/Levyra`. The Dock icon reopens a window
+closed to the menu bar, and quitting from the menu saves the session first.
+
+In-app updates, system media keys, Now Playing controls, `levyra://` links and browser
+sign-in import do not work on macOS yet.
+
+CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, quits
+through the macOS quit event and reopens the app.

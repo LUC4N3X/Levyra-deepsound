@@ -7,8 +7,13 @@ import java.util.Locale
 internal object DesktopPlatform {
     val isLinux: Boolean = System.getProperty("os.name").orEmpty().startsWith("Linux", true)
     val isWindows: Boolean = System.getProperty("os.name").orEmpty().startsWith("Windows", true)
+    val isMac: Boolean = System.getProperty("os.name").orEmpty().startsWith("Mac", true)
     val isFlatpak: Boolean = isLinux && (Files.exists(Path.of("/.flatpak-info")) || !System.getenv("FLATPAK_ID").isNullOrBlank())
-    val displayName: String = if (isLinux) "Linux" else "Windows"
+    val displayName: String = when {
+        isLinux -> "Linux"
+        isMac -> "macOS"
+        else -> "Windows"
+    }
 
     fun updateTarget(): DesktopUpdateTarget? {
         val os = System.getProperty("os.name").orEmpty()
