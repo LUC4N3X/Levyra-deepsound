@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -715,19 +716,22 @@ private fun QobuzSeeAllScreen(
                         { actions.home.playFrom(target.tracks, track) }, { actions.home.onTrackActions(track) }, Modifier.fillMaxWidth())
                 }
             }
-            else -> LazyVerticalGrid(
-                columns = GridCells.Adaptive(QobuzDesign.gridCard),
-                contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 16.dp, bottom = bottomInset + 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                if (target is QobuzSeeAll.Albums) {
-                    items(target.albums, key = { it.id }, contentType = { "QobuzHome-albums" }) { album ->
-                        QobuzAlbumCard(album, copy, Dp.Unspecified, { actions.home.openAlbum(album.toAlbumHit()) }, showAward = target.awards)
-                    }
-                } else {
-                    items(feed.shelf(QobuzShelfKind.Playlists)?.playlists.orEmpty(), key = { it.id }, contentType = { "QobuzHome-shelf" }) { playlist ->
-                        QobuzPlaylistCard(playlist, copy.curatedByQobuz, Dp.Unspecified) { onOpenPlaylist(playlist) }
+            else -> BoxWithConstraints {
+                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth) }
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(QobuzDesign.gridCard),
+                    contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 16.dp, bottom = bottomInset + 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
+                    verticalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    if (target is QobuzSeeAll.Albums) {
+                        items(target.albums, key = { it.id }, contentType = { "QobuzHome-albums" }) { album ->
+                            QobuzAlbumCard(album, copy, Dp.Unspecified, { actions.home.openAlbum(album.toAlbumHit()) }, showAward = target.awards)
+                        }
+                    } else {
+                        items(feed.shelf(QobuzShelfKind.Playlists)?.playlists.orEmpty(), key = { it.id }, contentType = { "QobuzHome-shelf" }) { playlist ->
+                            QobuzPlaylistCard(playlist, copy.curatedByQobuz, cell) { onOpenPlaylist(playlist) }
+                        }
                     }
                 }
             }
@@ -863,14 +867,17 @@ private fun QobuzCategoryScreen(category: ExploreCategory, actions: QobuzHomeAct
             entries.isEmpty() -> Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
                 androidx.compose.material3.CircularProgressIndicator(color = QobuzDesign.textAccent)
             }
-            else -> LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 20.dp, bottom = bottomInset + 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                items(entries, key = { (_, playlist) -> playlist.playlistId.ifBlank { playlist.browseId } }, contentType = { "QobuzHome-entries" }) { (section, playlist) ->
-                    QobuzPlaylistCard(playlist.title, playlist.thumbnailUrl, section.uppercase(), Dp.Unspecified) { actions.openPlaylist(playlist.toHit()) }
+            else -> BoxWithConstraints {
+                val cell = with(LocalDensity.current) { qobuzGridCellWidth(constraints.maxWidth, columns = 2) }
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    contentPadding = PaddingValues(start = QobuzDesign.gutter, end = QobuzDesign.gutter, top = 20.dp, bottom = bottomInset + 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(QobuzDesign.itemGap),
+                    verticalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    items(entries, key = { (_, playlist) -> playlist.playlistId.ifBlank { playlist.browseId } }, contentType = { "QobuzHome-entries" }) { (section, playlist) ->
+                        QobuzPlaylistCard(playlist.title, playlist.thumbnailUrl, section.uppercase(), cell) { actions.openPlaylist(playlist.toHit()) }
+                    }
                 }
             }
         }

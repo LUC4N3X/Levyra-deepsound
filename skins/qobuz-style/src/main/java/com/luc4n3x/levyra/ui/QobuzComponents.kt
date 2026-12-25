@@ -56,7 +56,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.data.qobuz.QobuzAlbum
@@ -250,7 +252,7 @@ internal fun QobuzPlaylistCard(
             if (cover != null) {
                 cover(QobuzDesign.cardShape)
             } else if (playlist.imageUrl.isNotBlank()) {
-                com.luc4n3x.levyra.ui.artwork.BlurredArtwork(playlist.imageUrl, 18.dp, Modifier.fillMaxSize(), alpha = 0.55f)
+                com.luc4n3x.levyra.ui.artwork.BlurredArtwork(playlist.imageUrl, 18.dp, Modifier.fillMaxSize(), alpha = 0.55f, area = DpSize(width, width))
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x33000000), Color(0x99000000)))))
                 QobuzArtworkBox(
                     playlist.imageUrl,
@@ -400,3 +402,10 @@ internal fun qobuzTagPalette(identity: String): Pair<Color, Color> =
     QobuzTagGradients[(identity.lowercase().hashCode() and Int.MAX_VALUE) % QobuzTagGradients.size]
 
 private fun Modifier.cardWidth(width: Dp): Modifier = if (width == Dp.Unspecified) fillMaxWidth() else width(width)
+
+internal fun Density.qobuzGridCellWidth(gridWidthPx: Int, columns: Int = 0): Dp {
+    val gap = QobuzDesign.itemGap.roundToPx()
+    val available = gridWidthPx - QobuzDesign.gutter.roundToPx() * 2
+    val count = if (columns > 0) columns else maxOf((available + gap) / (QobuzDesign.gridCard.roundToPx() + gap), 1)
+    return ((available - gap * (count - 1)) / count).toDp()
+}

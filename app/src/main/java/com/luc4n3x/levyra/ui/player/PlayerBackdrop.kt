@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.player
 
+import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -52,6 +53,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
+private const val LegacyMistDecodePx = 512
 private const val MistScale = 1.32f
 private const val MistAlphaPlaying = 0.64f
 private const val MistAlphaPaused = 0.48f
@@ -259,6 +261,7 @@ private fun PlayerArtworkMist(
         val request = remember(context, url) {
             ImageRequest.Builder(context)
                 .data(LevyraArtworkCache.large(url))
+                .apply { if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) size(LegacyMistDecodePx, LegacyMistDecodePx) }
                 .diskCachePolicy(CachePolicy.ENABLED)
                 .memoryCachePolicy(CachePolicy.ENABLED)
                 .crossfade(false)

@@ -85,6 +85,7 @@ private const val MonoExploreGenres = 8
 private const val MonoExploreCharts = 10
 private const val MonoExploreRail = 20
 private val MonoVideoWidth = 260.dp
+private val MonoVideoArea = androidx.compose.ui.unit.DpSize(MonoVideoWidth, MonoVideoWidth * 9f / 16f)
 
 internal class MonoBrowseSource(val moods: List<ExploreCategory>, val genres: List<ExploreCategory>, val fallbackGenres: List<ExploreZone>)
 
@@ -306,7 +307,7 @@ internal fun MonoVideoRail(videos: List<YoutubeMusicHomeItem>, onPlay: (YoutubeM
                     .levyraPressable(onClick = { onPlay(item) }, role = Role.Button, pressedScale = LevyraPressScale.Tile, onClickLabel = item.title)
             ) {
                 Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MonoDesign.cardShape).background(MonoDesign.surface)) {
-                    com.luc4n3x.levyra.ui.artwork.BlurredArtwork(item.thumbnailUrl, 24.dp, Modifier.fillMaxSize(), alpha = 0.45f)
+                    com.luc4n3x.levyra.ui.artwork.BlurredArtwork(item.thumbnailUrl, 24.dp, Modifier.fillMaxSize(), alpha = 0.45f, area = MonoVideoArea)
                     coil3.compose.AsyncImage(item.thumbnailUrl, null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize())
                     Box(
                         Modifier.align(Alignment.Center).size(44.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.42f)),

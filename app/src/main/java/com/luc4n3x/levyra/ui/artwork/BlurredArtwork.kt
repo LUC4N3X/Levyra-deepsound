@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.ui.artwork
 
 import android.graphics.Bitmap
+import android.os.Build
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -14,6 +17,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.isSpecified
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.transformations
@@ -63,42 +69,79 @@ internal fun BlurredArtwork(
     modifier: Modifier = Modifier,
     alpha: Float = DefaultAlpha,
     colorFilter: ColorFilter? = null,
-    unbounded: Boolean = false
+    unbounded: Boolean = false,
+    area: DpSize = DpSize.Unspecified
+) {
+    val bounds = if (unbounded) modifier else modifier.clipToBounds()
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+        AsyncImage(
+            model = model,
+            contentDescription = null,
+            modifier = bounds,
+            contentScale = ContentScale.Crop,
+            alpha = alpha,
+            colorFilter = colorFilter
+        )
+        return
+    }
+    if (area.isSpecified) {
+        val areaPx = with(LocalDensity.current) { IntSize(area.width.roundToPx(), area.height.roundToPx()) }
+        Box(bounds) { BlurredArtworkLayer(model, radius, areaPx.width, areaPx.height, alpha, colorFilter, unbounded) }
+    } else {
+        BoxWithConstraints(bounds) {
+            BlurredArtworkLayer(
+                model = model,
+                radius = radius,
+                areaWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else 0,
+                areaHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else 0,
+                alpha = alpha,
+                colorFilter = colorFilter,
+                unbounded = unbounded
+            )
+        }
+    }
+}
+
+@Composable
+private fun BoxScope.BlurredArtworkLayer(
+    model: Any?,
+    radius: Dp,
+    areaWidth: Int,
+    areaHeight: Int,
+    alpha: Float,
+    colorFilter: ColorFilter?,
+    unbounded: Boolean
 ) {
     val context = LocalContext.current
     val radiusPx = with(LocalDensity.current) { radius.toPx() }
     val memory = remember { SeamlessArtworkMemory() }
-    BoxWithConstraints(if (unbounded) modifier else modifier.clipToBounds()) {
-        val areaWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else 0
-        val areaHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else 0
-        val plan = remember(areaWidth, areaHeight, radiusPx, unbounded) {
-            artworkBlurPlan(areaWidth, areaHeight, radiusPx, unbounded)
-        }
-        if (plan == null || model == null) return@BoxWithConstraints
-        val request = remember(context, model, plan, areaWidth, areaHeight) {
-            val builder = if (model is ImageRequest) model.newBuilder() else ImageRequest.Builder(context).data(model)
-            builder
-                .size(plan.width, plan.height)
-                .precision(Precision.INEXACT)
-                .scale(Scale.FILL)
-                .apply { extras.set(ArtworkTierOverride, ArtworkTier.Thumbnail) }
-                .transformations(ArtworkBlurTransformation(areaWidth, areaHeight, radiusPx, unbounded))
-                .placeholderMemoryCacheKey(memory.lastKey)
-                .build()
-        }
-        val spillX = areaWidth * plan.margin / plan.width
-        val spillY = areaHeight * plan.margin / plan.height
-        AsyncImage(
-            model = request,
-            contentDescription = null,
-            contentScale = ContentScale.FillBounds,
-            alpha = alpha,
-            colorFilter = colorFilter,
-            onSuccess = { memory.lastKey = it.result.memoryCacheKey },
-            modifier = Modifier.matchParentSize().layout { measurable, slot ->
-                val placeable = measurable.measure(Constraints.fixed(slot.maxWidth + 2 * spillX, slot.maxHeight + 2 * spillY))
-                layout(slot.maxWidth, slot.maxHeight) { placeable.place(-spillX, -spillY) }
-            }
-        )
+    val plan = remember(areaWidth, areaHeight, radiusPx, unbounded) {
+        artworkBlurPlan(areaWidth, areaHeight, radiusPx, unbounded)
     }
+    if (plan == null || model == null) return
+    val request = remember(context, model, plan, areaWidth, areaHeight) {
+        val builder = if (model is ImageRequest) model.newBuilder() else ImageRequest.Builder(context).data(model)
+        builder
+            .size(plan.width, plan.height)
+            .precision(Precision.INEXACT)
+            .scale(Scale.FILL)
+            .apply { extras.set(ArtworkTierOverride, ArtworkTier.Thumbnail) }
+            .transformations(ArtworkBlurTransformation(areaWidth, areaHeight, radiusPx, unbounded))
+            .placeholderMemoryCacheKey(memory.lastKey)
+            .build()
+    }
+    val spillX = areaWidth * plan.margin / plan.width
+    val spillY = areaHeight * plan.margin / plan.height
+    AsyncImage(
+        model = request,
+        contentDescription = null,
+        contentScale = ContentScale.FillBounds,
+        alpha = alpha,
+        colorFilter = colorFilter,
+        onSuccess = { memory.lastKey = it.result.memoryCacheKey },
+        modifier = Modifier.matchParentSize().layout { measurable, slot ->
+            val placeable = measurable.measure(Constraints.fixed(slot.maxWidth + 2 * spillX, slot.maxHeight + 2 * spillY))
+            layout(slot.maxWidth, slot.maxHeight) { placeable.place(-spillX, -spillY) }
+        }
+    )
 }
