@@ -32,7 +32,6 @@ internal class YoutubeDirectVisitor(
         if (replacing || visitorIdentity(current(sharedVisitor)) != visitorIdentity(blocked)) return true
         if (replacements >= MAX_VISITOR_REPLACEMENTS) return false
         replacing = true
-        replacements++
         scope.launch { fetchReplacement() }
         return true
     }
@@ -44,7 +43,9 @@ internal class YoutubeDirectVisitor(
 
     private suspend fun fetchReplacement() {
         try {
-            prefs.edit().putString(KEY_DIRECT_VISITOR_DATA, fetchVisitor()).apply()
+            val fresh = fetchVisitor()
+            synchronized(this) { replacements++ }
+            prefs.edit().putString(KEY_DIRECT_VISITOR_DATA, fresh).apply()
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {

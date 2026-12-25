@@ -71,11 +71,11 @@ class YoutubeDirectVisitorTest {
     }
 
     @Test
-    fun failedFetchKeepsTheVisitorAndAllowsAnotherTry() {
+    fun failedFetchesKeepTheVisitorAndNeverUseUpTheReplacements() {
         var offline = true
         val flaky = YoutubeDirectVisitor(preferences, scope) { if (offline) throw IOException("offline") else visitor(9) }
 
-        assertTrue(flaky.replaceBlocked(SHARED, SHARED))
+        repeat(4) { assertTrue(flaky.replaceBlocked(SHARED, SHARED)) }
         assertEquals(SHARED, flaky.current(SHARED))
         offline = false
         assertTrue(flaky.replaceBlocked(SHARED, SHARED))
