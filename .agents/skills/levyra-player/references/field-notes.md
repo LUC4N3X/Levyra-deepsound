@@ -273,3 +273,4 @@ changes.
   emulator with a debug build). The picker lists names from an explicit credit
   after two seconds and adds portraits when they arrive. A pair joined only by
   an ampersand waits for the lookup.
+- The content lambda of `LevyraNowPlayingContent` is close to the dex register limit: after #1704 it captured 78 values and R8 builds failed ART verification at launch (`VerifyError ... copy-reference ... type=BooleanConstant`), while 76 captures in #1702 launched. Debug builds hide it. Keep new player state in one remembered holder (`PlayerArtistPickerState`, `PlayerArtistHits`) instead of new `var x by remember` locals or local lambdas used inside that block, and launch a CI diagnostics APK after touching it.
