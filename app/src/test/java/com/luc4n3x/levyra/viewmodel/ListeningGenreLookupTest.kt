@@ -9,7 +9,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.recap.ListeningRecapRepository
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.scrobbling.ScrobblingCoordinator
-import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,7 +56,7 @@ class ListeningGenreLookupTest {
     @Test
     fun enteringLocalModeStopsAPendingLookupAndKeepsTheListen() = runBlocking {
         val lookupStopped = CompletableDeferred<Unit>()
-        val storeCalls = storeCallsAfterAListen(genreCheck = {}) {
+        val savedGenres = genresSavedAfterAListen(genreCheck = {}) {
             try {
                 LocalModePolicy.resetForTest(true)
                 awaitCancellation()
@@ -65,39 +66,39 @@ class ListeningGenreLookupTest {
         }
 
         assertTrue(lookupStopped.isCompleted)
-        assertTrue(storeCalls.any { it.startsWith("record") })
-        assertFalse(storeCalls.any { it.startsWith("fillMissingGenre") })
+        assertEquals(mapOf(song.id to ""), savedGenres)
     }
 
     @Test
     fun aLookupNeverStartsWhenLocalModeTurnsOnDuringTheGenreCheck() = runBlocking {
         var lookedUp = false
-        val storeCalls = storeCallsAfterAListen(genreCheck = { LocalModePolicy.resetForTest(true) }) {
+        val savedGenres = genresSavedAfterAListen(genreCheck = { LocalModePolicy.resetForTest(true) }) {
             lookedUp = true
             "Jazz"
         }
 
-        assertTrue(storeCalls.any { it.startsWith("hasGenre") })
         assertFalse(lookedUp)
+        assertEquals(mapOf(song.id to ""), savedGenres)
     }
 
     @Test
     fun aGenreFoundOnlineIsSavedForTheSong() = runBlocking {
-        val storeCalls = storeCallsAfterAListen(genreCheck = {}) { "Jazz" }
+        val savedGenres = genresSavedAfterAListen(genreCheck = {}) { track -> "Jazz".takeIf { track.id == song.id }.orEmpty() }
 
-        assertTrue(storeCalls.any { it.startsWith("fillMissingGenre") })
+        assertEquals(mapOf(song.id to "Jazz"), savedGenres)
     }
 
-    private suspend fun storeCallsAfterAListen(genreCheck: () -> Unit, lookupGenre: suspend (Track) -> String): List<String> {
+    private suspend fun genresSavedAfterAListen(genreCheck: () -> Unit, lookupGenre: suspend (Track) -> String): Map<String, String> {
         LocalModePolicy.resetForTest()
-        val storeCalls = CopyOnWriteArrayList<String>()
+        val savedGenres = ConcurrentHashMap<String, String>()
         val store = mock(ListeningPulseStore::class.java) { call ->
-            storeCalls += call.method.name
-            if (call.method.name.startsWith("hasGenre")) {
-                genreCheck()
-                false
-            } else {
-                Unit
+            when (call.method.name) {
+                "record" -> call.getArgument<Track>(0).let { savedGenres[it.id] = it.genre }
+                "fillMissingGenre" -> savedGenres[call.getArgument(0)] = call.getArgument(1)
+                "hasGenre" -> {
+                    genreCheck()
+                    return@mock savedGenres[call.getArgument<String>(0)].orEmpty().isNotBlank()
+                }
             }
         }
         val job = SupervisorJob()
@@ -120,7 +121,7 @@ class ListeningGenreLookupTest {
             controller.listenSessionAccumulatedMs = 60_000L
             controller.flushListenSession()
             withTimeout(5_000L) { job.children.toList().joinAll() }
-            return storeCalls
+            return savedGenres
         } finally {
             job.cancel()
             LocalModePolicy.resetForTest()
