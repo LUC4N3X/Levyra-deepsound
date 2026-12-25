@@ -237,6 +237,20 @@ The YouTube resolver first uses the active Android VisionOS client identity and 
 
 High-quality matching, provider priority, validation, and provider implementations compile from the Android source tree. The Desktop build adapts the JVM transport, logging, mapping-storage boundary, and file URI handling, and adds targeted stream-cache eviction for URL refreshes without quarantining the accepted match. It does not modify APK sources. Source mappings currently persist only for the running Desktop session.
 
+## Local YouTube Decoder
+
+Some YouTube clients return URLs whose `n` or signature value must be transformed by YouTube's own player script. Levyra does this on the computer with the same analyzer and QuickJS-NG engine as Android, and uses the remote decoder when the local one is not ready, fails, or disagrees with it on the test values. New player scripts are prepared in the background, so starting a track never waits for them. The library is not committed: CI builds it, and without it the app runs and uses the remote decoder.
+
+To build it on Windows, with CMake, MinGW-w64 and `JAVA_HOME` set to a JDK:
+
+```bash
+cmake -S providers/youtube/js-runtime/src/main/cpp -B desktop/build/levyrajs -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build desktop/build/levyrajs
+cmake --install desktop/build/levyrajs --prefix desktop/app/resources/windows-x64
+```
+
+On Linux, drop the `-G` option and use `desktop/app/resources/linux-x64` as the prefix. CI builds the Linux library on Ubuntu 22.04 so it loads on glibc 2.35 and later.
+
 ## Local Data
 
 Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%\Levyra` on Windows and `~/Library/Application Support/Levyra` on macOS:

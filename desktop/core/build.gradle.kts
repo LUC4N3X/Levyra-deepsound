@@ -110,6 +110,12 @@ kotlin {
         kotlin.srcDir(sharedAudioSources)
         val sharedCatalogSources = objects.sourceDirectorySet("sharedCatalogSources", "Shared catalog rules").apply {
             androidSourceRoots.forEach { srcDir(it) }
+            srcDir(rootProject.file("../providers/youtube/js-runtime/src/main/java"))
+            srcDir(rootProject.file("../providers/youtube/player-analysis/src/main/kotlin"))
+            include("com/luc4n3x/levyra/js/QuickJsEngine.kt")
+            include("com/luc4n3x/levyra/extraction/youtube/*.kt")
+            include("com/luc4n3x/levyra/data/YoutubePlayerCipher.kt")
+            include("com/luc4n3x/levyra/data/YoutubePlayerConfigVerification.kt")
             include("com/luc4n3x/levyra/domain/ReleaseType.kt")
             include("com/luc4n3x/levyra/domain/YoutubeMusicViewCount.kt")
             include("com/luc4n3x/levyra/domain/ArtistIdentity.kt")
@@ -150,7 +156,12 @@ kotlin {
 
 tasks.named("compileKotlin") { dependsOn(prepareSharedAudioSources) }
 tasks.named("compileTestKotlin") { dependsOn(prepareSharedAudioFixtures) }
-tasks.withType<Test>().configureEach { workingDir(rootProject.projectDir.parentFile) }
+tasks.withType<Test>().configureEach {
+    workingDir(rootProject.projectDir.parentFile)
+    val nativeDecoder = fileTree(rootProject.file("app/resources")) { include("*/${System.mapLibraryName("levyrajs")}") }
+    inputs.files(nativeDecoder).withPathSensitivity(PathSensitivity.RELATIVE)
+    nativeDecoder.files.singleOrNull()?.let { systemProperty("levyra.js.library", it.absolutePath) }
+}
 
 dependencies {
     api(libs.levyra.extractor)

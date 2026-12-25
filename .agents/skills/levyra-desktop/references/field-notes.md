@@ -136,3 +136,32 @@
 - When the keyring does not answer, a store keeps its values in memory for that
   run and leaves the file alone. Writing after the key comes back replaced the
   saved Relay identity and unpaired every device.
+
+## Local YouTube decoder (2026-12)
+
+- `LocalStreamDecoder` matched the synced registry on 45 of 45 real player
+  scripts, cold and from its disk cache. Preparing a new player takes about
+  2 s on a desktop PC, so `keepReady` does it in the background and the previous
+  player keeps answering. A caller never waits: not ready means remote.
+- The local self-test accepts a wrong value that looks right. Before a player is
+  used, its probe results are compared with the remote decoder. A mismatch keeps
+  the remote decoder and is remembered on disk; an unreachable remote is asked
+  again at the next refresh.
+- With `api.pipepipe.dev` blocked and no local decoder, public tracks still
+  played: VISIONOS and ANDROID_VR URLs carried no `n`. The decoder is a safety
+  net for clients that need `n` or `sig`, not a fix for a visible failure.
+- Made-for-kids videos did not resolve on desktop with or without it: VISIONOS
+  answers `UNPLAYABLE` and the extractor returns no direct audio URL.
+- A file built on Ubuntu 24.04 can need glibc 2.38. Building in `ubuntu:22.04`
+  keeps the requirement at 2.35.
+- The analyzer regexes are quadratic on one very long identifier. Pad fake
+  player scripts with spaced text, or the test hits the 7 s limit.
+
+## Fedora smoke job flakes (2026-12)
+
+- Both happen with the package built from `main` in a Fedora 43 container, so
+  compare the failing step before blaming a change.
+- Quit hang, 3 in 147 launch and quit loops: `exit()` runs the libGLX handler,
+  which waits for the X11 display lock while its owner is frozen by the JVM exit
+  safepoint. `Runtime.halt` takes the same path and does not avoid it.
+- `Timeout during pause`, 5 in 60 full smoke runs. Cause not found yet.

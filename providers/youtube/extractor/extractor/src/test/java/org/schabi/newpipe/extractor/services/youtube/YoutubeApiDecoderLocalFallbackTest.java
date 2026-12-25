@@ -172,6 +172,29 @@ class YoutubeApiDecoderLocalFallbackTest {
                 "cache size was " + YoutubeApiDecoder.getCacheSize());
     }
 
+    @Test
+    void resultsOfAWithdrawnDecoderAreNotCached() throws Exception {
+        final YoutubeJavaScriptDecoder withdrawnWhileDecoding = new StubDecoder(0) {
+            @Nonnull
+            @Override
+            public YoutubeApiDecoder.BatchDecodeResult decodeBatch(
+                    @Nonnull final String playerId,
+                    @Nullable final List<String> signatures,
+                    @Nullable final List<String> throttlingParameters) {
+                YoutubeApiDecoder.setLocalDecoder(null);
+                return super.decodeBatch(playerId, signatures, throttlingParameters);
+            }
+        };
+
+        YoutubeApiDecoder.setLocalDecoder(withdrawnWhileDecoding);
+        YoutubeApiDecoder.decodeBatch("player", Arrays.asList("s1"), Arrays.asList("n1"));
+        assertEquals(0, YoutubeApiDecoder.getCacheSize());
+
+        YoutubeApiDecoder.setLocalDecoder(withdrawnWhileDecoding);
+        YoutubeApiDecoder.decodeSignature("player", "s1");
+        assertEquals(0, YoutubeApiDecoder.getCacheSize());
+    }
+
     private static class StubDecoder implements YoutubeJavaScriptDecoder {
         private final int droppedSignatures;
         private final boolean unchangedSignatures;

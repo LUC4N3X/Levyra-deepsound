@@ -26,6 +26,9 @@ skills-lock.json
 # Project-local AI usage tooling binaries and caches
 /.levyra-tools/
 
+# Desktop native decoder, built by CI and by the README command
+/desktop/app/resources/*/*levyrajs.*
+
 # Local build diagnostics
 /[Bb]uild log.txt
 /.report/
