@@ -88,12 +88,14 @@ class PhoneLibraryImportTest {
     }
 
     @Test
-    fun trackDurationReplacesListenedTimeOnlyWhenTheBackupLacksIt() {
+    fun aPhonePlayWithoutListenedTimeIsNeverStoredAsAMeasurement() {
+        val video = """"videoUrl":"https://youtube.com/watch?v=a","durationMs":240000"""
         val library = PhoneLibraryImport.read(
-            zip("data/history.json" to """[{"trackId":"zero","durationMs":240000,"listenedMs":0,"startedAt":2},{"trackId":"old","durationMs":240000,"startedAt":1}]""")
+            zip("data/history.json" to """[{"trackId":"zero","listenedMs":0,"startedAt":2,$video},{"trackId":"old","startedAt":1,$video}]""")
         )
 
-        assertEquals(listOf(0L, 240_000L), library.listeningEvents.map { it.durationMs })
+        assertEquals(listOf("zero" to 0L), library.listeningEvents.map { it.trackId to it.durationMs })
+        assertEquals(listOf("zero" to true, "old" to false), library.history.map { it.track.id to it.tracked })
     }
 
     @Test

@@ -391,23 +391,13 @@ class ListeningPulseStore(
         !dao.latestGenre(trackId).isNullOrBlank()
     }
 
-    suspend fun fillMissingGenres(tracks: Collection<Track>) {
-        val updates = LinkedHashMap<String, String>()
-        for (track in tracks) {
-            val id = track.id.trim()
-            if (id.isEmpty() || id in updates) continue
-            val genre = normalizeListeningGenre(track.genre)
-            if (genre.isNotEmpty()) updates[id] = genre
-        }
-        if (updates.isEmpty()) return
+    suspend fun fillMissingGenre(trackId: String, genre: String) {
+        val normalized = normalizeListeningGenre(genre)
+        if (trackId.isBlank() || normalized.isEmpty()) return
         withContext(Dispatchers.IO) {
             writeLock.withLock {
                 try {
-                    database.withTransaction {
-                        updates.forEach { (trackId, genre) ->
-                            dao.fillMissingGenre(trackId, genre)
-                        }
-                    }
+                    dao.fillMissingGenre(trackId, normalized)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {

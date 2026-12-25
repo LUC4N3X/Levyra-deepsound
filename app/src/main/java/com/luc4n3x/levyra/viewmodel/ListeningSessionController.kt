@@ -25,12 +25,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,7 +66,6 @@ internal class ListeningSessionController(
     private var listenSessionPersistJob: Job? = null
     private var listeningRecapJob: Job? = null
     private var listeningDnaJob: Job? = null
-    private val genreLookups = SupervisorJob(scope.coroutineContext[Job])
 
     fun beginListenSession(track: Track) {
         flushListenSession()
@@ -112,7 +112,7 @@ internal class ListeningSessionController(
             scrobbling.scrobble(session.track, session.startedAt, session.listenedMs)
             listeningPulseStore.record(session.track, session.listenedMs, session.completed, session.startedAt)
             refreshListeningPulse()
-            scope.launch(genreLookups + Dispatchers.IO) { backfillGenre(session.track) }
+            backfillGenre(session.track)
         }
     }
 
@@ -120,7 +120,7 @@ internal class ListeningSessionController(
         if (!needsGenreLookup(track, LocalModePolicy.isEnabled())) return
         try {
             if (listeningPulseStore.hasGenre(track.id)) return
-            listeningPulseStore.fillMissingGenres(listOf(track.copy(genre = lookupGenre(track))))
+            listeningPulseStore.fillMissingGenre(track.id, lookupGenreUntilLocalMode(track))
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
@@ -128,8 +128,13 @@ internal class ListeningSessionController(
         }
     }
 
-    fun cancelGenreLookups() {
-        genreLookups.cancelChildren()
+    private suspend fun lookupGenreUntilLocalMode(track: Track): String = coroutineScope {
+        val localModeWatch = launch(Dispatchers.Unconfined) {
+            LocalModePolicy.enabled.first { it }
+            this@coroutineScope.cancel()
+        }
+        ensureActive()
+        lookupGenre(track).also { localModeWatch.cancel() }
     }
 
     fun flushListenSessionBlocking() {

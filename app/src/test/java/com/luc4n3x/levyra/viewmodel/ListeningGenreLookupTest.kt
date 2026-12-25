@@ -14,8 +14,8 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertFalse
@@ -54,17 +54,55 @@ class ListeningGenreLookupTest {
 
     @Test
     fun enteringLocalModeStopsAPendingLookupAndKeepsTheListen() = runBlocking {
+        val lookupStopped = CompletableDeferred<Unit>()
+        val storeCalls = storeCallsAfterAListen(genreCheck = {}) {
+            try {
+                LocalModePolicy.resetForTest(true)
+                awaitCancellation()
+            } finally {
+                lookupStopped.complete(Unit)
+            }
+        }
+
+        assertTrue(lookupStopped.isCompleted)
+        assertTrue(storeCalls.any { it.startsWith("record") })
+        assertFalse(storeCalls.any { it.startsWith("fillMissingGenre") })
+    }
+
+    @Test
+    fun aLookupNeverStartsWhenLocalModeTurnsOnDuringTheGenreCheck() = runBlocking {
+        var lookedUp = false
+        val storeCalls = storeCallsAfterAListen(genreCheck = { LocalModePolicy.resetForTest(true) }) {
+            lookedUp = true
+            "Jazz"
+        }
+
+        assertTrue(storeCalls.any { it.startsWith("hasGenre") })
+        assertFalse(lookedUp)
+    }
+
+    @Test
+    fun aGenreFoundOnlineIsSavedForTheSong() = runBlocking {
+        val storeCalls = storeCallsAfterAListen(genreCheck = {}) { "Jazz" }
+
+        assertTrue(storeCalls.any { it.startsWith("fillMissingGenre") })
+    }
+
+    private suspend fun storeCallsAfterAListen(genreCheck: () -> Unit, lookupGenre: suspend (Track) -> String): List<String> {
         LocalModePolicy.resetForTest()
         val storeCalls = CopyOnWriteArrayList<String>()
         val store = mock(ListeningPulseStore::class.java) { call ->
             storeCalls += call.method.name
-            if (call.method.name.startsWith("hasGenre")) false else Unit
+            if (call.method.name.startsWith("hasGenre")) {
+                genreCheck()
+                false
+            } else {
+                Unit
+            }
         }
-        val lookupStarted = CompletableDeferred<Unit>()
-        val lookupStopped = CompletableDeferred<Unit>()
-        val scope = CoroutineScope(SupervisorJob())
+        val job = SupervisorJob()
         val controller = ListeningSessionController(
-            scope = scope,
+            scope = CoroutineScope(job),
             uiState = MutableStateFlow(LevyraUiState()),
             scrobbling = mock(ScrobblingCoordinator::class.java) { },
             listeningPulseStore = store,
@@ -72,14 +110,7 @@ class ListeningGenreLookupTest {
             artistRepository = mock(ArtistRepository::class.java),
             repository = mock(YoutubeMusicRepository::class.java),
             database = mock(LevyraDatabase::class.java),
-            lookupGenre = {
-                lookupStarted.complete(Unit)
-                try {
-                    awaitCancellation()
-                } finally {
-                    lookupStopped.complete(Unit)
-                }
-            },
+            lookupGenre = lookupGenre,
             refreshListeningPulse = {},
             playFrom = { _, _ -> },
             playDownloaded = {}
@@ -88,15 +119,11 @@ class ListeningGenreLookupTest {
             controller.listenSessionTrack = song
             controller.listenSessionAccumulatedMs = 60_000L
             controller.flushListenSession()
-            withTimeout(5_000L) { lookupStarted.await() }
-
-            controller.cancelGenreLookups()
-
-            withTimeout(5_000L) { lookupStopped.await() }
-            assertTrue(storeCalls.any { it.startsWith("record") })
-            assertFalse(storeCalls.any { it.startsWith("fillMissingGenres") })
+            withTimeout(5_000L) { job.children.toList().joinAll() }
+            return storeCalls
         } finally {
-            scope.cancel()
+            job.cancel()
+            LocalModePolicy.resetForTest()
         }
     }
 }

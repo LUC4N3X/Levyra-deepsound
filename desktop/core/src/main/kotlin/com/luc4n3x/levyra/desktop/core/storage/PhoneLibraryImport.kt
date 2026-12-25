@@ -66,7 +66,7 @@ object PhoneLibraryImport {
             },
             history = historyObjects.mapNotNull { event ->
                 val track = trackOf(event, idKey = "trackId") ?: return@mapNotNull null
-                HistoryEntry(track, event.long("startedAt"), tracked = true)
+                HistoryEntry(track, event.long("startedAt"), tracked = "listenedMs" in event)
             },
             listeningEvents = historyObjects.mapNotNull(::listeningEventOf)
         )
@@ -75,12 +75,11 @@ object PhoneLibraryImport {
     private fun listeningEventOf(event: JsonObject): ListeningEventRecord? {
         val trackId = event.text("trackId").trim()
         val startedAt = event.long("startedAt")
-        if (trackId.isEmpty() || startedAt <= 0L) return null
-        val listenedMs = event.long(if ("listenedMs" in event) "listenedMs" else "durationMs")
+        if (trackId.isEmpty() || startedAt <= 0L || "listenedMs" !in event) return null
         return ListeningEventRecord(
             trackId = trackId,
             startedAt = startedAt,
-            durationMs = listenedMs.coerceAtLeast(0L),
+            durationMs = event.long("listenedMs").coerceAtLeast(0L),
             genre = event.text("genre").trim()
         )
     }

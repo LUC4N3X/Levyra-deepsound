@@ -54,8 +54,6 @@ internal interface OfficialMetadataHost {
     fun searchAlbumDeduplicationKey(album: AlbumHit): String
 
     fun persistHomeSnapshot()
-
-    suspend fun persistTrackGenres(tracks: Collection<Track>)
 }
 
 internal class OfficialMetadataController(
@@ -484,7 +482,6 @@ internal class OfficialMetadataController(
             preferences.saveHomeAlbums(persistedHomeAlbums, languageCode)
             if (shouldPersistFavorites) favoritesStore.saveSuspending(persistedFavorites)
             if (playlistTrackUpdates.isNotEmpty()) playlistStore.updateTrackMetadata(playlistTrackUpdates)
-            host.persistTrackGenres(enrichedByKey.values)
             if (artworkTracks.isNotEmpty()) {
                 LevyraArtworkCache.cachePersistent(appContext, artworkTracks, artworkTracks.size)
             }

@@ -36,6 +36,7 @@ import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import com.luc4n3x.levyra.feature.relay.RelayRepeat
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicLong
@@ -112,6 +113,7 @@ class PlaybackController(
     private val transitionLock = Any()
     private val sponsorSkipTracker = SponsorSkipTracker()
     private val listenTracker = ListenTracker(elapsedMillis)
+    private val unsavedListens = ConcurrentLinkedQueue<ListeningEventRecord>()
     private val sponsorSegments = AtomicReference<List<SponsorSegment>>(emptyList())
 
     private var player: AudioPlayer? = null
@@ -586,6 +588,7 @@ class PlaybackController(
         sleepJob?.cancel()
         outputDeviceJob?.cancel()
         eventJob?.cancel()
+        writeUnsavedListens()
         writeListenedTime(listenTracker.finish())
         saveSessionNow()
         runCatching { companionPlayer?.stop() }
@@ -1628,7 +1631,13 @@ class PlaybackController(
     }
 
     private fun saveListenedTime(event: ListeningEventRecord?) {
-        if (event != null) playerScope.launch { writeListenedTime(event) }
+        if (event == null) return
+        unsavedListens += event
+        playerScope.launch { writeUnsavedListens() }
+    }
+
+    private fun writeUnsavedListens() = synchronized(unsavedListens) {
+        while (true) writeListenedTime(unsavedListens.poll() ?: break)
     }
 
     private fun writeListenedTime(event: ListeningEventRecord?) {

@@ -10,9 +10,14 @@ import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
 import java.nio.file.Files
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
@@ -335,6 +340,26 @@ class PlaybackRecoveryTest {
         }
     }
 
+    @Test fun quittingBeforeTheSkippedSongIsSavedKeepsItsListenedTime() = runTest {
+        val delayedWrites = DelayedDispatcher(StandardTestDispatcher(testScheduler))
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(CoroutineScope(backgroundScope.coroutineContext + delayedWrites), player, FakeResolver(), paths,
+            elapsedMillis = { testScheduler.currentTime })
+        controller.playTracks(listOf(track("one"), track("two")))
+        runCurrent()
+        listen(player, 6)
+
+        delayedWrites.holdNext = true
+        controller.next()
+        runCurrent()
+        listen(player, 3)
+        controller.shutdown()
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 6_000L), events.map { it.trackId to it.durationMs })
+    }
+
     @Test fun aLibraryThatCannotBeWrittenDoesNotBlockShutdown() = runTest {
         val player = FakePlayer()
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
@@ -477,6 +502,13 @@ class PlaybackRecoveryTest {
     }
 
     private fun track(id: String) = Track(id, id, "Artist", videoUrl = Track.watchUrlOf(id), durationMs = 200_000)
+
+    private class DelayedDispatcher(private val delegate: CoroutineDispatcher) : CoroutineDispatcher() {
+        var holdNext = false
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            if (holdNext) holdNext = false else delegate.dispatch(context, block)
+        }
+    }
 
     private class FakeResolver : StreamResolver {
         var invalidations = 0

@@ -41,4 +41,6 @@
   `lang=en_us`, or one genre is stored under several names. Titles, artists and
   albums stay the same.
 - A lookup that starts from listening history must skip local mode and
-  podcasts. `needsGenreLookup` holds the rule.
+  podcasts. `needsGenreLookup` holds the rule. Local mode can also turn on
+  while the lookup waits: a backup restore publishes the policy long before
+  `enterLocalMode` runs. Watch `LocalModePolicy.enabled` around the request.

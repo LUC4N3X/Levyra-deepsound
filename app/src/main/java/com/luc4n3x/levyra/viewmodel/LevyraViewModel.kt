@@ -1208,9 +1208,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 this@LevyraViewModel.searchAlbumDeduplicationKey(album)
 
             override fun persistHomeSnapshot() = this@LevyraViewModel.persistHomeSnapshot()
-
-            override suspend fun persistTrackGenres(tracks: Collection<Track>) =
-                listeningPulseStore.fillMissingGenres(tracks)
         }
     )
 
@@ -4727,7 +4724,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         artistProfiles.cancelRequests()
         albumDetailController.cancelLoad()
         motionArtwork.cancelPageMotion()
-        listeningSession.cancelGenreLookups()
         searchController.engine.onQueryChanged("", _state.value.languageCode)
         relaySession.shutdown()
         viewModelScope.launch(Dispatchers.IO) {
