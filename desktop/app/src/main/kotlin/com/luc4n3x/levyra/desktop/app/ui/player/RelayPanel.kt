@@ -561,9 +561,8 @@ private fun SectionLabel(text: String) {
 
 internal fun RelayPlatform.icon(): ImageVector = when (this) {
     RelayPlatform.Android -> LevyraIcons.Phone
-    RelayPlatform.Windows, RelayPlatform.MacOs -> LevyraIcons.Monitor
+    RelayPlatform.Windows, RelayPlatform.Other -> LevyraIcons.Monitor
     RelayPlatform.Linux -> LevyraIcons.Terminal
-    RelayPlatform.Other -> LevyraIcons.Devices
 }
 
 internal fun relayNoticeText(notice: RelayNotice, strings: LevyraStrings): String {

@@ -120,3 +120,6 @@
 - macOS Keychain access goes through `/usr/bin/security`, with secrets on stdin.
   The app is ad-hoc signed, so its code hash changes on every update and an
   item owned by the app itself would ask for the password after each one.
+- Never add a `RelayPlatform` id. The host signs it in the handshake and older
+  clients read an unknown id as `other`, so they reject the signature and cannot
+  connect. A Mac keeps `other`, which shows the computer icon.

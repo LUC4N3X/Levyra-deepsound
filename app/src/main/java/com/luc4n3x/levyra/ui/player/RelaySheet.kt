@@ -736,9 +736,8 @@ private fun RelayDeviceRow(
 
 internal fun RelayPlatform.relayIcon(): ImageVector = when (this) {
     RelayPlatform.Android -> Icons.Rounded.Smartphone
-    RelayPlatform.Windows, RelayPlatform.MacOs -> Icons.Rounded.Computer
+    RelayPlatform.Windows, RelayPlatform.Other -> Icons.Rounded.Computer
     RelayPlatform.Linux -> Icons.Rounded.Terminal
-    RelayPlatform.Other -> Icons.Rounded.Devices
 }
 
 internal fun relayNoticeMessage(notice: RelayNotice, strings: LevyraStrings): String {

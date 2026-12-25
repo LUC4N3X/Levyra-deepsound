@@ -9,9 +9,8 @@ import org.junit.Test
 class RelayProtocolTest {
 
     @Test
-    fun macComputersKeepTheirPlatform() {
-        assertEquals(RelayPlatform.MacOs, RelayPlatform.current("Mac OS X"))
-        assertEquals(RelayPlatform.MacOs, RelayPlatform.fromId("macos"))
+    fun macComputersSendAPlatformEveryVersionCanSign() {
+        assertEquals("other", RelayPlatform.current("Mac OS X").id)
     }
 
     @Test
