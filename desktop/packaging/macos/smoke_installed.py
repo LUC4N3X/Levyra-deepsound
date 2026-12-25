@@ -1,7 +1,9 @@
+import ctypes
 import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +15,22 @@ APP = Path('/Applications/Levyra.app')
 LAUNCHER = APP / 'Contents/MacOS/Levyra'
 DATA = Path.home() / 'Library/Application Support/Levyra'
 EVIDENCE = Path('desktop/build/macos-smoke')
+VERSION = re.search(r'^levyraVersionName=(\S+)', Path('gradle.properties').read_text(), re.M).group(1)
+WINDOW = 'window 1 of process "Levyra"'
+TITLE_BAR_CENTER = 20
+MOUSE_DOWN, MOUSE_UP, MOUSE_MOVED, MOUSE_DRAGGED = 1, 2, 5, 6
+CLICK_COUNT_FIELD = 1
+
+
+class Point(ctypes.Structure):
+    _fields_ = [('x', ctypes.c_double), ('y', ctypes.c_double)]
+
+
+GRAPHICS = ctypes.CDLL('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics')
+GRAPHICS.CGEventCreateMouseEvent.restype = ctypes.c_void_p
+GRAPHICS.CGEventCreateMouseEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint32, Point, ctypes.c_uint32]
+GRAPHICS.CGEventSetIntegerValueField.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int64]
+GRAPHICS.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
 
 
 def run(*command, **options):
@@ -21,6 +39,65 @@ def run(*command, **options):
 
 def osascript(script):
     return run('osascript', '-e', script)
+
+
+def system_events(command):
+    return osascript(f'tell application "System Events" to {command}')
+
+
+def frame():
+    return [int(value) for value in system_events(f'get {{position, size}} of {WINDOW}').split(', ')]
+
+
+def mouse(kind, x, y, clicks=1):
+    event = GRAPHICS.CGEventCreateMouseEvent(None, kind, Point(x, y), 0)
+    GRAPHICS.CGEventSetIntegerValueField(event, CLICK_COUNT_FIELD, clicks)
+    GRAPHICS.CGEventPost(0, event)
+    time.sleep(0.05)
+
+
+def click(x, y, times=1):
+    mouse(MOUSE_MOVED, x, y)
+    for count in range(1, times + 1):
+        mouse(MOUSE_DOWN, x, y, count)
+        mouse(MOUSE_UP, x, y, count)
+
+
+def drag(x, y, dx, dy):
+    mouse(MOUSE_MOVED, x, y)
+    mouse(MOUSE_DOWN, x, y)
+    for step in range(1, 11):
+        mouse(MOUSE_DRAGGED, x + dx * step / 10, y + dy * step / 10)
+    mouse(MOUSE_UP, x + dx, y + dy)
+
+
+def screenshot(name):
+    time.sleep(2)
+    run('screencapture', '-x', str(EVIDENCE / f'{name}.png'))
+
+
+def check_window():
+    x, y, width, height = frame()
+    empty = width - 150
+    drag(x + empty, y + TITLE_BAR_CENTER, 24, 16)
+    wait_for(lambda: frame() == [x + 24, y + 16, width, height], 'title bar drag moved the window', 10)
+    drag(x + 24 + empty, y + 16 + TITLE_BAR_CENTER, -24, -16)
+    wait_for(lambda: frame() == [x, y, width, height], 'title bar drag moved the window back', 10)
+    click(x + empty, y + TITLE_BAR_CENTER, times=2)
+    wait_for(lambda: frame()[2:] != [width, height], 'title bar double click zoomed the window', 10)
+    screenshot('zoomed')
+    zoomed = frame()
+    click(zoomed[0] + zoomed[2] - 150, zoomed[1] + TITLE_BAR_CENTER, times=2)
+    wait_for(lambda: frame() == [x, y, width, height], 'second double click restored the window', 10)
+    click(x + width // 2, y + TITLE_BAR_CENTER)
+    screenshot('search')
+    system_events(f'set value of attribute "AXFullScreen" of {WINDOW} to true')
+    wait_for(lambda: frame()[0] == 0 and frame()[3] > height, 'entered full screen', 15)
+    screenshot('fullscreen')
+    system_events(f'set value of attribute "AXFullScreen" of {WINDOW} to false')
+    wait_for(lambda: frame() == [x, y, width, height], 'left full screen', 15)
+    screenshot('restored')
+    return [x, y, width, height]
 
 
 def running():
@@ -59,7 +136,7 @@ def install(dmg):
 def launch():
     log = EVIDENCE / 'levyra.log'
     run('open', str(APP), '--stdout', str(log.resolve()), '--stderr', str(log.resolve()))
-    wait_for(lambda: osascript('tell application "System Events" to count windows of process "Levyra"') != '0', 'window opened')
+    wait_for(lambda: system_events('count windows of process "Levyra"') != '0', 'window opened')
 
 
 def quit_app():
@@ -82,22 +159,29 @@ def main(dmg):
         track = {'id': 'local:macos-0', 'title': 'macOS native fixture', 'artist': 'Fixture', 'videoUrl': '',
                  'offlinePath': str(audio), 'durationMs': 120_000}
         DATA.mkdir(parents=True)
-        (DATA / 'settings.json').write_text(json.dumps({'termsAcceptedVersion': 1, 'onboardingCompleted': True,
-            'resumeOnStartup': True, 'sponsorBlock': False, 'preloadNextTrack': False, 'autoplayRadio': False}))
+        settings = DATA / 'settings.json'
+        settings.write_text(json.dumps({'termsAcceptedVersion': 1, 'onboardingCompleted': True,
+            'resumeOnStartup': True, 'sponsorBlock': False, 'preloadNextTrack': False, 'autoplayRadio': False, 'donationPromptVersion': VERSION}))
+        (DATA / 'window.json').write_text(json.dumps({'width': 960, 'height': 640, 'x': 30, 'y': 50}))
         session = DATA / 'session.json'
         session.write_text(json.dumps({'queue': [track], 'index': 0, 'positionMs': 0}))
         try:
             launch()
             time.sleep(5)
             osascript('tell application "Levyra" to activate')
-            osascript('tell application "System Events" to key code 49')
-            time.sleep(8)
-            run('screencapture', '-x', str(EVIDENCE / 'playing.png'))
+            system_events('key code 49')
+            time.sleep(6)
+            screenshot('playing')
+            placed = check_window()
             quit_app()
             position = json.loads(session.read_text())['positionMs']
             assert position >= 2_000, f'Playback reached {position} ms before quit'
             print(f'PASS: playback advanced and quit saved the session at {position} ms', flush=True)
+            settings.write_text(json.dumps(json.loads(settings.read_text()) | {'themeMode': 'LIGHT', 'appIcon': 'ocean'}))
             launch()
+            time.sleep(8)
+            assert frame() == placed, f'Window reopened at {frame()} instead of {placed}'
+            screenshot('light')
             quit_app()
         finally:
             subprocess.run(['pkill', '-f', str(LAUNCHER)])

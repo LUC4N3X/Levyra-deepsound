@@ -2,7 +2,9 @@ package com.luc4n3x.levyra.desktop.app
 
 import androidx.compose.ui.input.key.Key
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DesktopShortcutsTest {
@@ -43,6 +45,15 @@ class DesktopShortcutsTest {
         assertEquals(ShortcutAction.OPEN_NOW_PLAYING, DesktopShortcuts.resolve(Key.P, ctrl = true))
         assertEquals(ShortcutAction.OPEN_SEARCH, DesktopShortcuts.resolve(Key.F, ctrl = true))
         assertEquals(ShortcutAction.OPEN_SEARCH, DesktopShortcuts.resolve(Key.K, ctrl = true))
+    }
+
+    @Test
+    fun `mac command drives shortcuts except the keys macOS owns`() {
+        assertTrue(DesktopShortcuts.isMacCommand(Key.K, meta = true))
+        assertFalse(DesktopShortcuts.isMacCommand(Key.K, meta = false))
+        listOf(Key.Q, Key.M, Key.H, Key.W).forEach { key ->
+            assertFalse(DesktopShortcuts.isMacCommand(key, meta = true))
+        }
     }
 
     @Test

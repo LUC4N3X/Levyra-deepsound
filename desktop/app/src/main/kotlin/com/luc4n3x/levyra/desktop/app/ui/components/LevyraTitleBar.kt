@@ -53,8 +53,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.luc4n3x.levyra.desktop.app.DesktopPlatform
 import com.luc4n3x.levyra.desktop.app.WindowsCaption
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraMotion
@@ -65,7 +67,8 @@ private val CloseHover = Color(0xFFC42B1C)
 
 @Composable
 internal fun LevyraTitleBar(
-    caption: WindowsCaption,
+    caption: WindowsCaption?,
+    leadingInset: Dp,
     searchLabel: String,
     miniPlayerLabel: String?,
     miniPlayerActive: Boolean,
@@ -86,7 +89,7 @@ internal fun LevyraTitleBar(
         modifier = Modifier
             .fillMaxWidth()
             .height(TitleBarHeight)
-            .onGloballyPositioned { caption.captionHeight = it.size.height }
+            .onGloballyPositioned { caption?.captionHeight = it.size.height }
             .drawBehind {
                 drawRect(colors.surfaceContainerLowest)
                 drawLine(
@@ -109,7 +112,7 @@ internal fun LevyraTitleBar(
                 )
             }
     ) {
-        Brand(modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp))
+        Brand(modifier = Modifier.align(Alignment.CenterStart).padding(start = leadingInset))
         SearchPill(
             caption = caption,
             label = searchLabel,
@@ -122,19 +125,25 @@ internal fun LevyraTitleBar(
         ) {
             if (miniPlayerLabel != null) {
                 MiniPlayerButton(caption, miniPlayerLabel, miniPlayerActive, colors.primary, onToggleMiniPlayer)
-                Box(
-                    Modifier
-                        .padding(horizontal = 10.dp)
-                        .width(1.dp)
-                        .height(18.dp)
-                        .background(colors.outlineVariant)
-                )
             }
-            CaptionButton(caption, "minimize", minimizeLabel, onMinimize) { color -> drawMinimize(color) }
-            CaptionButton(caption, "maximize", if (maximized) restoreLabel else maximizeLabel, onToggleMaximize) { color ->
-                if (maximized) drawRestore(color) else drawMaximize(color)
+            if (caption == null) {
+                Spacer(Modifier.width(12.dp))
+            } else {
+                if (miniPlayerLabel != null) {
+                    Box(
+                        Modifier
+                            .padding(horizontal = 10.dp)
+                            .width(1.dp)
+                            .height(18.dp)
+                            .background(colors.outlineVariant)
+                    )
+                }
+                CaptionButton(caption, "minimize", minimizeLabel, onMinimize) { color -> drawMinimize(color) }
+                CaptionButton(caption, "maximize", if (maximized) restoreLabel else maximizeLabel, onToggleMaximize) { color ->
+                    if (maximized) drawRestore(color) else drawMaximize(color)
+                }
+                CaptionButton(caption, "close", closeLabel, onClose, hoverColor = CloseHover) { color -> drawClose(color) }
             }
-            CaptionButton(caption, "close", closeLabel, onClose, hoverColor = CloseHover) { color -> drawClose(color) }
         }
     }
 }
@@ -166,7 +175,7 @@ private fun Brand(modifier: Modifier = Modifier) {
 
 @Composable
 private fun SearchPill(
-    caption: WindowsCaption,
+    caption: WindowsCaption?,
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -211,7 +220,7 @@ private fun SearchPill(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        Keycap("Ctrl")
+        Keycap(if (DesktopPlatform.isMac) "⌘" else "Ctrl")
         Spacer(Modifier.width(4.dp))
         Keycap("K")
     }
@@ -245,7 +254,7 @@ private fun Keycap(label: String) {
 
 @Composable
 private fun MiniPlayerButton(
-    caption: WindowsCaption,
+    caption: WindowsCaption?,
     label: String,
     active: Boolean,
     accent: Color,
@@ -304,7 +313,8 @@ private fun CaptionButton(
 }
 
 @Composable
-private fun Modifier.captionControl(caption: WindowsCaption, key: String): Modifier {
+private fun Modifier.captionControl(caption: WindowsCaption?, key: String): Modifier {
+    if (caption == null) return this
     DisposableEffect(caption, key) {
         onDispose { caption.setControl(key, null) }
     }

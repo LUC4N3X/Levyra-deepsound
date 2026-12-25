@@ -5,6 +5,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
@@ -52,12 +53,16 @@ object DesktopShortcuts {
         if (event.type != KeyEventType.KeyDown) return null
         return resolve(
             key = event.key,
-            ctrl = event.isCtrlPressed,
+            ctrl = event.isCtrlPressed || DesktopPlatform.isMac && isMacCommand(event.key, event.isMetaPressed),
             shift = event.isShiftPressed,
             alt = event.isAltPressed,
             textInputFocused = textInputFocused
         )
     }
+
+    internal fun isMacCommand(key: Key, meta: Boolean): Boolean = meta && key !in MAC_SYSTEM_KEYS
+
+    private val MAC_SYSTEM_KEYS = setOf(Key.Q, Key.M, Key.H, Key.W)
 
     private val MEDIA_ACTIONS = mapOf(
         Key.MediaPlay to ShortcutAction.PLAY_PAUSE,

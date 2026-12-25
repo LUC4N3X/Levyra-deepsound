@@ -46,6 +46,10 @@ internal object DesktopLauncherShortcuts {
             val applied = when {
                 DesktopPlatform.isLinux -> applyLinux(icon, png, root)
                 DesktopPlatform.isWindows -> applyWindows(icon, png, root)
+                DesktopPlatform.isMac -> {
+                    MacDockIcon.apply(png)
+                    true
+                }
                 else -> false
             }
             if (applied && icon.isDefault) Files.deleteIfExists(marker)
