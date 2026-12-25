@@ -3,9 +3,12 @@ package com.luc4n3x.levyra.desktop.core.extractor
 import com.luc4n3x.levyra.js.QuickJsEngine
 import java.io.IOException
 import java.nio.file.Files
+import java.nio.file.attribute.FileTime
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.name
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 import kotlin.time.Duration.Companion.minutes
@@ -190,6 +193,20 @@ class LocalStreamDecoderTest {
         decoder().refresh()
 
         assertNull(published)
+    }
+
+    @Test
+    fun onlyTheLatestRejectionsAreKept() = runBlocking {
+        repeat(40) { age ->
+            val old = Files.createFile(cache.resolve("%08x.rejected".format(age)))
+            Files.setLastModifiedTime(old, FileTime.fromMillis(1_000L * age))
+        }
+        remote = { signatures, parameters -> BatchDecodeResult(signatures.associateWith { it.drop(1) }, rotated(parameters)) }
+
+        decoder().refresh()
+
+        val latest = (9 until 40).map { "%08x.rejected".format(it) } + "$FIRST_PLAYER.rejected"
+        assertEquals(latest.toSet(), cache.listDirectoryEntries("*.rejected").map { it.name }.toSet())
     }
 
     @Test

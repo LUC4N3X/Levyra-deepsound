@@ -12,6 +12,7 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import kotlin.io.path.getLastModifiedTime
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.name
 import kotlin.io.path.readText
@@ -166,6 +167,8 @@ class LocalStreamDecoder(
         }
         try {
             if (player.confirmedByRemote) Files.deleteIfExists(rejection) else Files.write(rejection, ByteArray(0))
+            cacheDirectory.listDirectoryEntries("*.rejected").sortedByDescending { it.getLastModifiedTime() }
+                .drop(MAX_REJECTIONS).forEach(Files::deleteIfExists)
         } catch (error: IOException) {
             LOG.log(System.Logger.Level.WARNING, "Remote verdict on player ${player.hash} could not be saved", error)
         }
@@ -273,6 +276,7 @@ class LocalStreamDecoder(
         private const val REFRESH_INTERVAL_MS = 60 * 60_000L
         private const val RETRY_INTERVAL_MS = 5 * 60_000L
         private const val REMOTE_CHECK_TIMEOUT_MS = 3_000L
+        private const val MAX_REJECTIONS = 32
         private const val MAX_IFRAME_BYTES = 1_000_000L
         private const val MAX_PLAYER_BYTES = 6_000_000L
 
