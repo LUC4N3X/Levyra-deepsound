@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.core.account
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermission
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -71,6 +72,23 @@ class SecretBoxTest {
         } catch (_: SecretKeyUnavailable) {
         }
         assertFalse(Files.exists(file))
+    }
+
+    @Test
+    fun storesThatStartTogetherShareOneKey() {
+        val file = Files.createTempDirectory("levyra-key").resolve("youtube-music.key")
+        val overlapped = AtomicBoolean()
+        val relayKey = SecretKeys.keyring(file) { overlapped.set(true); null }
+        val relayStart = Thread { relayKey() }
+        val accountKey = SecretKeys.keyring(file) {
+            relayStart.start()
+            relayStart.join(500)
+            null
+        }
+        val key = accountKey()
+        relayStart.join()
+        assertFalse(overlapped.get())
+        assertArrayEquals(key, relayKey())
     }
 
     @Test

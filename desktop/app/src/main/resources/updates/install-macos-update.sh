@@ -6,6 +6,7 @@ image=$2
 app=$3
 next="$app.update"
 previous="$app.previous"
+installed=$(ls -di "$app")
 mount=$(mktemp -d)
 
 finish() {
@@ -25,6 +26,7 @@ ditto "$mount/Levyra.app" "$next"
 codesign --verify --deep --strict "$next"
 running=$(printf '%s' "$app/Contents/MacOS/" | sed 's/[][\.*^$(){}+?|]/\\&/g')
 while pgrep -f "$running" >/dev/null; do sleep 0.5; done
+[ "$(ls -di "$app")" = "$installed" ] || exit 0
 rm -rf "$previous"
 mv "$app" "$previous"
 mv "$next" "$app"

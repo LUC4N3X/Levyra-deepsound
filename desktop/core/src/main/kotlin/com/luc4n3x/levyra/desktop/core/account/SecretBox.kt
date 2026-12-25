@@ -79,10 +79,9 @@ internal object SecretKeys {
 
     fun keyring(fallbackFile: Path, systemKeyring: () -> Keyring? = ::systemKeyring): () -> ByteArray {
         val marker = fallbackFile.resolveSibling("${fallbackFile.fileName}.source")
-        val lock = Any()
         var cached: ByteArray? = null
         return {
-            synchronized(lock) {
+            synchronized(this) {
                 cached ?: resolveKey(fallbackFile, marker, systemKeyring).also { cached = it }
             }.copyOf()
         }

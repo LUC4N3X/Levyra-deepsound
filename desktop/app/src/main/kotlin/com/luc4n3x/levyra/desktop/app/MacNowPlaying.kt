@@ -42,9 +42,9 @@ internal class MacNowPlaying(
         "stopCommand" to command { controller.stopFromSystem() },
         "nextTrackCommand" to command { controller.next(automatic = false) },
         "previousTrackCommand" to command { controller.previous() },
-        "changePlaybackPositionCommand" to command { event ->
-            controller.seekTo((MacRuntime.sendForDouble(event, "positionTime") * MILLIS_PER_SECOND).toLong())
-        }
+        "changePlaybackPositionCommand" to command({ event ->
+            (MacRuntime.sendForDouble(event, "positionTime") * MILLIS_PER_SECOND).toLong()
+        }) { positionMs -> controller.seekTo(positionMs) }
     )
 
     fun start() {
@@ -104,9 +104,10 @@ internal class MacNowPlaying(
         send(infoCenter(), "setPlaybackState:", if (state.playbackRequested) PLAYING else PAUSED)
     }
 
-    private fun command(action: (Pointer?) -> Unit): Memory = MacRuntime.block(object : CommandHandler {
+    private fun command(argument: (Pointer?) -> Long = { 0L }, action: (Long) -> Unit): Memory = MacRuntime.block(object : CommandHandler {
         override fun invoke(block: Pointer?, event: Pointer?): Long {
-            action(event)
+            val value = argument(event)
+            scope.launch(Dispatchers.Swing) { action(value) }
             return SUCCESS
         }
     })
