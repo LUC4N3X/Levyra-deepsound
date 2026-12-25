@@ -110,5 +110,5 @@
   new start may call `recordPlayback`. During a crossfade the clock stays on the
   outgoing song, so the total matches real time.
 - A launched write can still be queued when the next song starts, and
-  `shutdown()` cancels it. Finished plays wait in `unsavedListens`, which
-  `shutdown()` writes first.
+  `shutdown()` cancels it. Finished plays wait in `unsavedListens` until a write
+  succeeds, and `shutdown()` writes what is left.

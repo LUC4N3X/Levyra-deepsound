@@ -33,6 +33,7 @@ object PhoneLibraryImport {
     private const val MAX_ZIP_ENTRIES = 544
     private const val MAX_ENTRY_BYTES = 64L * 1024L * 1024L
     private const val MAX_TOTAL_BYTES = 96L * 1024L * 1024L
+    private const val MAX_LISTENED_MS = 24L * 60L * 60L * 1_000L
     private val wanted = setOf(FAVORITES_ENTRY, PLAYLISTS_ENTRY, HISTORY_ENTRY, LEGACY_PAYLOAD_ENTRY)
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -79,7 +80,7 @@ object PhoneLibraryImport {
         return ListeningEventRecord(
             trackId = trackId,
             startedAt = startedAt,
-            durationMs = event.long("listenedMs").coerceAtLeast(0L),
+            durationMs = event.long("listenedMs").coerceIn(0L, MAX_LISTENED_MS),
             genre = event.text("genre").trim()
         )
     }

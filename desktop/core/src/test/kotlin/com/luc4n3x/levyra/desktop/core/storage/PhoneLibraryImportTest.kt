@@ -99,6 +99,15 @@ class PhoneLibraryImportTest {
     }
 
     @Test
+    fun listenedTimeFromABackupStaysWithinOneDay() {
+        val library = PhoneLibraryImport.read(
+            zip("data/history.json" to """[{"trackId":"a","listenedMs":${Long.MAX_VALUE},"startedAt":2},{"trackId":"b","listenedMs":-5,"startedAt":1}]""")
+        )
+
+        assertEquals(listOf(86_400_000L, 0L), library.listeningEvents.map { it.durationMs })
+    }
+
+    @Test
     fun reimportKeepsTheLongestListenAndFillsAMissingGenre() {
         val partial = ListeningEventRecord("g1", startedAt = 9_000L, durationMs = 30_000L)
         val complete = partial.copy(durationMs = 150_000L, genre = "Jazz")

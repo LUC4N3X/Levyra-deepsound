@@ -360,6 +360,33 @@ class PlaybackRecoveryTest {
         assertEquals(listOf("two" to 3_000L, "one" to 6_000L), events.map { it.trackId to it.durationMs })
     }
 
+    @Test fun listenedTimeIsSavedLaterWhenTheLibraryCannotBeWrittenAtFirst() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, resolver, paths, elapsedMillis = { testScheduler.currentTime })
+        controller.playTracks(listOf(track("one"), track("two")))
+        runCurrent()
+        listen(player, 6)
+        val blocked = paths.libraryFile.resolve("blocked")
+        Files.delete(paths.libraryFile)
+        Files.createDirectories(blocked)
+        val resolving = CompletableDeferred<Unit>()
+        resolver.pending = resolving
+
+        controller.next()
+        runCurrent()
+        Files.delete(blocked)
+        Files.delete(paths.libraryFile)
+        resolving.complete(Unit)
+        runCurrent()
+        listen(player, 3)
+        controller.shutdown()
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 6_000L), events.map { it.trackId to it.durationMs })
+    }
+
     @Test fun aLibraryThatCannotBeWrittenDoesNotBlockShutdown() = runTest {
         val player = FakePlayer()
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
