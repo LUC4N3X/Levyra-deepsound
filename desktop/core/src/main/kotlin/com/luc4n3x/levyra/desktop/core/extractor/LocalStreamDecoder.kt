@@ -19,11 +19,13 @@ import kotlin.io.path.writeText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -93,6 +95,14 @@ class LocalStreamDecoder(
     }
 
     suspend fun keepReady() {
+        try {
+            refreshForever()
+        } finally {
+            withContext(NonCancellable) { replaceActive(null) }
+        }
+    }
+
+    private suspend fun refreshForever() {
         while (true) {
             val pause = try {
                 refresh()
@@ -115,7 +125,11 @@ class LocalStreamDecoder(
         val current = active
         if (current?.hash != hash) {
             val next = openCached(hash) ?: openAnalyzed(hash)
-            if (agreesWithRemote(next)) replaceActive(next) else next.engine.close()
+            try {
+                if (agreesWithRemote(next)) replaceActive(next)
+            } finally {
+                if (active !== next) next.engine.close()
+            }
         } else if (!agreesWithRemote(current)) {
             replaceActive(null)
         }

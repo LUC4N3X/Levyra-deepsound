@@ -12,6 +12,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -192,6 +193,46 @@ class LocalStreamDecoderTest {
         advanceTimeBy(59.minutes)
 
         assertEquals(1, requests.count { it.endsWith("/base.js") })
+    }
+
+    @Test
+    fun stoppingTheOwnerReleasesTheActiveEngine() = runBlocking {
+        val enginesBefore = engineThreads()
+        val decoder = decoder()
+        val owner = scope.launch { decoder.keepReady() }
+        awaitReady(decoder)
+
+        owner.cancelAndJoin()
+
+        assertNull(published)
+        assertThrows(ParsingException::class.java) { decoder.getPlayerData("") }
+        awaitReleased(enginesBefore)
+    }
+
+    @Test
+    fun stoppingDuringTheRemoteCheckReleasesTheNewEngine() = runBlocking {
+        val enginesBefore = engineThreads()
+        val checkStarted = CountDownLatch(1)
+        val finishCheck = CountDownLatch(1)
+        remote = { _, _ ->
+            checkStarted.countDown()
+            finishCheck.await(10, TimeUnit.SECONDS)
+            throw ParsingException("offline")
+        }
+        val refresh = scope.launch { decoder().refresh() }
+        assertTrue(checkStarted.await(10, TimeUnit.SECONDS))
+
+        refresh.cancelAndJoin()
+        finishCheck.countDown()
+
+        assertNull(published)
+        awaitReleased(enginesBefore)
+    }
+
+    private fun engineThreads() = Thread.getAllStackTraces().keys.filter { it.name == "levyra-cipher-js" }.toSet()
+
+    private suspend fun awaitReleased(enginesBefore: Set<Thread>) = withTimeout(5_000) {
+        while ((engineThreads() - enginesBefore).isNotEmpty()) delay(20)
     }
 
     private suspend fun awaitReady(decoder: LocalStreamDecoder) = withTimeout(10_000) {
