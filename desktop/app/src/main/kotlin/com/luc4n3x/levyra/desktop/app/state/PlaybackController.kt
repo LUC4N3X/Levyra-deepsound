@@ -1617,7 +1617,10 @@ class PlaybackController(
     }
 
     private fun writeListenedTime(event: ListeningEventRecord?) {
-        if (event != null) runCatching { libraryStore.updateListenedTime(event) }
+        if (event == null) return
+        runCatching { libraryStore.updateListenedTime(event) }.onFailure { error ->
+            System.getLogger("Levyra.Desktop").log(System.Logger.Level.WARNING, "Listening time not saved", error)
+        }
     }
 
     private fun persistSession() {

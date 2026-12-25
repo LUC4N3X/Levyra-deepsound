@@ -108,6 +108,7 @@ class ListeningPulseStore(
             )
             reconcileLifetimeArtistIdentity(previousArtistIdentity, currentArtistIdentity)
         }
+        if (resolvedGenre.isNotEmpty() && existing?.genre.isNullOrEmpty()) dao.fillMissingGenre(track.id, resolvedGenre)
 
         val previousCounted = existing != null &&
             ListenPlayPolicy.isCountedPlay(previousMs, durationMs, previousCompleted)

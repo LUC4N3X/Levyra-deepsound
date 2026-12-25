@@ -68,8 +68,8 @@ with its own playback, packaging, versioning, and release lifecycle.
 - Listening Insights is an on-device projection of the existing listening
   event and lifetime stores. It uses `ListenPlayPolicy` for counted plays,
   remains useful without an account, and does not introduce parallel tracking.
-  A song without a genre may be looked up once on Apple's public catalog after it
-  was played, never in local mode.
+  A song without a genre may be looked up on Apple's public catalog, at most once
+  each time it is played and never in local mode.
 - Automatic backups are opt-in, atomic, checksum-protected, bounded by an
   explicit retention count, and exclude downloaded audio files.
 

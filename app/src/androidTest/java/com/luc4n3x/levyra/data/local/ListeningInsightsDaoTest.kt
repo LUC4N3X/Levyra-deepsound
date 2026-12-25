@@ -182,6 +182,22 @@ class ListeningInsightsDaoTest {
     }
 
     @Test
+    fun replayingATrackWithAKnownGenreFillsItsOlderPlays() = runBlocking {
+        val store = ListeningPulseStore(ApplicationProvider.getApplicationContext(), database)
+        val start = System.currentTimeMillis() - 600_000L
+        val older = event("1", "Artist A", 45_000L, startedAt = start)
+        dao.insert(older)
+        dao.insert(older.copy(startedAt = start + 1L, genre = "Pop"))
+        dao.insert(older.copy(trackId = "2"))
+
+        store.record(older.toTrack().copy(genre = "Rock"), 45_000L, completed = false, startedAt = start + 300_000L)
+
+        assertEquals("Rock", dao.findSession("1", start)?.genre)
+        assertEquals("Pop", dao.findSession("1", start + 1L)?.genre)
+        assertEquals("", dao.findSession("2", start)?.genre)
+    }
+
+    @Test
     fun localTrackRestoredWithoutItsGenreReadsItFromTheLibrary() = runBlocking {
         val store = ListeningPulseStore(ApplicationProvider.getApplicationContext(), database)
         val media = ScannedLocalAudio(
