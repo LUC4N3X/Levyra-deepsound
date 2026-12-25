@@ -60,3 +60,9 @@ Procedures that worked, and traps that cost time.
   language (`UpdateReleaseLocalizationTest`).
 - Local release-like builds need the public InnerTube key, a placeholder canvas
   URL and a throwaway keystore.
+
+## Instrumented tests without touching saved data
+
+- Start the AVD with `-read-only -no-snapshot-save` and keep its window. Install
+  both debug APKs with `install -r` over the old build: this also checks the
+  real database upgrade, and every change is gone when the emulator closes.

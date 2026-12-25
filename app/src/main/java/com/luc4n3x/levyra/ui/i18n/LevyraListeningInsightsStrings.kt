@@ -24,7 +24,13 @@ internal val listeningInsightsKeys: Set<String> = linkedSetOf(
     "insightsError",
     "insightsEmpty",
     "insightsLifetime",
-    "insightsDetailedTimeline"
+    "insightsDetailedTimeline",
+    "insightsSessions",
+    "insightsSessionsShort",
+    "insightsSessionAverage",
+    "insightsLongestSession",
+    "insightsTopGenres",
+    "insightsGenreCoverage"
 )
 
 internal fun listeningInsightsLocalizationEntries(code: String): Map<String, String> =

@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.domain
 
 object ListenPlayPolicy {
 
-    const val MIN_EVENT_MS = 5_000L
+    const val MIN_EVENT_MS = MIN_LISTEN_EVENT_MS
     const val COUNTED_PLAY_MS = 30_000L
     const val SHORT_TRACK_COMPLETION_NUMERATOR = 8L
     const val SHORT_TRACK_COMPLETION_DENOMINATOR = 10L

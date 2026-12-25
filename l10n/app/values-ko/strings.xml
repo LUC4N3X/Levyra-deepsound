@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">새로운 발견</string>
     <string name="core_insights_empty">다음 곡을 재생하면 감상 기록이 시작됩니다</string>
     <string name="core_insights_error">인사이트를 불러올 수 없습니다</string>
+    <string name="core_insights_genre_coverage">감상 시간의 %s 기준</string>
     <string name="core_insights_history">기록</string>
     <string name="core_insights_lifetime">전체</string>
     <string name="core_insights_listened">감상 시간</string>
     <string name="core_insights_load_more">더 불러오기</string>
+    <string name="core_insights_longest_session">최장 세션</string>
     <string name="core_insights_new_tracks">새로운 트랙 %s곡</string>
     <string name="core_insights_period24h">24시간</string>
     <string name="core_insights_period30d">30일</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">이전 기간 대비</string>
     <string name="core_insights_rhythm">나의 리듬</string>
     <string name="core_insights_search_history">감상 기록 검색</string>
+    <string name="core_insights_session_average">평균</string>
+    <string name="core_insights_sessions">감상 세션</string>
+    <string name="core_insights_sessions_short">세션</string>
     <string name="core_insights_today">오늘</string>
+    <string name="core_insights_top_genres">인기 장르</string>
     <string name="core_insights_yesterday">어제</string>
     <string name="core_installed_version">설치된 버전</string>
     <string name="core_integrations">연동</string>

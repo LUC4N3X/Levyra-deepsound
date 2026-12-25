@@ -210,7 +210,8 @@ fun LocalMediaEntity.toLocalTrack(): Track {
         year = year.takeIf { it > 0 }?.toString().orEmpty(),
         albumArtist = albumArtist,
         trackNumber = trackNumber,
-        discNumber = discNumber
+        discNumber = discNumber,
+        genre = genre.trim()
     )
 }
 

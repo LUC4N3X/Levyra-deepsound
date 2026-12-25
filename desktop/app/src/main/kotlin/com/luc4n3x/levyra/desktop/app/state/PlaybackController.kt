@@ -17,6 +17,7 @@ import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSkipTracker
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
+import com.luc4n3x.levyra.desktop.core.storage.ListeningEventRecord
 import com.luc4n3x.levyra.desktop.core.storage.SessionData
 import com.luc4n3x.levyra.desktop.core.storage.SessionStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
@@ -90,7 +91,8 @@ class PlaybackController(
     private val sponsorBlock: SponsorBlockRepository,
     private val playerFactory: () -> AudioPlayer,
     private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
-    private val contentFilter: ContentFilterStore? = null
+    private val contentFilter: ContentFilterStore? = null,
+    elapsedMillis: () -> Long = { System.nanoTime() / 1_000_000L }
 ) {
     private val internalState = MutableStateFlow(
         PlaybackUiState(
@@ -109,6 +111,8 @@ class PlaybackController(
     private val playerScope = CoroutineScope(scope.coroutineContext + SupervisorJob())
     private val transitionLock = Any()
     private val sponsorSkipTracker = SponsorSkipTracker()
+    private val listenTracker = ListenTracker(elapsedMillis)
+    private val unsavedListens = UnsavedListens(libraryStore::updateListenedTime)
     private val sponsorSegments = AtomicReference<List<SponsorSegment>>(emptyList())
 
     private var player: AudioPlayer? = null
@@ -310,6 +314,7 @@ class PlaybackController(
         cancelTransition()
         playbackJob?.cancel()
         player?.stop()
+        saveListenedTime(listenTracker.finish())
         pendingResumeMs = start
         internalState.update { state ->
             state.copy(status = PlaybackStatus.IDLE, positionMs = start, durationMs = queue.current?.durationMs ?: 0L, preparingTrackId = "")
@@ -399,7 +404,11 @@ class PlaybackController(
                 if (current.queue.current?.let(skipFiltered) == true) {
                     startSelected()
                 } else if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
-                    startCurrent(current.positionMs, recovering = rejectedLibraryTrackId == current.current?.id)
+                    startCurrent(
+                        current.positionMs,
+                        recovering = rejectedLibraryTrackId == current.current?.id,
+                        samePlay = true
+                    )
                 } else {
                     player?.resume()
                     internalState.update { state -> state.copy(status = PlaybackStatus.PLAYING) }
@@ -418,6 +427,7 @@ class PlaybackController(
         playbackGeneration.incrementAndGet()
         playbackJob?.cancel()
         player?.pause()
+        saveListenedTime(listenTracker.pause())
         internalState.update { state -> state.copy(status = PlaybackStatus.PAUSED) }
         persistSession()
     }
@@ -552,6 +562,7 @@ class PlaybackController(
         clearSponsorBlockWatch()
         playbackJob?.cancel()
         player?.stop()
+        saveListenedTime(listenTracker.finish())
         internalState.update { state ->
             state.copy(
                 status = PlaybackStatus.IDLE,
@@ -576,6 +587,7 @@ class PlaybackController(
         sleepJob?.cancel()
         outputDeviceJob?.cancel()
         eventJob?.cancel()
+        writeListenedTime(listenTracker.finish())
         saveSessionNow()
         runCatching { companionPlayer?.stop() }
         runCatching { companionPlayer?.close() }
@@ -588,9 +600,10 @@ class PlaybackController(
         playerScope.cancel()
     }
 
-    private fun startCurrent(startAtMs: Long, recovering: Boolean = false) {
+    private fun startCurrent(startAtMs: Long, recovering: Boolean = false, samePlay: Boolean = recovering) {
         val track = internalState.value.queue.current ?: return
         val generation = playbackGeneration.incrementAndGet()
+        saveListenedTime(if (samePlay) listenTracker.pause() else listenTracker.finish())
         playingLibraryTrackId = ""
         if (!recovering) {
             retriedTrackId = ""
@@ -689,7 +702,7 @@ class PlaybackController(
         activePlayer.setVolume(current.volume)
         activePlayer.setMuted(current.muted)
         applySpeed(settingsStore.current.playbackSpeed, activePlayer)
-        libraryStore.recordPlayback(track)
+        trackListening(track)
         persistSession()
     }
 
@@ -765,7 +778,7 @@ class PlaybackController(
                 durationMs = if (resolved.durationMs > 0L) resolved.durationMs else state.durationMs
             )
         }
-        libraryStore.recordPlayback(enriched)
+        trackListening(enriched)
         persistSession()
     }
 
@@ -1278,7 +1291,9 @@ class PlaybackController(
         }
         advanced.current?.let { track ->
             startSponsorBlockWatch(track)
-            libraryStore.recordPlayback(track)
+            writeListenedTime(listenTracker.finish())
+            listenTracker.begin(libraryStore.recordPlayback(track))
+            listenTracker.tick()
         }
         persistSession()
     }
@@ -1392,6 +1407,7 @@ class PlaybackController(
             prefetchJob?.cancel()
             runCatching { player?.stop() }
         }
+        saveListenedTime(listenTracker.pause())
         internalState.update { state ->
             state.copy(
                 status = if (settled) PlaybackStatus.PAUSED else PlaybackStatus.IDLE,
@@ -1481,11 +1497,14 @@ class PlaybackController(
             is PlayerEvent.Playing -> {
                 consecutiveFailures = 0
                 applySpeed(settingsStore.current.playbackSpeed)
+                listenTracker.tick()
                 internalState.update { state -> state.copy(status = PlaybackStatus.PLAYING) }
             }
 
-            is PlayerEvent.Paused ->
+            is PlayerEvent.Paused -> {
+                saveListenedTime(listenTracker.pause())
                 internalState.update { state -> state.copy(status = PlaybackStatus.PAUSED) }
+            }
 
             is PlayerEvent.Stopped -> Unit
 
@@ -1504,18 +1523,21 @@ class PlaybackController(
 
             is PlayerEvent.Failed -> handleFailure(event.reason)
 
-            is PlayerEvent.TimeChanged -> {
-                pendingResumeMs = event.positionMs
-                internalState.update { state -> state.copy(positionMs = event.positionMs) }
-                maybeSkipSponsorSegment(event.positionMs)
-                maybePrefetchNext()
-                maybePrepareHandoff()
-            }
+            is PlayerEvent.TimeChanged -> handleTimeChanged(event.positionMs)
 
             is PlayerEvent.LengthChanged -> if (event.durationMs > 0L) {
                 internalState.update { state -> state.copy(durationMs = event.durationMs) }
             }
         }
+    }
+
+    private fun handleTimeChanged(positionMs: Long) {
+        pendingResumeMs = positionMs
+        if (internalState.value.status == PlaybackStatus.PLAYING) listenTracker.tick()
+        internalState.update { state -> state.copy(positionMs = positionMs) }
+        maybeSkipSponsorSegment(positionMs)
+        maybePrefetchNext()
+        maybePrepareHandoff()
     }
 
     private fun markOutgoingFinishedDuringTransition(): Boolean = synchronized(transitionLock) {
@@ -1596,9 +1618,25 @@ class PlaybackController(
                 delay(PERSIST_INTERVAL_MS)
                 if (internalState.value.status == PlaybackStatus.PLAYING) {
                     saveSessionNow()
+                    writeListenedTime(listenTracker.takeUnsaved(LISTEN_SAVE_INTERVAL_MS))
                 }
             }
         }
+    }
+
+    private fun trackListening(track: Track) {
+        if (!listenTracker.isTracking(track.id)) listenTracker.begin(libraryStore.recordPlayback(track))
+    }
+
+    private fun saveListenedTime(event: ListeningEventRecord?) {
+        if (event == null) return
+        unsavedListens.add(event)
+        playerScope.launch { unsavedListens.write() }
+    }
+
+    private fun writeListenedTime(event: ListeningEventRecord?) {
+        if (event != null) unsavedListens.add(event)
+        unsavedListens.write()
     }
 
     private fun persistSession() {
@@ -1623,6 +1661,7 @@ class PlaybackController(
     private companion object {
         const val RESTART_THRESHOLD_MS = 4_000L
         const val PERSIST_INTERVAL_MS = 15_000L
+        const val LISTEN_SAVE_INTERVAL_MS = 60_000L
         const val OUTPUT_DEVICE_POLL_MS = 8_000L
         const val SLEEP_TICK_MS = 1_000L
         val SETTLED_STATUSES = setOf(PlaybackStatus.PLAYING, PlaybackStatus.PAUSED)

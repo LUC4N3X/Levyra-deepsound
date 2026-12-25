@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Objevy</string>
     <string name="core_insights_empty">Váš poslechový příběh začíná další skladbou</string>
     <string name="core_insights_error">Přehledy se nepodařilo načíst</string>
+    <string name="core_insights_genre_coverage">Na základě %s doby poslechu</string>
     <string name="core_insights_history">Historie</string>
     <string name="core_insights_lifetime">CELKEM</string>
     <string name="core_insights_listened">POSLECHNUTO</string>
     <string name="core_insights_load_more">Načíst další</string>
+    <string name="core_insights_longest_session">Nejdelší poslech</string>
     <string name="core_insights_new_tracks">%s nových skladeb</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">oproti předchozímu období</string>
     <string name="core_insights_rhythm">Váš rytmus</string>
     <string name="core_insights_search_history">Hledat v historii</string>
+    <string name="core_insights_session_average">Průměr</string>
+    <string name="core_insights_sessions">Poslechové relace</string>
+    <string name="core_insights_sessions_short">Relace</string>
     <string name="core_insights_today">Dnes</string>
+    <string name="core_insights_top_genres">Nejčastější žánry</string>
     <string name="core_insights_yesterday">Včera</string>
     <string name="core_installed_version">Nainstalovaná verze</string>
     <string name="core_integrations">Integrace</string>

@@ -19,7 +19,8 @@ data class Track(
     val musicVideo: Boolean = false,
     val live: Boolean = false,
     val viewCount: Long = 0L,
-    val offlineSponsorSegments: List<SponsorSegment> = emptyList()
+    val offlineSponsorSegments: List<SponsorSegment> = emptyList(),
+    val genre: String = ""
 ) {
     val hasArtwork: Boolean get() = artworkUrl.isNotBlank()
     val isOffline: Boolean get() = offlinePath.isNotBlank()

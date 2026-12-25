@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Mga Natuklasan</string>
     <string name="core_insights_empty">Magsisimula ang iyong kwento sa susunod na kanta</string>
     <string name="core_insights_error">Hindi ma-load ang insights</string>
+    <string name="core_insights_genre_coverage">Batay sa %s ng oras ng pakikinig</string>
     <string name="core_insights_history">Kasaysayan</string>
     <string name="core_insights_lifetime">KABUUAN</string>
     <string name="core_insights_listened">NAPAKINGGAN</string>
     <string name="core_insights_load_more">Mag-load pa</string>
+    <string name="core_insights_longest_session">Pinakamahabang sesyon</string>
     <string name="core_insights_new_tracks">%s bagong kanta</string>
     <string name="core_insights_period24h">24O</string>
     <string name="core_insights_period30d">30A</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">kumpara sa nakaraang panahon</string>
     <string name="core_insights_rhythm">Iyong ritmo</string>
     <string name="core_insights_search_history">Maghanap sa kasaysayan</string>
+    <string name="core_insights_session_average">Katamtaman</string>
+    <string name="core_insights_sessions">Mga sesyon ng pakikinig</string>
+    <string name="core_insights_sessions_short">Mga sesyon</string>
     <string name="core_insights_today">Ngayong araw</string>
+    <string name="core_insights_top_genres">Nangungunang mga genre</string>
     <string name="core_insights_yesterday">Kahapon</string>
     <string name="core_installed_version">Naka-install na bersyon</string>
     <string name="core_integrations">Mga integrasyon</string>

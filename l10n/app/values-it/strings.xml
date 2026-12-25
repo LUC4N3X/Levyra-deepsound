@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Scoperte</string>
     <string name="core_insights_empty">La storia dei tuoi ascolti inizia dal prossimo brano</string>
     <string name="core_insights_error">Impossibile caricare gli insight</string>
+    <string name="core_insights_genre_coverage">Basato sul %s del tempo di ascolto</string>
     <string name="core_insights_history">Cronologia</string>
     <string name="core_insights_lifetime">TOTALE</string>
     <string name="core_insights_listened">ASCOLTATI</string>
     <string name="core_insights_load_more">Carica altro</string>
+    <string name="core_insights_longest_session">Sessione più lunga</string>
     <string name="core_insights_new_tracks">%s nuovi brani</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30G</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">rispetto al periodo precedente</string>
     <string name="core_insights_rhythm">Il tuo ritmo</string>
     <string name="core_insights_search_history">Cerca nella cronologia</string>
+    <string name="core_insights_session_average">Media</string>
+    <string name="core_insights_sessions">Sessioni di ascolto</string>
+    <string name="core_insights_sessions_short">Sessioni</string>
     <string name="core_insights_today">Oggi</string>
+    <string name="core_insights_top_genres">Generi principali</string>
     <string name="core_insights_yesterday">Ieri</string>
     <string name="core_installed_version">Versione installata</string>
     <string name="core_integrations">Integrazioni</string>

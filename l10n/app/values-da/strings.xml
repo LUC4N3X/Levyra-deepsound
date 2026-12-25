@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Opdagelser</string>
     <string name="core_insights_empty">Din lyttehistorie starter med den næste sang</string>
     <string name="core_insights_error">Indsigter kunne ikke indlæses</string>
+    <string name="core_insights_genre_coverage">Baseret på %s af lyttetiden</string>
     <string name="core_insights_history">Historik</string>
     <string name="core_insights_lifetime">TOTAL</string>
     <string name="core_insights_listened">LYTTET</string>
     <string name="core_insights_load_more">Indlæs mere</string>
+    <string name="core_insights_longest_session">Længste session</string>
     <string name="core_insights_new_tracks">%s nye sange</string>
     <string name="core_insights_period24h">24T</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">ift. forrige periode</string>
     <string name="core_insights_rhythm">Din rytme</string>
     <string name="core_insights_search_history">Søg i historik</string>
+    <string name="core_insights_session_average">Gennemsnit</string>
+    <string name="core_insights_sessions">Lyttesessioner</string>
+    <string name="core_insights_sessions_short">Sessioner</string>
     <string name="core_insights_today">I dag</string>
+    <string name="core_insights_top_genres">Topgenrer</string>
     <string name="core_insights_yesterday">I går</string>
     <string name="core_installed_version">Installeret version</string>
     <string name="core_integrations">Integrationer</string>

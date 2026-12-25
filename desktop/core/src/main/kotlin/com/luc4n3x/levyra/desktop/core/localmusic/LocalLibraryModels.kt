@@ -62,7 +62,8 @@ data class LocalTrack(
         artworkUrl = artworkPath,
         durationMs = durationMs,
         offlinePath = path,
-        offlineMediaLabel = qualityLabel
+        offlineMediaLabel = qualityLabel,
+        genre = genre.trim()
     )
 
     private fun formatSampleRate(value: Int): String {

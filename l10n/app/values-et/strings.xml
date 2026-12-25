@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Avastus</string>
     <string name="core_insights_empty">Sinu kuulamislugu algab järgmise looga</string>
     <string name="core_insights_error">Ülevaadet ei saanud laadida</string>
+    <string name="core_insights_genre_coverage">Põhineb %s kuulamisajast</string>
     <string name="core_insights_history">Ajalugu</string>
     <string name="core_insights_lifetime">KOGU AEG</string>
     <string name="core_insights_listened">KUULATUD</string>
     <string name="core_insights_load_more">Laadi rohkem</string>
+    <string name="core_insights_longest_session">Pikim seanss</string>
     <string name="core_insights_new_tracks">%s uut lugu</string>
     <string name="core_insights_period24h">24T</string>
     <string name="core_insights_period30d">30P</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">vs eelmine periood</string>
     <string name="core_insights_rhythm">Sinu rütm</string>
     <string name="core_insights_search_history">Otsi oma ajaloost</string>
+    <string name="core_insights_session_average">Keskmine</string>
+    <string name="core_insights_sessions">Kuulamisseansid</string>
+    <string name="core_insights_sessions_short">Seansid</string>
     <string name="core_insights_today">Täna</string>
+    <string name="core_insights_top_genres">Peamised žanrid</string>
     <string name="core_insights_yesterday">Eile</string>
     <string name="core_installed_version">Paigaldatud versioon</string>
     <string name="core_integrations">Integratsioonid</string>

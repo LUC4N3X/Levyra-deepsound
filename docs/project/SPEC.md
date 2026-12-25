@@ -68,6 +68,8 @@ with its own playback, packaging, versioning, and release lifecycle.
 - Listening Insights is an on-device projection of the existing listening
   event and lifetime stores. It uses `ListenPlayPolicy` for counted plays,
   remains useful without an account, and does not introduce parallel tracking.
+  A song without a genre may be looked up on Apple's public catalog, at most once
+  each time it is played and never in local mode.
 - Automatic backups are opt-in, atomic, checksum-protected, bounded by an
   explicit retention count, and exclude downloaded audio files.
 
@@ -85,8 +87,8 @@ with its own playback, packaging, versioning, and release lifecycle.
 - Live Radio discovery follows Levyra's selected language, while country and
   radio-language controls continue to allow worldwide manual exploration.
 - Listening Insights presents 24-hour, 7-day, 30-day, 6-month, and all-time
-  listening periods with aggregate metrics, activity, rhythm, discovery, top
-  music, and paginated searchable history. It must remain responsive with a
+  listening periods with aggregate metrics, activity, rhythm, sessions, genres,
+  discovery, top music, and paginated searchable history. It must remain responsive with a
   large local event store and keep existing Library, Pulse, Recap, and playback
   behavior intact.
 

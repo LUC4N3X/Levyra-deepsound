@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Ontdekkingen</string>
     <string name="core_insights_empty">Je luisterverhaal begint met het volgende nummer</string>
     <string name="core_insights_error">Inzichten konden niet worden geladen</string>
+    <string name="core_insights_genre_coverage">Gebaseerd op %s van de luistertijd</string>
     <string name="core_insights_history">Geschiedenis</string>
     <string name="core_insights_lifetime">TOTAAL</string>
     <string name="core_insights_listened">GELUISTERD</string>
     <string name="core_insights_load_more">Meer laden</string>
+    <string name="core_insights_longest_session">Langste sessie</string>
     <string name="core_insights_new_tracks">%s nieuwe nummers</string>
     <string name="core_insights_period24h">24U</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">vergeleken met vorige periode</string>
     <string name="core_insights_rhythm">Je ritme</string>
     <string name="core_insights_search_history">Geschiedenis doorzoeken</string>
+    <string name="core_insights_session_average">Gemiddelde</string>
+    <string name="core_insights_sessions">Luistersessies</string>
+    <string name="core_insights_sessions_short">Sessies</string>
     <string name="core_insights_today">Vandaag</string>
+    <string name="core_insights_top_genres">Topgenres</string>
     <string name="core_insights_yesterday">Gisteren</string>
     <string name="core_installed_version">Geïnstalleerde versie</string>
     <string name="core_integrations">Integraties</string>

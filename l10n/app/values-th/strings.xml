@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">ค้นพบใหม่</string>
     <string name="core_insights_empty">เรื่องราวทางดนตรีของคุณเริ่มต้นที่เพลงถัดไป</string>
     <string name="core_insights_error">ไม่สามารถโหลดข้อมูลเชิงลึกได้</string>
+    <string name="core_insights_genre_coverage">อ้างอิงจาก %s ของเวลาฟังทั้งหมด</string>
     <string name="core_insights_history">ประวัติ</string>
     <string name="core_insights_lifetime">ทั้งหมด</string>
     <string name="core_insights_listened">เวลาที่ฟัง</string>
     <string name="core_insights_load_more">โหลดเพิ่ม</string>
+    <string name="core_insights_longest_session">เซสชันที่ยาวที่สุด</string>
     <string name="core_insights_new_tracks">%s เพลงใหม่</string>
     <string name="core_insights_period24h">24ชม.</string>
     <string name="core_insights_period30d">30วัน</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">เทียบกับช่วงก่อนหน้า</string>
     <string name="core_insights_rhythm">จังหวะของคุณ</string>
     <string name="core_insights_search_history">ค้นหาในประวัติ</string>
+    <string name="core_insights_session_average">เฉลี่ย</string>
+    <string name="core_insights_sessions">เซสชันการฟัง</string>
+    <string name="core_insights_sessions_short">เซสชัน</string>
     <string name="core_insights_today">วันนี้</string>
+    <string name="core_insights_top_genres">แนวเพลงยอดนิยม</string>
     <string name="core_insights_yesterday">เมื่อวาน</string>
     <string name="core_installed_version">เวอร์ชันที่ติดตั้ง</string>
     <string name="core_integrations">การเชื่อมต่อ</string>

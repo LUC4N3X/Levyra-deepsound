@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Upptäckter</string>
     <string name="core_insights_empty">Din lyssningshistoria börjar med nästa låt</string>
     <string name="core_insights_error">Kunde inte ladda insikter</string>
+    <string name="core_insights_genre_coverage">Baserat på %s av lyssningstiden</string>
     <string name="core_insights_history">Historik</string>
     <string name="core_insights_lifetime">TOTALT</string>
     <string name="core_insights_listened">LYSSNAT</string>
     <string name="core_insights_load_more">Ladda mer</string>
+    <string name="core_insights_longest_session">Längsta sessionen</string>
     <string name="core_insights_new_tracks">%s nya låtar</string>
     <string name="core_insights_period24h">24T</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">jämfört med föregående period</string>
     <string name="core_insights_rhythm">Din rytm</string>
     <string name="core_insights_search_history">Sök i historiken</string>
+    <string name="core_insights_session_average">Genomsnitt</string>
+    <string name="core_insights_sessions">Lyssningssessioner</string>
+    <string name="core_insights_sessions_short">Sessioner</string>
     <string name="core_insights_today">Idag</string>
+    <string name="core_insights_top_genres">Toppgenrer</string>
     <string name="core_insights_yesterday">Igår</string>
     <string name="core_installed_version">Installerad version</string>
     <string name="core_integrations">Integrationer</string>

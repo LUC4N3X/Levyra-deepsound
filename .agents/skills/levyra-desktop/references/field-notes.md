@@ -96,3 +96,19 @@
   behind it. `CatalogController.back()` restarts that load.
 - `DestinationTrail` keeps the screen Now Playing was opened from, so a visit to
   another screen and back still collapses the player.
+
+## Listening time (2026-12)
+
+- Playback writes to `LibraryStore` can throw when the disk refuses them. In
+  `shutdown()` an unguarded write skipped the session save and left the player
+  open.
+- `library.json` keeps one history entry per track, so repeated plays live in
+  `listeningEvents`. That list is capped, so a missing event proves nothing: a
+  history entry counts at full track length only when it is not `tracked` and is
+  newer than the last event of that track.
+- Stream recovery reopens the same song, so it keeps the running event; only a
+  new start may call `recordPlayback`. During a crossfade the clock stays on the
+  outgoing song, so the total matches real time.
+- A launched write can still be queued when the next song starts, and
+  `shutdown()` cancels it. Finished plays wait in `unsavedListens` until a write
+  succeeds, and `shutdown()` writes what is left.

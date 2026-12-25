@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">கண்டுபிடிப்பு</string>
     <string name="core_insights_empty">நீங்கள் கேட்கும் கதை அடுத்த பாடலுடன் தொடங்குகிறது</string>
     <string name="core_insights_error">நுண்ணறிவுகளை ஏற்ற முடியவில்லை</string>
+    <string name="core_insights_genre_coverage">கேட்ட நேரத்தின் %s அடிப்படையில்</string>
     <string name="core_insights_history">வரலாறு</string>
     <string name="core_insights_lifetime">வாழ்நாள்</string>
     <string name="core_insights_listened">கேட்டேன்</string>
     <string name="core_insights_load_more">மேலும் ஏற்றவும்</string>
+    <string name="core_insights_longest_session">மிக நீண்ட அமர்வு</string>
     <string name="core_insights_new_tracks">%s புதிய தடங்கள்</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30டி</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">முந்தைய காலத்திற்கு எதிராக</string>
     <string name="core_insights_rhythm">உங்கள் தாளம்</string>
     <string name="core_insights_search_history">உங்கள் வரலாற்றைத் தேடுங்கள்</string>
+    <string name="core_insights_session_average">சராசரி</string>
+    <string name="core_insights_sessions">கேட்கும் அமர்வுகள்</string>
+    <string name="core_insights_sessions_short">அமர்வுகள்</string>
     <string name="core_insights_today">இன்று</string>
+    <string name="core_insights_top_genres">முக்கிய வகைகள்</string>
     <string name="core_insights_yesterday">நேற்று</string>
     <string name="core_installed_version">நிறுவப்பட்ட பதிப்பு</string>
     <string name="core_integrations">ஒருங்கிணைப்புகள்</string>

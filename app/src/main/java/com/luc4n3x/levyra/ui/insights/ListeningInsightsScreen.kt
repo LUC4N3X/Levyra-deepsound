@@ -344,12 +344,28 @@ private fun LazyListScope.insightsSignalContent(
     item(key = "insights-rhythm", contentType = "rhythm") {
         InsightsRhythm(snapshot, strings, locale, accent)
     }
+    if (snapshot.sessions.hasSignal) {
+        item(key = "insights-sessions-title", contentType = "section-title") {
+            InsightsSessionsHeader(strings, accent)
+        }
+        item(key = "insights-sessions", contentType = "sessions") {
+            InsightsSessionsCard(snapshot.sessions, strings, locale, accent)
+        }
+    }
     if (snapshot.topArtists.isNotEmpty()) {
         item(key = "insights-artists-title", contentType = "section-title") {
             InsightsSectionTitle(strings.topArtistsTitle, Icons.Rounded.AutoAwesome, LevyraPink)
         }
         item(key = "insights-artists", contentType = "artists") {
             TopArtistsRail(snapshot.topArtists, strings, locale, accent, onOpenArtist)
+        }
+    }
+    if (snapshot.genres.hasSignal) {
+        item(key = "insights-genres-title", contentType = "section-title") {
+            InsightsGenresHeader(strings)
+        }
+        item(key = "insights-genres", contentType = "genres") {
+            InsightsGenresCard(snapshot.genres, snapshot.period, strings, locale, accent)
         }
     }
     item(key = "insights-discovery", contentType = "discovery") {
@@ -668,7 +684,7 @@ private fun InsightsHero(
             }
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    formatHeroDuration(snapshot.metrics.listenedMs, number, strings),
+                    formatInsightsDuration(snapshot.metrics.listenedMs, number, strings),
                     color = Color.White,
                     fontSize = 60.sp,
                     lineHeight = 62.sp,
@@ -927,7 +943,7 @@ private fun insightsHeroArtworkShape(index: Int): Shape = when (index) {
 }.toShape()
 
 @Composable
-private fun InsightsSectionTitle(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, accent: Color) {
+internal fun InsightsSectionTitle(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, accent: Color) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 32.dp, bottom = 12.dp).semantics { heading() },
         verticalAlignment = Alignment.CenterVertically,
@@ -1441,7 +1457,7 @@ private fun TopTrackRow(
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                formatCompactDuration(track.listenedMs, strings.recapUnitHours, strings.recapUnitMinutes),
+                formatInsightsDuration(track.listenedMs, number, strings),
                 color = LevyraText,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
@@ -1525,6 +1541,7 @@ private fun HistoryTrackRow(
         Instant.ofEpochMilli(item.startedAt).atZone(ZoneId.systemDefault()).toLocalTime()
             .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale))
     }
+    val number = remember(locale) { NumberFormat.getIntegerInstance(locale) }
     val imageRequest = remember(context, item.track.artworkUrl) {
         if (item.track.artworkUrl.isNotBlank()) {
             ImageRequest.Builder(context)
@@ -1596,7 +1613,7 @@ private fun HistoryTrackRow(
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(time, color = LevyraMuted, fontSize = 10.sp, fontWeight = FontWeight.Medium)
                 Text(
-                    formatCompactDuration(item.listenedMs, strings.recapUnitHours, strings.recapUnitMinutes),
+                    formatInsightsDuration(item.listenedMs, number, strings),
                     color = if (item.completed) accent else LevyraMuted,
                     fontSize = 9.5.sp,
                     fontWeight = FontWeight.Bold
@@ -1664,7 +1681,7 @@ internal fun periodLongLabel(period: ListeningInsightsPeriod, strings: LevyraStr
     ListeningInsightsPeriod.AllTime -> strings.insightsPeriodAll
 }
 
-private fun formatHeroDuration(value: Long, number: NumberFormat, strings: LevyraStrings): String {
+internal fun formatInsightsDuration(value: Long, number: NumberFormat, strings: LevyraStrings): String {
     val totalMinutes = value.coerceAtLeast(0L) / 60_000L
     val hours = totalMinutes / 60L
     val minutes = totalMinutes % 60L
@@ -1675,9 +1692,4 @@ private fun formatHeroDuration(value: Long, number: NumberFormat, strings: Levyr
     }
 }
 
-private fun formatCompactDuration(value: Long, hourUnit: String, minuteUnit: String): String {
-    val minutes = value.coerceAtLeast(0L) / 60_000L
-    return if (minutes >= 60L) "${minutes / 60L}$hourUnit ${minutes % 60L}$minuteUnit" else "${minutes}$minuteUnit"
-}
-
-private fun trendColor(trend: Int): Color = if (trend >= 0) LevyraCyan else Color(0xFFFF6B7A)
+internal fun trendColor(trend: Int): Color = if (trend >= 0) LevyraCyan else Color(0xFFFF6B7A)

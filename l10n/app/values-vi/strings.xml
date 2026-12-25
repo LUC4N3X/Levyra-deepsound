@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Khám phá mới</string>
     <string name="core_insights_empty">Câu chuyện âm nhạc của bạn bắt đầu từ bài hát tiếp theo</string>
     <string name="core_insights_error">Không thể tải thông tin chi tiết</string>
+    <string name="core_insights_genre_coverage">Dựa trên %s thời gian nghe</string>
     <string name="core_insights_history">Lịch sử</string>
     <string name="core_insights_lifetime">TOÀN BỘ</string>
     <string name="core_insights_listened">ĐÃ NGHE</string>
     <string name="core_insights_load_more">Tải thêm</string>
+    <string name="core_insights_longest_session">Phiên dài nhất</string>
     <string name="core_insights_new_tracks">%s bài hát mới</string>
     <string name="core_insights_period24h">24G</string>
     <string name="core_insights_period30d">30N</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">so với chu kỳ trước</string>
     <string name="core_insights_rhythm">Nhịp điệu của bạn</string>
     <string name="core_insights_search_history">Tìm trong lịch sử</string>
+    <string name="core_insights_session_average">Trung bình</string>
+    <string name="core_insights_sessions">Phiên nghe nhạc</string>
+    <string name="core_insights_sessions_short">Phiên</string>
     <string name="core_insights_today">Hôm nay</string>
+    <string name="core_insights_top_genres">Thể loại hàng đầu</string>
     <string name="core_insights_yesterday">Hôm qua</string>
     <string name="core_installed_version">Phiên bản đã cài</string>
     <string name="core_integrations">Tích hợp</string>

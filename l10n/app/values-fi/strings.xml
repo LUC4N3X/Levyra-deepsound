@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Löydöt</string>
     <string name="core_insights_empty">Kuuntelutarinasi alkaa seuraavasta kappaleesta</string>
     <string name="core_insights_error">Tilastoja ei voitu ladata</string>
+    <string name="core_insights_genre_coverage">Perustuu %s kuunteluajasta</string>
     <string name="core_insights_history">Historia</string>
     <string name="core_insights_lifetime">KOKO AJALTA</string>
     <string name="core_insights_listened">KUUNNELTU</string>
     <string name="core_insights_load_more">Lataa lisää</string>
+    <string name="core_insights_longest_session">Pisin kuuntelukerta</string>
     <string name="core_insights_new_tracks">%s uutta kappaletta</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30PV</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">vs edellinen jakso</string>
     <string name="core_insights_rhythm">Rytmisi</string>
     <string name="core_insights_search_history">Hae historiastasi</string>
+    <string name="core_insights_session_average">Keskiarvo</string>
+    <string name="core_insights_sessions">Kuuntelukerrat</string>
+    <string name="core_insights_sessions_short">Kerrat</string>
     <string name="core_insights_today">Tänään</string>
+    <string name="core_insights_top_genres">Suosituimmat genret</string>
     <string name="core_insights_yesterday">Eilen</string>
     <string name="core_installed_version">Asennettu versio</string>
     <string name="core_integrations">Integraatiot</string>

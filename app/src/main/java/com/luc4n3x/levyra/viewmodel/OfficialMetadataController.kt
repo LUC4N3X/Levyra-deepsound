@@ -192,21 +192,29 @@ internal class OfficialMetadataController(
         }
     }
 
+    suspend fun appleGenre(track: Track): String =
+        officialArtworkRepository.findApple(track, selectedCountry(uiState.value.languageCode))
+            ?.genres
+            ?.firstOrNull { it.isNotBlank() }
+            .orEmpty()
+
+    private fun selectedCountry(languageCode: String): String = ChartsCatalog.regions
+        .firstOrNull { it.id == uiState.value.selectedChartId }
+        ?.country
+        .orEmpty()
+        .ifBlank { ChartsCatalog.defaultRegionForLanguage(languageCode).country }
+
     private suspend fun resolveOfficialOrbitArtwork(track: Track, languageCode: String): Track? {
         if (!needsOfficialMetadata(track)) return track
-        val selectedCountry = ChartsCatalog.regions
-            .firstOrNull { it.id == uiState.value.selectedChartId }
-            ?.country
-            .orEmpty()
-            .ifBlank { ChartsCatalog.defaultRegionForLanguage(languageCode).country }
         val official = try {
-            officialArtworkRepository.find(track, selectedCountry)
+            officialArtworkRepository.find(track, selectedCountry(languageCode))
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
             null
         }
         if (official != null) {
+            val primaryGenre = official.genres.firstOrNull { it.isNotBlank() }.orEmpty().trim()
             val enrichedGenres = official.genres.map { it.lowercase(Locale.ROOT) }.toSet()
             val combinedMoodTags = (track.moodTags + enrichedGenres).filter { it.isNotBlank() }.toSet()
             return track.copy(
@@ -230,7 +238,8 @@ internal class OfficialMetadataController(
                 metadataProvider = official.provider.ifBlank { track.metadataProvider },
                 metadataConfidence = maxOf(track.metadataConfidence, officialMetadataConfidence(official.score)),
                 canonicalAlbumUrl = official.canonicalAlbumUrl.ifBlank { track.canonicalAlbumUrl },
-                moodTags = combinedMoodTags
+                moodTags = combinedMoodTags,
+                genre = primaryGenre.ifBlank { track.genre }
             )
         }
         val musicMatches = runCatching {
@@ -281,7 +290,8 @@ internal class OfficialMetadataController(
                     metadataProvider = enriched.metadataProvider.ifBlank { item.metadataProvider },
                     metadataConfidence = maxOf(item.metadataConfidence, enriched.metadataConfidence),
                     canonicalAlbumUrl = enriched.canonicalAlbumUrl.ifBlank { item.canonicalAlbumUrl },
-                    moodTags = (item.moodTags + enriched.moodTags).filter { it.isNotBlank() }.toSet()
+                    moodTags = (item.moodTags + enriched.moodTags).filter { it.isNotBlank() }.toSet(),
+                    genre = item.genre.ifBlank { enriched.genre }
                 )
             }
 

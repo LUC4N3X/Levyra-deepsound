@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Descoperiri</string>
     <string name="core_insights_empty">Istoricul tău începe cu următoarea piesă</string>
     <string name="core_insights_error">Nu s-au putut încărca statisticile</string>
+    <string name="core_insights_genre_coverage">Pe baza a %s din timpul de ascultare</string>
     <string name="core_insights_history">Istoric</string>
     <string name="core_insights_lifetime">TOTAL</string>
     <string name="core_insights_listened">ASCULTAT</string>
     <string name="core_insights_load_more">Încarcă mai mult</string>
+    <string name="core_insights_longest_session">Cea mai lungă sesiune</string>
     <string name="core_insights_new_tracks">%s melodii noi</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30Z</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">față de perioada anterioară</string>
     <string name="core_insights_rhythm">Ritmul tău</string>
     <string name="core_insights_search_history">Caută în istoric</string>
+    <string name="core_insights_session_average">Medie</string>
+    <string name="core_insights_sessions">Sesiuni de ascultare</string>
+    <string name="core_insights_sessions_short">Sesiuni</string>
     <string name="core_insights_today">Azi</string>
+    <string name="core_insights_top_genres">Genuri principale</string>
     <string name="core_insights_yesterday">Ieri</string>
     <string name="core_installed_version">Versiune instalată</string>
     <string name="core_integrations">Integrări</string>

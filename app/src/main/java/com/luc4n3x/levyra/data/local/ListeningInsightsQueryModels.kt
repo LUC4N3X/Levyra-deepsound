@@ -44,3 +44,9 @@ data class ListeningInsightsTimelineEventRow(
     val listenedMs: Long,
     val countedPlays: Long
 )
+
+data class ListeningInsightsGenreRow(
+    val genre: String,
+    val listenedMs: Long,
+    val countedPlays: Long
+)

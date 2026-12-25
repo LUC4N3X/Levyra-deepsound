@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Penemuan</string>
     <string name="core_insights_empty">Kisah musik Anda dimulai dengan lagu berikutnya</string>
     <string name="core_insights_error">Wawasan tidak dapat dimuat</string>
+    <string name="core_insights_genre_coverage">Berdasarkan %s waktu mendengarkan</string>
     <string name="core_insights_history">Riwayat</string>
     <string name="core_insights_lifetime">SEPANJANG WAKTU</string>
     <string name="core_insights_listened">DIDENGARKAN</string>
     <string name="core_insights_load_more">Muat lebih banyak</string>
+    <string name="core_insights_longest_session">Sesi terlama</string>
     <string name="core_insights_new_tracks">%s lagu baru</string>
     <string name="core_insights_period24h">24J</string>
     <string name="core_insights_period30d">30H</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">dibandingkan periode sebelumnya</string>
     <string name="core_insights_rhythm">Ritme Anda</string>
     <string name="core_insights_search_history">Cari di riwayat</string>
+    <string name="core_insights_session_average">Rata-rata</string>
+    <string name="core_insights_sessions">Sesi mendengarkan</string>
+    <string name="core_insights_sessions_short">Sesi</string>
     <string name="core_insights_today">Hari ini</string>
+    <string name="core_insights_top_genres">Genre teratas</string>
     <string name="core_insights_yesterday">Kemarin</string>
     <string name="core_installed_version">Versi terpasang</string>
     <string name="core_integrations">Integrasi</string>

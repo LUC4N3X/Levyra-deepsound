@@ -1125,6 +1125,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         artistRepository,
         repository,
         database,
+        lookupGenre = { track -> officialMetadata.appleGenre(track) },
         refreshListeningPulse = { refreshListeningPulse() },
         playFrom = { tracks, track -> playFrom(tracks, track) },
         playDownloaded = { download -> playDownloaded(download) }
@@ -7581,7 +7582,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             canonicalAlbumUrl = apple.canonicalAlbumUrl.ifBlank { canonicalAlbumUrl },
             explicit = explicit || apple.explicit,
             metadataProvider = apple.provider.ifBlank { metadataProvider },
-            metadataConfidence = maxOf(metadataConfidence, officialMetadataConfidence(apple.score))
+            metadataConfidence = maxOf(metadataConfidence, officialMetadataConfidence(apple.score)),
+            genre = genre.ifBlank { apple.genres.firstOrNull { it.isNotBlank() }.orEmpty().trim() }
         )
     }
 

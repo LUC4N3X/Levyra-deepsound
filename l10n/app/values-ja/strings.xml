@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">新しい発見</string>
     <string name="core_insights_empty">次の曲を再生すると記録が始まります</string>
     <string name="core_insights_error">インサイトを読み込めませんでした</string>
+    <string name="core_insights_genre_coverage">再生時間の%sに基づく</string>
     <string name="core_insights_history">履歴</string>
     <string name="core_insights_lifetime">全期間</string>
     <string name="core_insights_listened">再生時間</string>
     <string name="core_insights_load_more">さらに読み込む</string>
+    <string name="core_insights_longest_session">最長セッション</string>
     <string name="core_insights_new_tracks">新曲 %s 曲</string>
     <string name="core_insights_period24h">24時間</string>
     <string name="core_insights_period30d">30日</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">前期間との比較</string>
     <string name="core_insights_rhythm">リスニングリズム</string>
     <string name="core_insights_search_history">履歴を検索</string>
+    <string name="core_insights_session_average">平均</string>
+    <string name="core_insights_sessions">リスニングセッション</string>
+    <string name="core_insights_sessions_short">セッション</string>
     <string name="core_insights_today">今日</string>
+    <string name="core_insights_top_genres">よく聴くジャンル</string>
     <string name="core_insights_yesterday">昨日</string>
     <string name="core_installed_version">インストール済みバージョン</string>
     <string name="core_integrations">連携</string>

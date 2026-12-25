@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Keşifler</string>
     <string name="core_insights_empty">Dinleme geçmişiniz bir sonraki şarkıyla başlayacak</string>
     <string name="core_insights_error">İçgörüler yüklenemedi</string>
+    <string name="core_insights_genre_coverage">Dinleme süresinin %s kadarına göre</string>
     <string name="core_insights_history">Geçmiş</string>
     <string name="core_insights_lifetime">TÜM ZAMANLAR</string>
     <string name="core_insights_listened">DİNLENEN</string>
     <string name="core_insights_load_more">Daha fazla yükle</string>
+    <string name="core_insights_longest_session">En uzun oturum</string>
     <string name="core_insights_new_tracks">%s yeni parça</string>
     <string name="core_insights_period24h">24S</string>
     <string name="core_insights_period30d">30G</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">önceki döneme göre</string>
     <string name="core_insights_rhythm">Ritminiz</string>
     <string name="core_insights_search_history">Geçmişte ara</string>
+    <string name="core_insights_session_average">Ortalama</string>
+    <string name="core_insights_sessions">Dinleme oturumları</string>
+    <string name="core_insights_sessions_short">Oturumlar</string>
     <string name="core_insights_today">Bugün</string>
+    <string name="core_insights_top_genres">En çok dinlenen türler</string>
     <string name="core_insights_yesterday">Dün</string>
     <string name="core_installed_version">Yüklü sürüm</string>
     <string name="core_integrations">Entegrasyonlar</string>

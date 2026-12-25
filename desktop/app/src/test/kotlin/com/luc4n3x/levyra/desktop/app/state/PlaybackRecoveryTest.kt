@@ -9,9 +9,16 @@ import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
+import java.nio.file.Files
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -203,6 +210,204 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun listenedTimeCountsOnlyAudiblePlaybackAndSurvivesSkipPauseAndShutdown() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            listen(player, 10)
+            controller.togglePlayPause()
+            advanceTimeBy(300_000)
+            controller.togglePlayPause()
+            listen(player, 5)
+            controller.next()
+            runCurrent()
+            listen(player, 3)
+        } finally { controller.shutdown() }
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 15_000L), events.map { it.trackId to it.durationMs })
+    }
+
+    @Test fun listenedTimeCoversBothEndsOfEachPlayedStretchAndNoPause() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        suspend fun playFor900ms() {
+            player.events.emit(PlayerEvent.Playing)
+            runCurrent()
+            advanceTimeBy(500)
+            player.events.emit(PlayerEvent.TimeChanged(500))
+            runCurrent()
+            advanceTimeBy(400)
+        }
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            playFor900ms()
+            player.events.emit(PlayerEvent.Paused)
+            runCurrent()
+            advanceTimeBy(700)
+            playFor900ms()
+            controller.togglePlayPause()
+            runCurrent()
+            assertEquals(PlaybackStatus.PAUSED, controller.state.value.status)
+            advanceTimeBy(700)
+            playFor900ms()
+        } finally { controller.shutdown() }
+
+        assertEquals(2_700L, LibraryStore.create(paths).current.listeningEvents.single().durationMs)
+    }
+
+    @Test fun aSongRecoveredAfterAStreamFailureStaysOnePlay() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            listen(player, 10)
+            player.events.emit(PlayerEvent.Failed("STREAM_EXPIRED"))
+            runCurrent()
+            listen(player, 6)
+            controller.togglePlayPause()
+            player.events.emit(PlayerEvent.Failed("HTTP_403"))
+            runCurrent()
+            controller.togglePlayPause()
+            runCurrent()
+            listen(player, 4)
+            assertEquals(3, player.starts.size)
+            controller.playTrack(track("one"))
+            runCurrent()
+            listen(player, 2)
+        } finally { controller.shutdown() }
+
+        val library = LibraryStore.create(paths).current
+        assertEquals(listOf(2_000L, 20_000L), library.listeningEvents.map { it.durationMs })
+        assertEquals(2, library.history.single().playCount)
+    }
+
+    @Test fun crossfadeTimeIsCountedOnceOnTheOutgoingSong() = runTest {
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, preload = true, crossfadeMs = 4_000,
+            elapsedMillis = { testScheduler.currentTime })
+        val startedAt: Long
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            startedAt = testScheduler.currentTime
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(190_000))
+            runCurrent()
+            var position = 190_000L
+            while (controller.state.value.current?.id == "one") {
+                advanceTimeBy(500)
+                position += 500
+                player.events.emit(PlayerEvent.TimeChanged(position))
+                runCurrent()
+            }
+            listen(companion, 3)
+        } finally { controller.shutdown() }
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two", "one"), events.map { it.trackId })
+        assertEquals(testScheduler.currentTime - startedAt, events.sumOf { it.durationMs })
+        assertTrue(events.last().durationMs in 9_500L..10_500L)
+    }
+
+    @Test fun quittingRightAfterPauseOrStopKeepsTheListenedTime() = runTest {
+        for (halt in listOf(PlaybackController::togglePlayPause, PlaybackController::stop)) {
+            val player = FakePlayer()
+            val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+            val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(0))
+            runCurrent()
+            advanceTimeBy(1_500)
+            player.events.emit(PlayerEvent.TimeChanged(1_500))
+            runCurrent()
+
+            halt(controller)
+            controller.shutdown()
+
+            assertEquals(1_500L, LibraryStore.create(paths).current.listeningEvents.single().durationMs)
+        }
+    }
+
+    @Test fun quittingBeforeTheSkippedSongIsSavedKeepsItsListenedTime() = runTest {
+        val delayedWrites = DelayedDispatcher(StandardTestDispatcher(testScheduler))
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(CoroutineScope(backgroundScope.coroutineContext + delayedWrites), player, FakeResolver(), paths,
+            elapsedMillis = { testScheduler.currentTime })
+        controller.playTracks(listOf(track("one"), track("two")))
+        runCurrent()
+        listen(player, 6)
+
+        delayedWrites.holdNext = true
+        controller.next()
+        runCurrent()
+        listen(player, 3)
+        controller.shutdown()
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 6_000L), events.map { it.trackId to it.durationMs })
+    }
+
+    @Test fun listenedTimeIsSavedLaterWhenTheLibraryCannotBeWrittenAtFirst() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, resolver, paths, elapsedMillis = { testScheduler.currentTime })
+        controller.playTracks(listOf(track("one"), track("two")))
+        runCurrent()
+        listen(player, 6)
+        val blocked = paths.libraryFile.resolve("blocked")
+        Files.delete(paths.libraryFile)
+        Files.createDirectories(blocked)
+        val resolving = CompletableDeferred<Unit>()
+        resolver.pending = resolving
+
+        controller.next()
+        runCurrent()
+        Files.delete(blocked)
+        Files.delete(paths.libraryFile)
+        resolving.complete(Unit)
+        runCurrent()
+        listen(player, 3)
+        controller.shutdown()
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 6_000L), events.map { it.trackId to it.durationMs })
+    }
+
+    @Test fun aLibraryThatCannotBeWrittenDoesNotBlockShutdown() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        controller.playTrack(track("one"))
+        runCurrent()
+        player.events.emit(PlayerEvent.Playing)
+        player.events.emit(PlayerEvent.TimeChanged(0))
+        runCurrent()
+        advanceTimeBy(1_500)
+        player.events.emit(PlayerEvent.TimeChanged(1_500))
+        runCurrent()
+        Files.delete(paths.libraryFile)
+        Files.createDirectories(paths.libraryFile.resolve("blocked"))
+
+        controller.shutdown()
+
+        assertEquals(null, player.playingUrl)
+        assertEquals(1_500L, SessionStore.create(paths).read().positionMs)
+    }
+
     @Test fun skippedResolutionCannotTakeOverNewTrack() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { pending = CompletableDeferred() }
@@ -289,6 +494,16 @@ class PlaybackRecoveryTest {
         } finally { restored.shutdown() }
     }
 
+    private suspend fun TestScope.listen(player: FakePlayer, seconds: Int) {
+        player.events.emit(PlayerEvent.Playing)
+        player.events.emit(PlayerEvent.TimeChanged(0))
+        repeat(seconds) {
+            advanceTimeBy(1_000)
+            player.events.emit(PlayerEvent.TimeChanged(it * 1_000L))
+            runCurrent()
+        }
+    }
+
     private fun controller(
         scope: kotlinx.coroutines.CoroutineScope,
         player: FakePlayer,
@@ -297,13 +512,14 @@ class PlaybackRecoveryTest {
         findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
         preload: Boolean = false,
         crossfadeMs: Int = 0,
+        elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
             update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs) }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile)
+            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, elapsedMillis = elapsedMillis)
     }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
@@ -313,6 +529,13 @@ class PlaybackRecoveryTest {
     }
 
     private fun track(id: String) = Track(id, id, "Artist", videoUrl = Track.watchUrlOf(id), durationMs = 200_000)
+
+    private class DelayedDispatcher(private val delegate: CoroutineDispatcher) : CoroutineDispatcher() {
+        var holdNext = false
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            if (holdNext) holdNext = false else delegate.dispatch(context, block)
+        }
+    }
 
     private class FakeResolver : StreamResolver {
         var invalidations = 0

@@ -8,11 +8,13 @@ import com.luc4n3x.levyra.data.local.ListenEventEntity
 import com.luc4n3x.levyra.data.local.toListenEvent
 import com.luc4n3x.levyra.data.local.toListenEventEntity
 import com.luc4n3x.levyra.data.local.toTrack
+import com.luc4n3x.levyra.data.locallibrary.localMediaIdentityKey
 import com.luc4n3x.levyra.domain.LifetimeArtist
 import com.luc4n3x.levyra.domain.LifetimeListening
 import com.luc4n3x.levyra.domain.ListenEvent
 import com.luc4n3x.levyra.domain.ListenIdentity
 import com.luc4n3x.levyra.domain.ListenPlayPolicy
+import com.luc4n3x.levyra.domain.normalizeListeningGenre
 import com.luc4n3x.levyra.domain.canonicalArtistBrowseIds
 import com.luc4n3x.levyra.domain.primaryArtistCredit
 import com.luc4n3x.levyra.domain.PulseTrack
@@ -31,8 +33,10 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
-class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.ListeningPulseDataSource {
-    private val database = LevyraDatabase.get(context.applicationContext)
+class ListeningPulseStore(
+    context: Context,
+    private val database: LevyraDatabase = LevyraDatabase.get(context.applicationContext)
+) : com.luc4n3x.levyra.data.recap.ListeningPulseDataSource {
     private val dao = database.listenEventsDao()
     private val lifetimeDao = database.listenLifetimeDao()
     private val preferences = LevyraPreferences(context.applicationContext)
@@ -78,7 +82,14 @@ class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.List
             rawBrowseIds = existingArtistIds + track.artistBrowseIds,
             preferredPrimaryId = existingArtistIds.firstOrNull().orEmpty()
         )
-        val persistedTrack = track.copy(artistBrowseIds = currentArtistIdentity.browseIds)
+        val resolvedGenre = normalizeListeningGenre(track.genre)
+            .ifBlank { existing?.genre.orEmpty() }
+            .ifBlank { dao.latestGenre(track.id).orEmpty() }
+            .ifBlank { localLibraryGenre(track) }
+        val persistedTrack = track.copy(
+            artistBrowseIds = currentArtistIdentity.browseIds,
+            genre = resolvedGenre
+        )
 
         if (existing == null) {
             dao.insert(persistedTrack.toListenEventEntity(newMs, newCompleted, startedAt))
@@ -88,7 +99,8 @@ class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.List
                 startedAt = startedAt,
                 listenedMs = newMs,
                 completed = if (newCompleted) 1 else 0,
-                artistBrowseIds = currentArtistIdentity.browseIds.joinToString(ARTIST_ID_SEPARATOR)
+                artistBrowseIds = currentArtistIdentity.browseIds.joinToString(ARTIST_ID_SEPARATOR),
+                genre = resolvedGenre
             )
             val previousArtistIdentity = lifetimeArtistIdentity(
                 artist = existing.artist,
@@ -96,6 +108,7 @@ class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.List
             )
             reconcileLifetimeArtistIdentity(previousArtistIdentity, currentArtistIdentity)
         }
+        fillOlderPlays(track.id, existing?.genre.orEmpty(), resolvedGenre)
 
         val previousCounted = existing != null &&
             ListenPlayPolicy.isCountedPlay(previousMs, durationMs, previousCompleted)
@@ -111,6 +124,10 @@ class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.List
             eventDelta = if (existing == null) 1 else 0,
             playedAt = startedAt
         )
+    }
+
+    private suspend fun fillOlderPlays(trackId: String, savedGenre: String, resolvedGenre: String) {
+        if (savedGenre.isEmpty() && resolvedGenre.isNotEmpty()) dao.fillMissingGenre(trackId, resolvedGenre)
     }
 
     private suspend fun addLifetimeDelta(
@@ -362,6 +379,31 @@ class ListeningPulseStore(context: Context) : com.luc4n3x.levyra.data.recap.List
         } catch (error: Exception) {
             Timber.w(error, "Most-played smart playlist load failed")
             emptyList()
+        }
+    }
+
+    private suspend fun localLibraryGenre(track: Track): String {
+        val identityKey = localMediaIdentityKey(track) ?: return ""
+        return normalizeListeningGenre(database.localMediaDao().byIdentityKey(identityKey)?.genre.orEmpty())
+    }
+
+    suspend fun hasGenre(trackId: String): Boolean = withContext(Dispatchers.IO) {
+        !dao.latestGenre(trackId).isNullOrBlank()
+    }
+
+    suspend fun fillMissingGenre(trackId: String, genre: String) {
+        val normalized = normalizeListeningGenre(genre)
+        if (trackId.isBlank() || normalized.isEmpty()) return
+        withContext(Dispatchers.IO) {
+            writeLock.withLock {
+                try {
+                    dao.fillMissingGenre(trackId, normalized)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Timber.w(error, "Listen event genre backfill failed")
+                }
+            }
         }
     }
 

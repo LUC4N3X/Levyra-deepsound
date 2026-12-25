@@ -4,7 +4,11 @@ import android.content.Context
 import androidx.room.withTransaction
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.ListeningInsightsAggregateRow
+import com.luc4n3x.levyra.data.local.ListeningInsightsTimelineEventRow
 import com.luc4n3x.levyra.domain.ListenPlayPolicy
+import com.luc4n3x.levyra.domain.ListeningGenreBreakdown
+import com.luc4n3x.levyra.domain.ListeningGenreSample
+import com.luc4n3x.levyra.domain.ListeningGenreStats
 import com.luc4n3x.levyra.domain.ListeningInsightsActivityPoint
 import com.luc4n3x.levyra.domain.ListeningInsightsArtist
 import com.luc4n3x.levyra.domain.ListeningInsightsHistoryItem
@@ -14,6 +18,9 @@ import com.luc4n3x.levyra.domain.ListeningInsightsRange
 import com.luc4n3x.levyra.domain.ListeningInsightsRanges
 import com.luc4n3x.levyra.domain.ListeningInsightsSnapshot
 import com.luc4n3x.levyra.domain.ListeningInsightsTrack
+import com.luc4n3x.levyra.domain.ListeningSessionSpan
+import com.luc4n3x.levyra.domain.ListeningSessionStats
+import com.luc4n3x.levyra.domain.ListeningSessionSummary
 import com.luc4n3x.levyra.domain.mergeInsightsTopArtists
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -59,11 +66,14 @@ class ListeningInsightsRepository(context: Context) {
 
             val aggregate = resolveWindowAggregate(isAllTime, range)
             val previousMs = resolvePreviousMs(isAllTime, range)
+            val timelineEvents = resolveTimelineEvents(range.fromMs, range.toMs)
             val days = resolveDailyActivityDays(period, range, zone)
-            val activityPoints = resolveActivityPoints(period, range, days, zone)
+            val activityPoints = resolveActivityPoints(period, range, days, timelineEvents, zone)
             val hourBuckets = resolveHourBuckets(range)
             val topTracks = resolveTopTracks(isAllTime, range)
             val topArtists = resolveTopArtists(isAllTime, range)
+            val sessions = resolveSessions(isAllTime, range, timelineEvents, zone)
+            val genres = resolveGenres(range, timelineEvents)
             val metrics = resolveMetrics(
                 period = period,
                 range = range,
@@ -86,7 +96,9 @@ class ListeningInsightsRepository(context: Context) {
                     days.firstOrNull()?.epochMs ?: range.fromMs
                 } else {
                     range.fromMs
-                }
+                },
+                sessions = sessions,
+                genres = genres
             )
         }
     }
@@ -145,18 +157,66 @@ class ListeningInsightsRepository(context: Context) {
         }
     }
 
-    private suspend fun resolveDayHourlyActivity(
+    private suspend fun resolveTimelineEvents(
+        fromMs: Long,
+        toMs: Long
+    ): List<ListeningInsightsTimelineEventRow> = eventsDao.insightsTimelineEvents(
+        fromMs,
+        toMs,
+        ListenPlayPolicy.MIN_EVENT_MS,
+        ListenPlayPolicy.COUNTED_PLAY_MS,
+        ListenPlayPolicy.SHORT_TRACK_COMPLETION_NUMERATOR,
+        ListenPlayPolicy.SHORT_TRACK_COMPLETION_DENOMINATOR
+    )
+
+    private suspend fun resolveSessions(
+        isAllTime: Boolean,
         range: ListeningInsightsRange,
+        timelineEvents: List<ListeningInsightsTimelineEventRow>,
         zone: ZoneId
-    ): List<ListeningInsightsActivityPoint> {
-        val hourlyEvents = eventsDao.insightsTimelineEvents(
+    ): ListeningSessionSummary {
+        if (timelineEvents.isEmpty()) return ListeningSessionSummary()
+        val previousCount = if (!isAllTime && range.previousFromMs != null && range.previousToMs != null) {
+            val previousEvents = resolveTimelineEvents(range.previousFromMs, range.previousToMs)
+            ListeningSessionStats.summarize(
+                events = previousEvents.map { ListeningSessionSpan(it.startedAt, it.listenedMs) },
+                zone = zone
+            ).sessionCount
+        } else {
+            null
+        }
+        return ListeningSessionStats.summarize(
+            events = timelineEvents.map { ListeningSessionSpan(it.startedAt, it.listenedMs) },
+            previousSessionCount = previousCount,
+            zone = zone
+        )
+    }
+
+    private suspend fun resolveGenres(
+        range: ListeningInsightsRange,
+        timelineEvents: List<ListeningInsightsTimelineEventRow>
+    ): ListeningGenreBreakdown {
+        val rows = eventsDao.insightsGenres(
             range.fromMs,
             range.toMs,
             ListenPlayPolicy.MIN_EVENT_MS,
             ListenPlayPolicy.COUNTED_PLAY_MS,
             ListenPlayPolicy.SHORT_TRACK_COMPLETION_NUMERATOR,
             ListenPlayPolicy.SHORT_TRACK_COMPLETION_DENOMINATOR
-        ).groupBy { event ->
+        )
+        return ListeningGenreStats.build(
+            samples = rows.map { ListeningGenreSample(it.genre, it.listenedMs, it.countedPlays.toInt()) },
+            totalListenedMs = timelineEvents.sumOf { it.listenedMs },
+            totalPlays = timelineEvents.sumOf { it.countedPlays.toInt() }
+        )
+    }
+
+    private fun resolveDayHourlyActivity(
+        range: ListeningInsightsRange,
+        timelineEvents: List<ListeningInsightsTimelineEventRow>,
+        zone: ZoneId
+    ): List<ListeningInsightsActivityPoint> {
+        val hourlyEvents = timelineEvents.groupBy { event ->
             Instant.ofEpochMilli(event.startedAt).atZone(zone).truncatedTo(ChronoUnit.HOURS).toInstant().toEpochMilli()
         }.map { (epochMs, events) ->
             ListeningInsightsActivityPoint(
@@ -168,14 +228,15 @@ class ListeningInsightsRepository(context: Context) {
         return ListeningInsightsRanges.fillHourlyActivity(range.fromMs, range.toMs, hourlyEvents, zone)
     }
 
-    private suspend fun resolveActivityPoints(
+    private fun resolveActivityPoints(
         period: ListeningInsightsPeriod,
         range: ListeningInsightsRange,
         days: List<ListeningInsightsActivityPoint>,
+        timelineEvents: List<ListeningInsightsTimelineEventRow>,
         zone: ZoneId
     ): List<ListeningInsightsActivityPoint> {
         if (period == ListeningInsightsPeriod.Day) {
-            return resolveDayHourlyActivity(range, zone)
+            return resolveDayHourlyActivity(range, timelineEvents, zone)
         }
         val fromMs = if (period == ListeningInsightsPeriod.AllTime) {
             days.firstOrNull()?.epochMs ?: range.fromMs

@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">גילויים</string>
     <string name="core_insights_empty">סיפור ההאזנה שלך מתחיל מהשיר הבא</string>
     <string name="core_insights_error">לא ניתן לטעון את הנתונים</string>
+    <string name="core_insights_genre_coverage">מבוסס על %s מזמן ההאזנה</string>
     <string name="core_insights_history">היסטוריה</string>
     <string name="core_insights_lifetime">מצטבר</string>
     <string name="core_insights_listened">זמן האזנה</string>
     <string name="core_insights_load_more">טען עוד</string>
+    <string name="core_insights_longest_session">הסשן הארוך ביותר</string>
     <string name="core_insights_new_tracks">%s שירים חדשים</string>
     <string name="core_insights_period24h">24ש׳</string>
     <string name="core_insights_period30d">30י׳</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">לעומת התקופה הקודמת</string>
     <string name="core_insights_rhythm">הקצב שלך</string>
     <string name="core_insights_search_history">חיפוש בהיסטוריה</string>
+    <string name="core_insights_session_average">ממוצע</string>
+    <string name="core_insights_sessions">סשני האזנה</string>
+    <string name="core_insights_sessions_short">סשנים</string>
     <string name="core_insights_today">היום</string>
+    <string name="core_insights_top_genres">הז\'אנרים המובילים</string>
     <string name="core_insights_yesterday">אתמול</string>
     <string name="core_installed_version">גרסה מותקנת</string>
     <string name="core_integrations">שילובים</string>

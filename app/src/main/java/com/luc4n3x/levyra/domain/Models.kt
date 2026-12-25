@@ -65,7 +65,8 @@ data class Track(
     val videoSubtitleTracks: List<VideoSubtitleTrack> = emptyList(),
     val playlistEntryId: String = "",
     val playlistAddedAt: Long = 0L,
-    val albumType: String = ""
+    val albumType: String = "",
+    val genre: String = ""
 ) {
     val hasPlayableStream: Boolean
         get() = streamUrl.isNotBlank()

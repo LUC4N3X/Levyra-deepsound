@@ -3,8 +3,10 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.ArtistRepository
 import com.luc4n3x.levyra.data.ListeningPulseStore
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.data.isPodcastEpisode
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.toTrack
+import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.recap.ListeningRecapRepository
 import com.luc4n3x.levyra.domain.DownloadedTrack
 import com.luc4n3x.levyra.domain.ListeningDnaEngine
@@ -25,14 +27,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 private const val LISTEN_SESSION_FLUSH_INTERVAL_MS = 30_000L
+
+internal fun needsGenreLookup(track: Track, localMode: Boolean): Boolean =
+    track.genre.isBlank() && !localMode && !track.isPodcastEpisode()
 
 internal class ListeningSessionController(
     private val scope: CoroutineScope,
@@ -43,6 +51,7 @@ internal class ListeningSessionController(
     private val artistRepository: ArtistRepository,
     private val repository: YoutubeMusicRepository,
     private val database: LevyraDatabase,
+    private val lookupGenre: suspend (Track) -> String,
     private val refreshListeningPulse: () -> Unit,
     private val playFrom: (List<Track>, Track) -> Unit,
     private val playDownloaded: (DownloadedTrack) -> Unit
@@ -78,8 +87,16 @@ internal class ListeningSessionController(
         val completed: Boolean
     )
 
+    private fun resolvedSessionTrack(track: Track): Track {
+        if (track.genre.isNotBlank()) return track
+        val current = uiState.value.currentTrack
+        val liveGenre = current?.takeIf { it.id == track.id }?.genre.orEmpty().trim()
+        return if (liveGenre.isNotBlank()) track.copy(genre = liveGenre) else track
+    }
+
     private fun takeListenSession(): ListenSession? {
-        val track = listenSessionTrack ?: return null
+        val rawTrack = listenSessionTrack ?: return null
+        val track = resolvedSessionTrack(rawTrack)
         val session = ListenSession(track, listenSessionStartedAt, listenSessionAccumulatedMs, listenSessionCompleted)
         listenSessionTrack = null
         listenSessionAccumulatedMs = 0L
@@ -95,7 +112,29 @@ internal class ListeningSessionController(
             scrobbling.scrobble(session.track, session.startedAt, session.listenedMs)
             listeningPulseStore.record(session.track, session.listenedMs, session.completed, session.startedAt)
             refreshListeningPulse()
+            backfillGenre(session.track)
         }
+    }
+
+    private suspend fun backfillGenre(track: Track) {
+        if (!needsGenreLookup(track, LocalModePolicy.isEnabled())) return
+        try {
+            if (listeningPulseStore.hasGenre(track.id)) return
+            listeningPulseStore.fillMissingGenre(track.id, lookupGenreUntilLocalMode(track))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Listening genre lookup failed")
+        }
+    }
+
+    private suspend fun lookupGenreUntilLocalMode(track: Track): String = coroutineScope {
+        val localModeWatch = launch(Dispatchers.Unconfined) {
+            LocalModePolicy.enabled.first { it }
+            this@coroutineScope.cancel()
+        }
+        ensureActive()
+        lookupGenre(track).also { localModeWatch.cancel() }
     }
 
     fun flushListenSessionBlocking() {
@@ -105,11 +144,12 @@ internal class ListeningSessionController(
     }
 
     fun maybePersistListenSession() {
-        val track = listenSessionTrack ?: return
+        val rawTrack = listenSessionTrack ?: return
         val listenedMs = listenSessionAccumulatedMs
         if (listenedMs < ListeningPulseEngine.MIN_LISTEN_MS) return
         if (listenedMs - listenSessionPersistedMs < LISTEN_SESSION_FLUSH_INTERVAL_MS) return
         if (listenSessionPersistJob?.isActive == true) return
+        val track = resolvedSessionTrack(rawTrack)
         val startedAt = listenSessionStartedAt
         listenSessionPersistJob = scope.launch(Dispatchers.IO) {
             scrobbling.scrobble(track, startedAt, listenedMs)
