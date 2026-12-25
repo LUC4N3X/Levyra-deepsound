@@ -38,8 +38,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  macos:
-    name: macOS ${{ matrix.arch }} package and native playback
+  test:
+    name: macOS ${{ matrix.arch }} tests and native audio
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -64,7 +64,42 @@ jobs:
         working-directory: desktop
         env:
           LEVYRA_NATIVE_SMOKE: "1"
-        run: ./gradlew --stacktrace assemble check
+        run: |
+          ./gradlew --stacktrace assemble testClasses
+          ./gradlew --stacktrace --no-parallel --continue check
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-macOS-${{ matrix.arch }}-test-reports
+          path: |
+            desktop/core/build/reports/tests/
+            desktop/player/build/reports/tests/
+            desktop/app/build/reports/tests/
+          retention-days: 14
+
+  package:
+    name: macOS ${{ matrix.arch }} package and installed app
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-26
+          - arch: x64
+            runner: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install VLC
+        run: brew install --cask vlc
       - name: Build the DMG
         working-directory: desktop
         run: ./gradlew --stacktrace packageReleaseDmg
@@ -89,14 +124,11 @@ jobs:
           path: desktop/build/macos-assets/*
           if-no-files-found: error
           retention-days: 14
-      - name: Upload test evidence
+      - name: Upload installed app evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Levyra-macOS-${{ matrix.arch }}-test-evidence
-          path: |
-            desktop/core/build/reports/tests/
-            desktop/player/build/reports/tests/
-            desktop/app/build/reports/tests/
-            desktop/build/macos-smoke/
+          name: Levyra-macOS-${{ matrix.arch }}-smoke-evidence
+          path: desktop/build/macos-smoke/
+          if-no-files-found: ignore
           retention-days: 14
