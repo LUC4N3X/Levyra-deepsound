@@ -66,7 +66,7 @@ object PhoneLibraryImport {
             },
             history = historyObjects.mapNotNull { event ->
                 val track = trackOf(event, idKey = "trackId") ?: return@mapNotNull null
-                HistoryEntry(track, event.long("startedAt"))
+                HistoryEntry(track, event.long("startedAt"), tracked = true)
             },
             listeningEvents = historyObjects.mapNotNull(::listeningEventOf)
         )

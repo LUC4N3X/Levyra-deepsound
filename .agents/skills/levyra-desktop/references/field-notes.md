@@ -103,7 +103,8 @@
   `shutdown()` an unguarded write skipped the session save and left the player
   open.
 - `library.json` keeps one history entry per track, so repeated plays live in
-  `listeningEvents`. A history entry counts as an extra play only when it is
+  `listeningEvents`. That list is capped, so a missing event proves nothing: a
+  history entry counts at full track length only when it is not `tracked` and is
   newer than the last event of that track.
 - Stream recovery reopens the same song, so it keeps the running event; only a
   new start may call `recordPlayback`. During a crossfade the clock stays on the

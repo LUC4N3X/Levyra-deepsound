@@ -162,6 +162,7 @@ class LibraryStoreTest {
         assertEquals(200_000L, reloaded.current.listeningEvents[0].startedAt)
         assertEquals(1_000L, reloaded.current.listeningEvents[1].startedAt)
         assertEquals("Electronic", reloaded.current.listeningEvents[0].genre)
+        assertTrue(reloaded.current.history.single().tracked)
 
         reloaded.clearHistory()
         assertTrue(reloaded.current.listeningEvents.isEmpty())
@@ -208,6 +209,7 @@ class LibraryStoreTest {
         val store = newStore()
         assertEquals(1, store.current.history.size)
         assertEquals("", store.current.history.single().track.genre)
+        assertFalse(store.current.history.single().tracked)
         assertTrue(store.current.listeningEvents.isEmpty())
     }
 }

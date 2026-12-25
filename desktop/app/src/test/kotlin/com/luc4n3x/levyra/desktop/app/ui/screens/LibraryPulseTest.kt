@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.desktop.app.ui.screens
 
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.HistoryEntry
-import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.ListeningEventRecord
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -70,19 +69,20 @@ class LibraryPulseTest {
     }
 
     @Test
-    fun aSkippedTrackStaysUncountedAfterItsEventLeavesTheFullList() {
+    fun onlyPlaysThatWereNeverMeasuredFallBackToTheTrackLength() {
         val minute = 60_000L
         fun track(id: String) = Track(id, "Song $id", "Artist $id", videoUrl = "https://youtube.com/watch?v=$id", durationMs = 4 * minute)
         val history = listOf(
-            HistoryEntry(track("b"), playedAt = epoch(10, 19, 0)),
-            HistoryEntry(track("skipped"), playedAt = epoch(9, 10, 0))
+            HistoryEntry(track("b"), playedAt = epoch(10, 19, 0), tracked = true),
+            HistoryEntry(track("evicted"), playedAt = epoch(9, 10, 0), tracked = true),
+            HistoryEntry(track("legacy"), playedAt = epoch(8, 10, 0))
         )
-        val events = List(LibraryStore.MAX_LISTENING_EVENTS) { ListeningEventRecord("b", epoch(10, 19, 0) - it * 10_000L, 6_000L) }
+        val events = listOf(ListeningEventRecord("b", epoch(10, 19, 0), minute))
 
         val pulse = libraryPulse(history, events, now = epoch(10, 20, 0), zone = zone)
 
-        assertEquals(LibraryStore.MAX_LISTENING_EVENTS, pulse.plays)
-        assertEquals(listOf("Artist b"), pulse.topArtists)
+        assertEquals(2, pulse.plays)
+        assertEquals(5 * minute, pulse.listenedMs)
     }
 
     @Test

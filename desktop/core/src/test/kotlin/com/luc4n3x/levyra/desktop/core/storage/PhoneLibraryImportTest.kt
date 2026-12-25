@@ -7,6 +7,7 @@ import java.io.IOException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PhoneLibraryImportTest {
@@ -118,6 +119,7 @@ class PhoneLibraryImportTest {
             )
         )
         assertEquals("Jazz", library.history.single().track.genre)
+        assertTrue(library.history.single().tracked)
         assertEquals(240_000L, library.history.single().track.durationMs)
         assertEquals(1, library.listeningEvents.size)
         assertEquals(150_000L, library.listeningEvents.single().durationMs)

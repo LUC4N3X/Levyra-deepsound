@@ -180,7 +180,7 @@ class LibraryStore(
         )
         mutate { data ->
             val previous = data.history.firstOrNull { it.track.id == track.id }?.playCount ?: 0
-            val entry = HistoryEntry(track = track, playedAt = event.startedAt, playCount = previous + 1)
+            val entry = HistoryEntry(track = track, playedAt = event.startedAt, playCount = previous + 1, tracked = true)
             val history = (listOf(entry) + data.history.filterNot { it.track.id == track.id })
                 .take(MAX_HISTORY)
             val events = (listOf(event) + data.listeningEvents).take(MAX_LISTENING_EVENTS)

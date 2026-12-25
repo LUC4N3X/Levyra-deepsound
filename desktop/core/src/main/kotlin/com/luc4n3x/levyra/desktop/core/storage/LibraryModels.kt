@@ -19,7 +19,8 @@ data class LocalPlaylist(
 data class HistoryEntry(
     val track: Track,
     val playedAt: Long,
-    val playCount: Int = 1
+    val playCount: Int = 1,
+    val tracked: Boolean = false
 )
 
 @Serializable
