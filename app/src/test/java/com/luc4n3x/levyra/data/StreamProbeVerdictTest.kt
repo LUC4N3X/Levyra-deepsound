@@ -21,7 +21,8 @@ class StreamProbeVerdictTest {
 
     @Test
     fun serverRejectionsAreRejected() {
-        listOf(403, 404, 410, 416, 302).forEach { code ->
+        assertEquals(StreamProbeVerdict.Forbidden, classifyStreamProbeResponse(403, "text/html", 32))
+        listOf(404, 410, 416, 302).forEach { code ->
             assertEquals(StreamProbeVerdict.Rejected, classifyStreamProbeResponse(code, "audio/webm", 32))
         }
     }
@@ -173,6 +174,19 @@ class StreamProbeVerdictTest {
         )
         val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure = false, urlOf = { it }, probe = { verdicts.getValue(it) })
         assertEquals(STREAMS[2], picked?.second)
+    }
+
+    @Test
+    fun forbiddenAudioStopsAskingTheSameClientInEveryMode() = runBlocking {
+        listOf(true, false).forEach { stopAtFirstFailure ->
+            val probed = mutableListOf<String>()
+            val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure, urlOf = { it }) { url ->
+                probed += url
+                StreamProbeVerdict.Forbidden
+            }
+            assertNull(picked)
+            assertEquals(STREAMS.take(1), probed)
+        }
     }
 
     @Test
