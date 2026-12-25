@@ -4,6 +4,7 @@ enum class RelayPlatform(val id: String) {
     Android("android"),
     Windows("windows"),
     Linux("linux"),
+    MacOs("macos"),
     Other("other");
 
     companion object {
@@ -16,6 +17,7 @@ enum class RelayPlatform(val id: String) {
                 vendor.contains("Android", ignoreCase = true) -> Android
                 osName.startsWith("Windows", ignoreCase = true) -> Windows
                 osName.contains("Linux", ignoreCase = true) -> Linux
+                osName.startsWith("Mac", ignoreCase = true) -> MacOs
                 else -> Other
             }
         }

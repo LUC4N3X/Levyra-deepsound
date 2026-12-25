@@ -371,7 +371,12 @@ internal class DesktopUpdateController(
     }.getOrNull()
 
     private fun launchInstaller(release: DesktopRelease, installer: Path): Boolean {
-        if (DesktopPlatform.isLinux) {
+        val macApp = if (DesktopPlatform.isMac) replaceableMacApp() else null
+        if (macApp != null) {
+            replaceMacApp(installer, macApp, release.version)
+            return true
+        }
+        if (DesktopPlatform.isLinux || DesktopPlatform.isMac) {
             check(java.awt.Desktop.isDesktopSupported() && java.awt.Desktop.getDesktop().isSupported(java.awt.Desktop.Action.OPEN)) {
                 "Open the verified package from ${installer.parent} with your package manager"
             }
@@ -412,6 +417,21 @@ internal class DesktopUpdateController(
             .redirectOutput(updaterLog.toFile())
             .start()
         return true
+    }
+
+    private fun replaceableMacApp(): Path? =
+        generateSequence(ProcessHandle.current().info().command().map(Path::of).orElse(null)) { it.parent }
+            .firstOrNull { it.fileName?.toString().orEmpty().endsWith(".app") }
+            ?.takeIf { Files.isWritable(it) && Files.isWritable(it.parent) }
+
+    private fun replaceMacApp(installer: Path, app: Path, version: String) {
+        val script = installer.resolveSibling("install-macos-update.sh")
+        val source = checkNotNull(javaClass.getResourceAsStream("/updates/install-macos-update.sh")) { "macOS updater missing" }
+        source.use { Files.copy(it, script, StandardCopyOption.REPLACE_EXISTING) }
+        ProcessBuilder("/bin/sh", script.toString(), ProcessHandle.current().pid().toString(), installer.toString(), app.toString())
+            .redirectErrorStream(true)
+            .redirectOutput(installer.resolveSibling("updater-$version.log").toFile())
+            .start()
     }
 
     private fun updaterScript(): String = """

@@ -158,6 +158,24 @@ def relaunch(settings, placed, name, **changes):
     quit_app()
 
 
+def check_update(dmg, placed):
+    launch()
+    wait_for(lambda: frame() == placed, 'window opened before the update', 20)
+    installed = APP.stat().st_ino
+    process = run('pgrep', '-f', str(LAUNCHER))
+    updater = Path('desktop/app/src/main/resources/updates/install-macos-update.sh')
+    with (EVIDENCE / 'updater.log').open('w') as log:
+        update = subprocess.Popen(['/bin/sh', str(updater), process, str(dmg.resolve()), str(APP)], stdout=log, stderr=subprocess.STDOUT)
+    osascript('tell application "Levyra" to quit')
+    assert update.wait(180) == 0, 'The updater failed'
+    assert APP.stat().st_ino != installed, 'The updater left the old app in place'
+    assert not list(APP.parent.glob('Levyra.app.*')), 'The updater left temporary copies behind'
+    run('codesign', '--verify', '--deep', '--strict', str(APP))
+    wait_for(lambda: frame() == placed, 'the updated app reopened', 60)
+    screenshot('updated')
+    quit_app()
+
+
 def save_diagnostics():
     commands = {'failure': ['screencapture', '-x', str(EVIDENCE / 'failure.png')]}
     for process in subprocess.run(['pgrep', '-f', str(LAUNCHER)], capture_output=True, text=True).stdout.split():
@@ -250,6 +268,7 @@ def main(dmg):
             check_quit_save(session)
             relaunch(settings, placed, 'light', themeMode='LIGHT')
             relaunch(settings, placed, 'ocean-icon', appIcon='ocean')
+            check_update(dmg, placed)
         except Exception:
             save_diagnostics()
             raise

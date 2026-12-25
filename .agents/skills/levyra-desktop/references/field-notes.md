@@ -117,3 +117,6 @@
   devices on local networks" prompt over the window. Use `localHostName()`.
 - macOS runners coalesce timers, so tests with 100 ms margins fail there. CI sets
   `kern.timer.coalescing_enabled=0` before the desktop tests.
+- macOS Keychain access goes through `/usr/bin/security`, with secrets on stdin.
+  The app is ad-hoc signed, so its code hash changes on every update and an
+  item owned by the app itself would ask for the password after each one.

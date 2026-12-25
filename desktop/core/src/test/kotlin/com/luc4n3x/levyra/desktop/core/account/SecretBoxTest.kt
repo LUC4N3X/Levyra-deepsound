@@ -2,12 +2,15 @@ package com.luc4n3x.levyra.desktop.core.account
 
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermission
+import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 class SecretBoxTest {
@@ -68,6 +71,22 @@ class SecretBoxTest {
         } catch (_: SecretKeyUnavailable) {
         }
         assertFalse(Files.exists(file))
+    }
+
+    @Test
+    fun macKeychainKeepsTheKey() {
+        assumeTrue(isMac)
+        val service = "Levyra test ${UUID.randomUUID()}"
+        val keychain = macKeychain(service, "levyra")
+        assertNull(keychain.read())
+        try {
+            val key = SecretKeys.keyringKey(keychain)
+            assertEquals(32, key?.size)
+            assertArrayEquals(key, SecretKeys.keyringKey(keychain))
+            assertFalse(keychain.store("replacement") && keychain.read() == "replacement")
+        } finally {
+            runSecretTool(listOf("/usr/bin/security", "delete-generic-password", "-s", service, "-a", "levyra"))
+        }
     }
 
     @Test

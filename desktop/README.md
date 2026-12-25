@@ -381,12 +381,20 @@ launch needs System Settings, Privacy & Security, Open Anyway.
 Data lives in `~/Library/Application Support/Levyra`. The Dock icon reopens a window
 closed to the menu bar, and quitting from the menu saves the session first.
 
-Linked accounts are encrypted with a key kept in that same folder and readable only by
-your user, not in the Keychain, so leave the folder out of backups you share. Install a
-DMG only from a run a maintainer started on `main`: pull request runs build DMGs too, but
-only for testing.
+Linked accounts are encrypted with a key kept in the Keychain. If the Keychain is not
+available, the key goes in that same folder, readable only by your user, so leave the
+folder out of backups you share.
 
-In-app updates and browser sign-in import do not work on macOS yet.
+Install a DMG only from a run a maintainer started on `main`: pull request runs build
+DMGs too, but only for testing.
+
+Browser sign-in import reads Firefox, LibreWolf and the Chromium browsers. For Chromium
+browsers macOS asks for your approval before it hands over their Keychain password.
+In-app updates check the SHA-256, replace the app and reopen it. When the app is in a
+folder it cannot write to, the DMG opens instead. Updates start
+working once a macOS build is in Releases.
 
 CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
-and reopens the window, opens a `levyra://` link, pauses and resumes with the play key, quits through the macOS quit event and starts the app again.
+and reopens the window, opens a `levyra://` link, pauses and resumes with the play
+key, quits through the macOS quit event, starts the app again and runs the updater on
+the installed copy.

@@ -91,25 +91,24 @@ internal object SecretKeys {
     private fun resolveKey(file: Path, marker: Path): ByteArray {
         val source = runCatching { Files.readString(marker).trim() }.getOrNull()
         if (source == FILE_SOURCE || (source == null && Files.isRegularFile(file))) return fileKey(file)
-        val tool = secretToolPath()
-        if (source == KEYRING_SOURCE) return tool?.let(::lookup) ?: throw SecretKeyUnavailable()
-        tool?.let(::keyringKey)?.let { key ->
+        val keyring = systemKeyring()
+        if (source == KEYRING_SOURCE) return keyring?.let(::lookup) ?: throw SecretKeyUnavailable()
+        keyring?.let(::keyringKey)?.let { key ->
             writeMarker(marker, KEYRING_SOURCE)
             return key
         }
         return fileKey(file).also { writeMarker(marker, FILE_SOURCE) }
     }
 
-    private fun keyringKey(tool: String): ByteArray? {
-        lookup(tool)?.let { return it }
+    internal fun keyringKey(keyring: Keyring): ByteArray? {
+        lookup(keyring)?.let { return it }
         val fresh = ByteArray(32).also(random::nextBytes)
-        val encoded = Base64.getEncoder().encodeToString(fresh).toByteArray(Charsets.US_ASCII)
-        runSecretTool(listOf(tool, "store", "--label=Levyra YouTube Music", *ATTRIBUTES), encoded) ?: return null
-        return lookup(tool)?.takeIf { it.contentEquals(fresh) }
+        if (!keyring.store(Base64.getEncoder().encodeToString(fresh))) return null
+        return lookup(keyring)?.takeIf { it.contentEquals(fresh) }
     }
 
-    private fun lookup(tool: String): ByteArray? = runSecretTool(listOf(tool, "lookup", *ATTRIBUTES))?.let { output ->
-        runCatching { Base64.getDecoder().decode(String(output, Charsets.US_ASCII).trim()) }.getOrNull()?.takeIf { it.size == 32 }
+    private fun lookup(keyring: Keyring): ByteArray? = keyring.read()?.let { encoded ->
+        runCatching { Base64.getDecoder().decode(encoded) }.getOrNull()?.takeIf { it.size == 32 }
     }
 
     private fun writeMarker(marker: Path, source: String) {
@@ -144,10 +143,36 @@ internal object SecretKeys {
         return fresh.copyOf()
     }
 
-    private val ATTRIBUTES = arrayOf("application", "levyra", "purpose", "youtube-music-session")
     private const val KEYRING_SOURCE = "keyring"
     private const val FILE_SOURCE = "file"
 }
+
+internal class Keyring(
+    private val lookupCommand: List<String>,
+    private val storeCommand: List<String>,
+    private val storeInput: (String) -> String
+) {
+    fun read(timeoutSeconds: Long = SECRET_TOOL_TIMEOUT_S): String? =
+        runSecretTool(lookupCommand, timeoutSeconds = timeoutSeconds)?.let { String(it, Charsets.UTF_8).trim() }?.takeIf(String::isNotEmpty)
+
+    fun store(secret: String): Boolean = runSecretTool(storeCommand, storeInput(secret).toByteArray(Charsets.UTF_8)) != null
+}
+
+internal fun macKeychain(service: String, account: String) = Keyring(
+    listOf(MAC_SECURITY_TOOL, "find-generic-password", "-s", service, "-a", account, "-w"),
+    listOf(MAC_SECURITY_TOOL, "-i")
+) { secret -> "add-generic-password -s \"$service\" -a \"$account\" -w \"$secret\"\n" }
+
+private fun systemKeyring(): Keyring? = if (isMac) {
+    macKeychain("Levyra YouTube Music", "levyra")
+} else {
+    secretToolPath()?.let { tool ->
+        val attributes = listOf("application", "levyra", "purpose", "youtube-music-session")
+        Keyring(listOf(tool, "lookup") + attributes, listOf(tool, "store", "--label=Levyra YouTube Music") + attributes) { it }
+    }
+}
+
+internal val isMac: Boolean = System.getProperty("os.name").orEmpty().startsWith("Mac")
 
 internal fun secretToolPath(): String? = listOf("/usr/bin/secret-tool", "/usr/local/bin/secret-tool", "/bin/secret-tool", "/app/bin/secret-tool")
     .firstOrNull { Files.isExecutable(Path.of(it)) }
@@ -171,6 +196,7 @@ internal fun runSecretTool(command: List<String>, input: ByteArray? = null, time
 }
 
 private const val SECRET_TOOL_TIMEOUT_S = 10L
+private const val MAC_SECURITY_TOOL = "/usr/bin/security"
 
 internal fun moveAtomically(source: Path, target: Path) {
     try {

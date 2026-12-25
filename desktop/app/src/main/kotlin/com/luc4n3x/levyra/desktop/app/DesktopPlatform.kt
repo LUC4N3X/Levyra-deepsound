@@ -23,12 +23,15 @@ internal object DesktopPlatform {
     }
 }
 
-internal data class DesktopUpdateTarget(val tagPrefix: String, val platform: String, val extension: String) {
-    fun assetName(version: String): String = "LEVYRA-$platform-$version-x64.$extension"
+internal data class DesktopUpdateTarget(val tagPrefix: String, val platform: String, val extension: String, val arch: String = "x64") {
+    fun assetName(version: String): String = "LEVYRA-$platform-$version-$arch.$extension"
 
     companion object {
         fun detect(os: String, arch: String, distribution: String = "", sandboxed: Boolean = false): DesktopUpdateTarget? {
             if (sandboxed) return null
+            if (os.startsWith("Mac", true)) {
+                return DesktopUpdateTarget("desktop-macos-v", "macOS", "dmg", if (arch == "aarch64") "arm64" else "x64")
+            }
             if (arch.lowercase(Locale.ROOT) !in setOf("amd64", "x86_64")) return null
             if (os.startsWith("Windows", true)) return DesktopUpdateTarget("desktop-v", "Windows", "msi")
             if (!os.startsWith("Linux", true)) return null
