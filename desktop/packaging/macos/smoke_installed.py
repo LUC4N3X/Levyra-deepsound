@@ -15,6 +15,7 @@ APP = Path('/Applications/Levyra.app')
 LAUNCHER = APP / 'Contents/MacOS/Levyra'
 DATA = Path.home() / 'Library/Application Support/Levyra'
 EVIDENCE = Path('desktop/build/macos-smoke')
+ARTWORK = Path('desktop/app/src/main/resources/icons/levyra.png')
 VERSION = re.search(r'^levyraVersionName=(\S+)', Path('gradle.properties').read_text(), re.M).group(1)
 WINDOW = 'window 1 of process "Levyra"'
 TITLE_BAR_CENTER = 20
@@ -125,7 +126,18 @@ def wait_for_autosave(session, label):
     wait_for(lambda: session.stat().st_mtime_ns != saved, label, 2 * AUTOSAVE_SECONDS)
 
 
+def show_now_playing():
+    control_center = 'process "ControlCenter"'
+    try:
+        system_events(f'click (first menu bar item of menu bar 1 of {control_center} whose description is "Control Center")')
+        screenshot('now-playing')
+        system_events('key code 53')
+    except subprocess.SubprocessError as error:
+        print(f'Control Center screenshot unavailable: {error.stderr}', flush=True)
+
+
 def check_media_key(session):
+    show_now_playing()
     run('osascript', '-l', 'JavaScript', '-e', PLAY_KEY)
     time.sleep(3)
     screenshot('media-key-paused')
@@ -246,7 +258,7 @@ def main(dmg):
             fixture.setframerate(8000)
             fixture.writeframes(bytes(8000 * 2 * 300))
         track = {'id': 'local:macos-0', 'title': 'macOS native fixture', 'artist': 'Fixture', 'videoUrl': '',
-                 'offlinePath': str(audio), 'durationMs': 300_000}
+                 'offlinePath': str(audio), 'durationMs': 300_000, 'artworkUrl': ARTWORK.resolve().as_uri()}
         DATA.mkdir(parents=True)
         settings = DATA / 'settings.json'
         settings.write_text(json.dumps({'termsAcceptedVersion': 1, 'onboardingCompleted': True,
