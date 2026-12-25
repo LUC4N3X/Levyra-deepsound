@@ -133,6 +133,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -519,7 +520,7 @@ private fun PlayerDeckFan(
                                 scaleY = previewScale
                             }
                     ) {
-                        PlayerDeckPreview(mode, track, artworkUrl, accent, volumeBar)
+                        PlayerDeckPreview(mode, track, artworkUrl, accent, volumeBar, DpSize(DeckPreviewDesignWidth, previewHeight))
                         DeckScreenChrome()
                     }
                 }
@@ -595,11 +596,12 @@ private fun PlayerDeckPreview(
     track: Track,
     artworkUrl: String,
     accent: Color,
-    volumeBar: Boolean
+    volumeBar: Boolean,
+    screen: DpSize
 ) {
     when (mode) {
-        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent, volumeBar)
-        PlayerVisualMode.Cinema -> CinemaPreview(track, artworkUrl, accent)
+        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent, volumeBar, screen)
+        PlayerVisualMode.Cinema -> CinemaPreview(track, artworkUrl, accent, screen)
         PlayerVisualMode.Artwork -> TurntablePreview(track, artworkUrl, accent)
         PlayerVisualMode.Expressive -> ExpressivePreview(track, artworkUrl, accent)
         PlayerVisualMode.Pulse -> PulsePreview(track, artworkUrl, accent)
@@ -620,7 +622,8 @@ private fun DeckArtwork(
     track: Track,
     artworkUrl: String,
     modifier: Modifier = Modifier,
-    blur: Dp = 0.dp
+    blur: Dp = 0.dp,
+    screen: DpSize = DpSize.Unspecified
 ) {
     val context = LocalContext.current
     val url = artworkUrl.ifBlank { track.thumbnailUrl }
@@ -635,7 +638,7 @@ private fun DeckArtwork(
         )
     ) {
         if (url.isNotBlank() && blur > 0.dp) {
-            BlurredArtwork(request, blur, Modifier.fillMaxSize())
+            BlurredArtwork(request, blur, Modifier.fillMaxSize(), area = screen)
         } else if (url.isNotBlank()) {
             AsyncImage(
                 model = request,
@@ -929,13 +932,14 @@ private fun PreviewFadedArtwork(track: Track, artworkUrl: String, fraction: Floa
 }
 
 @Composable
-private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, volumeBar: Boolean) {
+private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, volumeBar: Boolean, screen: DpSize) {
     val ink = Color.White
     Box(modifier = Modifier.fillMaxSize().background(lerp(accent, Color.Black, 0.4f))) {
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
             blur = 22.dp,
+            screen = screen,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -1240,13 +1244,14 @@ private fun EmberPreview(track: Track, artworkUrl: String, accent: Color) {
 }
 
 @Composable
-private fun CinemaPreview(track: Track, artworkUrl: String, accent: Color) {
+private fun CinemaPreview(track: Track, artworkUrl: String, accent: Color, screen: DpSize) {
     val ink = Color.White
     Box(modifier = Modifier.fillMaxSize()) {
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
             blur = 11.dp,
+            screen = screen,
             modifier = Modifier
                 .fillMaxSize()
                 .clipToBounds()

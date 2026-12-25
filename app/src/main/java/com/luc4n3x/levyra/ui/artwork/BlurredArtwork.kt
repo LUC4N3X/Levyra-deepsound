@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.DefaultAlpha
@@ -29,6 +31,7 @@ import coil3.size.Size
 import coil3.transform.Transformation
 import com.luc4n3x.levyra.data.ArtworkTier
 import com.luc4n3x.levyra.data.ArtworkTierOverride
+import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.domain.artworkBlurPlan
 import com.luc4n3x.levyra.domain.blurredArtwork
 import com.luc4n3x.levyra.domain.coverCrop
@@ -72,18 +75,22 @@ internal fun BlurredArtwork(
     unbounded: Boolean = false,
     area: DpSize = DpSize.Unspecified
 ) {
-    val bounds = if (unbounded) modifier else modifier.clipToBounds()
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+    val context = LocalContext.current
+    val transformationsAllowed = remember(context) {
+        LevyraArtworkCache.memoryDeviceProfile(context).bitmapTransformationsAllowed
+    }
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !transformationsAllowed) {
         AsyncImage(
             model = model,
             contentDescription = null,
-            modifier = bounds,
+            modifier = modifier.blur(radius, if (unbounded) BlurredEdgeTreatment.Unbounded else BlurredEdgeTreatment.Rectangle),
             contentScale = ContentScale.Crop,
             alpha = alpha,
             colorFilter = colorFilter
         )
         return
     }
+    val bounds = if (unbounded) modifier else modifier.clipToBounds()
     if (area.isSpecified) {
         val areaPx = with(LocalDensity.current) { IntSize(area.width.roundToPx(), area.height.roundToPx()) }
         Box(bounds) { BlurredArtworkLayer(model, radius, areaPx.width, areaPx.height, alpha, colorFilter, unbounded) }

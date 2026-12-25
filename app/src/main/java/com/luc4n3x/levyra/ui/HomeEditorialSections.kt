@@ -617,6 +617,7 @@ import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -909,6 +910,23 @@ import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 import com.luc4n3x.levyra.ui.theme.LevyraCardDesign
 import com.luc4n3x.levyra.ui.theme.LevyraType
 
+@Composable
+private fun HomeSpotlightBlur(artworkUrl: String, layerAlpha: Float) {
+    val density = LocalDensity.current
+    var width by rememberSaveable { mutableIntStateOf(0) }
+    var height by rememberSaveable { mutableIntStateOf(0) }
+    Box(Modifier.fillMaxSize().onSizeChanged { width = it.width; height = it.height }) {
+        if (width > 0 && height > 0) {
+            BlurredArtwork(
+                model = LevyraArtworkCache.small(artworkUrl),
+                radius = 64.dp,
+                area = with(density) { DpSize(width.toDp(), height.toDp()) },
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = layerAlpha }
+            )
+        }
+    }
+}
+
 @Suppress("ComplexMethod", "CognitiveComplexMethod")
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -1101,13 +1119,7 @@ internal fun HomeEditorialSpotlight(
         ) {
             if (resolvedArtistArtworkUrl.isNotBlank()) {
                 if (heroBlur) {
-                    BlurredArtwork(
-                        model = LevyraArtworkCache.small(resolvedArtistArtworkUrl),
-                        radius = 64.dp,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { alpha = if (isLight) 0.56f else 0.58f }
-                    )
+                    HomeSpotlightBlur(resolvedArtistArtworkUrl, if (isLight) 0.56f else 0.58f)
                 }
                 StableRemoteArtwork(
                     url = resolvedArtistArtworkUrl,
