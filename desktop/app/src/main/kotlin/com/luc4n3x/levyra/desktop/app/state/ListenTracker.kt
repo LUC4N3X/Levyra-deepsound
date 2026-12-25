@@ -19,6 +19,9 @@ internal class ListenTracker(private val elapsedMillis: () -> Long) {
     }
 
     @Synchronized
+    fun isTracking(trackId: String): Boolean = active && event?.trackId == trackId
+
+    @Synchronized
     fun tick() {
         if (!active) return
         val now = elapsedMillis()

@@ -403,7 +403,11 @@ class PlaybackController(
                 if (current.queue.current?.let(skipFiltered) == true) {
                     startSelected()
                 } else if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
-                    startCurrent(current.positionMs, recovering = rejectedLibraryTrackId == current.current?.id)
+                    startCurrent(
+                        current.positionMs,
+                        recovering = rejectedLibraryTrackId == current.current?.id,
+                        samePlay = true
+                    )
                 } else {
                     player?.resume()
                     internalState.update { state -> state.copy(status = PlaybackStatus.PLAYING) }
@@ -595,10 +599,10 @@ class PlaybackController(
         playerScope.cancel()
     }
 
-    private fun startCurrent(startAtMs: Long, recovering: Boolean = false) {
+    private fun startCurrent(startAtMs: Long, recovering: Boolean = false, samePlay: Boolean = recovering) {
         val track = internalState.value.queue.current ?: return
         val generation = playbackGeneration.incrementAndGet()
-        saveListenedTime(listenTracker.finish())
+        saveListenedTime(if (samePlay) listenTracker.pause() else listenTracker.finish())
         playingLibraryTrackId = ""
         if (!recovering) {
             retriedTrackId = ""
@@ -697,7 +701,7 @@ class PlaybackController(
         activePlayer.setVolume(current.volume)
         activePlayer.setMuted(current.muted)
         applySpeed(settingsStore.current.playbackSpeed, activePlayer)
-        listenTracker.begin(libraryStore.recordPlayback(track))
+        trackListening(track)
         persistSession()
     }
 
@@ -773,7 +777,7 @@ class PlaybackController(
                 durationMs = if (resolved.durationMs > 0L) resolved.durationMs else state.durationMs
             )
         }
-        listenTracker.begin(libraryStore.recordPlayback(enriched))
+        trackListening(enriched)
         persistSession()
     }
 
@@ -1610,6 +1614,10 @@ class PlaybackController(
                 }
             }
         }
+    }
+
+    private fun trackListening(track: Track) {
+        if (!listenTracker.isTracking(track.id)) listenTracker.begin(libraryStore.recordPlayback(track))
     }
 
     private fun saveListenedTime(event: ListeningEventRecord?) {
