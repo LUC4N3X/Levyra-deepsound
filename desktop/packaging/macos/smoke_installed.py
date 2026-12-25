@@ -100,6 +100,44 @@ def check_window():
     return [x, y, width, height]
 
 
+def check_reopen(placed):
+    process = run('pgrep', '-f', str(LAUNCHER))
+    system_events(f'click (first button of {WINDOW} whose subrole is "AXCloseButton")')
+    wait_for(lambda: system_events('count windows of process "Levyra"') == '0', 'close button hid the window', 10)
+    run('open', str(APP))
+    wait_for(lambda: frame() == placed, 'reopening the app restored the window', 15)
+    assert run('pgrep', '-f', str(LAUNCHER)) == process, 'Reopening started another process'
+    screenshot('reopened')
+
+
+def check_quit_save(session):
+    autosaved = session.stat().st_mtime_ns
+    wait_for(lambda: session.stat().st_mtime_ns != autosaved, 'playback kept saving after the window came back', 30)
+    before = json.loads(session.read_text())['positionMs']
+    time.sleep(5)
+    quit_app()
+    after = json.loads(session.read_text())['positionMs']
+    assert after >= before + 3_000, f'Quit left the session at {after} ms after the {before} ms autosave'
+    print(f'PASS: quit saved {after} ms, past the {before} ms autosave', flush=True)
+
+
+def relaunch(settings, placed, name, **changes):
+    settings.write_text(json.dumps(json.loads(settings.read_text()) | changes))
+    launch()
+    wait_for(lambda: frame() == placed, f'{name} relaunch restored the window', 60)
+    time.sleep(6)
+    screenshot(name)
+    quit_app()
+
+
+def save_diagnostics():
+    for process in subprocess.run(['pgrep', '-f', str(LAUNCHER)], capture_output=True, text=True).stdout.split():
+        for tool, command in {'threads': ['jstack', '-l', process], 'native': ['sample', process, '3']}.items():
+            output = subprocess.run(command, capture_output=True, text=True, timeout=60).stdout
+            (EVIDENCE / f'{tool}-{process}.txt').write_text(output)
+    screenshot('failure')
+
+
 def running():
     return subprocess.run(['pgrep', '-f', str(LAUNCHER)], capture_output=True).returncode == 0
 
@@ -155,9 +193,9 @@ def main(dmg):
             fixture.setnchannels(1)
             fixture.setsampwidth(2)
             fixture.setframerate(8000)
-            fixture.writeframes(bytes(8000 * 2 * 120))
+            fixture.writeframes(bytes(8000 * 2 * 300))
         track = {'id': 'local:macos-0', 'title': 'macOS native fixture', 'artist': 'Fixture', 'videoUrl': '',
-                 'offlinePath': str(audio), 'durationMs': 120_000}
+                 'offlinePath': str(audio), 'durationMs': 300_000}
         DATA.mkdir(parents=True)
         settings = DATA / 'settings.json'
         settings.write_text(json.dumps({'termsAcceptedVersion': 1, 'onboardingCompleted': True,
@@ -173,16 +211,13 @@ def main(dmg):
             time.sleep(6)
             screenshot('playing')
             placed = check_window()
-            quit_app()
-            position = json.loads(session.read_text())['positionMs']
-            assert position >= 2_000, f'Playback reached {position} ms before quit'
-            print(f'PASS: playback advanced and quit saved the session at {position} ms', flush=True)
-            settings.write_text(json.dumps(json.loads(settings.read_text()) | {'themeMode': 'LIGHT', 'appIcon': 'ocean'}))
-            launch()
-            time.sleep(8)
-            assert frame() == placed, f'Window reopened at {frame()} instead of {placed}'
-            screenshot('light')
-            quit_app()
+            check_reopen(placed)
+            check_quit_save(session)
+            relaunch(settings, placed, 'light', themeMode='LIGHT')
+            relaunch(settings, placed, 'ocean-icon', appIcon='ocean')
+        except Exception:
+            save_diagnostics()
+            raise
         finally:
             subprocess.run(['pkill', '-f', str(LAUNCHER)])
 

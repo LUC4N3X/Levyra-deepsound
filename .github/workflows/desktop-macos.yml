@@ -61,21 +61,7 @@ jobs:
       - name: Install VLC
         run: brew install --cask vlc
       - name: Turn off timer coalescing on the virtual Mac
-        run: |
-          cat > "$RUNNER_TEMP/Timer.java" <<'JAVA'
-          class Timer {
-              public static void main(String[] arguments) throws Exception {
-                  for (int wait : new int[] {750, 1000, 1700}) {
-                      long start = System.nanoTime();
-                      Thread.sleep(wait);
-                      System.out.println(wait + " ms sleep overshoots by " + ((System.nanoTime() - start) / 1_000_000 - wait) + " ms");
-                  }
-              }
-          }
-          JAVA
-          java "$RUNNER_TEMP/Timer.java"
-          sudo sysctl -w kern.timer.coalescing_enabled=0
-          java "$RUNNER_TEMP/Timer.java"
+        run: sudo sysctl -w kern.timer.coalescing_enabled=0
       - name: Test the shared app with native macOS audio
         working-directory: desktop
         env:

@@ -377,10 +377,16 @@ for the same architecture in `/Applications`. The app is not notarized, so the f
 launch needs System Settings, Privacy & Security, Open Anyway.
 
 Data lives in `~/Library/Application Support/Levyra`. The Dock icon reopens a window
-closed to the menu bar, and quitting from the menu saves the session first.
+closed to the menu bar, and quitting from the menu saves the session first. Shortcuts
+use Command as well as Control, except the combinations macOS owns such as Command-Q.
+
+Linked accounts are encrypted with a key kept in that same folder and readable only by
+your user, not in the Keychain, so leave the folder out of backups you share. Install a
+DMG only from a run a maintainer started on `main`: pull request runs build DMGs too, but
+only for testing.
 
 In-app updates, system media keys, Now Playing controls, `levyra://` links and browser
 sign-in import do not work on macOS yet.
 
-CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, quits
-through the macOS quit event and reopens the app.
+CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
+and reopens the window, quits through the macOS quit event and starts the app again.
