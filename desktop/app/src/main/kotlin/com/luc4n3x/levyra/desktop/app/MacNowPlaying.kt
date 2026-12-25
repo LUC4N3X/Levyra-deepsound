@@ -36,9 +36,9 @@ internal class MacNowPlaying(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val commands = mapOf(
         "togglePlayPauseCommand" to command { controller.togglePlayPause() },
-        "playCommand" to command { if (!playback.value.playbackRequested) controller.togglePlayPause() },
-        "pauseCommand" to command { if (playback.value.playbackRequested) controller.togglePlayPause() },
-        "stopCommand" to command { controller.stop() },
+        "playCommand" to command { controller.play() },
+        "pauseCommand" to command { controller.pause() },
+        "stopCommand" to command { controller.stopFromSystem() },
         "nextTrackCommand" to command { controller.next(automatic = false) },
         "previousTrackCommand" to command { controller.previous() },
         "changePlaybackPositionCommand" to command { event ->
@@ -57,7 +57,7 @@ internal class MacNowPlaying(
         scope.launch {
             playback.map { it.current?.artworkUrl.orEmpty() }.distinctUntilChanged().collectLatest { url ->
                 val png = url.takeIf(String::isNotBlank)?.let { loadArtwork(it) }
-                MacRuntime.onMainThread { MacArtwork.show(png) }
+                MacRuntime.onMainThread { MacArtwork.show(url, png) }
                 publish(playback.value)
             }
         }
@@ -75,7 +75,7 @@ internal class MacNowPlaying(
             commands.keys.forEach { name -> send(send(commandCenter(), name), "removeTarget:", null) }
             send(infoCenter(), "setNowPlayingInfo:", null)
             send(infoCenter(), "setPlaybackState:", STOPPED)
-            MacArtwork.show(null)
+            MacArtwork.show("", null)
         }
     }
 
@@ -94,7 +94,7 @@ internal class MacNowPlaying(
             "MPMediaItemPropertyPlaybackDuration" to number(state.durationMs / MILLIS_PER_SECOND),
             "MPNowPlayingInfoPropertyElapsedPlaybackTime" to number(state.positionMs / MILLIS_PER_SECOND),
             "MPNowPlayingInfoPropertyPlaybackRate" to number(if (state.isPlaying) state.speed.toDouble() else 0.0),
-            "MPMediaItemPropertyArtwork" to MacArtwork.current
+            "MPMediaItemPropertyArtwork" to MacArtwork.forUrl(track.artworkUrl)
         ).forEach { (key, value) ->
             if (value != null) send(info, "setObject:forKey:", value, mediaPlayer.getGlobalVariableAddress(key).getPointer(0L))
         }
@@ -150,10 +150,13 @@ private object MacArtwork {
     private val provideImage = MacRuntime.block(object : ImageProvider {
         override fun invoke(block: Pointer?): Pointer? = image
     })
-    var current: Pointer? = null
-        private set
+    private var current: Pointer? = null
+    private var currentUrl = ""
 
-    fun show(png: ByteArray?) {
+    fun forUrl(url: String): Pointer? = current.takeIf { url == currentUrl }
+
+    fun show(url: String, png: ByteArray?) {
+        currentUrl = url
         send(previous, "release")
         previous = image
         send(current, "release")

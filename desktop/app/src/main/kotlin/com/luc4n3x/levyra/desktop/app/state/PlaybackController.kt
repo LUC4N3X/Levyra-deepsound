@@ -421,6 +421,19 @@ class PlaybackController(
         }
     }
 
+    fun play() {
+        if (routeRemote { RelayCommand.Play }) return
+        if (!internalState.value.playbackRequested) togglePlayPause()
+    }
+
+    fun pause() {
+        if (!routeRemote { RelayCommand.Pause }) pauseLocalPlayback()
+    }
+
+    fun stopFromSystem() {
+        if (!routeRemote { RelayCommand.Pause }) stop()
+    }
+
     fun pauseLocalPlayback() {
         if (!internalState.value.playbackRequested) return
         cancelTransition()

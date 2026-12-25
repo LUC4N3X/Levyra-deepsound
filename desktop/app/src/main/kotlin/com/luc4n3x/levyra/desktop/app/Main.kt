@@ -223,7 +223,7 @@ fun main(args: Array<String>) {
                         MediaKeyAction.PLAY_PAUSE -> container.playbackController.togglePlayPause()
                         MediaKeyAction.NEXT -> container.playbackController.next(automatic = false)
                         MediaKeyAction.PREVIOUS -> container.playbackController.previous()
-                        MediaKeyAction.STOP -> container.playbackController.stop()
+                        MediaKeyAction.STOP -> container.playbackController.stopFromSystem()
                     }
                 }.takeIf { it.start() }
             } else {

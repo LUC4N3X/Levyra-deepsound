@@ -9,6 +9,8 @@ import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
+import com.luc4n3x.levyra.feature.relay.RelayCommand
+import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import java.nio.file.Files
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CompletableDeferred
@@ -317,6 +319,41 @@ class PlaybackRecoveryTest {
         assertEquals(listOf("two", "one"), events.map { it.trackId })
         assertEquals(testScheduler.currentTime - startedAt, events.sumOf { it.durationMs })
         assertTrue(events.last().durationMs in 9_500L..10_500L)
+    }
+
+    @Test fun repeatedSystemPlayAndPauseKeepTheRequestedState() = runTest {
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            repeat(2) { controller.pause() }
+            assertFalse(controller.state.value.playbackRequested)
+            repeat(2) { controller.play() }
+            assertTrue(controller.state.value.playbackRequested)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun systemControlsReachTheRemoteDeviceAndLeaveLocalPlaybackAlone() = runTest {
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        val sent = mutableListOf<RelayCommand>()
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            val local = controller.state.value
+            controller.relayRouter = object : RelayRouter {
+                override fun route(command: (RelayPlayerState) -> RelayCommand) = sent.add(command(RelayPlayerState(playing = true)))
+                override fun routePlay(tracks: List<Track>, index: Int) = false
+            }
+            controller.play()
+            controller.pause()
+            controller.stopFromSystem()
+            assertEquals(listOf(RelayCommand.Play, RelayCommand.Pause, RelayCommand.Pause), sent)
+            assertEquals(local, controller.state.value)
+
+            controller.relayRouter = null
+            controller.stopFromSystem()
+            assertEquals(PlaybackStatus.IDLE, controller.state.value.status)
+        } finally { controller.shutdown() }
     }
 
     @Test fun quittingRightAfterPauseOrStopKeepsTheListenedTime() = runTest {

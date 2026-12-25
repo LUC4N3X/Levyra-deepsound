@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.relay
 
 import com.luc4n3x.levyra.desktop.core.account.SecretBox
+import com.luc4n3x.levyra.desktop.core.account.SecretKeyUnavailable
 import com.luc4n3x.levyra.desktop.core.account.moveAtomically
 import com.luc4n3x.levyra.desktop.core.account.platformSecretBox
 import com.luc4n3x.levyra.feature.relay.RelaySecureStore
@@ -18,6 +19,7 @@ class DesktopRelaySecureStore internal constructor(
 
     private val lock = Any()
     private var cache: MutableMap<String, String>? = null
+    private var savedValuesLocked = false
 
     override fun read(name: String): String? = synchronized(lock) { values()[name] }
 
@@ -40,12 +42,16 @@ class DesktopRelaySecureStore internal constructor(
         return try {
             val json = JSONObject(String(box.open(Files.readAllBytes(file)), Charsets.UTF_8))
             json.keySet().associateWithTo(LinkedHashMap()) { json.optString(it) }
+        } catch (_: SecretKeyUnavailable) {
+            savedValuesLocked = true
+            LinkedHashMap()
         } catch (_: Exception) {
             LinkedHashMap()
         }
     }
 
     private fun persist(values: Map<String, String>) {
+        if (savedValuesLocked) return
         try {
             Files.createDirectories(file.parent)
             val sealed = box.seal(JSONObject(values).toString().toByteArray(Charsets.UTF_8))

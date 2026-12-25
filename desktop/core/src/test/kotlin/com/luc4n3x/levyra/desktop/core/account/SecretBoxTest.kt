@@ -64,7 +64,7 @@ class SecretBoxTest {
         val root = Files.createTempDirectory("levyra-key")
         val file = root.resolve("youtube-music.key")
         Files.writeString(root.resolve("youtube-music.key.source"), "keyring")
-        val key = SecretKeys.keyring(file)
+        val key = SecretKeys.keyring(file) { null }
         try {
             key()
             fail("a replacement key was created")

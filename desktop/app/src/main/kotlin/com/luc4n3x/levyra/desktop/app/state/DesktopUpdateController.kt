@@ -422,7 +422,7 @@ internal class DesktopUpdateController(
     private fun replaceableMacApp(): Path? =
         generateSequence(ProcessHandle.current().info().command().map(Path::of).orElse(null)) { it.parent }
             .firstOrNull { it.fileName?.toString().orEmpty().endsWith(".app") }
-            ?.takeIf { Files.isWritable(it) && Files.isWritable(it.parent) }
+            ?.takeIf { isLevyraBundle(it) && Files.isWritable(it) && Files.isWritable(it.parent) }
 
     private fun replaceMacApp(installer: Path, app: Path, version: String) {
         val script = installer.resolveSibling("install-macos-update.sh")
@@ -489,6 +489,11 @@ exit ${'$'}process.ExitCode
         const val BUFFER_SIZE = 64 * 1024
         const val PROGRESS_INTERVAL_BYTES = 256 * 1024L
     }
+}
+
+internal fun isLevyraBundle(app: Path): Boolean {
+    val plist = app.resolve("Contents/Info.plist")
+    return Files.isRegularFile(plist) && "<string>io.github.LUC4N3X.Levyra</string>" in Files.readString(plist, Charsets.ISO_8859_1)
 }
 
 internal object DesktopVersion {

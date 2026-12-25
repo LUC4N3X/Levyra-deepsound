@@ -22,6 +22,8 @@ printf 'Y\n' | PAGER='cat' hdiutil attach "$image" -nobrowse -readonly -mountpoi
 rm -rf "$next"
 ditto "$mount/Levyra.app" "$next"
 codesign --verify --deep --strict "$next"
+while pgrep -f "$app/Contents/MacOS/" >/dev/null; do sleep 0.5; done
+rm -rf "$previous"
 mv "$app" "$previous"
 mv "$next" "$app"
 echo "Installed $image"

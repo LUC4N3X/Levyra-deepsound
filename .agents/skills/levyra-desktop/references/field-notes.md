@@ -130,3 +130,9 @@
   thread, outside the order of `dispatch_async`. Adding the `NSToolbar` before
   `isVisible` can leave the window at 80x66, on some starts only. The smoke test
   starts the app 20 times to catch it.
+- System play, pause and stop go through `PlaybackController.play`, `pause` and
+  `stopFromSystem`. They route to the Relay device first; `stop()` is local only,
+  and Relay has no stop command, so a remote stop is a pause.
+- When the keyring does not answer, a store keeps its values in memory for that
+  run and leaves the file alone. Writing after the key comes back replaced the
+  saved Relay identity and unpaired every device.

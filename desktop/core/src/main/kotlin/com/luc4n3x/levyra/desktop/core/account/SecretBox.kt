@@ -77,18 +77,18 @@ internal class KeyedSecretBox(private val key: () -> ByteArray) : SecretBox {
 internal object SecretKeys {
     private val random = SecureRandom()
 
-    fun keyring(fallbackFile: Path): () -> ByteArray {
+    fun keyring(fallbackFile: Path, systemKeyring: () -> Keyring? = ::systemKeyring): () -> ByteArray {
         val marker = fallbackFile.resolveSibling("${fallbackFile.fileName}.source")
         val lock = Any()
         var cached: ByteArray? = null
         return {
             synchronized(lock) {
-                cached ?: resolveKey(fallbackFile, marker).also { cached = it }
+                cached ?: resolveKey(fallbackFile, marker, systemKeyring).also { cached = it }
             }.copyOf()
         }
     }
 
-    private fun resolveKey(file: Path, marker: Path): ByteArray {
+    private fun resolveKey(file: Path, marker: Path, systemKeyring: () -> Keyring?): ByteArray {
         val source = runCatching { Files.readString(marker).trim() }.getOrNull()
         if (source == FILE_SOURCE || (source == null && Files.isRegularFile(file))) return fileKey(file)
         val keyring = systemKeyring()

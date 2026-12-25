@@ -392,7 +392,9 @@ Browser sign-in import reads Firefox, LibreWolf and the Chromium browsers. For C
 browsers macOS asks for your approval before it hands over their Keychain password.
 In-app updates check the SHA-256, replace the app and reopen it. When the app is in a
 folder it cannot write to, the DMG opens instead. Updates start
-working once a macOS build is in Releases.
+working once a macOS build is in Releases. If the Mac shuts down during an update and
+Levyra is missing from Applications, rename `Levyra.app.previous` there to
+`Levyra.app`, or install the DMG again.
 
 CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
 and reopens the window, opens a `levyra://` link, pauses and resumes with the play
