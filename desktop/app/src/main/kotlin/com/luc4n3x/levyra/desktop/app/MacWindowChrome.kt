@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.desktop.app.MacRuntime.classNamed
 import com.luc4n3x.levyra.desktop.app.MacRuntime.send
 import com.luc4n3x.levyra.desktop.app.MacRuntime.text
 import com.sun.jna.Pointer
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 
 internal object MacWindowChrome {
@@ -22,6 +23,7 @@ internal object MacWindowChrome {
         if (!DesktopPlatform.isMac) return
         while (!window.isShowing || window.windowHandle == 0L) delay(HANDLE_RETRY_MS)
         val handle = Pointer(window.windowHandle)
+        while (!isOnScreen(handle)) delay(HANDLE_RETRY_MS)
         MacRuntime.onMainThread {
             val appearance = if (dark) "NSAppearanceNameDarkAqua" else "NSAppearanceNameAqua"
             send(handle, "setAppearance:", send(classNamed("NSAppearance"), "appearanceNamed:", text(appearance)))
@@ -34,5 +36,11 @@ internal object MacWindowChrome {
                 send(toolbar, "release")
             }
         }
+    }
+
+    private suspend fun isOnScreen(handle: Pointer): Boolean {
+        val visible = CompletableDeferred<Boolean>()
+        MacRuntime.onMainThread { visible.complete(MacRuntime.sendForFlag(handle, "isVisible")) }
+        return visible.await()
     }
 }

@@ -44,6 +44,9 @@ internal object MacRuntime {
     fun sendForDouble(target: Pointer?, selector: String): Double =
         runtime.getFunction("objc_msgSend").invokeDouble(message(target, selector, emptyArray()))
 
+    fun sendForFlag(target: Pointer?, selector: String): Boolean =
+        runtime.getFunction("objc_msgSend").invokeInt(message(target, selector, emptyArray())) and 0xFF != 0
+
     fun block(handler: Callback): Memory {
         val descriptor = Memory(DESCRIPTOR_BYTES).apply {
             setLong(0L, 0L)

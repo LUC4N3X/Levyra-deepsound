@@ -126,3 +126,7 @@
 - To press a media key in a macOS test, build the `NSEvent` through ctypes and
   post its `CGEvent`. The same event posted from JavaScript for Automation
   returned no error and never reached the app.
+- AWT on macOS creates the `NSWindow` at 0x0 and sizes it later on the main
+  thread, outside the order of `dispatch_async`. Adding the `NSToolbar` before
+  `isVisible` can leave the window at 80x66, on some starts only. The smoke test
+  starts the app 20 times to catch it.

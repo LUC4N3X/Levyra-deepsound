@@ -20,6 +20,7 @@ VERSION = re.search(r'^levyraVersionName=(\S+)', Path('gradle.properties').read_
 WINDOW = 'window 1 of process "Levyra"'
 TITLE_BAR_CENTER = 20
 AUTOSAVE_SECONDS = 15
+COLD_STARTS = 20
 MOUSE_DOWN, MOUSE_UP, MOUSE_MOVED, MOUSE_DRAGGED = 1, 2, 5, 6
 CLICK_COUNT_FIELD = 1
 SYSTEM_DEFINED_EVENT = 14
@@ -186,6 +187,16 @@ def relaunch(settings, placed, name, **changes):
     quit_app()
 
 
+def check_cold_starts(placed):
+    for start in range(1, COLD_STARTS + 1):
+        launch()
+        wait_for(lambda: frame() == placed, f'cold start {start} restored the window', 20)
+        time.sleep(1)
+        assert frame() == placed, f'Cold start {start} changed the window to {frame()}'
+        run('pkill', '-f', str(LAUNCHER))
+        wait_for(lambda: not running(), f'cold start {start} closed', 20)
+
+
 def check_update(dmg, placed):
     launch()
     wait_for(lambda: frame() == placed, 'window opened before the update', 20)
@@ -296,6 +307,7 @@ def main(dmg):
             check_quit_save(session)
             relaunch(settings, placed, 'light', themeMode='LIGHT')
             relaunch(settings, placed, 'ocean-icon', appIcon='ocean')
+            check_cold_starts(placed)
             check_update(dmg, placed)
         except Exception:
             save_diagnostics()
