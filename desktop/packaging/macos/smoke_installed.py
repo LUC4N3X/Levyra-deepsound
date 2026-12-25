@@ -144,6 +144,10 @@ def wait_for_autosave(session, label):
     wait_for(lambda: session.stat().st_mtime_ns != saved, label, 2 * AUTOSAVE_SECONDS)
 
 
+def position(session):
+    return json.loads(session.read_text())['positionMs']
+
+
 def show_now_playing():
     control_center = 'process "ControlCenter"'
     try:
@@ -156,25 +160,29 @@ def show_now_playing():
 
 def check_media_key(session):
     show_now_playing()
+    playing_at = position(session)
     press_play_key()
     time.sleep(3)
     screenshot('play-key')
     paused = session.stat().st_mtime_ns
     time.sleep(AUTOSAVE_SECONDS + 3)
     assert session.stat().st_mtime_ns == paused, 'The play key left playback running'
+    paused_at = position(session)
+    assert paused_at >= playing_at > 0, f'The play key moved playback from {playing_at} ms to {paused_at} ms'
     print('PASS: play key paused playback', flush=True)
     press_play_key()
     wait_for_autosave(session, 'play key resumed playback')
+    assert position(session) >= paused_at, f'Playback resumed before the paused {paused_at} ms'
 
 
 def check_quit_save(session):
     wait_for_autosave(session, 'playback kept saving after the window came back')
     autosaved = session.stat().st_mtime
-    before = json.loads(session.read_text())['positionMs']
+    before = position(session)
     time.sleep(5)
     quit_app()
     assert time.time() - autosaved < AUTOSAVE_SECONDS, 'Quit was too slow to rule out another autosave'
-    after = json.loads(session.read_text())['positionMs']
+    after = position(session)
     assert after >= before + 3_000, f'Quit left the session at {after} ms after the {before} ms autosave'
     print(f'PASS: quit saved {after} ms, past the {before} ms autosave', flush=True)
 
