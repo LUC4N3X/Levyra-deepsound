@@ -32,7 +32,7 @@
   flag is gone).
 - Greptile re-reviews a draft PR only when asked (`@greptileai review`); reply
   to each thread with the fixing commit and the concrete change.
-- CodeFactor reports only method complexity; check check-run annotations first.
+- CodeFactor reports only method complexity; check check-run annotations first. Its count can exceed detekt 1.23.8: one method scored 14 locally and 16 there, matching its two `?:`. When a changed method is near the limit, add its elvis operators to the local score.
 - CI failures in plugin resolution (for example KSP) can be environmental;
   retrigger before changing code.
 

@@ -108,7 +108,7 @@ class ListeningPulseStore(
             )
             reconcileLifetimeArtistIdentity(previousArtistIdentity, currentArtistIdentity)
         }
-        if (resolvedGenre.isNotEmpty() && existing?.genre.isNullOrEmpty()) dao.fillMissingGenre(track.id, resolvedGenre)
+        fillOlderPlays(track.id, existing?.genre.orEmpty(), resolvedGenre)
 
         val previousCounted = existing != null &&
             ListenPlayPolicy.isCountedPlay(previousMs, durationMs, previousCompleted)
@@ -124,6 +124,10 @@ class ListeningPulseStore(
             eventDelta = if (existing == null) 1 else 0,
             playedAt = startedAt
         )
+    }
+
+    private suspend fun fillOlderPlays(trackId: String, savedGenre: String, resolvedGenre: String) {
+        if (savedGenre.isEmpty() && resolvedGenre.isNotEmpty()) dao.fillMissingGenre(trackId, resolvedGenre)
     }
 
     private suspend fun addLifetimeDelta(
