@@ -16,14 +16,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.SwingWindow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Tray
-import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -72,7 +73,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
 
-@OptIn(ExperimentalCoilApi::class)
+@OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
     DesktopCrashHandler.install()
     if (DesktopPlatform.isMac) System.setProperty("apple.awt.enableTemplateImages", "true")
@@ -260,7 +261,7 @@ fun main(args: Array<String>) {
             onQuit = ::quit
         )
 
-        Window(
+        SwingWindow(
             onCloseRequest = ::closeWindow,
             state = windowState,
             visible = windowVisible,
@@ -283,7 +284,8 @@ fun main(args: Array<String>) {
                     )
                     true
                 }
-            }
+            },
+            init = MacWindowChrome::extendContent
         ) {
             val systemDark = isSystemInDarkTheme()
             val darkWindow = when (settings.themeMode) {
@@ -298,7 +300,6 @@ fun main(args: Array<String>) {
             }
 
             val fullscreen = windowState.placement == WindowPlacement.Fullscreen
-            remember(window) { MacWindowChrome.extendContent(window) }
             LaunchedEffect(window, darkWindow, fullscreen) {
                 MacWindowChrome.style(window, darkWindow, fullscreen)
             }

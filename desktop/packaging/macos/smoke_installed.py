@@ -93,6 +93,7 @@ def click(x, y, times=1):
 def drag(x, y, dx, dy):
     mouse(MOUSE_MOVED, x, y)
     mouse(MOUSE_DOWN, x, y)
+    time.sleep(0.5)
     for step in range(1, 11):
         mouse(MOUSE_DRAGGED, x + dx * step / 10, y + dy * step / 10)
     mouse(MOUSE_UP, x + dx, y + dy)
