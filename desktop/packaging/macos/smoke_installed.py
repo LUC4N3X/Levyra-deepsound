@@ -18,6 +18,7 @@ EVIDENCE = Path('desktop/build/macos-smoke')
 VERSION = re.search(r'^levyraVersionName=(\S+)', Path('gradle.properties').read_text(), re.M).group(1)
 WINDOW = 'window 1 of process "Levyra"'
 TITLE_BAR_CENTER = 20
+AUTOSAVE_SECONDS = 15
 MOUSE_DOWN, MOUSE_UP, MOUSE_MOVED, MOUSE_DRAGGED = 1, 2, 5, 6
 CLICK_COUNT_FIELD = 1
 
@@ -114,9 +115,11 @@ def check_reopen(placed):
 def check_quit_save(session):
     autosaved = session.stat().st_mtime_ns
     wait_for(lambda: session.stat().st_mtime_ns != autosaved, 'playback kept saving after the window came back', 30)
+    seen = time.monotonic()
     before = json.loads(session.read_text())['positionMs']
     time.sleep(5)
     quit_app()
+    assert time.monotonic() - seen < AUTOSAVE_SECONDS - 1, 'Quit was too slow to rule out another autosave'
     after = json.loads(session.read_text())['positionMs']
     assert after >= before + 3_000, f'Quit left the session at {after} ms after the {before} ms autosave'
     print(f'PASS: quit saved {after} ms, past the {before} ms autosave', flush=True)
