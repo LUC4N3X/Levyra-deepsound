@@ -18,7 +18,7 @@ finish() {
 trap finish EXIT
 
 while kill -0 "$parent" 2>/dev/null; do sleep 0.2; done
-printf 'Y\n' | PAGER=cat hdiutil attach "$image" -nobrowse -readonly -mountpoint "$mount" >/dev/null
+printf 'Y\n' | PAGER='cat' hdiutil attach "$image" -nobrowse -readonly -mountpoint "$mount" >/dev/null
 rm -rf "$next"
 ditto "$mount/Levyra.app" "$next"
 codesign --verify --deep --strict "$next"
