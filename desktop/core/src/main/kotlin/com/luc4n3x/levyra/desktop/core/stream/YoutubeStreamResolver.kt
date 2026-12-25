@@ -241,14 +241,13 @@ internal fun probeDirectAudioUrlFast(
     isAllowed: (HttpUrl) -> Boolean = YoutubeStreamNetworkPolicy::isAllowedUrl
 ): StreamProbeVerdict {
     var target = url.toHttpUrlOrNull() ?: return StreamProbeVerdict.Rejected
-    val contentLength = target.queryParameter("clen")?.toLongOrNull() ?: 0L
-    val tailOffset = (contentLength - STREAM_PROBE_BYTES).coerceAtLeast(0L)
+    val range = streamTailRange(target)
     repeat(MAX_PROBE_REDIRECTS + 1) { redirectCount ->
         if (!isFresh(target.toString()) || !isAllowed(target)) return StreamProbeVerdict.Rejected
         val request = Request.Builder()
             .url(target)
             .get()
-            .header("Range", "bytes=$tailOffset-${tailOffset + STREAM_PROBE_BYTES - 1}")
+            .header("Range", range)
             .header("Accept", "*/*")
             .header("Accept-Encoding", "identity")
             .header("User-Agent", YoutubeStreamIdentity.forUrl(target.toString())?.userAgent ?: ExtractorHttp.YOUTUBE_STREAM_USER_AGENT)
@@ -263,7 +262,6 @@ internal fun probeDirectAudioUrlFast(
         }
         response.use {
             if (it.code == 403) return StreamProbeVerdict.Forbidden
-            if (it.code in PROBE_REJECT_CODES) return StreamProbeVerdict.Rejected
             if (it.code in 300..399) {
                 val redirected = it.header("Location")?.let(target::resolve) ?: return StreamProbeVerdict.Rejected
                 if (redirectCount >= MAX_PROBE_REDIRECTS || !isAllowed(redirected)) return StreamProbeVerdict.Rejected
@@ -290,4 +288,9 @@ internal fun probeDirectAudioUrlFast(
 
 private const val MAX_PROBE_REDIRECTS = 3
 private const val STREAM_PROBE_BYTES = 8_192L
-private val PROBE_REJECT_CODES = setOf(404, 410, 416, 429)
+
+private fun streamTailRange(url: HttpUrl): String {
+    val contentLength = url.queryParameter("clen")?.toLongOrNull() ?: 0L
+    val start = (contentLength - STREAM_PROBE_BYTES).coerceAtLeast(0L)
+    return "bytes=$start-${start + STREAM_PROBE_BYTES - 1}"
+}
