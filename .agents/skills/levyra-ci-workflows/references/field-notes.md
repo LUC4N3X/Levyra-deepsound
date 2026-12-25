@@ -32,7 +32,7 @@
   flag is gone).
 - Greptile re-reviews a draft PR only when asked (`@greptileai review`); reply
   to each thread with the fixing commit and the concrete change.
-- CodeFactor reports only method complexity; check check-run annotations first.
+- CodeFactor runs detekt beyond method complexity: on #1706 it reported `UnnecessaryParentheses` for same-precedence arithmetic (`(a % b) * c`, `(a / 2) * w`) and for an infix call inside `in` (`(x ushr 24) in 40..215`), while parentheses that clarify bitwise infix chains (`(c shr 16) and 0xFF`) passed. Before pushing Kotlin, remove parentheses Kotlin precedence already implies, and read the check-run annotations (`gh api repos/<repo>/check-runs/<id>/annotations`) for the full list.
 - CI failures in plugin resolution (for example KSP) can be environmental;
   retrigger before changing code.
 

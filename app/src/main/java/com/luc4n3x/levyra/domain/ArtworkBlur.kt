@@ -101,7 +101,7 @@ private fun resampleRows(source: IntArray, width: Int, height: Int, span: Double
 }
 
 private fun transposed(pixels: IntArray, width: Int, height: Int): IntArray =
-    IntArray(pixels.size) { index -> pixels[(index % height) * width + index / height] }
+    IntArray(pixels.size) { index -> pixels[index % height * width + index / height] }
 
 fun softBlurPixels(pixels: IntArray, width: Int, height: Int, radius: Int, passes: Int) {
     if (radius <= 0 || width <= 0 || height <= 0) return

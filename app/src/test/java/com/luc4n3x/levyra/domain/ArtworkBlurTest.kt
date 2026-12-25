@@ -73,8 +73,8 @@ class ArtworkBlurTest {
         val plan = ArtworkBlurPlan(width = 24, height = 24, radius = 2, margin = 6, unbounded = true)
         val blurred = blurredArtwork(IntArray(24 * 24) { color }, 24, 24, plan)
         assertEquals(0, blurred[0])
-        assertEquals(color, blurred[(plan.outputHeight / 2) * plan.outputWidth + plan.outputWidth / 2])
-        val fringe = blurred.filter { (it ushr 24) in 40..215 }
+        assertEquals(color, blurred[plan.outputHeight / 2 * plan.outputWidth + plan.outputWidth / 2])
+        val fringe = blurred.filter { it ushr 24 in 40..215 }
         assertTrue(fringe.isNotEmpty())
         assertTrue(fringe.all { kotlin.math.abs(((it shr 16) and 0xFF) - 0x30) <= 3 && kotlin.math.abs((it and 0xFF) - 0xC0) <= 3 })
     }
