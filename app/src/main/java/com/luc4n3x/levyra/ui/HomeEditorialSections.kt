@@ -244,7 +244,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.animation.core.Easing
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
@@ -515,14 +514,12 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.produceState
@@ -571,7 +568,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.GraphicsLayerScope
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -579,7 +575,6 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -617,7 +612,6 @@ import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -912,20 +906,11 @@ import com.luc4n3x.levyra.ui.theme.LevyraType
 
 @Composable
 private fun HomeSpotlightBlur(artworkUrl: String, layerAlpha: Float) {
-    val density = LocalDensity.current
-    val configuration = LocalConfiguration.current
-    var width by rememberSaveable(configuration.screenWidthDp, configuration.screenHeightDp) { mutableIntStateOf(0) }
-    var height by rememberSaveable(configuration.screenWidthDp, configuration.screenHeightDp) { mutableIntStateOf(0) }
-    Box(Modifier.fillMaxSize().onSizeChanged { width = it.width; height = it.height }) {
-        if (width > 0 && height > 0) {
-            BlurredArtwork(
-                model = LevyraArtworkCache.small(artworkUrl),
-                radius = 64.dp,
-                area = with(density) { DpSize(width.toDp(), height.toDp()) },
-                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = layerAlpha }
-            )
-        }
-    }
+    BlurredArtwork(
+        model = LevyraArtworkCache.small(artworkUrl),
+        radius = 64.dp,
+        modifier = Modifier.fillMaxSize().graphicsLayer { alpha = layerAlpha }
+    )
 }
 
 @Suppress("ComplexMethod", "CognitiveComplexMethod")
