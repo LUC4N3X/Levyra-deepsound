@@ -133,9 +133,10 @@
 - System play, pause and stop go through `PlaybackController.play`, `pause` and
   `stopFromSystem`. They route to the Relay device first; `stop()` is local only,
   and Relay has no stop command, so a remote stop is a pause.
-- When the keyring does not answer, a store keeps its values in memory for that
-  run and leaves the file alone. Writing after the key comes back replaced the
-  saved Relay identity and unpaired every device.
+- When the keyring holds the key of an existing Relay file and does not answer,
+  the store keeps its values in memory for that run and leaves the file alone.
+  Writing after the key comes back replaced the saved identity and unpaired every
+  device. A new install without a keyring uses the key file instead.
 
 ## Local YouTube decoder (2026-12)
 

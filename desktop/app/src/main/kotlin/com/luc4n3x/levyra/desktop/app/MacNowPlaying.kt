@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.jetbrains.skia.EncodedImageFormat
@@ -57,7 +58,7 @@ internal class MacNowPlaying(
         scope.launch {
             playback.map { it.current?.artworkUrl.orEmpty() }.distinctUntilChanged().collectLatest { url ->
                 val png = url.takeIf(String::isNotBlank)?.let { loadArtwork(it) }
-                MacRuntime.onMainThread { MacArtwork.show(url, png) }
+                MacRuntime.onMainThread { if (scope.isActive) MacArtwork.show(url, png) }
                 publish(playback.value)
             }
         }
@@ -80,6 +81,7 @@ internal class MacNowPlaying(
     }
 
     private fun publish(state: PlaybackUiState) = MacRuntime.onMainThread {
+        if (!scope.isActive) return@onMainThread
         val track = state.current
         if (track == null) {
             send(infoCenter(), "setNowPlayingInfo:", null)

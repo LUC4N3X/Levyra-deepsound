@@ -27,10 +27,11 @@ class MacAppReplacementTest {
         assumeTrue(Files.isExecutable(Path.of("/bin/sh")))
         val tools = temporary.newFolder("tools").toPath()
         mapOf(
+            "lockf" to "shift 4\nexec \"\$@\"",
             "hdiutil" to "exit 0",
             "codesign" to "exit 0",
             "open" to "exit 0",
-            "pgrep" to "exit 1",
+            "pgrep" to "echo \"\$2\" > \"$tools/pattern\"\nexit 1",
             "ditto" to "mkdir \"$2\" && echo new > \"$2/version\"",
             "mv" to "case \"$1\" in *.update) exit 1;; esac\nexec /bin/mv \"$@\""
         ).forEach { (name, body) ->
@@ -39,9 +40,9 @@ class MacAppReplacementTest {
                 setExecutable(true)
             }
         }
-        val app = temporary.newFolder("Applications", "Levyra.app").toPath()
+        val app = temporary.newFolder("Applications", "Levyra (Intel).app").toPath()
         Files.writeString(app.resolve("version"), "installed")
-        val backup = Files.createDirectory(app.resolveSibling("Levyra.app.previous"))
+        val backup = Files.createDirectory(app.resolveSibling("${app.fileName}.previous"))
         Files.writeString(backup.resolve("version"), "old")
         val finished = ProcessBuilder("true").start().apply { waitFor() }.pid()
 
@@ -55,6 +56,7 @@ class MacAppReplacementTest {
         assertEquals(1, updater.exitValue())
         assertEquals("installed", Files.readString(app.resolve("version")))
         assertFalse(Files.exists(backup))
+        assertTrue(Regex(Files.readString(tools.resolve("pattern")).trim()).containsMatchIn("$app/Contents/MacOS/Levyra"))
     }
 
     private fun bundle(name: String, identifier: String) = temporary.newFolder(name).toPath().also { app ->

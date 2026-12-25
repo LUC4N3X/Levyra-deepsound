@@ -204,7 +204,10 @@ def check_update(dmg, placed):
     process = run('pgrep', '-f', str(LAUNCHER))
     updater = Path('desktop/app/src/main/resources/updates/install-macos-update.sh')
     with (EVIDENCE / 'updater.log').open('w') as log:
-        update = subprocess.Popen(['/bin/sh', str(updater), process, str(dmg.resolve()), str(APP)], stdout=log, stderr=subprocess.STDOUT)
+        command = ['/bin/sh', str(updater), process, str(dmg.resolve()), str(APP)]
+        update = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        time.sleep(2)
+        assert subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=30).returncode == 75, 'Two updaters ran at the same time'
     osascript('tell application "Levyra" to quit')
     assert update.wait(180) == 0, 'The updater failed'
     assert APP.stat().st_ino != installed, 'The updater left the old app in place'

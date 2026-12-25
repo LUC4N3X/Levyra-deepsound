@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+if [ "${4:-}" != locked ]; then exec lockf -k -t 0 "$0.lock" /bin/sh "$0" "$1" "$2" "$3" locked; fi
 parent=$1
 image=$2
 app=$3
@@ -22,7 +23,8 @@ printf 'Y\n' | PAGER='cat' hdiutil attach "$image" -nobrowse -readonly -mountpoi
 rm -rf "$next"
 ditto "$mount/Levyra.app" "$next"
 codesign --verify --deep --strict "$next"
-while pgrep -f "$app/Contents/MacOS/" >/dev/null; do sleep 0.5; done
+running=$(printf '%s' "$app/Contents/MacOS/" | sed 's/[][\.*^$(){}+?|]/\\&/g')
+while pgrep -f "$running" >/dev/null; do sleep 0.5; done
 rm -rf "$previous"
 mv "$app" "$previous"
 mv "$next" "$app"
