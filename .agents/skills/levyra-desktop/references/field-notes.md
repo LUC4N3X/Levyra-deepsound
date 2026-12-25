@@ -123,3 +123,6 @@
 - Never add a `RelayPlatform` id. The host signs it in the handshake and older
   clients read an unknown id as `other`, so they reject the signature and cannot
   connect. A Mac keeps `other`, which shows the computer icon.
+- To press a media key in a macOS test, build the `NSEvent` through ctypes and
+  post its `CGEvent`. The same event posted from JavaScript for Automation
+  returned no error and never reached the app.

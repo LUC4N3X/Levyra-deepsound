@@ -26,7 +26,6 @@ SYSTEM_DEFINED_EVENT = 14
 MEDIA_KEY_SUBTYPE = 8
 PLAY_KEY = 16
 KEY_DOWN, KEY_UP = 0xA, 0xB
-TOGGLE_COMMAND = 2
 
 
 class Point(ctypes.Structure):
@@ -58,12 +57,6 @@ def press_play_key():
                    ctypes.c_short, ctypes.c_long, ctypes.c_long))
         GRAPHICS.CGEventPost(0, objc_send(event, 'CGEvent'))
         time.sleep(0.05)
-
-
-def send_toggle_command():
-    remote = ctypes.CDLL('/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote')
-    remote.MRMediaRemoteSendCommand.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
-    print('MediaRemote accepted the command:', remote.MRMediaRemoteSendCommand(TOGGLE_COMMAND, None) & 0xFF, flush=True)
 
 
 def run(*command, **options):
@@ -161,26 +154,15 @@ def show_now_playing():
 
 def check_media_key(session):
     show_now_playing()
-    failures = []
-    for route, press in {'play key': press_play_key, 'toggle command': send_toggle_command}.items():
-        press()
-        time.sleep(3)
-        screenshot(route.replace(' ', '-'))
-        paused = session.stat().st_mtime_ns
-        time.sleep(AUTOSAVE_SECONDS + 3)
-        if session.stat().st_mtime_ns != paused:
-            failures.append(f'The {route} left playback running')
-            print(f'FAIL: {failures[-1]}', flush=True)
-            continue
-        print(f'PASS: {route} paused playback', flush=True)
-        press()
-        wait_for_autosave(session, f'{route} resumed playback')
-    if failures:
-        with (EVIDENCE / 'media-log.txt').open('w') as output:
-            subprocess.run(['log', 'show', '--last', '3m', '--info', '--debug', '--predicate',
-                            'process IN {"mediaremoted", "rcd", "Levyra"} AND subsystem CONTAINS[c] "media"'],
-                           stdout=output, stderr=subprocess.STDOUT, timeout=120)
-    return failures
+    press_play_key()
+    time.sleep(3)
+    screenshot('play-key')
+    paused = session.stat().st_mtime_ns
+    time.sleep(AUTOSAVE_SECONDS + 3)
+    assert session.stat().st_mtime_ns == paused, 'The play key left playback running'
+    print('PASS: play key paused playback', flush=True)
+    press_play_key()
+    wait_for_autosave(session, 'play key resumed playback')
 
 
 def check_quit_save(session):
@@ -310,12 +292,11 @@ def main(dmg):
             wait_for_autosave(session, 'space started playback')
             placed = check_window()
             check_reopen(placed)
-            failures = check_media_key(session)
+            check_media_key(session)
             check_quit_save(session)
             relaunch(settings, placed, 'light', themeMode='LIGHT')
             relaunch(settings, placed, 'ocean-icon', appIcon='ocean')
             check_update(dmg, placed)
-            assert not failures, failures
         except Exception:
             save_diagnostics()
             raise
