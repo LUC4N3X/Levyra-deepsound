@@ -391,11 +391,12 @@ private fun LevyraNowPlayingContent(
     var downloadRemovalTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     val artistPicker = remember(track?.id) { PlayerArtistPickerState() }
     val artistHits = remember(track?.id, track?.artist, track?.artistBrowseIds) { PlayerArtistHits() }
-    LaunchedEffect(track?.id, track?.artist, track?.artistBrowseIds) {
+    val localMode by com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.enabled.collectAsStateWithLifecycle()
+    LaunchedEffect(track?.id, track?.artist, track?.artistBrowseIds, localMode) {
         val activeTrack = track
         artistHits.list = emptyList()
         artistHits.resolved = false
-        if (activeTrack == null || activeTrack.isLiveRadio()) {
+        if (activeTrack == null || activeTrack.isLiveRadio() || localMode) {
             artistPicker.visible = false
             artistHits.resolved = true
             return@LaunchedEffect
