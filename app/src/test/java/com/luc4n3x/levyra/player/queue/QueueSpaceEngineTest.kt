@@ -47,6 +47,18 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun metadataUpdateAddsGenreAndNeverErasesIt() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("gym", listOf(track("g1")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "gym"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        assertEquals("Jazz", engine.updateTrackMetadata(track("g1").copy(genre = "Jazz")).tracks.single().genre)
+        assertEquals("Jazz", engine.updateTrackMetadata(track("g1")).tracks.single().genre)
+    }
+
+    @Test
     fun restorePreservesExactShuffleTraversalAndCursor() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         val savedOrder = listOf(2, 0, 3, 1)

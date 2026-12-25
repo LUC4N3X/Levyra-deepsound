@@ -26,7 +26,8 @@ data class ListenEventEntity(
     val listenedMs: Long,
     val completed: Boolean,
     val startedAt: Long,
-    @ColumnInfo(defaultValue = "''") val artistBrowseIds: String = ""
+    @ColumnInfo(defaultValue = "''") val artistBrowseIds: String = "",
+    @ColumnInfo(defaultValue = "''") val genre: String = ""
 )
 
 fun ListenEventEntity.toListenEvent(): ListenEvent = ListenEvent(
@@ -39,7 +40,8 @@ fun ListenEventEntity.toListenEvent(): ListenEvent = ListenEvent(
     startedAt = startedAt,
     artistBrowseIds = canonicalArtistBrowseIds(artistBrowseIds.split(ARTIST_ID_SEPARATOR)),
     album = album,
-    thumbnailUrl = largeThumbnailUrl.ifBlank { thumbnailUrl }
+    thumbnailUrl = largeThumbnailUrl.ifBlank { thumbnailUrl },
+    genre = genre
 )
 
 fun ListenEventEntity.toTrack(): Track = Track(
@@ -60,7 +62,8 @@ fun ListenEventEntity.toTrack(): Track = Track(
     cacheScore = 50,
     accentStart = 0,
     accentEnd = 0,
-    artistBrowseIds = canonicalArtistBrowseIds(artistBrowseIds.split(ARTIST_ID_SEPARATOR))
+    artistBrowseIds = canonicalArtistBrowseIds(artistBrowseIds.split(ARTIST_ID_SEPARATOR)),
+    genre = genre
 )
 
 fun Track.toListenEventEntity(listenedMs: Long, completed: Boolean, startedAt: Long): ListenEventEntity = ListenEventEntity(
@@ -76,7 +79,8 @@ fun Track.toListenEventEntity(listenedMs: Long, completed: Boolean, startedAt: L
     artistBrowseIds = canonicalArtistBrowseIds(artistBrowseIds).joinToString(ARTIST_ID_SEPARATOR),
     listenedMs = listenedMs,
     completed = completed,
-    startedAt = startedAt
+    startedAt = startedAt,
+    genre = genre.trim()
 )
 
 internal const val ARTIST_ID_SEPARATOR = "\u001F"

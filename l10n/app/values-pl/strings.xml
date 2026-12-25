@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Odkrycia</string>
     <string name="core_insights_empty">Twoja muzyczna historia zaczyna się od kolejnego utworu</string>
     <string name="core_insights_error">Nie udało się załadować statystyk</string>
+    <string name="core_insights_genre_coverage">Na podstawie %s czasu słuchania</string>
     <string name="core_insights_history">Historia</string>
     <string name="core_insights_lifetime">OD POCZĄTKU</string>
     <string name="core_insights_listened">ODSŁUCHANE</string>
     <string name="core_insights_load_more">Załaduj więcej</string>
+    <string name="core_insights_longest_session">Najdłuższa sesja</string>
     <string name="core_insights_new_tracks">%s nowych utworów</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">w porównaniu z poprzednim okresem</string>
     <string name="core_insights_rhythm">Twój rytm</string>
     <string name="core_insights_search_history">Szukaj w historii</string>
+    <string name="core_insights_session_average">Średnia</string>
+    <string name="core_insights_sessions">Sesje słuchania</string>
+    <string name="core_insights_sessions_short">Sesje</string>
     <string name="core_insights_today">Dzisiaj</string>
+    <string name="core_insights_top_genres">Ulubione gatunki</string>
     <string name="core_insights_yesterday">Wczoraj</string>
     <string name="core_installed_version">Zainstalowana wersja</string>
     <string name="core_integrations">Integracje</string>

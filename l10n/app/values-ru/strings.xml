@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Открытия</string>
     <string name="core_insights_empty">Ваша музыкальная история начнется со следующего трека</string>
     <string name="core_insights_error">Не удалось загрузить данные</string>
+    <string name="core_insights_genre_coverage">На основе %s времени прослушивания</string>
     <string name="core_insights_history">История</string>
     <string name="core_insights_lifetime">ЗА ВСЁ ВРЕМЯ</string>
     <string name="core_insights_listened">ПРОСЛУШАНО</string>
     <string name="core_insights_load_more">Загрузить ещё</string>
+    <string name="core_insights_longest_session">Самая долгая сессия</string>
     <string name="core_insights_new_tracks">%s новых треков</string>
     <string name="core_insights_period24h">24Ч</string>
     <string name="core_insights_period30d">30Д</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">по сравнению с прошлым периодом</string>
     <string name="core_insights_rhythm">Ваш ритм</string>
     <string name="core_insights_search_history">Поиск по истории</string>
+    <string name="core_insights_session_average">В среднем</string>
+    <string name="core_insights_sessions">Сессии прослушивания</string>
+    <string name="core_insights_sessions_short">Сессии</string>
     <string name="core_insights_today">Сегодня</string>
+    <string name="core_insights_top_genres">Топ жанров</string>
     <string name="core_insights_yesterday">Вчера</string>
     <string name="core_installed_version">Установленная версия</string>
     <string name="core_integrations">Интеграции</string>

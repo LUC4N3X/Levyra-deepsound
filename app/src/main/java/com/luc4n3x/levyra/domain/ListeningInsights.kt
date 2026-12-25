@@ -98,7 +98,9 @@ data class ListeningInsightsSnapshot(
     val hourBuckets: List<Long> = List(24) { 0L },
     val topTracks: List<ListeningInsightsTrack> = emptyList(),
     val topArtists: List<ListeningInsightsArtist> = emptyList(),
-    val detailedFromMs: Long = 0L
+    val detailedFromMs: Long = 0L,
+    val sessions: ListeningSessionSummary = ListeningSessionSummary(),
+    val genres: ListeningGenreBreakdown = ListeningGenreBreakdown()
 ) {
     val hasSignal: Boolean get() = metrics.listenedMs > 0L || metrics.countedPlays > 0
 }
@@ -139,13 +141,7 @@ object ListeningInsightsRanges {
         )
     }
 
-    fun trendPercent(currentMs: Long, previousMs: Long): Int? {
-        if (previousMs <= 0L) return null
-        val percent = (currentMs - previousMs) * 100.0 / previousMs.toDouble()
-        val truncated = percent.toInt()
-        val adjusted = if (currentMs < previousMs && truncated == 0) -1 else truncated
-        return adjusted.coerceIn(-999, 999)
-    }
+    fun trendPercent(currentMs: Long, previousMs: Long): Int? = listeningTrendPercent(currentMs, previousMs)
 
     fun aggregateActivity(
         period: ListeningInsightsPeriod,

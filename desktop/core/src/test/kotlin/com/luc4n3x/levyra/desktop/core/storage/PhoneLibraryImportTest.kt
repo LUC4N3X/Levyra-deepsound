@@ -85,4 +85,46 @@ class PhoneLibraryImportTest {
         assertEquals(0, result.history)
         assertEquals(merged, PhoneLibraryImport.merge(merged, phone, maxHistory = 200, nowMillis = 22L) { "new" }.first)
     }
+
+    @Test
+    fun trackDurationReplacesListenedTimeOnlyWhenTheBackupLacksIt() {
+        val library = PhoneLibraryImport.read(
+            zip("data/history.json" to """[{"trackId":"zero","durationMs":240000,"listenedMs":0,"startedAt":2},{"trackId":"old","durationMs":240000,"startedAt":1}]""")
+        )
+
+        assertEquals(listOf(0L, 240_000L), library.listeningEvents.map { it.durationMs })
+    }
+
+    @Test
+    fun reimportKeepsTheLongestListenAndFillsAMissingGenre() {
+        val partial = ListeningEventRecord("g1", startedAt = 9_000L, durationMs = 30_000L)
+        val complete = partial.copy(durationMs = 150_000L, genre = "Jazz")
+        fun merge(current: ListeningEventRecord, incoming: ListeningEventRecord) = PhoneLibraryImport.merge(
+            LibraryData(listeningEvents = listOf(current)),
+            PhoneLibrary(listeningEvents = listOf(incoming)),
+            maxHistory = 200,
+            nowMillis = 10_000L
+        ) { "id" }.first.listeningEvents
+
+        assertEquals(listOf(complete), merge(partial, complete))
+        assertEquals(listOf(complete), merge(complete, partial))
+    }
+
+    @Test
+    fun importsPhoneHistoryGenreAndListenedDurationIntoListeningEvents() {
+        val library = PhoneLibraryImport.read(
+            zip(
+                "data/history.json" to """[{"trackId":"g1","title":"Song","artist":"Art","videoUrl":"https://youtube.com/watch?v=g1","durationMs":240000,"listenedMs":150000,"startedAt":9000,"genre":"Jazz"}]"""
+            )
+        )
+        assertEquals("Jazz", library.history.single().track.genre)
+        assertEquals(240_000L, library.history.single().track.durationMs)
+        assertEquals(1, library.listeningEvents.size)
+        assertEquals(150_000L, library.listeningEvents.single().durationMs)
+        assertEquals("Jazz", library.listeningEvents.single().genre)
+
+        val (merged, _) = PhoneLibraryImport.merge(LibraryData(), library, maxHistory = 200, nowMillis = 10_000L) { "id" }
+        assertEquals(1, merged.listeningEvents.size)
+        assertEquals("Jazz", merged.listeningEvents.single().genre)
+    }
 }

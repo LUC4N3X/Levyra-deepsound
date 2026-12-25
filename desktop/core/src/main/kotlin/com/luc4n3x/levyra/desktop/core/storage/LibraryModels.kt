@@ -23,10 +23,19 @@ data class HistoryEntry(
 )
 
 @Serializable
+data class ListeningEventRecord(
+    val trackId: String,
+    val startedAt: Long,
+    val durationMs: Long,
+    val genre: String = ""
+)
+
+@Serializable
 data class LibraryData(
     val favorites: List<Track> = emptyList(),
     val playlists: List<LocalPlaylist> = emptyList(),
     val history: List<HistoryEntry> = emptyList(),
+    val listeningEvents: List<ListeningEventRecord> = emptyList(),
     val recentSearches: List<String> = emptyList(),
     val followedArtists: List<CollectionRef> = emptyList(),
     val pinnedArtists: List<CollectionRef> = emptyList(),

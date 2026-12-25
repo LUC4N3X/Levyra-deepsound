@@ -9,6 +9,7 @@ import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
+import java.nio.file.Files
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -203,6 +204,78 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun listenedTimeCountsOnlyAudiblePlaybackAndSurvivesSkipPauseAndShutdown() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        suspend fun listen(seconds: Int) {
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(0))
+            repeat(seconds) {
+                advanceTimeBy(1_000)
+                player.events.emit(PlayerEvent.TimeChanged(it * 1_000L))
+                runCurrent()
+            }
+        }
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            listen(10)
+            controller.togglePlayPause()
+            advanceTimeBy(300_000)
+            controller.togglePlayPause()
+            listen(5)
+            controller.next()
+            runCurrent()
+            listen(3)
+        } finally { controller.shutdown() }
+
+        val events = LibraryStore.create(paths).current.listeningEvents
+        assertEquals(listOf("two" to 3_000L, "one" to 15_000L), events.map { it.trackId to it.durationMs })
+    }
+
+    @Test fun quittingRightAfterPauseOrStopKeepsTheListenedTime() = runTest {
+        for (halt in listOf(PlaybackController::togglePlayPause, PlaybackController::stop)) {
+            val player = FakePlayer()
+            val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+            val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(0))
+            runCurrent()
+            advanceTimeBy(1_500)
+            player.events.emit(PlayerEvent.TimeChanged(1_500))
+            runCurrent()
+
+            halt(controller)
+            controller.shutdown()
+
+            assertEquals(1_500L, LibraryStore.create(paths).current.listeningEvents.single().durationMs)
+        }
+    }
+
+    @Test fun aLibraryThatCannotBeWrittenDoesNotBlockShutdown() = runTest {
+        val player = FakePlayer()
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val controller = controller(backgroundScope, player, FakeResolver(), paths, elapsedMillis = { testScheduler.currentTime })
+        controller.playTrack(track("one"))
+        runCurrent()
+        player.events.emit(PlayerEvent.Playing)
+        player.events.emit(PlayerEvent.TimeChanged(0))
+        runCurrent()
+        advanceTimeBy(1_500)
+        player.events.emit(PlayerEvent.TimeChanged(1_500))
+        runCurrent()
+        Files.delete(paths.libraryFile)
+        Files.createDirectories(paths.libraryFile.resolve("blocked"))
+
+        controller.shutdown()
+
+        assertEquals(null, player.playingUrl)
+        assertEquals(1_500L, SessionStore.create(paths).read().positionMs)
+    }
+
     @Test fun skippedResolutionCannotTakeOverNewTrack() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { pending = CompletableDeferred() }
@@ -297,13 +370,14 @@ class PlaybackRecoveryTest {
         findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
         preload: Boolean = false,
         crossfadeMs: Int = 0,
+        elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
             update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs) }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile)
+            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, elapsedMillis = elapsedMillis)
     }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {

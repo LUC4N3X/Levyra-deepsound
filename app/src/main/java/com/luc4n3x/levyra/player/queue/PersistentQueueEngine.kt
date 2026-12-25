@@ -813,6 +813,7 @@ class PersistentQueueEngine internal constructor(
                     largeThumbnailUrl = track.largeThumbnailUrl.ifBlank { existing.largeThumbnailUrl },
                     source = track.source.ifBlank { existing.source },
                     moodTags = (existing.moodTags + track.moodTags).filter { it.isNotBlank() }.toSet(),
+                    genre = track.genre.ifBlank { existing.genre },
                     isrc = track.isrc.ifBlank { existing.isrc },
                     upc = track.upc.ifBlank { existing.upc },
                     releaseDate = track.releaseDate.ifBlank { existing.releaseDate },

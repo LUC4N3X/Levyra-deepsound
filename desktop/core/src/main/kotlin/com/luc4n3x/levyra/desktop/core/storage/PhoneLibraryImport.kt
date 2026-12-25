@@ -17,9 +17,10 @@ data class PhonePlaylist(val name: String, val tracks: List<Track>)
 data class PhoneLibrary(
     val favorites: List<Track> = emptyList(),
     val playlists: List<PhonePlaylist> = emptyList(),
-    val history: List<HistoryEntry> = emptyList()
+    val history: List<HistoryEntry> = emptyList(),
+    val listeningEvents: List<ListeningEventRecord> = emptyList()
 ) {
-    val isEmpty: Boolean get() = favorites.isEmpty() && playlists.isEmpty() && history.isEmpty()
+    val isEmpty: Boolean get() = favorites.isEmpty() && playlists.isEmpty() && history.isEmpty() && listeningEvents.isEmpty()
 }
 
 data class PhoneImportResult(val favorites: Int, val playlists: Int, val history: Int)
@@ -56,16 +57,31 @@ object PhoneLibraryImport {
         val playlists = entries[PLAYLISTS_ENTRY]?.let(::parse) ?: legacy?.get("playlists")
         val history = entries[HISTORY_ENTRY]?.let(::parse) ?: legacy?.get("history")
         if (favorites == null && playlists == null && history == null) throw IOException("Not a Levyra backup")
+        val historyObjects = history.objects()
         return PhoneLibrary(
             favorites = favorites.objects().mapNotNull(::trackOf),
             playlists = playlists.objects().mapNotNull { playlist ->
                 val name = playlist.text("name").trim()
                 if (name.isEmpty()) null else PhonePlaylist(name, (playlist["tracks"] as? JsonArray).objects().mapNotNull(::trackOf))
             },
-            history = history.objects().mapNotNull { event ->
+            history = historyObjects.mapNotNull { event ->
                 val track = trackOf(event, idKey = "trackId") ?: return@mapNotNull null
                 HistoryEntry(track, event.long("startedAt"))
-            }
+            },
+            listeningEvents = historyObjects.mapNotNull(::listeningEventOf)
+        )
+    }
+
+    private fun listeningEventOf(event: JsonObject): ListeningEventRecord? {
+        val trackId = event.text("trackId").trim()
+        val startedAt = event.long("startedAt")
+        if (trackId.isEmpty() || startedAt <= 0L) return null
+        val listenedMs = event.long(if ("listenedMs" in event) "listenedMs" else "durationMs")
+        return ListeningEventRecord(
+            trackId = trackId,
+            startedAt = startedAt,
+            durationMs = listenedMs.coerceAtLeast(0L),
+            genre = event.text("genre").trim()
         )
     }
 
@@ -93,8 +109,24 @@ object PhoneLibraryImport {
             .distinctBy { it.track.id }
             .take(maxHistory)
             .map { it.copy(playCount = playCounts.getValue(it.track.id)) }
+        val listeningEvents = (current.listeningEvents + phone.listeningEvents)
+            .groupingBy { it.trackId to it.startedAt }
+            .reduce { _, kept, other ->
+                kept.copy(
+                    durationMs = maxOf(kept.durationMs, other.durationMs),
+                    genre = kept.genre.ifBlank { other.genre }
+                )
+            }
+            .values
+            .sortedByDescending { it.startedAt }
+            .take(LibraryStore.MAX_LISTENING_EVENTS)
         val addedHistory = history.count { it.track.id !in knownHistory }
-        val updated = current.copy(favorites = current.favorites + addedFavorites, playlists = playlists, history = history)
+        val updated = current.copy(
+            favorites = current.favorites + addedFavorites,
+            playlists = playlists,
+            history = history,
+            listeningEvents = listeningEvents
+        )
         return updated to PhoneImportResult(addedFavorites.size, addedPlaylists, addedHistory)
     }
 
@@ -110,7 +142,8 @@ object PhoneLibraryImport {
             videoUrl = videoUrl,
             artworkUrl = value.text("largeThumbnailUrl").ifBlank { value.text("thumbnailUrl") },
             durationMs = value.long("durationMs"),
-            isrc = value.text("isrc")
+            isrc = value.text("isrc"),
+            genre = value.text("genre").trim()
         )
     }
 

@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Discovery</string>
     <string name="core_insights_empty">Your listening story starts with the next song</string>
     <string name="core_insights_error">Insights could not be loaded</string>
+    <string name="core_insights_genre_coverage">শোনার সময়ের %s-এর ওপর ভিত্তি করে</string>
     <string name="core_insights_history">History</string>
     <string name="core_insights_lifetime">LIFETIME</string>
     <string name="core_insights_listened">LISTENED</string>
     <string name="core_insights_load_more">Load more</string>
+    <string name="core_insights_longest_session">দীর্ঘতম সেশন</string>
     <string name="core_insights_new_tracks">%s new tracks</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">vs previous period</string>
     <string name="core_insights_rhythm">Your rhythm</string>
     <string name="core_insights_search_history">Search your history</string>
+    <string name="core_insights_session_average">গড়</string>
+    <string name="core_insights_sessions">শোনার সেশন</string>
+    <string name="core_insights_sessions_short">সেশন</string>
     <string name="core_insights_today">Today</string>
+    <string name="core_insights_top_genres">শীর্ষ ঘরানা</string>
     <string name="core_insights_yesterday">Yesterday</string>
     <string name="core_installed_version">ইনস্টল করা সংস্করণ</string>
     <string name="core_integrations">Integrations</string>

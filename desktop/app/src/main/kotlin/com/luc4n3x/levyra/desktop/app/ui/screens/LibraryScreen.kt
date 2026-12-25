@@ -100,7 +100,9 @@ fun LibraryScreen(
             .sortedWith(compareByDescending<List<HistoryEntry>> { entries -> entries.sumOf { it.playCount } }.thenByDescending { entries -> entries.maxOf { it.playedAt } })
             .map { it.first().track }
     }
-    val pulse = remember(library.history) { libraryPulse(library.history) }
+    val pulse = remember(library.history, library.listeningEvents) {
+        libraryPulse(library.history, library.listeningEvents)
+    }
     val orderedDownloads = remember(downloads.records) { downloads.records.sortedByDescending { it.updatedAt } }
     val completedCount = orderedDownloads.count { it.status == DownloadStatus.COMPLETED }
     val searchResults = remember(query, library, orderedDownloads) {

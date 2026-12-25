@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">استكشافات</string>
     <string name="core_insights_empty">تبدأ قصة استماعك مع الأغنية التالية</string>
     <string name="core_insights_error">تعذر تحميل الإحصاءات</string>
+    <string name="core_insights_genre_coverage">استنادًا إلى %s من وقت الاستماع</string>
     <string name="core_insights_history">السجل</string>
     <string name="core_insights_lifetime">الإجمالي</string>
     <string name="core_insights_listened">تم الاستماع</string>
     <string name="core_insights_load_more">تحميل المزيد</string>
+    <string name="core_insights_longest_session">أطول جلسة</string>
     <string name="core_insights_new_tracks">%s مقطع جديد</string>
     <string name="core_insights_period24h">24س</string>
     <string name="core_insights_period30d">30ي</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">مقارنة بالفترة السابقة</string>
     <string name="core_insights_rhythm">إيقاعك الخاص</string>
     <string name="core_insights_search_history">ابحث في سجلك</string>
+    <string name="core_insights_session_average">المتوسط</string>
+    <string name="core_insights_sessions">جلسات الاستماع</string>
+    <string name="core_insights_sessions_short">الجلسات</string>
     <string name="core_insights_today">اليوم</string>
+    <string name="core_insights_top_genres">أكثر الأنواع استماعًا</string>
     <string name="core_insights_yesterday">أمس</string>
     <string name="core_installed_version">الإصدار المثبت</string>
     <string name="core_integrations">عمليات التكامل</string>

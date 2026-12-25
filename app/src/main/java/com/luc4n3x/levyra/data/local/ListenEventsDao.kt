@@ -46,6 +46,10 @@ interface ListenEventsDao {
             artistBrowseIds = CASE
                 WHEN artistBrowseIds = '' AND :artistBrowseIds != '' THEN :artistBrowseIds
                 ELSE artistBrowseIds
+            END,
+            genre = CASE
+                WHEN genre = '' AND :genre != '' THEN :genre
+                ELSE genre
             END
         WHERE trackId = :trackId AND startedAt = :startedAt
         """
@@ -55,8 +59,15 @@ interface ListenEventsDao {
         startedAt: Long,
         listenedMs: Long,
         completed: Int,
-        artistBrowseIds: String
+        artistBrowseIds: String,
+        genre: String = ""
     ): Int
+
+    @Query("UPDATE listen_events SET genre = :genre WHERE trackId = :trackId AND genre = ''")
+    suspend fun fillMissingGenre(trackId: String, genre: String): Int
+
+    @Query("SELECT genre FROM listen_events WHERE trackId = :trackId AND genre != '' ORDER BY startedAt DESC LIMIT 1")
+    suspend fun latestGenre(trackId: String): String?
 
     @Query("SELECT * FROM listen_events WHERE trackId = :trackId AND startedAt = :startedAt LIMIT 1")
     suspend fun findSession(trackId: String, startedAt: Long): ListenEventEntity?
@@ -231,6 +242,31 @@ interface ListenEventsDao {
         completionNumerator: Long,
         completionDenominator: Long
     ): List<ListeningInsightsTimelineEventRow>
+
+    @Query(
+        """
+        SELECT
+            trim(genre) AS genre,
+            COALESCE(SUM(listenedMs), 0) AS listenedMs,
+            COALESCE(SUM(CASE
+                WHEN listenedMs >= :countedPlayMs THEN 1
+                WHEN completed = 1 AND durationMs > 0 AND durationMs < :countedPlayMs
+                    AND listenedMs * :completionDenominator >= durationMs * :completionNumerator THEN 1
+                ELSE 0 END), 0) AS countedPlays
+        FROM listen_events
+        WHERE startedAt >= :fromMs AND startedAt < :toMs AND listenedMs >= :minimumEventMs AND trim(genre) != ''
+        GROUP BY trim(genre)
+        ORDER BY listenedMs DESC, countedPlays DESC
+        """
+    )
+    suspend fun insightsGenres(
+        fromMs: Long,
+        toMs: Long,
+        minimumEventMs: Long,
+        countedPlayMs: Long,
+        completionNumerator: Long,
+        completionDenominator: Long
+    ): List<ListeningInsightsGenreRow>
 
     @Query(
         """

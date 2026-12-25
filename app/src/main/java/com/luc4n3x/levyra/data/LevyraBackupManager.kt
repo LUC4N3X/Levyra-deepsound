@@ -1560,6 +1560,7 @@ class LevyraBackupManager(private val context: Context) {
         .put("largeThumbnailUrl", value.largeThumbnailUrl)
         .put("source", value.source)
         .put("artistBrowseIds", value.artistBrowseIds)
+        .put("genre", value.genre)
         .put("listenedMs", value.listenedMs)
         .put("completed", value.completed)
         .put("startedAt", value.startedAt)
@@ -1583,6 +1584,7 @@ class LevyraBackupManager(private val context: Context) {
                         largeThumbnailUrl = json.optString("largeThumbnailUrl"),
                         source = json.optString("source"),
                         artistBrowseIds = json.optString("artistBrowseIds"),
+                        genre = json.optString("genre"),
                         listenedMs = json.optLong("listenedMs"),
                         completed = json.optBoolean("completed"),
                         startedAt = json.optLong("startedAt")

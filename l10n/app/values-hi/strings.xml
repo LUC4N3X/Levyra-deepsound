@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">नई खोजें</string>
     <string name="core_insights_empty">आपकी संगीत यात्रा अगले गाने से शुरू होती है</string>
     <string name="core_insights_error">आंकड़े लोड नहीं किए जा सके</string>
+    <string name="core_insights_genre_coverage">सुनने के समय के %s पर आधारित</string>
     <string name="core_insights_history">इतिहास</string>
     <string name="core_insights_lifetime">कुल</string>
     <string name="core_insights_listened">सुना गया</string>
     <string name="core_insights_load_more">और लोड करें</string>
+    <string name="core_insights_longest_session">सबसे लंबा सत्र</string>
     <string name="core_insights_new_tracks">%s नए ट्रैक</string>
     <string name="core_insights_period24h">24घं</string>
     <string name="core_insights_period30d">30दि</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">पिछली अवधि की तुलना में</string>
     <string name="core_insights_rhythm">आपकी लय</string>
     <string name="core_insights_search_history">इतिहास में खोजें</string>
+    <string name="core_insights_session_average">औसत</string>
+    <string name="core_insights_sessions">सुनने के सत्र</string>
+    <string name="core_insights_sessions_short">सत्र</string>
     <string name="core_insights_today">आज</string>
+    <string name="core_insights_top_genres">शीर्ष शैलियाँ</string>
     <string name="core_insights_yesterday">कल</string>
     <string name="core_installed_version">इंस्टॉल किया वर्ज़न</string>
     <string name="core_integrations">इंटीग्रेशन</string>

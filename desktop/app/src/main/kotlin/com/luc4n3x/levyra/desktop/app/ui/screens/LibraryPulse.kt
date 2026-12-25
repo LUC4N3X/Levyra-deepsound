@@ -6,8 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,8 +43,18 @@ import androidx.compose.ui.zIndex
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.core.storage.HistoryEntry
+import com.luc4n3x.levyra.desktop.core.storage.ListeningEventRecord
+import com.luc4n3x.levyra.domain.ListeningGenreBreakdown
+import com.luc4n3x.levyra.domain.ListeningGenreSample
+import com.luc4n3x.levyra.domain.ListeningGenreStats
+import com.luc4n3x.levyra.domain.ListeningSessionSpan
+import com.luc4n3x.levyra.domain.ListeningSessionStats
+import com.luc4n3x.levyra.domain.ListeningSessionSummary
+import com.luc4n3x.levyra.domain.MIN_LISTEN_EVENT_MS
+import com.luc4n3x.levyra.domain.formatListeningShare
 import com.luc4n3x.levyra.ui.i18n.formatLibraryDuration
 import com.luc4n3x.levyra.ui.i18n.tasteCardCopy
+import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -62,42 +73,90 @@ internal class LibraryPulse(
     val topArtists: List<String>,
     val covers: List<String>,
     val week: List<Long>,
-    val streakDays: Int
+    val streakDays: Int,
+    val sessions: ListeningSessionSummary = ListeningSessionSummary(),
+    val genres: ListeningGenreBreakdown = ListeningGenreBreakdown()
 )
+
+private data class PulseEvent(
+    val trackId: String,
+    val startedAt: Long,
+    val durationMs: Long,
+    val genre: String
+)
+
+private fun recentPulseEvents(
+    recentHistory: List<HistoryEntry>,
+    listeningEvents: List<ListeningEventRecord>,
+    start: java.time.LocalDate,
+    today: java.time.LocalDate,
+    zone: ZoneId
+): List<PulseEvent> {
+    val fromEvents = listeningEvents.mapNotNull { event ->
+        if (event.startedAt <= 0L || event.durationMs < MIN_LISTEN_EVENT_MS) return@mapNotNull null
+        val day = Instant.ofEpochMilli(event.startedAt).atZone(zone).toLocalDate()
+        if (day.isBefore(start) || day.isAfter(today)) return@mapNotNull null
+        PulseEvent(event.trackId, event.startedAt, event.durationMs, event.genre)
+    }
+    val lastTracked = listeningEvents.groupingBy { it.trackId }.fold(0L) { latest, event -> maxOf(latest, event.startedAt) }
+    val fromHistory = recentHistory.filter { it.playedAt > (lastTracked[it.track.id] ?: 0L) }.map { entry ->
+        PulseEvent(entry.track.id, entry.playedAt, entry.track.durationMs.coerceAtLeast(0L), entry.track.genre)
+    }
+    return fromEvents + fromHistory
+}
 
 internal fun libraryPulse(
     history: List<HistoryEntry>,
+    listeningEvents: List<ListeningEventRecord> = emptyList(),
     now: Long = System.currentTimeMillis(),
     zone: ZoneId = ZoneId.systemDefault()
 ): LibraryPulse {
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     val start = today.minusDays(6)
-    val recent = history.filter {
+    val historyThisWeek = history.filter {
         val day = Instant.ofEpochMilli(it.playedAt).atZone(zone).toLocalDate()
         !day.isBefore(start) && !day.isAfter(today)
     }
+    val events = recentPulseEvents(historyThisWeek, listeningEvents, start, today, zone)
+    val playedIds = events.mapTo(HashSet()) { it.trackId }
+    val recent = historyThisWeek.filter { it.track.id in playedIds }
     val hours = LongArray(24)
     val week = LongArray(7)
-    recent.forEach { entry ->
-        val time = Instant.ofEpochMilli(entry.playedAt).atZone(zone)
-        val weight = entry.track.durationMs.coerceAtLeast(1L)
+    events.forEach { event ->
+        val time = Instant.ofEpochMilli(event.startedAt).atZone(zone)
+        val weight = event.durationMs.coerceAtLeast(1L)
         hours[time.hour] += weight
         week[ChronoUnit.DAYS.between(start, time.toLocalDate()).toInt()] += weight
     }
     val artists = recent.map { it.track.artist.substringBefore(",").trim() }.filter(String::isNotBlank)
-    val days = history.map { Instant.ofEpochMilli(it.playedAt).atZone(zone).toLocalDate() }.toSet()
+    val days = buildSet {
+        history.forEach { add(Instant.ofEpochMilli(it.playedAt).atZone(zone).toLocalDate()) }
+        listeningEvents.forEach { if (it.startedAt > 0L) add(Instant.ofEpochMilli(it.startedAt).atZone(zone).toLocalDate()) }
+    }
     var cursor = if (today in days) today else today.minusDays(1)
     var streak = 0
     while (cursor in days) {
         streak++
         cursor = cursor.minusDays(1)
     }
+    val listenedMs = events.sumOf { it.durationMs }
+    val sessions = ListeningSessionStats.summarize(
+        events = events.map { ListeningSessionSpan(it.startedAt, it.durationMs.coerceAtLeast(1_000L)) },
+        zone = zone
+    )
+    val genres = ListeningGenreStats.build(
+        samples = events.map { ListeningGenreSample(it.genre, it.durationMs.coerceAtLeast(1L), 1) },
+        totalListenedMs = listenedMs,
+        totalPlays = events.size,
+        limit = 4
+    )
+
     return LibraryPulse(
-        listenedMs = recent.sumOf { it.track.durationMs.coerceAtLeast(0L) },
+        listenedMs = listenedMs,
         hours = hours.toList(),
-        peakHour = if (recent.isEmpty()) -1 else hours.indices.maxBy { hours[it] },
-        plays = recent.size,
-        distinctTracks = recent.distinctBy { it.track.id }.size,
+        peakHour = if (events.isEmpty()) -1 else hours.indices.maxBy { hours[it] },
+        plays = events.size,
+        distinctTracks = events.distinctBy { it.trackId }.size,
         distinctArtists = artists.distinct().size,
         topArtists = artists.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(3).map { it.key },
         covers = recent.groupingBy { it.track.artworkUrl }.eachCount().entries
@@ -106,15 +165,20 @@ internal fun libraryPulse(
             .take(3)
             .map { it.key },
         week = week.toList(),
-        streakDays = streak
+        streakDays = streak,
+        sessions = sessions,
+        genres = genres
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LibraryPulseCard(pulse: LibraryPulse, shared: SharedStrings, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val copy = remember(shared.code) { tasteCardCopy(shared.code) }
     val locale = remember(shared.code) { Locale.forLanguageTag(shared.code) }
+    val number = remember(locale) { NumberFormat.getIntegerInstance(locale) }
+    val percent = remember(locale) { NumberFormat.getPercentInstance(locale) }
     val accent = LibraryTones.Sky.accent
     val persona = when (pulse.peakHour) {
         in 0..4, in 22..23 -> copy.nightOwl
@@ -191,10 +255,24 @@ internal fun LibraryPulseCard(pulse: LibraryPulse, shared: SharedStrings, onOpen
             }
         }
         PulseWeekBars(pulse.week, accent, colors.surfaceContainerHighest)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PulsePill(shared.formatTrackCount(pulse.distinctTracks))
-            if (pulse.streakDays > 0) PulsePill("${pulse.streakDays} · ${shared.pulseStreak}")
-            Spacer(Modifier.weight(1f))
+        if (pulse.genres.hasSignal) {
+            PulseGenreBars(pulse.genres, shared, percent)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                PulsePill(shared.formatTrackCount(pulse.distinctTracks))
+                if (pulse.sessions.hasSignal) {
+                    PulsePill("${number.format(pulse.sessions.sessionCount)} · ${shared.insightsSessionsShort}")
+                }
+                if (pulse.sessions.longestSessionMs >= 60_000L) {
+                    PulsePill("${shared.insightsLongestSession} · ${shared.formatLibraryDuration(pulse.sessions.longestSessionMs)}")
+                }
+                if (pulse.streakDays > 0) PulsePill("${pulse.streakDays} · ${shared.pulseStreak}")
+            }
             Box(
                 Modifier.size(44.dp).clip(CircleShape).background(colors.surfaceContainerHighest),
                 contentAlignment = Alignment.Center
@@ -205,6 +283,83 @@ internal fun LibraryPulseCard(pulse: LibraryPulse, shared: SharedStrings, onOpen
                     tint = colors.onSurface,
                     modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = 180f }
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PulseGenreBars(
+    breakdown: ListeningGenreBreakdown,
+    shared: SharedStrings,
+    percent: NumberFormat
+) {
+    val colors = MaterialTheme.colorScheme
+    val maxMs = breakdown.genres.maxOfOrNull { it.listenedMs }?.coerceAtLeast(1L) ?: 1L
+    val tones = LibraryTones.cycle
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                shared.insightsTopGenres,
+                color = colors.onSurface,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                shared.insightsGenreCoverage.format(formatListeningShare(breakdown.coveragePercent, breakdown.coveredMs, percent)),
+                color = colors.onSurfaceVariant,
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        breakdown.genres.forEachIndexed { index, genre ->
+            val tone = tones[index % tones.size].accent
+            val fraction = (genre.listenedMs.toFloat() / maxMs.toFloat()).coerceIn(0.06f, 1f)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        genre.name,
+                        color = colors.onSurface,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontWeight = if (index == 0) FontWeight.SemiBold else FontWeight.Medium
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp)
+                    )
+                    Text(
+                        formatListeningShare(genre.sharePercent, genre.listenedMs, percent),
+                        color = if (index == 0) colors.onSurface else colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        maxLines = 1
+                    )
+                }
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceContainerHighest)
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth(fraction)
+                            .height(6.dp)
+                            .clip(CircleShape)
+                            .background(if (index == 0) tone else tone.copy(alpha = 0.7f))
+                    )
+                }
             }
         }
     }

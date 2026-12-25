@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">Ανακαλύψεις</string>
     <string name="core_insights_empty">Η ιστορία ακρόασής σας ξεκινά με το επόμενο τραγούδι</string>
     <string name="core_insights_error">Αδυναμία φόρτωσης αναλύσεων</string>
+    <string name="core_insights_genre_coverage">Με βάση το %s του χρόνου ακρόασης</string>
     <string name="core_insights_history">Ιστορικό</string>
     <string name="core_insights_lifetime">ΣΥΝΟΛΙΚΟ</string>
     <string name="core_insights_listened">ΑΚΡΟΑΣΕΙΣ</string>
     <string name="core_insights_load_more">Φόρτωση περισσότερων</string>
+    <string name="core_insights_longest_session">Μεγαλύτερη συνεδρία</string>
     <string name="core_insights_new_tracks">%s νέα κομμάτια</string>
     <string name="core_insights_period24h">24Ω</string>
     <string name="core_insights_period30d">30Η</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">σε σύγκριση με την προηγούμενη περίοδο</string>
     <string name="core_insights_rhythm">Ο ρυθμός σας</string>
     <string name="core_insights_search_history">Αναζήτηση στο ιστορικό</string>
+    <string name="core_insights_session_average">Μέσος όρος</string>
+    <string name="core_insights_sessions">Συνεδρίες ακρόασης</string>
+    <string name="core_insights_sessions_short">Συνεδρίες</string>
     <string name="core_insights_today">Σήμερα</string>
+    <string name="core_insights_top_genres">Κορυφαία είδη</string>
     <string name="core_insights_yesterday">Χθες</string>
     <string name="core_installed_version">Εγκατεστημένη έκδοση</string>
     <string name="core_integrations">Ενσωματώσεις</string>

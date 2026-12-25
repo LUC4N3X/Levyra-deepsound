@@ -194,6 +194,7 @@ class OfficialArtworkRepository(context: Context) {
             .addQueryParameter("entity", "song")
             .addQueryParameter("limit", "30")
             .addQueryParameter("country", country)
+            .addQueryParameter("lang", "en_us")
             .addQueryParameter("explicit", "Yes")
             .build()
         val root = requestJson(url.toString()) ?: return ProviderResponse(emptyList(), false)

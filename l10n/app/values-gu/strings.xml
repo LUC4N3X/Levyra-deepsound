@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">શોધ</string>
     <string name="core_insights_empty">તમારી સાંભળવાની વાર્તા આગલા ગીતથી શરૂ થાય છે</string>
     <string name="core_insights_error">આંતરદૃષ્ટિ લોડ કરી શકાઈ નથી</string>
+    <string name="core_insights_genre_coverage">સાંભળવાના સમયના %s પર આધારિત</string>
     <string name="core_insights_history">ઈતિહાસ</string>
     <string name="core_insights_lifetime">આજીવન</string>
     <string name="core_insights_listened">સાંભળ્યું</string>
     <string name="core_insights_load_more">વધુ લોડ કરો</string>
+    <string name="core_insights_longest_session">સૌથી લાંબું સત્ર</string>
     <string name="core_insights_new_tracks">%s નવા ટ્રેક</string>
     <string name="core_insights_period24h">24એચ</string>
     <string name="core_insights_period30d">30 ડી</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">અગાઉના સમયગાળા વિ</string>
     <string name="core_insights_rhythm">તમારી લય</string>
     <string name="core_insights_search_history">તમારો ઇતિહાસ શોધો</string>
+    <string name="core_insights_session_average">સરેરાશ</string>
+    <string name="core_insights_sessions">સાંભળવાના સત્રો</string>
+    <string name="core_insights_sessions_short">સત્રો</string>
     <string name="core_insights_today">આજે</string>
+    <string name="core_insights_top_genres">ટોચની શૈલીઓ</string>
     <string name="core_insights_yesterday">ગઈકાલે</string>
     <string name="core_installed_version">ઇન્સ્ટોલ કરેલ સંસ્કરણ</string>
     <string name="core_integrations">એકીકરણ</string>

@@ -146,4 +146,68 @@ class LibraryStoreTest {
         assertEquals("query${LibraryStore.MAX_RECENT_SEARCHES + 3}", searches.first())
         assertFalse(searches.any { it.equals("rock", ignoreCase = true) })
     }
+
+    @Test
+    fun `listening events keep repeated plays with genre and clear with history`() {
+        var now = 1_000L
+        val store = newStore { now }
+        val tagged = track.copy(durationMs = 180_000L, genre = "  Electronic ")
+
+        store.recordPlayback(tagged)
+        now = 200_000L
+        store.recordPlayback(tagged)
+
+        val reloaded = newStore { now }
+        assertEquals(2, reloaded.current.listeningEvents.size)
+        assertEquals(200_000L, reloaded.current.listeningEvents[0].startedAt)
+        assertEquals(1_000L, reloaded.current.listeningEvents[1].startedAt)
+        assertEquals("Electronic", reloaded.current.listeningEvents[0].genre)
+
+        reloaded.clearHistory()
+        assertTrue(reloaded.current.listeningEvents.isEmpty())
+    }
+
+    @Test
+    fun `listened time starts at zero and only grows for its own event`() {
+        var now = 1_000L
+        val store = newStore { now }
+        val first = store.recordPlayback(track.copy(durationMs = 180_000L))
+        now = 200_000L
+        store.recordPlayback(track.copy(durationMs = 180_000L))
+        assertEquals(listOf(0L, 0L), store.current.listeningEvents.map { it.durationMs })
+
+        store.updateListenedTime(first.copy(durationMs = 42_000L))
+        store.updateListenedTime(first.copy(durationMs = 10_000L))
+
+        assertEquals(listOf(0L, 42_000L), newStore { now }.current.listeningEvents.map { it.durationMs })
+    }
+
+    @Test
+    fun `legacy library json without listeningEvents or track genre still loads`() {
+        val legacyJson = """
+            {
+              "favorites": [],
+              "playlists": [],
+              "history": [
+                {
+                  "track": {
+                    "id": "old",
+                    "title": "Old Song",
+                    "artist": "Old Artist",
+                    "videoUrl": "https://www.youtube.com/watch?v=old",
+                    "durationMs": 120000
+                  },
+                  "playedAt": 5000,
+                  "playCount": 3
+                }
+              ]
+            }
+        """.trimIndent()
+        Files.writeString(directory.resolve("library.json"), legacyJson)
+
+        val store = newStore()
+        assertEquals(1, store.current.history.size)
+        assertEquals("", store.current.history.single().track.genre)
+        assertTrue(store.current.listeningEvents.isEmpty())
+    }
 }

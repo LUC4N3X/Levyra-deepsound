@@ -96,3 +96,12 @@
   behind it. `CatalogController.back()` restarts that load.
 - `DestinationTrail` keeps the screen Now Playing was opened from, so a visit to
   another screen and back still collapses the player.
+
+## Listening time (2026-12)
+
+- Playback writes to `LibraryStore` can throw when the disk refuses them. In
+  `shutdown()` an unguarded write skipped the session save and left the player
+  open.
+- `library.json` keeps one history entry per track, so repeated plays live in
+  `listeningEvents`. A history entry counts as an extra play only when it is
+  newer than the last event of that track.

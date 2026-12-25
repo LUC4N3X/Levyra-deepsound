@@ -4,10 +4,16 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.luc4n3x.levyra.data.ListeningPulseStore
+import com.luc4n3x.levyra.data.locallibrary.ScannedLocalAudio
+import com.luc4n3x.levyra.data.locallibrary.toLocalMediaEntity
+import com.luc4n3x.levyra.data.locallibrary.toLocalTrack
 import com.luc4n3x.levyra.domain.ListenPlayPolicy
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -120,6 +126,97 @@ class ListeningInsightsDaoTest {
         assertEquals("2", underscoreResults.single().trackId)
     }
 
+    @Test
+    fun genreQueryAggregatesTaggedEventsAndFillOnlyUpdatesEmptyRows() = runBlocking {
+        dao.insert(event("1", "Artist A", 45_000L, startedAt = 1_000L, genre = "Rock"))
+        dao.insert(event("2", "Artist B", 60_000L, startedAt = 2_000L, genre = ""))
+        dao.insert(event("2", "Artist B", 40_000L, startedAt = 3_000L, genre = "Indie"))
+
+        assertEquals(1, dao.fillMissingGenre("2", "Pop"))
+
+        val rows = dao.insightsGenres(
+            fromMs = 0L,
+            toMs = 10_000L,
+            minimumEventMs = ListenPlayPolicy.MIN_EVENT_MS,
+            countedPlayMs = ListenPlayPolicy.COUNTED_PLAY_MS,
+            completionNumerator = ListenPlayPolicy.SHORT_TRACK_COMPLETION_NUMERATOR,
+            completionDenominator = ListenPlayPolicy.SHORT_TRACK_COMPLETION_DENOMINATOR
+        )
+        assertEquals(listOf("Pop", "Rock", "Indie"), rows.map { it.genre })
+        assertEquals(listOf(60_000L, 45_000L, 40_000L), rows.map { it.listenedMs })
+    }
+
+    @Test
+    fun genreQuerySumsEventsOfTheSameGenre() = runBlocking {
+        dao.insert(event("1", "Artist A", 45_000L, startedAt = 1_000L, genre = "Rock"))
+        dao.insert(event("2", "Artist B", 35_000L, startedAt = 2_000L, genre = " Rock "))
+
+        val row = dao.insightsGenres(
+            fromMs = 0L,
+            toMs = 10_000L,
+            minimumEventMs = ListenPlayPolicy.MIN_EVENT_MS,
+            countedPlayMs = ListenPlayPolicy.COUNTED_PLAY_MS,
+            completionNumerator = ListenPlayPolicy.SHORT_TRACK_COMPLETION_NUMERATOR,
+            completionDenominator = ListenPlayPolicy.SHORT_TRACK_COMPLETION_DENOMINATOR
+        ).single()
+
+        assertEquals("Rock", row.genre)
+        assertEquals(80_000L, row.listenedMs)
+        assertEquals(2L, row.countedPlays)
+    }
+
+    @Test
+    fun newListenInheritsTheGenreAlreadyKnownForTheTrack() = runBlocking {
+        val store = ListeningPulseStore(ApplicationProvider.getApplicationContext(), database)
+        val track = event("1", "Artist A", 0L, startedAt = 0L).toTrack()
+        val firstStart = System.currentTimeMillis() - 600_000L
+
+        store.record(track.copy(genre = "Rock"), 45_000L, completed = false, startedAt = firstStart)
+        store.record(track, 45_000L, completed = false, startedAt = firstStart + 300_000L)
+        store.record(track.copy(id = "2"), 45_000L, completed = false, startedAt = firstStart + 400_000L)
+
+        assertEquals("Rock", dao.findSession("1", firstStart + 300_000L)?.genre)
+        assertEquals("", dao.findSession("2", firstStart + 400_000L)?.genre)
+        assertTrue(store.hasGenre("1"))
+        assertFalse(store.hasGenre("2"))
+    }
+
+    @Test
+    fun localTrackRestoredWithoutItsGenreReadsItFromTheLibrary() = runBlocking {
+        val store = ListeningPulseStore(ApplicationProvider.getApplicationContext(), database)
+        val media = ScannedLocalAudio(
+            volumeName = "external",
+            mediaStoreId = 1L,
+            contentUri = "content://media/external/audio/media/1",
+            filePath = "",
+            relativePath = "Music/",
+            displayName = "Song.flac",
+            title = "Song",
+            artist = "Artist",
+            album = "Album",
+            albumArtist = "Artist",
+            genre = " Jazz ",
+            year = 2026,
+            trackField = 1,
+            trackText = "",
+            discText = "",
+            durationMs = 180_000L,
+            mimeType = "audio/flac",
+            bitrate = 1000,
+            sizeBytes = 1_000_000L,
+            dateAddedMs = 1L,
+            dateModifiedMs = 1L,
+            albumId = 1L
+        ).toLocalMediaEntity(levyraTrackId = "", now = 1L)
+        database.localMediaDao().insertAll(listOf(media))
+        val restored = media.toLocalTrack().copy(genre = "")
+        val startedAt = System.currentTimeMillis() - 60_000L
+
+        store.record(restored, 45_000L, completed = false, startedAt = startedAt)
+
+        assertEquals("Jazz", dao.findSession(restored.id, startedAt)?.genre)
+    }
+
     private suspend fun historyPage(beforeStartedAt: Long, beforeId: Long, limit: Int) =
         dao.insightsHistoryPage(
             fromMs = 0L,
@@ -138,7 +235,8 @@ class ListeningInsightsDaoTest {
         durationMs: Long = 180_000L,
         completed: Boolean = false,
         startedAt: Long,
-        title: String = "Track $trackId"
+        title: String = "Track $trackId",
+        genre: String = ""
     ) = ListenEventEntity(
         trackId = trackId,
         title = title,
@@ -151,6 +249,7 @@ class ListeningInsightsDaoTest {
         source = "test",
         listenedMs = listenedMs,
         completed = completed,
-        startedAt = startedAt
+        startedAt = startedAt,
+        genre = genre
     )
 }

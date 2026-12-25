@@ -14,7 +14,8 @@ data class ListenEvent(
     val startedAt: Long,
     val artistBrowseIds: List<String> = emptyList(),
     val album: String = "",
-    val thumbnailUrl: String = ""
+    val thumbnailUrl: String = "",
+    val genre: String = ""
 )
 
 data class PulseTrack(

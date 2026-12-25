@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">ఆవిష్కరణ</string>
     <string name="core_insights_empty">మీ వినే కథ తదుపరి పాటతో ప్రారంభమవుతుంది</string>
     <string name="core_insights_error">అంతర్దృష్టులను లోడ్ చేయడం సాధ్యపడలేదు</string>
+    <string name="core_insights_genre_coverage">విన్న సమయం %s ఆధారంగా</string>
     <string name="core_insights_history">చరిత్ర</string>
     <string name="core_insights_lifetime">జీవితకాలం</string>
     <string name="core_insights_listened">విన్నారు</string>
     <string name="core_insights_load_more">మరింత లోడ్ చేయండి</string>
+    <string name="core_insights_longest_session">అతి పొడవైన సెషన్</string>
     <string name="core_insights_new_tracks">%s కొత్త ట్రాక్‌లు</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">vs మునుపటి కాలం</string>
     <string name="core_insights_rhythm">మీ లయ</string>
     <string name="core_insights_search_history">మీ చరిత్రను శోధించండి</string>
+    <string name="core_insights_session_average">సగటు</string>
+    <string name="core_insights_sessions">వినే సెషన్‌లు</string>
+    <string name="core_insights_sessions_short">సెషన్‌లు</string>
     <string name="core_insights_today">ఈరోజు</string>
+    <string name="core_insights_top_genres">అగ్ర శైలులు</string>
     <string name="core_insights_yesterday">నిన్న</string>
     <string name="core_installed_version">ఇన్‌స్టాల్ చేసిన వెర్షన్</string>
     <string name="core_integrations">ఇంటిగ్రేషన్లు</string>

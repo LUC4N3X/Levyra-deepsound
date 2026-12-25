@@ -378,10 +378,12 @@
     <string name="core_insights_discovery">دریافت</string>
     <string name="core_insights_empty">آپ کی سننے کی کہانی اگلے گانے سے شروع ہوتی ہے۔</string>
     <string name="core_insights_error">بصیرتیں لوڈ نہیں ہو سکیں</string>
+    <string name="core_insights_genre_coverage">سننے کے وقت کے %s کی بنیاد پر</string>
     <string name="core_insights_history">تاریخ</string>
     <string name="core_insights_lifetime">زندگی بھر</string>
     <string name="core_insights_listened">سنا</string>
     <string name="core_insights_load_more">مزید لوڈ کریں۔</string>
+    <string name="core_insights_longest_session">سب سے طویل سیشن</string>
     <string name="core_insights_new_tracks">%s نئے ٹریکس</string>
     <string name="core_insights_period24h">24H</string>
     <string name="core_insights_period30d">30D</string>
@@ -391,7 +393,11 @@
     <string name="core_insights_previous">بمقابلہ پچھلی مدت</string>
     <string name="core_insights_rhythm">آپ کی تال</string>
     <string name="core_insights_search_history">اپنی تاریخ تلاش کریں۔</string>
+    <string name="core_insights_session_average">اوسط</string>
+    <string name="core_insights_sessions">سننے کے سیشنز</string>
+    <string name="core_insights_sessions_short">سیشنز</string>
     <string name="core_insights_today">آج</string>
+    <string name="core_insights_top_genres">سرفہرست اصناف</string>
     <string name="core_insights_yesterday">کل</string>
     <string name="core_installed_version">انسٹال شدہ ورژن</string>
     <string name="core_integrations">انضمام</string>

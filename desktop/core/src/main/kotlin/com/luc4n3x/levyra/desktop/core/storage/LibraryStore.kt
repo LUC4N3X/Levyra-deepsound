@@ -171,15 +171,37 @@ class LibraryStore(
         )
     }
 
-    fun recordPlayback(track: Track) = mutate { data ->
-        val previous = data.history.firstOrNull { it.track.id == track.id }?.playCount ?: 0
-        val entry = HistoryEntry(track = track, playedAt = nowMillis(), playCount = previous + 1)
-        val history = (listOf(entry) + data.history.filterNot { it.track.id == track.id })
-            .take(MAX_HISTORY)
-        data.copy(history = history)
+    fun recordPlayback(track: Track): ListeningEventRecord {
+        val event = ListeningEventRecord(
+            trackId = track.id,
+            startedAt = nowMillis(),
+            durationMs = 0L,
+            genre = track.genre.trim()
+        )
+        mutate { data ->
+            val previous = data.history.firstOrNull { it.track.id == track.id }?.playCount ?: 0
+            val entry = HistoryEntry(track = track, playedAt = event.startedAt, playCount = previous + 1)
+            val history = (listOf(entry) + data.history.filterNot { it.track.id == track.id })
+                .take(MAX_HISTORY)
+            val events = (listOf(event) + data.listeningEvents).take(MAX_LISTENING_EVENTS)
+            data.copy(history = history, listeningEvents = events)
+        }
+        return event
     }
 
-    fun clearHistory() = mutate { data -> data.copy(history = emptyList()) }
+    fun updateListenedTime(event: ListeningEventRecord) = mutate { data ->
+        data.copy(listeningEvents = data.listeningEvents.map { stored ->
+            if (stored.trackId == event.trackId && stored.startedAt == event.startedAt) {
+                stored.copy(durationMs = maxOf(stored.durationMs, event.durationMs))
+            } else {
+                stored
+            }
+        })
+    }
+
+    fun clearHistory() = mutate { data ->
+        data.copy(history = emptyList(), listeningEvents = emptyList())
+    }
 
     fun recordSearch(query: String) = mutate { data ->
         val trimmed = query.trim()
@@ -219,6 +241,7 @@ class LibraryStore(
 
     companion object {
         const val MAX_HISTORY = 200
+        const val MAX_LISTENING_EVENTS = 1_500
         const val MAX_RECENT_SEARCHES = 12
 
         fun create(paths: AppPaths): LibraryStore = LibraryStore(
