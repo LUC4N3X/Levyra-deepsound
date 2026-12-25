@@ -94,7 +94,7 @@ internal fun Modifier.artworkDissolve(
 internal fun cachedArtworkKey(keys: Collection<MemoryCache.Key>, candidates: List<String>): MemoryCache.Key? =
     candidates.firstNotNullOfOrNull { candidate -> keys.firstOrNull { it.key == candidate } }
 
-private class SeamlessArtworkMemory {
+internal class SeamlessArtworkMemory {
     var lastKey: MemoryCache.Key? = null
 }
 

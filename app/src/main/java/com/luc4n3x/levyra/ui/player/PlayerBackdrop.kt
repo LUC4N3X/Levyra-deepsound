@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.player
 
-import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -18,29 +17,26 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.domain.PlayerBackgroundMode
 import com.luc4n3x.levyra.ui.PlayerAmbience
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.createPlayerAmbientColorMatrix
 import com.luc4n3x.levyra.ui.createPlayerTintedMistMatrix
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
@@ -56,12 +52,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-private const val MistDecodePx = 96
-private const val LegacyMistDecodePx = 512
-private const val HardwareBlurMinSdk = 31
-
-internal fun mistDecodePxForApi(sdkInt: Int): Int =
-    if (sdkInt >= HardwareBlurMinSdk) MistDecodePx else LegacyMistDecodePx
 private const val MistScale = 1.32f
 private const val MistAlphaPlaying = 0.64f
 private const val MistAlphaPaused = 0.48f
@@ -249,7 +239,6 @@ private fun PlayerArtworkMist(
 ) {
     if (artworkUrl.isBlank()) return
     val context = LocalContext.current
-    val mistDecodePx = mistDecodePxForApi(Build.VERSION.SDK_INT)
     val mistAlpha by animateFloatAsState(
         targetValue = if (isPlaying) MistAlphaPlaying else MistAlphaPaused,
         animationSpec = LevyraPlayerDesign.motion(animationsEnabled, LevyraPlayerDesign.emphasizedTween(600)),
@@ -267,21 +256,18 @@ private fun PlayerArtworkMist(
         },
         label = "player-backdrop-mist"
     ) { url ->
-        val request = remember(context, url, mistDecodePx) {
+        val request = remember(context, url) {
             ImageRequest.Builder(context)
                 .data(LevyraArtworkCache.large(url))
-                .size(mistDecodePx, mistDecodePx)
                 .diskCachePolicy(CachePolicy.ENABLED)
                 .memoryCachePolicy(CachePolicy.ENABLED)
                 .crossfade(false)
                 .build()
         }
-        AsyncImage(
+        BlurredArtwork(
             model = request,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+            radius = 48.dp,
             colorFilter = colorFilter,
-            filterQuality = FilterQuality.High,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -290,7 +276,6 @@ private fun PlayerArtworkMist(
                     alpha = mistAlpha
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .blur(48.dp)
         )
     }
 }

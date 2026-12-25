@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.getValue
 import com.luc4n3x.levyra.ui.playerMix
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.theme.LevyraIsNocturne
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import androidx.compose.foundation.shape.CutCornerShape
@@ -41,7 +42,7 @@ import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.SolidColor
@@ -618,7 +619,8 @@ private fun PreviewDot(color: Color) {
 private fun DeckArtwork(
     track: Track,
     artworkUrl: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    blur: Dp = 0.dp
 ) {
     val context = LocalContext.current
     val url = artworkUrl.ifBlank { track.thumbnailUrl }
@@ -632,7 +634,9 @@ private fun DeckArtwork(
             Brush.linearGradient(listOf(Color(track.accentStart), Color(track.accentEnd)))
         )
     ) {
-        if (url.isNotBlank()) {
+        if (url.isNotBlank() && blur > 0.dp) {
+            BlurredArtwork(request, blur, Modifier.fillMaxSize())
+        } else if (url.isNotBlank()) {
             AsyncImage(
                 model = request,
                 contentDescription = null,
@@ -931,6 +935,7 @@ private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, vo
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
+            blur = 22.dp,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -938,7 +943,6 @@ private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, vo
                     scaleY = 1.6f
                     alpha = 0.85f
                 }
-                .blur(22.dp)
         )
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.32f))))
         PreviewFadedArtwork(track, artworkUrl, 0.58f)
@@ -1242,9 +1246,10 @@ private fun CinemaPreview(track: Track, artworkUrl: String, accent: Color) {
         DeckArtwork(
             track = track,
             artworkUrl = artworkUrl,
+            blur = 11.dp,
             modifier = Modifier
                 .fillMaxSize()
-                .blur(14.dp)
+                .clipToBounds()
                 .graphicsLayer {
                     scaleX = 1.3f
                     scaleY = 1.3f

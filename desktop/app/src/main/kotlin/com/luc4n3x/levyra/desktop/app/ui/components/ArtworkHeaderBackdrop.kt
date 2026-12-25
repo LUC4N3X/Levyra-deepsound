@@ -10,7 +10,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
@@ -28,14 +27,13 @@ fun ArtworkHeaderBackdrop(
             .clip(RoundedCornerShape(28.dp))
     ) {
         if (artworkUrl.isNotBlank()) {
-            Artwork(
-                url = artworkUrl,
+            BlurredArtwork(
+                request = rememberArtworkRequest(artworkUrl),
+                radius = 72.dp,
                 modifier = Modifier
                     .matchParentSize()
-                    .blur(72.dp)
-                    .alpha(0.7f),
-                cornerRadius = 0.dp,
-                iconSize = 0.dp
+                    .alpha(0.7f)
+                    .background(artworkFallbackBrush())
             )
             Box(
                 modifier = Modifier

@@ -71,7 +71,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -800,10 +799,9 @@ private fun AtelierSceneProjection(
             LaunchedEffect(canDrift) {
                 if (canDrift) com.luc4n3x.levyra.ui.runMiniPlayerSpin(driftPhase, ProjectionDriftMillis * 2, 2f)
             }
-            coil3.compose.AsyncImage(
+            com.luc4n3x.levyra.ui.artwork.BlurredArtwork(
                 model = coverUrl,
-                contentDescription = null,
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                radius = ProjectionBlur,
                 modifier = Modifier.fillMaxSize()
                     .graphicsLayer {
                         val t = atelierDriftValue(driftPhase.floatValue)
@@ -813,7 +811,6 @@ private fun AtelierSceneProjection(
                         translationX = (t - 0.5f) * size.width * 0.08f
                         translationY = (0.5f - t) * size.height * 0.04f
                     }
-                    .blur(ProjectionBlur)
             )
         }
     }

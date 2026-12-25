@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -251,10 +250,7 @@ internal fun QobuzPlaylistCard(
             if (cover != null) {
                 cover(QobuzDesign.cardShape)
             } else if (playlist.imageUrl.isNotBlank()) {
-                coil3.compose.AsyncImage(
-                    playlist.imageUrl, null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().blur(18.dp), alpha = 0.55f
-                )
+                com.luc4n3x.levyra.ui.artwork.BlurredArtwork(playlist.imageUrl, 18.dp, Modifier.fillMaxSize(), alpha = 0.55f)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x33000000), Color(0x99000000)))))
                 QobuzArtworkBox(
                     playlist.imageUrl,

@@ -51,6 +51,7 @@ import com.luc4n3x.levyra.domain.isExcludableArtist
 import androidx.compose.runtime.key
 import com.luc4n3x.levyra.ui.components.LevyraPlayPauseGlyph
 import com.luc4n3x.levyra.ui.artwork.ArtworkBackdropWash
+import com.luc4n3x.levyra.ui.artwork.BlurredArtwork
 import com.luc4n3x.levyra.ui.components.LevyraAdaptiveDockSurface
 import com.luc4n3x.levyra.ui.components.LocalDockMorph
 import com.luc4n3x.levyra.ui.components.dockMorphHeight
@@ -549,8 +550,6 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -1102,14 +1101,12 @@ internal fun HomeEditorialSpotlight(
         ) {
             if (resolvedArtistArtworkUrl.isNotBlank()) {
                 if (heroBlur) {
-                    StableRemoteArtwork(
-                        url = resolvedArtistArtworkUrl,
-                        contentDescription = null,
+                    BlurredArtwork(
+                        model = LevyraArtworkCache.small(resolvedArtistArtworkUrl),
+                        radius = 64.dp,
                         modifier = Modifier
                             .fillMaxSize()
                             .graphicsLayer { alpha = if (isLight) 0.56f else 0.58f }
-                            .blur(64.dp, BlurredEdgeTreatment.Rectangle),
-                        contentScale = ContentScale.Crop
                     )
                 }
                 StableRemoteArtwork(
