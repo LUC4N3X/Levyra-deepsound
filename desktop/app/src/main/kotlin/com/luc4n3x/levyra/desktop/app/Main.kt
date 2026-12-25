@@ -214,6 +214,9 @@ fun main(args: Array<String>) {
                     routeLink(payload)
                 }).also { it.start() }
             } else null
+            val macMedia = if (mediaKeysEnabled && DesktopPlatform.isMac) {
+                MacNowPlaying(container.playbackController).also { it.start() }
+            } else null
             val mediaKeys = if (mediaKeysEnabled) {
                 WindowsMediaKeys { action ->
                     when (action) {
@@ -226,7 +229,7 @@ fun main(args: Array<String>) {
             } else {
                 null
             }
-            onDispose { mediaKeys?.stop(); linuxMedia?.close() }
+            onDispose { mediaKeys?.stop(); linuxMedia?.close(); macMedia?.close() }
         }
 
         val activeStrings = strings ?: return@awaitApplication

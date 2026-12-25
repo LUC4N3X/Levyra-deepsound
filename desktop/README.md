@@ -22,7 +22,7 @@ It shares the Android project's YouTube extractor (`providers/youtube/extractor`
 - Editorial charts, Fresh Currents, genre collections, and a listening-based For You shelf
 - Playback speed between 0.75x and 2x, applied to the current track and kept across sessions
 - Sleep timer with presets or end-of-track mode, with the remaining time shown in the player
-- System-wide media keys on Windows, so playback stays controllable from the tray or the background
+- System-wide media keys on Windows and macOS, so playback stays controllable from the tray or the background
 - Full desktop player with a close action and direct offline-download control
 - Separate resizable mini player that can stay always on top
 - Single-instance protection: opening Levyra again brings the existing window to the foreground
@@ -272,7 +272,7 @@ Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%
 | `←` | previous track in the mini player |
 | `Esc` | close the mini player |
 
-The hardware media keys (play/pause, next, previous, stop) are registered system wide on Windows while `globalMediaKeys` is enabled, so playback stays controllable when Levyra is in the tray or behind another window. Windows assigns each media key to a single process: if another player already owns them, Levyra keeps working with its in-window shortcuts.
+The hardware media keys (play/pause, next, previous, stop) are registered system wide on Windows while `globalMediaKeys` is enabled, so playback stays controllable when Levyra is in the tray or behind another window. Windows assigns each media key to a single process: if another player already owns them, Levyra keeps working with its in-window shortcuts. On macOS the same setting also fills Now Playing in Control Center.
 
 On macOS `⌘` works in place of `Ctrl`, except with `M` and `Q`, which macOS keeps for itself.
 
@@ -386,8 +386,7 @@ your user, not in the Keychain, so leave the folder out of backups you share. In
 DMG only from a run a maintainer started on `main`: pull request runs build DMGs too, but
 only for testing.
 
-In-app updates, system media keys, Now Playing controls and browser sign-in import do
-not work on macOS yet.
+In-app updates and browser sign-in import do not work on macOS yet.
 
 CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
-and reopens the window, opens a `levyra://` link, quits through the macOS quit event and starts the app again.
+and reopens the window, opens a `levyra://` link, pauses and resumes with the play key, quits through the macOS quit event and starts the app again.

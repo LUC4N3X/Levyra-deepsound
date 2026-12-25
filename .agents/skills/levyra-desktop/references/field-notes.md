@@ -112,3 +112,8 @@
 - A launched write can still be queued when the next song starts, and
   `shutdown()` cancels it. Finished plays wait in `unsavedListens` until a write
   succeeds, and `shutdown()` writes what is left.
+- On macOS never call `InetAddress.getLocalHost()`: a `.local` name goes through
+  multicast DNS, which can block startup for tens of seconds and opens the "find
+  devices on local networks" prompt over the window. Use `localHostName()`.
+- macOS runners coalesce timers, so tests with 100 ms margins fail there. CI sets
+  `kern.timer.coalescing_enabled=0` before the desktop tests.

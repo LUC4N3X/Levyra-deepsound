@@ -21,6 +21,14 @@ TITLE_BAR_CENTER = 20
 AUTOSAVE_SECONDS = 15
 MOUSE_DOWN, MOUSE_UP, MOUSE_MOVED, MOUSE_DRAGGED = 1, 2, 5, 6
 CLICK_COUNT_FIELD = 1
+PLAY_KEY = """
+ObjC.import('Cocoa')
+for (const state of [0xA, 0xB]) {
+    const event = $.NSEvent.otherEventWithTypeLocationModifierFlagsTimestampWindowNumberContextSubtypeData1Data2(
+        14, $.NSMakePoint(0, 0), state << 8, 0, 0, $(), 8, (16 << 16) | (state << 8), -1)
+    $.CGEventPost(0, event.CGEvent)
+}
+"""
 
 
 class Point(ctypes.Structure):
@@ -112,9 +120,25 @@ def check_reopen(placed):
         screenshot(name)
 
 
+def wait_for_autosave(session, label):
+    saved = session.stat().st_mtime_ns
+    wait_for(lambda: session.stat().st_mtime_ns != saved, label, 2 * AUTOSAVE_SECONDS)
+
+
+def check_media_key(session):
+    run('osascript', '-l', 'JavaScript', '-e', PLAY_KEY)
+    time.sleep(3)
+    screenshot('media-key-paused')
+    paused = session.stat().st_mtime_ns
+    time.sleep(AUTOSAVE_SECONDS + 3)
+    assert session.stat().st_mtime_ns == paused, 'The play key left playback running'
+    print('PASS: play key paused playback', flush=True)
+    run('osascript', '-l', 'JavaScript', '-e', PLAY_KEY)
+    wait_for_autosave(session, 'play key resumed playback')
+
+
 def check_quit_save(session):
-    autosaved = session.stat().st_mtime_ns
-    wait_for(lambda: session.stat().st_mtime_ns != autosaved, 'playback kept saving after the window came back', 30)
+    wait_for_autosave(session, 'playback kept saving after the window came back')
     seen = time.monotonic()
     before = json.loads(session.read_text())['positionMs']
     time.sleep(5)
@@ -128,7 +152,7 @@ def check_quit_save(session):
 def relaunch(settings, placed, name, **changes):
     settings.write_text(json.dumps(json.loads(settings.read_text()) | changes))
     launch()
-    wait_for(lambda: frame() == placed, f'{name} relaunch restored the window', 60)
+    wait_for(lambda: frame() == placed, f'{name} relaunch restored the window', 20)
     time.sleep(6)
     screenshot(name)
     quit_app()
@@ -219,8 +243,10 @@ def main(dmg):
             system_events('key code 49')
             time.sleep(6)
             screenshot('playing')
+            wait_for_autosave(session, 'space started playback')
             placed = check_window()
             check_reopen(placed)
+            check_media_key(session)
             check_quit_save(session)
             relaunch(settings, placed, 'light', themeMode='LIGHT')
             relaunch(settings, placed, 'ocean-icon', appIcon='ocean')

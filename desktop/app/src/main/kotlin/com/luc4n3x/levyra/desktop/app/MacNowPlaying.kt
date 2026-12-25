@@ -1,0 +1,177 @@
+package com.luc4n3x.levyra.desktop.app
+
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.request.ImageRequest
+import coil3.toBitmap
+import com.luc4n3x.levyra.desktop.app.MacRuntime.classNamed
+import com.luc4n3x.levyra.desktop.app.MacRuntime.number
+import com.luc4n3x.levyra.desktop.app.MacRuntime.send
+import com.luc4n3x.levyra.desktop.app.MacRuntime.text
+import com.luc4n3x.levyra.desktop.app.state.PlaybackController
+import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.sun.jna.Callback
+import com.sun.jna.Memory
+import com.sun.jna.NativeLibrary
+import com.sun.jna.Pointer
+import com.sun.jna.Structure
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
+import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skia.Image
+
+internal class MacNowPlaying(private val controller: PlaybackController) : AutoCloseable {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val commands = mapOf(
+        "togglePlayPauseCommand" to command { controller.togglePlayPause() },
+        "playCommand" to command { if (!controller.state.value.playbackRequested) controller.togglePlayPause() },
+        "pauseCommand" to command { if (controller.state.value.playbackRequested) controller.togglePlayPause() },
+        "stopCommand" to command { controller.stop() },
+        "nextTrackCommand" to command { controller.next(automatic = false) },
+        "previousTrackCommand" to command { controller.previous() },
+        "changePlaybackPositionCommand" to command { event ->
+            controller.seekTo((MacRuntime.sendForDouble(event, "positionTime") * MILLIS_PER_SECOND).toLong())
+        }
+    )
+
+    fun start() {
+        MacRuntime.onMainThread {
+            commands.forEach { (name, handler) ->
+                val command = send(commandCenter(), name)
+                send(command, "addTargetWithHandler:", handler)
+                send(command, "setEnabled:", 1.toByte())
+            }
+        }
+        scope.launch {
+            controller.state.map { it.current?.artworkUrl.orEmpty() }.distinctUntilChanged().collectLatest { url ->
+                val png = url.takeIf(String::isNotBlank)?.let { loadArtwork(it) }
+                MacRuntime.onMainThread { MacArtwork.show(png) }
+                publish(controller.state.value)
+            }
+        }
+        scope.launch {
+            merge(
+                controller.seekEvents.map { },
+                controller.state.map { it.copy(positionMs = 0L, sleepRemainingMs = 0L) }.distinctUntilChanged().map { }
+            ).collect { publish(controller.state.value) }
+        }
+    }
+
+    override fun close() {
+        scope.cancel()
+        MacRuntime.onMainThread {
+            commands.keys.forEach { name -> send(send(commandCenter(), name), "removeTarget:", null) }
+            send(infoCenter(), "setNowPlayingInfo:", null)
+            send(infoCenter(), "setPlaybackState:", STOPPED)
+            MacArtwork.show(null)
+        }
+    }
+
+    private fun publish(state: PlaybackUiState) = MacRuntime.onMainThread {
+        val track = state.current
+        if (track == null) {
+            send(infoCenter(), "setNowPlayingInfo:", null)
+            send(infoCenter(), "setPlaybackState:", STOPPED)
+            return@onMainThread
+        }
+        val info = send(classNamed("NSMutableDictionary"), "dictionary")
+        mapOf(
+            "MPMediaItemPropertyTitle" to text(track.title),
+            "MPMediaItemPropertyArtist" to text(track.artist),
+            "MPMediaItemPropertyAlbumTitle" to text(track.album),
+            "MPMediaItemPropertyPlaybackDuration" to number(state.durationMs / MILLIS_PER_SECOND),
+            "MPNowPlayingInfoPropertyElapsedPlaybackTime" to number(state.positionMs / MILLIS_PER_SECOND),
+            "MPNowPlayingInfoPropertyPlaybackRate" to number(if (state.isPlaying) state.speed.toDouble() else 0.0),
+            "MPMediaItemPropertyArtwork" to MacArtwork.current
+        ).forEach { (key, value) ->
+            if (value != null) send(info, "setObject:forKey:", value, mediaPlayer.getGlobalVariableAddress(key).getPointer(0L))
+        }
+        send(infoCenter(), "setNowPlayingInfo:", info)
+        send(infoCenter(), "setPlaybackState:", if (state.playbackRequested) PLAYING else PAUSED)
+    }
+
+    private fun command(action: (Pointer?) -> Unit): Memory = MacRuntime.block(object : CommandHandler {
+        override fun invoke(block: Pointer?, event: Pointer?): Long {
+            action(event)
+            return SUCCESS
+        }
+    })
+
+    private suspend fun loadArtwork(url: String): ByteArray? {
+        val request = ImageRequest.Builder(PlatformContext.INSTANCE).data(url).size(ARTWORK_PIXELS).build()
+        val bitmap = SingletonImageLoader.get(PlatformContext.INSTANCE).execute(request).image?.toBitmap() ?: return null
+        return Image.makeFromBitmap(bitmap).encodeToData(EncodedImageFormat.PNG)?.bytes
+    }
+
+    private interface CommandHandler : Callback {
+        fun invoke(block: Pointer?, event: Pointer?): Long
+    }
+
+    private companion object {
+        const val MILLIS_PER_SECOND = 1_000.0
+        const val ARTWORK_PIXELS = 600
+        const val SUCCESS = 0L
+        const val PLAYING = 1L
+        const val PAUSED = 2L
+        const val STOPPED = 3L
+        val mediaPlayer: NativeLibrary by lazy {
+            NativeLibrary.getInstance("/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer")
+        }
+
+        fun commandCenter(): Pointer? {
+            mediaPlayer
+            return send(classNamed("MPRemoteCommandCenter"), "sharedCommandCenter")
+        }
+
+        fun infoCenter(): Pointer? {
+            mediaPlayer
+            return send(classNamed("MPNowPlayingInfoCenter"), "defaultCenter")
+        }
+    }
+}
+
+private object MacArtwork {
+    @Volatile
+    private var image: Pointer? = null
+    private var previous: Pointer? = null
+    private val provideImage = MacRuntime.block(object : ImageProvider {
+        override fun invoke(block: Pointer?): Pointer? = image
+    })
+    var current: Pointer? = null
+        private set
+
+    fun show(png: ByteArray?) {
+        send(previous, "release")
+        previous = image
+        send(current, "release")
+        image = png?.let { bytes ->
+            val data = send(classNamed("NSData"), "dataWithBytes:length:", bytes, bytes.size.toLong())
+            send(send(classNamed("NSImage"), "alloc"), "initWithData:", data)
+        }
+        current = image?.let {
+            send(send(classNamed("MPMediaItemArtwork"), "alloc"), "initWithBoundsSize:requestHandler:", BOUNDS, provideImage)
+        }
+    }
+
+    private val BOUNDS = Size.ByValue()
+
+    private interface ImageProvider : Callback {
+        fun invoke(block: Pointer?): Pointer?
+    }
+}
+
+@Structure.FieldOrder("width", "height")
+internal open class Size : Structure() {
+    @JvmField var width: Double = 600.0
+    @JvmField var height: Double = 600.0
+
+    class ByValue : Size(), Structure.ByValue
+}

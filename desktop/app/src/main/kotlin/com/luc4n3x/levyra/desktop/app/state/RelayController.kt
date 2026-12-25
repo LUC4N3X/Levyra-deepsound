@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.core.localHostName
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalLibraryStore
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.model.videoId
@@ -26,7 +27,6 @@ import com.luc4n3x.levyra.feature.relay.RelayState
 import com.luc4n3x.levyra.feature.relay.RelayTrack
 import com.luc4n3x.levyra.feature.relay.RelayTransferPolicy
 import com.luc4n3x.levyra.feature.relay.RelayTrustStore
-import java.net.InetAddress
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicLong
@@ -290,7 +290,7 @@ class RelayController(
 
         fun defaultDeviceName(): String =
             System.getenv("COMPUTERNAME")?.takeIf { it.isNotBlank() }
-                ?: runCatching { InetAddress.getLocalHost().hostName }.getOrNull()?.takeIf { it.isNotBlank() }
+                ?: localHostName()
                 ?: System.getProperty("user.name").orEmpty().ifBlank { "Desktop" }
 
         fun Track.toRelay(): RelayTrack = relayTrackOf(this)
