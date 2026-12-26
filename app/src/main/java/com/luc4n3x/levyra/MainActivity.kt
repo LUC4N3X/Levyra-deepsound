@@ -185,7 +185,7 @@ class MainActivity : ComponentActivity() {
             update = ::updatePictureInPictureParams
         )
         val initialActivityUiState = viewModel.state.value.toMainActivityUiSlice()
-        motionScale = LevyraMotionScale(contentResolver).apply {
+        motionScale = LevyraMotionScale(applicationContext.contentResolver).apply {
             speed = initialActivityUiState.animationSpeed
             start()
         }

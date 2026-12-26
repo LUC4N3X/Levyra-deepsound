@@ -1991,8 +1991,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun warmPersistentOrbit(tracks: List<Track>, limit: Int, persist: Boolean = false) {
         val limited = tracks.take(limit.coerceAtLeast(1))
         val appContext = getApplication<Application>().applicationContext
+        val languageCode = _state.value.languageCode
         viewModelScope.launch(Dispatchers.IO) {
-            val languageCode = _state.value.languageCode
             if (persist) preferences.savePersonalOrbitTracks(limited, languageCode)
             if (limited.isNotEmpty()) LevyraArtworkCache.cachePersistent(appContext, limited, limited.size)
         }
@@ -9447,6 +9447,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 playlistTracks = signalSnapshot.playlists.flatMap { it.tracks },
                 followedArtists = signalSnapshot.followedArtists.map { it.name }
             )
+            ensureActive()
             personalOrbit.listeningSignals = signals
             personalOrbit.reloadPool()
             withContext(Dispatchers.Main) { refreshSmartOrbit() }
@@ -9607,6 +9608,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         motionArtwork.close()
         radio.cancelLevyraMix()
         listeningSession.cancelListeningDna()
+        personalOrbit.listeningSignals = null
+        _state.update {
+            LevyraUiState(speedDialPins = it.speedDialPins, interfaceSettings = it.interfaceSettings)
+        }
         super.onCleared()
     }
 
