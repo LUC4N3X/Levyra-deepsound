@@ -161,7 +161,10 @@ caused real regressions.
   library in memory next to the reloaded one. `viewModelScope` is cancelled,
   but threads blocked in `getaddrinfo` and CPU-bound ranking keep the old
   `LevyraViewModel` reachable, and `LevyraUiState` holds every favorite and
-  playlist track. `onCleared` now drops the state. The coroutine context also
+  playlist track. `onCleared` now drops the state, except `speedDialPins` and
+  `interfaceSettings`: saves already running on IO still read those two after
+  the scope is cancelled, and an empty state would erase the pins. Capture any
+  other state a background save needs before launching it. The coroutine context also
   carries `LevyraMotionScale`, so building it with the activity's
   `contentResolver` retained the whole Compose tree: pass the application one.
   Measured on debug builds, API 37 AVD without working DNS, 256 MB heap,
