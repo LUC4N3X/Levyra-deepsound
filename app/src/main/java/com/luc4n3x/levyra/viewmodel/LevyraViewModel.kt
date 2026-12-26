@@ -203,6 +203,7 @@ import com.luc4n3x.levyra.domain.Mood
 import com.luc4n3x.levyra.domain.MoodEngine
 import com.luc4n3x.levyra.domain.OnboardingArtist
 import com.luc4n3x.levyra.domain.OnboardingArtists
+import com.luc4n3x.levyra.domain.OnboardingDraft
 import com.luc4n3x.levyra.domain.MixLabCandidate
 import com.luc4n3x.levyra.domain.MusicVideoPlaybackPreference
 import com.luc4n3x.levyra.domain.withPairedArtTrackAudio
@@ -3717,6 +3718,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         _termsRequired.value = false
     }
 
+    fun onboardingDraft(): OnboardingDraft = preferences.onboardingDraft()
+
+    fun saveOnboardingDraft(draft: OnboardingDraft) = preferences.setOnboardingDraft(draft)
+
     fun completeOnboarding(name: String, tasteIds: Set<String>, languageCode: String) {
         onboardingArtworkJobs.values.forEach(Job::cancel)
         onboardingArtworkJobs.clear()
@@ -3726,6 +3731,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         preferences.setLanguageCode(normalizedLanguage)
         preferences.setUserName(name.trim())
         preferences.setOnboarded(tasteIds)
+        preferences.setOnboardingDraft(OnboardingDraft())
         preferences.setYoutubeMusicIntroSeen()
         _state.update { it.copy(showOnboarding = false, youtubeMusicIntroPending = false, userName = name.trim()) }
         applyLanguageContent(normalizedLanguage, refreshRemote = true)
@@ -4495,6 +4501,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun restartOnboarding() {
+        preferences.setOnboardingDraft(OnboardingDraft())
         _state.update { it.copy(showSettings = false, showOnboarding = true) }
     }
 

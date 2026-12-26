@@ -54,6 +54,9 @@ Hard limits and traps found in Levyra Compose code.
   finished job; it does not cancel an active one.
 - One-time dialogs ("already done") must `commit` their DataStore flag before
   continuing; `edit` is async and a crash right after the tap loses it (#1397).
+- `rememberSaveable` is lost when the user swipes the app away from recents.
+  Multi-step flows such as onboarding persist step and input together, and clear
+  them on completion and on restart (#1713).
 - Category artwork maps (`exploreCategoryArtwork`) must stay distinct: two moods
   can share the same first playlist. Exclude artwork already used by another
   category when resolving, re-check inside the state update, and dedupe

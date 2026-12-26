@@ -22,6 +22,7 @@ import com.luc4n3x.levyra.domain.LevyraInterfaceSettings
 import com.luc4n3x.levyra.domain.LevyraSkin
 import com.luc4n3x.levyra.domain.DockScrollEffect
 import com.luc4n3x.levyra.domain.LevyraVisualPerformance
+import com.luc4n3x.levyra.domain.OnboardingDraft
 import com.luc4n3x.levyra.domain.PlayerDoubleTapAction
 import com.luc4n3x.levyra.domain.PlayerLongPressAction
 import com.luc4n3x.levyra.domain.PlayerVerticalSwipeAction
@@ -305,6 +306,22 @@ class LevyraPreferencesStoreTest {
                 languageCode = reopened.languageCode()
             ).id
         )
+    }
+
+    @Test
+    fun onboardingDraftSurvivesRecreationWithoutTouchingSavedTastes() {
+        val (store, preferences) = open()
+        assertEquals(OnboardingDraft(), preferences.onboardingDraft())
+
+        val draft = OnboardingDraft("Taste", "fr", "Ada ", setOf("artist:One", "artist:Two"))
+        preferences.setOnboardingDraft(draft)
+        flush(store)
+
+        val reopened = reopen()
+        assertEquals(draft, reopened.onboardingDraft())
+        assertFalse(reopened.isOnboarded())
+        assertEquals(emptySet<String>(), reopened.tastes())
+        assertEquals("", reopened.userName())
     }
 
     @Test

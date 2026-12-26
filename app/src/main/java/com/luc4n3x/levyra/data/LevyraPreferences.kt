@@ -63,6 +63,7 @@ import com.luc4n3x.levyra.domain.PlayerVerticalSwipeAction
 import com.luc4n3x.levyra.domain.PlayerVisualMode
 import com.luc4n3x.levyra.domain.ParametricEqBand
 import com.luc4n3x.levyra.domain.NightListeningPreset
+import com.luc4n3x.levyra.domain.OnboardingDraft
 import com.luc4n3x.levyra.domain.OrbitLayout
 import com.luc4n3x.levyra.domain.ParametricEqProfile
 import com.luc4n3x.levyra.domain.ParametricFilterType
@@ -387,6 +388,24 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write {
             it[KEY_ONBOARDED] = onboarded
             it[KEY_TASTES] = tastes
+        }
+    }
+
+    fun onboardingDraft(): OnboardingDraft = read {
+        OnboardingDraft(
+            step = it[KEY_ONBOARDING_DRAFT_STEP].orEmpty(),
+            languageCode = it[KEY_ONBOARDING_DRAFT_LANGUAGE].orEmpty(),
+            name = it[KEY_ONBOARDING_DRAFT_NAME].orEmpty(),
+            artistIds = it[KEY_ONBOARDING_DRAFT_ARTISTS].orEmpty()
+        )
+    }
+
+    fun setOnboardingDraft(draft: OnboardingDraft) {
+        write {
+            it[KEY_ONBOARDING_DRAFT_STEP] = draft.step
+            it[KEY_ONBOARDING_DRAFT_LANGUAGE] = draft.languageCode
+            it[KEY_ONBOARDING_DRAFT_NAME] = draft.name
+            it[KEY_ONBOARDING_DRAFT_ARTISTS] = draft.artistIds
         }
     }
 
@@ -1827,6 +1846,10 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_RELAY_VISIBLE = booleanPreferencesKey("relay_visible")
         val KEY_RELAY_DEVICE_NAME = stringPreferencesKey("relay_device_name")
         val KEY_ONBOARDED = booleanPreferencesKey("onboarded")
+        val KEY_ONBOARDING_DRAFT_STEP = stringPreferencesKey("onboarding_draft_step")
+        val KEY_ONBOARDING_DRAFT_LANGUAGE = stringPreferencesKey("onboarding_draft_language")
+        val KEY_ONBOARDING_DRAFT_NAME = stringPreferencesKey("onboarding_draft_name")
+        val KEY_ONBOARDING_DRAFT_ARTISTS = stringSetPreferencesKey("onboarding_draft_artists")
         val KEY_YOUTUBE_MUSIC_INTRO_SEEN = booleanPreferencesKey("youtube_music_intro_seen")
         val KEY_TERMS_ACCEPTED_VERSION = intPreferencesKey("terms_accepted_version")
         val KEY_SUPPORT_PROMPT_VERSION = intPreferencesKey("support_prompt_version")

@@ -3256,6 +3256,8 @@ fun LevyraApp(
                     val onboardingArtwork by viewModel.onboardingArtwork.collectAsStateWithLifecycle()
                     OnboardingOverlay(
                         selectedLanguageCode = state.languageCode,
+                        loadDraft = viewModel::onboardingDraft,
+                        onDraft = viewModel::saveOnboardingDraft,
                         artwork = onboardingArtwork,
                         youtubeMusic = youtubeMusicState,
                         onRequestArtistArtwork = viewModel::loadOnboardingArtwork,
