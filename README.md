@@ -8,7 +8,7 @@
 
 # Levyra
 
-**A music player for Android, Android TV, Windows and Linux that plays what you stream and what you already own.**
+**A music player for Android, Android TV, Windows, Linux and macOS that plays what you stream and what you already own.**
 
 Play streamed tracks and local files from one library, with offline downloads and synced lyrics. You don't need a Levyra account, and there are no ads or telemetry.
 
@@ -98,7 +98,7 @@ I maintain the project independently alongside contributors who translate the ap
 <p>
   <a href="docs/assets/showcase/readme/desktop-studio.webp"><picture>
     <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-4">
-    <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-4" width="900" alt="Levyra Desktop app for Windows and Linux.">
+    <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-4" width="900" alt="Levyra Desktop app for Windows, Linux and macOS.">
   </picture></a>
 </p>
 
@@ -150,7 +150,7 @@ I maintain the project independently alongside contributors who translate the ap
 
 ## Translations
 
-Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on Crowdin without any Git setup. The [localization guide](docs/LOCALIZATION.md) covers the details.
+Contributors have translated Levyra into **47 languages** across Android, Windows, Linux and macOS. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on Crowdin without any Git setup. The [localization guide](docs/LOCALIZATION.md) covers the details.
 
 <div align="center">
   <a href="https://crowdin.com/project/levyra"><picture>
@@ -199,7 +199,7 @@ Thanks to everyone who helped build and translate Levyra.
 
 ## Support development
 
-Every feature ships free for Android, Windows and Linux, with no ads or paywalls. If you use this player every day and want to support ongoing development, you can sponsor the project or leave a one-time donation below.
+Every feature ships free for Android, Windows, Linux and macOS, with no ads or paywalls. If you use this player every day and want to support ongoing development, you can sponsor the project or leave a one-time donation below.
 
 <p align="center">
   <a href="https://github.com/sponsors/LUC4N3X"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-sponsors-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-sponsors.svg?v=m3-support-1" alt="Sponsor LUC4N3X on GitHub Sponsors"></picture></a><a href="https://ko-fi.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-kofi-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-kofi.svg?v=m3-support-1" alt="Support Levyra on Ko-fi"></picture></a><a href="https://buymeacoffee.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-bmac-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-bmac.svg?v=m3-support-1" alt="Support Levyra on Buy Me a Coffee"></picture></a>
