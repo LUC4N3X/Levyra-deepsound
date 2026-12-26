@@ -25,6 +25,10 @@ internal enum class OnboardingStep {
         Taste -> Profile
         YoutubeMusic -> Taste
     }
+
+    companion object {
+        fun fromStorage(value: String): OnboardingStep = entries.firstOrNull { it.name == value } ?: Intro
+    }
 }
 
 internal fun onboardingPrimaryEnabled(

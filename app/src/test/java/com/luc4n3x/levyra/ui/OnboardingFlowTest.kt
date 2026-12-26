@@ -15,6 +15,13 @@ import java.nio.file.Path
 class OnboardingFlowTest {
 
     @Test
+    fun `stored step resumes and unknown values start from the intro`() {
+        OnboardingStep.entries.forEach { assertEquals(it, OnboardingStep.fromStorage(it.name)) }
+        assertEquals(OnboardingStep.Intro, OnboardingStep.fromStorage(""))
+        assertEquals(OnboardingStep.Intro, OnboardingStep.fromStorage("Removed"))
+    }
+
+    @Test
     fun `intro copy is translated for every selectable language`() {
         val english = LevyraStrings.forCode("en")
         LevyraLanguageCatalog.selectableLanguages.forEach { language ->

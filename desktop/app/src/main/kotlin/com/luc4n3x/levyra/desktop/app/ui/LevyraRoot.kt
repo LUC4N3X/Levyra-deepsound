@@ -276,6 +276,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                             model.updateSettings { it.copy(language = language) }
                         },
                         onThemePreview = { mode -> model.updateSettings { it.copy(themeMode = mode) } },
+                        onProgress = model::updateSettingsInBackground,
                         onComplete = { displayName, language, tastes, country ->
                             model.updateSettings {
                                 it.copy(
@@ -284,6 +285,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     selectedTasteIds = tastes,
                                     contentCountry = country,
                                     onboardingCompleted = true,
+                                    onboardingStep = "",
                                     donationPromptVersion = AppInfo.version()
                                 )
                             }

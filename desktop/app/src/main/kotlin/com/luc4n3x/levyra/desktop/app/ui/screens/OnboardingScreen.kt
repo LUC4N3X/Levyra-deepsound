@@ -49,10 +49,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,11 +81,12 @@ import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 fun OnboardingScreen(
     initialSettings: DesktopSettings,
     onLanguagePreview: (AppLanguage) -> Unit,
+    onProgress: suspend ((DesktopSettings) -> DesktopSettings) -> Unit,
     onComplete: (String, AppLanguage, Set<String>, String) -> Unit,
     modifier: Modifier = Modifier,
     onThemePreview: (ThemeMode) -> Unit = {}
 ) {
-    var step by remember { mutableStateOf(OnboardingStep.INTRO) }
+    var step by remember { mutableStateOf(OnboardingStep.fromStorage(initialSettings.onboardingStep)) }
     var theme by remember { mutableStateOf(initialSettings.themeMode) }
     var language by remember { mutableStateOf(initialSettings.language) }
     var name by remember { mutableStateOf(initialSettings.displayName) }
@@ -94,6 +97,19 @@ fun OnboardingScreen(
                 LocaleCatalog.countryForLanguage(initialSettings.language).code
             }
         )
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { Triple(step, tastes, country) }.collect { (reachedStep, chosenTastes, chosenCountry) ->
+            val enteredName = name
+            onProgress { settings ->
+                if (settings.onboardingCompleted) settings else settings.copy(
+                    onboardingStep = reachedStep.name,
+                    displayName = enteredName,
+                    selectedTasteIds = chosenTastes,
+                    contentCountry = chosenCountry
+                )
+            }
+        }
     }
     val strings = stringsFor(language, name)
     val layoutDirection = if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -620,6 +636,10 @@ private enum class OnboardingStep(val accent: Color, val glyph: ImageVector) {
     fun next(): OnboardingStep = entries.getOrElse(ordinal + 1) { this }
 
     fun previous(): OnboardingStep = entries.getOrElse(ordinal - 1) { this }
+
+    companion object {
+        fun fromStorage(value: String): OnboardingStep = entries.firstOrNull { it.name == value } ?: INTRO
+    }
 }
 
 private data class TasteOption(val id: String, val emoji: String, val label: String)

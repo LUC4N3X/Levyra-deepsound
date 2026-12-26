@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Destination {
     HOME,
@@ -235,6 +236,10 @@ class LevyraAppModel internal constructor(
 
     fun updateSettings(transform: (DesktopSettings) -> DesktopSettings) {
         settingsStore.update(transform)
+    }
+
+    suspend fun updateSettingsInBackground(transform: (DesktopSettings) -> DesktopSettings) {
+        withContext(Dispatchers.IO) { settingsStore.update(transform) }
     }
 
     fun toggleFavorite(track: Track) {
