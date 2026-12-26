@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T18:23:44Z",
+  "generatedAt": "2026-12-26T00:37:59Z",
   "items": [
     {
       "song": "All I Want for Christmas Is You",
@@ -152,7 +152,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -399,6 +399,13 @@
       "artist": "Gene Autry",
       "album": "Rudolph The Red Nosed Reindeer And Other Christmas Classics",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/da2aef67d57a4209949c02e7f6fdfcd0.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
+      "artist": "Gwen Stefani, Blake Shelton",
+      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -770,6 +777,13 @@
       "artist": "Bryan Adams",
       "album": "Christmas EP",
       "url": "https://canvaz.scdn.co/upload/artist/3Z02hBLubJxuFJfhacLSDc/video/f9376d64ffd947d6ada874380188d50a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1218,6 +1232,13 @@
       "artist": "Victor Mendivil, Tito Double P",
       "album": "No Hay Ángeles Aquí",
       "url": "https://canvaz.scdn.co/upload/artist/5YqI7p8zYsOpKJtjxYdOce/video/3d6ba6bdaaff4ea58a22401a446ad628.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3447,10 +3468,17 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Deck The Hall",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3748,13 +3776,6 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Modita Antigua",
       "artist": "Ryan Castro, SOG",
       "album": "Modita Antigua",
@@ -3960,7 +3981,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4634,6 +4655,13 @@
       "artist": "Conchita",
       "album": "CAPÍTULO 6 - Bienvenidos a La Vida Adulta",
       "url": "https://canvaz.scdn.co/upload/artist/0TPv1jIhKn4d0boGDxy4LI/video/51562726bfc84012b97599c596b60b48.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Sigue Bailando",
+      "artist": "Merche",
+      "album": "Que me quiten lo cantao",
+      "url": "https://canvaz.scdn.co/upload/artist/27a2VPd27oQbqE2TdiZVTo/video/c8b4785c9e714804bf329f6eec50c18d.cnvs.mp4",
       "scope": "track"
     },
     {
