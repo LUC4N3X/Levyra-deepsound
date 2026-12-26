@@ -132,6 +132,7 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.LevyraLanguageOption
+import com.luc4n3x.levyra.domain.OnboardingDraft
 import com.luc4n3x.levyra.ui.components.LevyraMorphShape
 import com.luc4n3x.levyra.ui.components.LevyraWavyProgress
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
@@ -214,6 +215,8 @@ private fun onboardingHeroPolygon(step: OnboardingStep): RoundedPolygon = when (
 @Composable
 internal fun OnboardingOverlay(
     selectedLanguageCode: String,
+    loadDraft: () -> OnboardingDraft,
+    onDraft: (OnboardingDraft) -> Unit,
     artwork: Map<String, List<String>>,
     youtubeMusic: YoutubeMusicAccountUiState,
     onRequestArtistArtwork: (String, Set<String>) -> Unit,
@@ -227,11 +230,18 @@ internal fun OnboardingOverlay(
     val deviceLanguageCode = remember(currentLocale, selectedLanguageCode) {
         LevyraLanguageCatalog.normalize(currentLocale.toLanguageTag().ifBlank { selectedLanguageCode })
     }
-    var selectedArtists by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val draft = remember { loadDraft() }
+    var selectedArtists by rememberSaveable { mutableStateOf(draft.artistIds.toList()) }
     val selected = selectedArtists.toSet()
-    var name by rememberSaveable { mutableStateOf("") }
-    var step by rememberSaveable { mutableStateOf(OnboardingStep.Intro) }
-    var languageCode by rememberSaveable(deviceLanguageCode) { mutableStateOf(deviceLanguageCode) }
+    var name by rememberSaveable { mutableStateOf(draft.name) }
+    var step by rememberSaveable { mutableStateOf(OnboardingStep.fromStorage(draft.step)) }
+    var languageCode by rememberSaveable(deviceLanguageCode) {
+        mutableStateOf(draft.languageCode.ifBlank { deviceLanguageCode })
+    }
+    LaunchedEffect(step, languageCode, name, selectedArtists) {
+        val chosenLanguage = languageCode.takeIf { it != deviceLanguageCode }.orEmpty()
+        onDraft(OnboardingDraft(step.name, chosenLanguage, name, selected))
+    }
     val strings = rememberLevyraStrings(languageCode) ?: return
     val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(strings.code)
     val youtubeMusicAccount = youtubeMusic.active

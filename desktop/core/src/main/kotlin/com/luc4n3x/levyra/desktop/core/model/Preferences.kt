@@ -160,6 +160,7 @@ data class DesktopSettings(
     val displayName: String = "",
     val selectedTasteIds: Set<String> = emptySet(),
     val onboardingCompleted: Boolean = false,
+    val onboardingStep: String = "",
     val termsAcceptedVersion: Int = 0,
     val donationPromptVersion: String = "",
     val volume: Int = 80,
