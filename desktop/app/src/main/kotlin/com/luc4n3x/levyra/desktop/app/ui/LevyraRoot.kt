@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.AppInfo
 import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
+import com.luc4n3x.levyra.desktop.app.state.QueueStart
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.DesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDesktopListEntrance
@@ -485,17 +486,10 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                                 motionEnabled = playback.current?.musicVideo != true,
                                                                 actions = actions,
                                                                 onBack = model::back,
-                                                                onShuffle = { tracks ->
-                                                                    model.playbackController.playShuffled(
-                                                                        tracks.map { model.downloadController.completedTrack(it) ?: it }
-                                                                    )
-                                                                },
-                                                                onEnqueue = { tracks ->
-                                                                    model.playbackController.enqueueLast(
-                                                                        tracks.map { model.downloadController.completedTrack(it) ?: it }
-                                                                    )
-                                                                },
-                                                                onDownload = model::downloadArtistTracks,
+                                                                onPlay = { artist, index -> model.queueArtist(artist, QueueStart.PLAY, index) },
+                                                                onShuffle = { artist -> model.queueArtist(artist, QueueStart.SHUFFLE, artist.tracks.indices.random()) },
+                                                                onEnqueue = { artist -> model.queueArtist(artist, QueueStart.ENQUEUE) },
+                                                                onDownload = model::downloadArtist,
                                                                 onToggleFollow = model::toggleFollowArtist,
                                                                 onTogglePin = model::togglePinnedArtist,
                                                                 onToggleExclude = model::toggleExcludedArtist,
@@ -522,7 +516,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                                         }
                                                                     )
                                                                 },
-                                                                onDownloadAll = { model.catalogController.loadAllCollectionTracks(model::downloadArtistTracks) },
+                                                                onDownloadAll = { model.catalogController.loadAllCollectionTracks { model.downloadController.enqueueAll(it) } },
                                                                 onOpenCollection = model::openCollection
                                                             )
                                                         }
@@ -1054,6 +1048,9 @@ private fun LibraryHost(
             scope.launch { openDirectory(model.paths.downloadsDirectory.toString()) }
         },
         onCancelDownload = model.downloadController::cancel,
+        onCancelDownloads = model.downloadController::cancelAll,
+        onResumeCancelledDownloads = model.downloadController::retryCancelled,
+        onDeleteCancelledDownloads = model.downloadController::deleteCancelled,
         onRetryDownload = model.downloadController::retry,
         onDeleteDownload = model.downloadController::delete
     )

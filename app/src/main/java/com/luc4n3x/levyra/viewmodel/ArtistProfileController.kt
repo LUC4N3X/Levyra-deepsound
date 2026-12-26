@@ -102,17 +102,18 @@ internal class ArtistProfileController(
                 val appleBiographyDeferred = async {
                     runCatchingPreservingCancellation { artistRepository.appleBiographyFor(clean, appleStorefront) }.getOrNull()
                 }
+                val onPreview: (ArtistProfile) -> Unit = { preview ->
+                    publishArtistPreview(preview, requestedArtistListStateKey, biographyDeferred.completedOrNull())
+                }
                 val profileDeferred = async {
                     resolveArtistProfileReference(
                         browseId = normalizedBrowseId,
                         name = clean,
                         isActive = { isActive },
                         profileByBrowseId = { id, fallbackName ->
-                            artistRepository.profile(id, fallbackName) { preview ->
-                                publishArtistPreview(preview, requestedArtistListStateKey, biographyDeferred.completedOrNull())
-                            }
+                            artistRepository.profile(id, fallbackName, onPreview)
                         },
-                        profileByName = artistRepository::profileFor
+                        profileByName = { fallbackName -> artistRepository.profileFor(fallbackName, onPreview) }
                     )
                 }
                 val profile = profileDeferred.await()
@@ -189,7 +190,9 @@ internal class ArtistProfileController(
                 return@update current
             }
             published = true
-            current.copy(artistProfile = biography?.let { artistRepository.mergeBiography(preview, it) } ?: preview)
+            val openedArtwork = artistPlaceholder?.thumbnailUrl.orEmpty()
+            val visible = if (openedArtwork.isBlank()) preview else preview.copy(thumbnailUrl = openedArtwork)
+            current.copy(artistProfile = biography?.let { artistRepository.mergeBiography(visible, it) } ?: visible)
         }
         if (published && preview.topSongs.isNotEmpty()) {
             scope.launch { refreshArtistMotionArtwork(preview, keepCurrent = true) }

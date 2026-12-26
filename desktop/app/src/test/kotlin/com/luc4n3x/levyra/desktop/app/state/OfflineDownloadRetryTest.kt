@@ -37,6 +37,120 @@ class OfflineDownloadRetryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun cancellingEveryDownloadStopsTheWholeQueueAndKeepsFinishedSongs() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val finished = Track("done", "Done", "Artist", videoUrl = Track.watchUrlOf("done"))
+        val file = Files.write(paths.downloadsDirectory.resolve("done.m4a"), byteArrayOf(1))
+        val queued = (1..150).map { Track("song$it", "Song $it", "Artist", videoUrl = Track.watchUrlOf("song$it")) }
+        val store = DownloadStore.create(paths)
+        store.upsert(DownloadRecord(finished.id, finished, DownloadStatus.COMPLETED, filePath = file.toString()))
+        val resolver = PendingResolver(false)
+        val controller = OfflineDownloadController(backgroundScope, paths, resolver, CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        fun count(status: DownloadStatus) = store.current.records.count { it.status == status }
+        try {
+            (queued + finished).forEach(controller::enqueue)
+            runCurrent()
+            queued.forEach(controller::enqueue)
+            assertEquals(2, count(DownloadStatus.RESOLVING))
+            assertEquals(148, count(DownloadStatus.QUEUED))
+
+            controller.cancelAll()
+            runCurrent()
+            assertEquals(150, count(DownloadStatus.CANCELLED))
+            assertEquals(DownloadStatus.COMPLETED, store.record(finished.id)?.status)
+            assertEquals(2, resolver.attempts)
+
+            controller.enqueue(queued.first())
+            runCurrent()
+            assertEquals(DownloadStatus.RESOLVING, store.record("song1")?.status)
+
+            controller.retryCancelled()
+            runCurrent()
+            assertEquals(2, count(DownloadStatus.RESOLVING))
+            assertEquals(148, count(DownloadStatus.QUEUED))
+
+            controller.cancelAll()
+            runCurrent()
+            val partial = Files.write(paths.downloadsDirectory.resolve("song2.m4a.part"), byteArrayOf(1))
+            store.update("song2") { it.copy(temporaryPath = partial.toString()) }
+            controller.deleteCancelled()
+            assertEquals(listOf(finished.id), store.current.records.map { it.id })
+            assertFalse(Files.exists(partial))
+            assertTrue(Files.exists(file))
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aCancelledDownloadNeitherUndoesAFinishedSongNorStopsTheOneStartedAfterIt() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val store = DownloadStore.create(paths)
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        val (finished, restarted) = listOf("one", "two").map { Track(it, it, "Artist", videoUrl = Track.watchUrlOf(it)) }
+        try {
+            controller.enqueue(finished)
+            controller.enqueue(restarted)
+            runCurrent()
+            store.update(finished.id) { it.copy(status = DownloadStatus.COMPLETED) }
+            controller.cancelAll()
+            controller.enqueue(restarted)
+            runCurrent()
+            assertEquals(DownloadStatus.COMPLETED, store.record(finished.id)?.status)
+            assertEquals(DownloadStatus.RESOLVING, store.record(restarted.id)?.status)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun deletingARunningDownloadRemovesItsFilesOnceItHasStopped() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val store = DownloadStore.create(paths)
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        val song = Track("one", "one", "Artist", videoUrl = Track.watchUrlOf("one"))
+        val partial = Files.write(paths.downloadsDirectory.resolve("one.m4a.part"), byteArrayOf(1))
+        try {
+            controller.enqueue(song)
+            runCurrent()
+            store.update(song.id) { it.copy(temporaryPath = partial.toString()) }
+            controller.delete(song.id)
+            assertTrue(Files.exists(partial))
+            assertNull(store.record(song.id))
+
+            controller.enqueue(song)
+            runCurrent()
+            assertFalse(Files.exists(partial))
+            assertEquals(DownloadStatus.RESOLVING, store.record(song.id)?.status)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun cancellingStopsSongsStillBeingAddedToTheQueue() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val store = DownloadStore.create(paths)
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        fun song(index: Int) = Track("song$index", "Song $index", "Artist", videoUrl = Track.watchUrlOf("song$index"))
+        val cancelledAtTheThird = object : AbstractList<Track>() {
+            override val size = 50
+            override fun get(index: Int): Track {
+                if (index == 2) controller.cancelAll()
+                return song(index)
+            }
+        }
+        val laterSongs = CompletableDeferred<List<Track>>()
+        try {
+            controller.enqueueAll(cancelledAtTheThird)
+            runCurrent()
+            assertEquals(listOf("song1", "song0"), store.current.records.map { it.id })
+
+            controller.enqueueAll(emptyList()) { laterSongs.await() }
+            runCurrent()
+            controller.cancelAll()
+            laterSongs.complete(List(50, ::song))
+            runCurrent()
+            assertEquals(2, store.current.records.size)
+            assertTrue(store.current.records.all { it.status == DownloadStatus.CANCELLED })
+        } finally { controller.shutdown() }
+    }
+
     private fun verifyRetry(expired: Boolean) = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val partial = paths.downloadsDirectory.resolve("matched.m4a.part")

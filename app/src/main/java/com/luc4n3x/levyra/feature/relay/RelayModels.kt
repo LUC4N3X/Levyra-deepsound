@@ -60,10 +60,12 @@ data class RelayPlayerState(
     val repeat: RelayRepeat = RelayRepeat.Off,
     val volume: Int = 0,
     val queue: List<RelayTrack> = emptyList(),
-    val queueIndex: Int = -1
+    val queueIndex: Int = -1,
+    val maxQueue: Int = MAX_QUEUE
 ) {
     companion object {
-        const val MAX_QUEUE = 300
+        const val MAX_QUEUE = 500
+        const val UNDECLARED_MAX_QUEUE = 300
     }
 }
 
@@ -91,6 +93,11 @@ data class RelayLibraryPage(
     }
 }
 
+fun List<RelayTrack>.holdsMostOf(trackIds: Collection<String>): Boolean {
+    val queued = mapTo(hashSetOf()) { it.id }
+    return trackIds.count { it in queued } * 2 > trackIds.size
+}
+
 sealed interface RelayCommand {
     data object ClearQueue : RelayCommand
     data object Play : RelayCommand
@@ -104,7 +111,7 @@ sealed interface RelayCommand {
     data class Jump(val index: Int) : RelayCommand
     data class Remove(val index: Int) : RelayCommand
     data class PlayTracks(val tracks: List<RelayTrack>, val index: Int) : RelayCommand
-    data class Enqueue(val tracks: List<RelayTrack>, val next: Boolean) : RelayCommand
+    data class Enqueue(val tracks: List<RelayTrack>, val next: Boolean, val continues: List<String> = emptyList()) : RelayCommand
     data class PlayLibrary(val trackIds: List<String>, val index: Int) : RelayCommand
 }
 
@@ -115,7 +122,7 @@ interface RelayPlaybackPort {
 
     suspend fun adopt(session: RelaySession): RelayAdoptResult
 
-    suspend fun release(): RelaySession?
+    suspend fun release(maxQueue: Int): RelaySession?
 
     suspend fun resume()
 

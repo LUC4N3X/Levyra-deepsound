@@ -36,6 +36,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.StateFlow
@@ -70,6 +72,7 @@ class OfflineDownloadController(
         .build()
     private val parallelDownloader = DesktopParallelDownloader(baseClient)
     private val jobs = ConcurrentHashMap<String, Job>()
+    private val batches = SupervisorJob(scope.coroutineContext[Job])
     private val permits = Semaphore(MAX_CONCURRENT_DOWNLOADS)
 
     val downloads: StateFlow<DownloadData> = store.downloads
@@ -89,9 +92,11 @@ class OfflineDownloadController(
         return record.takeIf { it.isPlayable && Files.isRegularFile(Path.of(it.filePath)) }?.playableTrack()
     }
 
+    @Synchronized
     fun enqueue(track: Track) {
         if (track.isLocalFile) return
         val id = downloadId(track)
+        if (jobs[id]?.isActive == true) return
         val existing = store.record(id)
         if (existing?.isPlayable == true && Files.isRegularFile(Path.of(existing.filePath))) return
         val now = System.currentTimeMillis()
@@ -115,13 +120,36 @@ class OfflineDownloadController(
         start(id)
     }
 
+    @Synchronized
     fun cancel(id: String) {
         store.update(id) { record ->
             record.copy(status = DownloadStatus.CANCELLED, error = "")
         }
-        jobs.remove(id)?.cancel()
+        jobs[id]?.cancel()
     }
 
+    fun enqueueAll(tracks: List<Track>, remaining: suspend () -> List<Track> = { emptyList() }) {
+        scope.launch(batches) {
+            enqueueWhileActive(tracks)
+            enqueueWhileActive(remaining())
+        }
+    }
+
+    private fun CoroutineScope.enqueueWhileActive(tracks: List<Track>) = tracks.forEach { track ->
+        synchronized(this@OfflineDownloadController) {
+            ensureActive()
+            enqueue(track)
+        }
+    }
+
+    @Synchronized
+    fun cancelAll() {
+        batches.cancelChildren()
+        store.cancelActive()
+        jobs.values.forEach(Job::cancel)
+    }
+
+    @Synchronized
     fun retry(id: String) {
         val record = store.record(id) ?: return
         resolver.refresh(record.track)
@@ -129,16 +157,43 @@ class OfflineDownloadController(
         start(id)
     }
 
+    @Synchronized
+    fun retryCancelled() {
+        val cancelled = cancelledRecords().asReversed()
+        cancelled.forEach { resolver.refresh(it.track) }
+        store.requeue(cancelled.mapTo(hashSetOf()) { it.id })
+        cancelled.forEach { start(it.id) }
+    }
+
+    @Synchronized
+    fun deleteCancelled() {
+        val cancelled = cancelledRecords()
+        cancelled.forEach(::discard)
+        store.removeAll(cancelled.mapTo(hashSetOf()) { it.id })
+    }
+
+    private fun cancelledRecords(): List<DownloadRecord> =
+        store.current.records.filter { it.status == DownloadStatus.CANCELLED }
+
+    @Synchronized
     fun delete(id: String) {
-        jobs.remove(id)?.cancel()
-        val record = store.record(id) ?: return
+        discard(store.record(id) ?: return)
+        store.remove(id)
+    }
+
+    private fun discard(record: DownloadRecord) {
+        val running = jobs[record.id] ?: return deleteFiles(record)
+        running.cancel()
+        running.invokeOnCompletion { deleteFiles(record) }
+    }
+
+    private fun deleteFiles(record: DownloadRecord) {
         runCatching { record.filePath.takeIf { it.isNotBlank() }?.let { Files.deleteIfExists(Path.of(it)) } }
         record.temporaryPath.takeIf { it.isNotBlank() }?.let { rawPath ->
             val temporary = Path.of(rawPath)
             runCatching { Files.deleteIfExists(temporary) }
             cleanupAuxiliaryPartials(temporary)
         }
-        store.remove(id)
     }
 
     fun shutdown() {
@@ -147,8 +202,10 @@ class OfflineDownloadController(
     }
 
     private fun start(id: String) {
-        if (jobs[id]?.isActive == true) return
+        val previous = jobs[id]
+        if (previous?.isActive == true) return
         jobs[id] = scope.launch {
+            previous?.join()
             permits.withPermit {
                 download(id)
             }
@@ -174,8 +231,9 @@ class OfflineDownloadController(
                 writeResolvedDownload(id, enriched, resolved)
             }
         } catch (cancellation: CancellationException) {
-            if (store.record(id)?.status != DownloadStatus.CANCELLED) {
-                store.update(id) { it.copy(status = DownloadStatus.CANCELLED) }
+            val current = jobs[id]
+            if (current == null || current === currentCoroutineContext()[Job]) {
+                store.update(id) { if (it.isActive) it.copy(status = DownloadStatus.CANCELLED) else it }
             }
             throw cancellation
         } catch (error: ExpiredDownloadSource) {

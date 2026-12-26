@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRuntime
+import com.luc4n3x.levyra.desktop.core.model.ArtistDetail
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 import com.luc4n3x.levyra.desktop.core.model.Track
@@ -217,8 +218,20 @@ class LevyraAppModel internal constructor(
         scope.launch { libraryStore.toggleExcludedArtist(artist) }
     }
 
-    fun downloadArtistTracks(tracks: List<Track>) {
-        scope.launch { tracks.forEach(downloadController::enqueue) }
+    fun downloadArtist(artist: ArtistDetail) {
+        downloadController.enqueueAll(artist.tracks) { catalogController.remainingArtistTracks(artist) }
+    }
+
+    fun queueArtist(artist: ArtistDetail, start: QueueStart, index: Int = 0) {
+        val started = artist.tracks.map { downloadController.completedTrack(it) ?: it }
+        when (start) {
+            QueueStart.PLAY -> playbackController.playTracks(started, index)
+            QueueStart.SHUFFLE -> playbackController.playShuffled(started, index)
+            QueueStart.ENQUEUE -> playbackController.enqueueLast(started)
+        }
+        playbackController.extendQueue(started, start) {
+            catalogController.remainingArtistTracks(artist).map { downloadController.completedTrack(it) ?: it }
+        }
     }
 
     fun refreshDiscover() {

@@ -27,6 +27,7 @@ import com.luc4n3x.levyra.feature.relay.RelayState
 import com.luc4n3x.levyra.feature.relay.RelayTrack
 import com.luc4n3x.levyra.feature.relay.RelayTransferPolicy
 import com.luc4n3x.levyra.feature.relay.RelayTrustStore
+import com.luc4n3x.levyra.feature.relay.holdsMostOf
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicLong
@@ -49,6 +50,8 @@ interface RelayRouter {
     fun route(command: (RelayPlayerState) -> RelayCommand): Boolean
 
     fun routePlay(tracks: List<Track>, index: Int): Boolean
+
+    suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean
 }
 
 class RelayController(
@@ -167,6 +170,8 @@ class RelayController(
         return engine.command(RelayCommand.PlayTracks(tracks.take(RelayPlayerState.MAX_QUEUE).map { it.toRelay() }, index))
     }
 
+    override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean = engine.awaitRemote(ready)
+
     private inner class DesktopRelayPort : RelayPlaybackPort {
         override fun state(): RelayPlayerState {
             val current = playback.state.value
@@ -204,7 +209,13 @@ class RelayController(
                 is RelayCommand.PlayTracks -> playback.playTracks(command.tracks.map { it.toDesktop() }, command.index)
                 is RelayCommand.Enqueue -> {
                     val tracks = command.tracks.map { it.toDesktop() }
-                    if (command.next) playback.enqueueNext(tracks) else playback.enqueueLast(tracks)
+                    when {
+                        command.continues.isNotEmpty() -> if (current.queue.items.map { it.toRelay() }.holdsMostOf(command.continues)) {
+                            playback.continueLocalQueue(current.queue.items.filter { it.toRelay().id in command.continues }, tracks, mix = true)
+                        }
+                        command.next -> playback.enqueueNext(tracks)
+                        else -> playback.enqueueLast(tracks)
+                    }
                 }
                 is RelayCommand.PlayLibrary -> {
                     val byId = libraryTracks().associateBy { it.id }
@@ -236,10 +247,10 @@ class RelayController(
             return RelayAdoptResult(true, skipped)
         }
 
-        override suspend fun release(): RelaySession? {
+        override suspend fun release(maxQueue: Int): RelaySession? {
             val current = playback.state.value
             val queue = current.queue
-            if (queue.isEmpty || queue.current == null || queue.items.size > RelayPlayerState.MAX_QUEUE) return null
+            if (queue.isEmpty || queue.current == null || queue.items.size > maxQueue) return null
             val session = RelaySession(
                 tracks = queue.items.map { it.toRelay() },
                 index = queue.index,

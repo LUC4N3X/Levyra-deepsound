@@ -243,7 +243,7 @@ class RelayHost(
                     channel.send(RelayMessage.AdoptResponse(message.requestId, result))
                 }
                 is RelayMessage.Release -> {
-                    val session = portCall(null) { port.release() }
+                    val session = portCall(null) { port.release(message.maxQueue) }
                     channel.send(RelayMessage.ReleaseResponse(message.requestId, session))
                 }
                 RelayMessage.Ping -> channel.send(RelayMessage.Pong)

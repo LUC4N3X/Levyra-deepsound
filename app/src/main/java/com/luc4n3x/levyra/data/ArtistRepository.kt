@@ -439,13 +439,16 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val VIDEO_SECTION_WORDS = setOf("video", "videos", "vídeo", "vídeos", "clip", "clips", "videoclip", "music video")
     }
 
-    suspend fun profileFor(artistName: String): ArtistProfile? = withContext(Dispatchers.IO) {
+    suspend fun profileFor(
+        artistName: String,
+        onPreview: ((ArtistProfile) -> Unit)? = null
+    ): ArtistProfile? = withContext(Dispatchers.IO) {
         val clean = artistName.trim()
         if (clean.length < 2) return@withContext null
         memory[artistIdentityKey(clean)]?.let { return@withContext it }
-        val resolvedArtist = runCatching { artistHitFor(clean) }.getOrNull()
+        val resolvedArtist = runCatchingPreservingCancellation { artistHitFor(clean) }.getOrNull()
         val profile = if (resolvedArtist != null && resolvedArtist.browseId.isNotBlank()) {
-            runCatching { fetchProfile(resolvedArtist.browseId, resolvedArtist.name.ifBlank { clean }) }
+            runCatchingPreservingCancellation { fetchProfile(resolvedArtist.browseId, resolvedArtist.name.ifBlank { clean }, onPreview) }
                 .getOrNull()
                 ?.let { fetched ->
                     fetched.copy(
@@ -457,7 +460,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             null
         }
         if (profile == null) {
-            val fallback = runCatching { fallbackProfile(clean, resolvedArtist) }.getOrNull()
+            val fallback = runCatchingPreservingCancellation { fallbackProfile(clean, resolvedArtist) }.getOrNull()
             return@withContext fallbackProfiles.settle(artistIdentityKey(clean), fallback)
         }
         fallbackProfiles.forget(artistIdentityKey(clean))
@@ -476,6 +479,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         resolved?.also { hit ->
             artistHitMemory[cacheKey] = hit
             artistHitMemory[artistIdentityKey(hit.name)] = hit
+            artistHitMemory[profileBrowseKey(hit.browseId)] = hit
         }
     }
 
@@ -669,7 +673,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val cleanBrowseId = browseId.trim()
         val cleanFallbackName = fallbackName.trim()
         val lookupName = primaryArtistSegment(cleanFallbackName).ifBlank { cleanFallbackName }
-        if (cleanBrowseId.isBlank()) return@withContext profileFor(lookupName)
+        if (cleanBrowseId.isBlank()) return@withContext profileFor(lookupName, onPreview)
 
         val browseKey = profileBrowseKey(cleanBrowseId)
         val cacheKey = artistIdentityKey(lookupName)
@@ -693,7 +697,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             }
             ?.let { return@withContext it }
 
-        profileFor(lookupName)
+        profileFor(lookupName, onPreview)
     }
 
     private suspend fun resolveArtist(query: String): ArtistHit? {
@@ -841,7 +845,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         fallbackName: String,
         onPreview: ((ArtistProfile) -> Unit)? = null
     ): ArtistProfile? = coroutineScope {
-        val cachedPortrait = artistHitMemory["browse:${browseId.lowercase(Locale.ROOT)}"]?.thumbnailUrl.orEmpty()
+        val cachedPortrait = artistHitMemory[profileBrowseKey(browseId)]?.thumbnailUrl.orEmpty()
         val portraitSearch = if (cachedPortrait.isBlank() && fallbackName.isNotBlank()) {
             async { searchArtistPortrait(fallbackName, browseId) }
         } else {
@@ -863,14 +867,14 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             return@coroutineScope null
         }
         val artwork = parseArtistHeaderArtwork(header)
-        val searchPortrait = cachedPortrait.ifBlank {
-            portraitSearch?.await().orEmpty().ifBlank { searchArtistPortrait(name, browseId) }
-        }
-        val thumb = upgradeThumbnail(
+        fun thumbnail(searchPortrait: String) = upgradeThumbnail(
             chooseVerifiedArtistShelfThumbnail(
                 searchThumbnailUrl = searchPortrait,
                 headerPortraitUrl = artwork.portraitUrl
             )
+        )
+        suspend fun readyThumbnail() = thumbnail(
+            cachedPortrait.ifBlank { portraitSearch?.takeIf { it.isCompleted }?.await().orEmpty() }
         )
         val songsPointer = findSongsPointer(root)
         val albumPointers = findReleasePointers(root, "Album", browseId)
@@ -878,7 +882,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val videoPointer = findVideoPointer(root)
         val emptySections = ArtistExpandedSections(emptyList(), emptyList(), emptyList(), emptyList())
         if (onPreview != null) {
-            assembleProfile(root, header, browseId, name, thumb, artwork.bannerUrl, emptySections)?.let(onPreview)
+            assembleProfile(root, header, browseId, name, readyThumbnail(), artwork.bannerUrl, emptySections)?.let(onPreview)
         }
         val expanded = run {
             val firstSongsPage = CompletableDeferred<List<Track>>()
@@ -896,7 +900,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
                 if (songsJob.isActive || (albumsJobs + singlesJobs + videosJob).any { it.isActive }) {
                     suspend fun <T> List<Deferred<List<T>>>.ready(): List<T> = filter { it.isCompleted }.flatMap { it.await() }
                     assembleProfile(
-                        root, header, browseId, name, thumb, artwork.bannerUrl,
+                        root, header, browseId, name, readyThumbnail(), artwork.bannerUrl,
                         ArtistExpandedSections(earlySongs, albumsJobs.ready(), singlesJobs.ready(), listOf(videosJob).ready())
                     )?.let(onPreview)
                 }
@@ -910,14 +914,31 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
                 videos = videosJob.await()
             )
         }
-        assembleProfile(root, header, browseId, name, thumb, artwork.bannerUrl, expanded)
+        val searchPortrait = cachedPortrait.ifBlank {
+            val requestedPortrait = portraitSearch?.await()
+            val quickPortrait = if (name == fallbackName || !requestedPortrait.isNullOrBlank()) requestedPortrait
+                else searchArtistPortrait(name, browseId)
+            quickPortrait ?: run {
+                onPreview?.let { publish ->
+                    assembleProfile(root, header, browseId, name, thumbnail(""), artwork.bannerUrl, expanded)?.let(publish)
+                }
+                searchArtistPortrait(name, browseId, ::postSearch).orEmpty()
+            }
+        }
+        assembleProfile(root, header, browseId, name, thumbnail(searchPortrait), artwork.bannerUrl, expanded)
     }
 
-    private suspend fun searchArtistPortrait(query: String, browseId: String): String = runCatchingPreservingCancellation {
-        music.searchEverything(query, contentLanguage()).artists.firstOrNull { candidate ->
-            candidate.browseId.equals(browseId, ignoreCase = true) && artistNameMatches(query, candidate.name)
-        }?.thumbnailUrl.orEmpty()
-    }.getOrDefault("")
+    private suspend fun searchArtistPortrait(
+        query: String,
+        browseId: String,
+        search: (String) -> JSONObject = ::postSearchFast
+    ): String? = runCatchingPreservingCancellation {
+        search(query).takeIf { it.length() > 0 }?.let { root ->
+            extractArtistSearchHits(root).firstOrNull { candidate ->
+                candidate.browseId.equals(browseId, ignoreCase = true) && artistNameMatches(query, candidate.name)
+            }?.thumbnailUrl.orEmpty()
+        }
+    }.getOrNull()
 
     private fun assembleProfile(
         root: JSONObject,

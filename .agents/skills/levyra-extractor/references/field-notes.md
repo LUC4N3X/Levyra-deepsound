@@ -225,3 +225,41 @@ Verified lessons from resolver, catalog and provider work.
 
 - `PlaylistImportCatalog.search` throws `IOException` when both online branches fail, so an outage stays distinct from an empty catalog. Every caller has to handle it. `viewModelScope` has no exception handler, and the replacement search in `PlaylistLibraryController` closed the app this way.
 - The search retries and waits for the backoff. Up to 3.2.12 it kept running after the sheet closed, so the failure could arrive on another screen. The last screen in a crash report may not be the one that started the work. The sheet now cancels the search when it leaves the screen.
+
+## Artist page first paint (issue #1714, 2026-12)
+
+- The artist `browse` response already holds the header, top songs and releases
+  and arrives in 0.3-0.5 s. Everything else on the page is optional: publish the
+  profile right after it and never make the first paint wait for another request.
+- The first preview used to await a portrait lookup through `searchEverything`,
+  whose client chain allows 14 s per profile and 35 s in total. One slow or
+  throttled search kept the page on its spinner with the data already downloaded.
+- The artist-filtered search returns the same portrait as the overview search
+  (8 of 8 artists checked live), so the lookup uses `postSearchFast`. A child of
+  `coroutineScope` in a blocking call still delays the parent after `cancel()`,
+  so the parallel lookup keeps its short timeout. When it fails (`null`, not a
+  missing match) the full page is published first and only then `postSearch`
+  retries with the long timeouts, so only the photo waits.
+- Artists opened by name go through `profileFor`, which has to pass `onPreview`
+  too. Desktop publishes the same early page from `CatalogRepository.collection`.
+- The artist page never holds every song. Android queue and download actions read
+  the whole catalog through `allArtistSongs`, desktop through
+  `CatalogRepository.artistSongs`; both follow the songs shelf `VL` playlist up to
+  500 songs (YouTube caps that playlist at 150). Desktop starts with the shown
+  songs and adds the others only while most started songs are still in the queue.
+- A Relay host publishes its state every 500 ms, later than the song list can
+  arrive. Wait on the state flow (`RelayEngine.awaitRemote`), without a deadline,
+  until its queue shows what was just sent; playing or clearing something else, or
+  leaving the device, ends the wait. A fixed deadline loses songs on slow Wi-Fi.
+- Each Relay device declares how many queue songs it accepts (`max` in `state` and
+  `release`, 500 now); a peer that declares nothing accepts 300 and silently cuts
+  longer lists, so size what you send with `maxQueue` instead of the constant.
+  `Enqueue` lists in `continues` the songs it follows: the host drops it when its
+  queue no longer holds most of them, because another controller can replace the
+  music before the next state, and a shuffled desktop queue mixes it in. Android
+  mixes every `addLast` while shuffled. Never remix with `Shuffle(false)` then
+  `Shuffle(true)`: it brings back songs that already played.
+- In `OfflineDownloadController` a cancelled job can still be finishing when the
+  same song starts again. The new job joins the old one, and a job writes
+  `CANCELLED` only while it owns the song and the record is still active. Files
+  of a deleted download go away when its job completes, not before.

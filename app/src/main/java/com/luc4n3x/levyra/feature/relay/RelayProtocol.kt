@@ -28,7 +28,7 @@ sealed interface RelayMessage {
     data class ArtworkResponse(val requestId: Long, val data: ByteArray?) : RelayMessage
     data class Adopt(val requestId: Long, val session: RelaySession) : RelayMessage
     data class AdoptResponse(val requestId: Long, val result: RelayAdoptResult) : RelayMessage
-    data class Release(val requestId: Long) : RelayMessage
+    data class Release(val requestId: Long, val maxQueue: Int = RelayPlayerState.MAX_QUEUE) : RelayMessage
     data class ReleaseResponse(val requestId: Long, val session: RelaySession?) : RelayMessage
     data object Ping : RelayMessage
     data object Pong : RelayMessage
@@ -87,6 +87,7 @@ object RelayProtocol {
             put("repeat", state.repeat.ordinal)
             put("vol", state.volume)
             put("index", state.queueIndex)
+            put("max", state.maxQueue)
             if (message.includesQueue) put("queue", tracksJson(state.queue.take(RelayPlayerState.MAX_QUEUE)))
         }
         is RelayMessage.Command -> typed("cmd").apply { commandJson(this, message.command) }
@@ -113,7 +114,7 @@ object RelayProtocol {
             put("ok", message.result.accepted)
             put("skipped", message.result.skipped)
         }
-        is RelayMessage.Release -> typed("release").put("req", message.requestId)
+        is RelayMessage.Release -> typed("release").put("req", message.requestId).put("max", message.maxQueue)
         is RelayMessage.ReleaseResponse -> typed("releaseres").apply {
             put("req", message.requestId)
             message.session?.let { put("session", sessionJson(it)) }
@@ -150,7 +151,8 @@ object RelayProtocol {
                     repeat = RelayRepeat.fromOrdinal(root.optInt("repeat")),
                     volume = root.optInt("vol").coerceIn(0, 100),
                     queue = queue?.let { parseTracks(it, RelayPlayerState.MAX_QUEUE) }.orEmpty(),
-                    queueIndex = root.optInt("index", -1)
+                    queueIndex = root.optInt("index", -1),
+                    maxQueue = root.maxQueue()
                 ),
                 includesQueue = queue != null
             )
@@ -182,7 +184,7 @@ object RelayProtocol {
             root.optLong("req"),
             RelayAdoptResult(root.optBoolean("ok"), root.optInt("skipped").coerceAtLeast(0))
         )
-        "release" -> RelayMessage.Release(root.optLong("req"))
+        "release" -> RelayMessage.Release(root.optLong("req"), root.maxQueue())
         "releaseres" -> RelayMessage.ReleaseResponse(root.optLong("req"), parseSession(root.optJSONObject("session")))
         "ping" -> RelayMessage.Ping
         "pong" -> RelayMessage.Pong
@@ -209,6 +211,7 @@ object RelayProtocol {
             is RelayCommand.Enqueue -> target.put("op", "enqueue")
                 .put("tracks", tracksJson(command.tracks.take(RelayPlayerState.MAX_QUEUE)))
                 .put("next", command.next)
+                .put("continues", JSONArray(command.continues.take(RelayPlayerState.MAX_QUEUE)))
             is RelayCommand.PlayLibrary -> target.put("op", "playLibrary")
                 .put("ids", JSONArray(command.trackIds.take(RelayPlayerState.MAX_QUEUE)))
                 .put("index", command.index)
@@ -233,16 +236,18 @@ object RelayProtocol {
         }
         "enqueue" -> {
             val tracks = root.optJSONArray("tracks")?.let { parseTracks(it, RelayPlayerState.MAX_QUEUE) }.orEmpty()
-            if (tracks.isEmpty()) null else RelayCommand.Enqueue(tracks, root.optBoolean("next"))
+            if (tracks.isEmpty()) null else RelayCommand.Enqueue(tracks, root.optBoolean("next"), trackIds(root.optJSONArray("continues")))
         }
         "playLibrary" -> {
-            val array = root.optJSONArray("ids") ?: return null
-            val ids = (0 until minOf(array.length(), RelayPlayerState.MAX_QUEUE))
-                .mapNotNull { array.optString(it).take(MAX_ID_LENGTH).takeIf(String::isNotBlank) }
+            val ids = trackIds(root.optJSONArray("ids"))
             if (ids.isEmpty()) null else RelayCommand.PlayLibrary(ids, root.optInt("index").coerceIn(0, ids.lastIndex))
         }
         else -> null
     }
+
+    private fun trackIds(array: JSONArray?): List<String> =
+        (0 until minOf(array?.length() ?: 0, RelayPlayerState.MAX_QUEUE))
+            .mapNotNull { array?.optString(it)?.take(MAX_ID_LENGTH)?.takeIf(String::isNotBlank) }
 
     private fun sessionJson(session: RelaySession): JSONObject = JSONObject().apply {
         put("tracks", tracksJson(session.tracks.take(RelayPlayerState.MAX_QUEUE)))
@@ -307,6 +312,9 @@ object RelayProtocol {
     }
 
     private fun typed(type: String): JSONObject = JSONObject().put("t", type)
+
+    private fun JSONObject.maxQueue(): Int =
+        optInt("max", RelayPlayerState.UNDECLARED_MAX_QUEUE).coerceIn(1, RelayPlayerState.MAX_QUEUE)
 
     private fun JSONObject.text(name: String, max: Int): String =
         optString(name).filterNot { it.isISOControl() }.trim().take(max)

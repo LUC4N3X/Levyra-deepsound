@@ -46,6 +46,9 @@ internal object YoutubeMusicArtistPage {
             portraitUrl = ref.artworkUrl.ifBlank { banner },
             bannerUrl = banner,
             tracks = tracks,
+            songsBrowseId = shelves.firstNotNullOfOrNull { shelf ->
+                shelf.more?.optString("browseId")?.takeIf { it.startsWith("VL") && tracks(shelf.renderer, name, videos = false).isNotEmpty() }
+            }.orEmpty(),
             videos = videos,
             albums = releaseCards.filter { it.first == ReleaseType.Album }.map { it.second },
             singles = releaseCards.filter { it.first.isSingleLike }.map { it.second },

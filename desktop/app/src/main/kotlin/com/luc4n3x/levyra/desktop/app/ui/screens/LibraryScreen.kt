@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -84,6 +85,9 @@ fun LibraryScreen(
     onClearHistory: () -> Unit,
     onOpenDownloadsFolder: () -> Unit,
     onCancelDownload: (String) -> Unit,
+    onCancelDownloads: () -> Unit,
+    onResumeCancelledDownloads: () -> Unit,
+    onDeleteCancelledDownloads: () -> Unit,
     onRetryDownload: (String) -> Unit,
     onDeleteDownload: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -105,6 +109,8 @@ fun LibraryScreen(
     }
     val orderedDownloads = remember(downloads.records) { downloads.records.sortedByDescending { it.updatedAt } }
     val completedCount = orderedDownloads.count { it.status == DownloadStatus.COMPLETED }
+    val activeCount = orderedDownloads.count { it.isActive }
+    val cancelledCount = orderedDownloads.count { it.status == DownloadStatus.CANCELLED }
     val searchResults = remember(query, library, orderedDownloads) {
         val needle = query.trim()
         if (needle.isEmpty()) {
@@ -316,6 +322,21 @@ fun LibraryScreen(
                     EmptyState(icon = OfflineIcons.Download, title = strings.libraryEmptyDownloads, body = strings.downloadAction)
                 }
             } else {
+                if (activeCount > 1) {
+                    item(key = "library-downloads-active") {
+                        DownloadGroupHeader("${shared.downloadsInProgress} · $activeCount") {
+                            OutlinedButton(onClick = onCancelDownloads) { Text(strings.downloadCancel) }
+                        }
+                    }
+                }
+                if (cancelledCount > 1) {
+                    item(key = "library-downloads-cancelled") {
+                        DownloadGroupHeader("${shared.localizeDownloadState(DownloadStatus.CANCELLED.name)} · $cancelledCount") {
+                            OutlinedButton(onClick = onResumeCancelledDownloads) { Text(shared.resumeDownload) }
+                            OutlinedButton(onClick = onDeleteCancelledDownloads) { Text(strings.downloadRemove) }
+                        }
+                    }
+                }
                 items(orderedDownloads.size, key = { orderedDownloads[it].id }) { index ->
                     val record = orderedDownloads[index]
                     DownloadLibraryRow(
@@ -522,6 +543,18 @@ internal fun LibraryCollectionRow(
 }
 
 @Composable
+private fun DownloadGroupHeader(title: String, actions: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        actions()
+    }
+}
+
+@Composable
 private fun DownloadLibraryRow(
     record: DownloadRecord,
     shape: Shape,
@@ -539,7 +572,7 @@ private fun DownloadLibraryRow(
         DownloadStatus.DOWNLOADING -> strings.downloadDownloading
         DownloadStatus.COMPLETED -> strings.downloadCompleted
         DownloadStatus.FAILED -> strings.downloadFailed
-        DownloadStatus.CANCELLED -> strings.downloadCancel
+        DownloadStatus.CANCELLED -> SharedStrings.forCode(strings.languageCode).localizeDownloadState(record.status.name)
     }
     val statusColor = when (record.status) {
         DownloadStatus.COMPLETED -> accent

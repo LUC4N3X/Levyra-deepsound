@@ -45,6 +45,35 @@ class RelayProtocolTest {
     }
 
     @Test
+    fun aQueueReplacedByAnotherControllerNoLongerHoldsWhatWasStarted() {
+        val started = listOf("a", "b", "c")
+
+        assertEquals(true, listOf(relayTrack("a"), relayTrack("c"), relayTrack("z")).holdsMostOf(started))
+        assertEquals(false, listOf(relayTrack("a"), relayTrack("z")).holdsMostOf(started))
+    }
+
+    @Test
+    fun aPeerThatDeclaresNoQueueLimitKeepsTheOriginalOne() {
+        val state = """{"t":"state","index":0}""".toByteArray()
+        val release = """{"t":"release","req":4}""".toByteArray()
+
+        assertEquals(300, (RelayProtocol.decode(state) as RelayMessage.State).state.maxQueue)
+        assertEquals(RelayMessage.Release(4, 300), RelayProtocol.decode(release))
+        assertEquals(RelayMessage.Release(4, 500), RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Release(4))))
+    }
+
+    @Test
+    fun aFullQueueWithLongNamesFitsInOneFrame() {
+        val queue = List(RelayPlayerState.MAX_QUEUE) { index ->
+            RelayTrack("video$index", "\u97f3".repeat(120), "\u97f3".repeat(120), "\u97f3".repeat(120), 180_000L,
+                "https://lh3.googleusercontent.com/" + "a".repeat(200), "USRC17607839", explicit = true)
+        }
+        val message = RelayMessage.State(RelayPlayerState(queue = queue, queueIndex = 499), includesQueue = true)
+
+        assertEquals(message, RelayProtocol.decode(RelayProtocol.encode(message)))
+    }
+
+    @Test
     fun commandsRoundTrip() {
         val commands = listOf(
             RelayCommand.Play,
@@ -60,6 +89,7 @@ class RelayProtocolTest {
             RelayCommand.Remove(2),
             RelayCommand.PlayTracks(listOf(relayTrack("x"), relayTrack("y")), 1),
             RelayCommand.Enqueue(listOf(relayTrack("z")), next = true),
+            RelayCommand.Enqueue(listOf(relayTrack("z")), next = false, continues = listOf("a", "b")),
             RelayCommand.PlayLibrary(listOf("local:1", "local:2"), 1)
         )
 

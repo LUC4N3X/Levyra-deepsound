@@ -64,8 +64,9 @@ internal class FakePlaybackPort(
         return RelayAdoptResult(true, skipped)
     }
 
-    override suspend fun release(): RelaySession? {
+    override suspend fun release(maxQueue: Int): RelaySession? {
         val track = current.track ?: return null
+        if (current.queue.size > maxQueue) return null
         val session = RelaySession(
             tracks = current.queue.ifEmpty { listOf(track) },
             index = current.queueIndex.coerceAtLeast(0),
