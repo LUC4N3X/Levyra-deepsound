@@ -132,6 +132,9 @@
   report the still tiny frame in between, and on some starts the window stays at
   80x66 in the right position. Waiting for `isVisible` before adding the
   `NSToolbar` did not fix it. The smoke test starts the app 20 times to catch it.
+- The Mac app supports macOS 11, but the runners are newer. Check when a system
+  tool first shipped before a script uses it: `lockf` arrived in macOS 13, so the
+  updater locks with `shlock`, which is there from macOS 11.
 - `WindowDraggableArea` reads the pointer when it handles the press. On a slow
   Mac a scripted drag has already moved by then, so pause after the mouse down.
 - System play, pause and stop go through `PlaybackController.play`, `pause` and

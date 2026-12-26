@@ -51,6 +51,16 @@ class MacAppReplacementTest {
         assertFalse(Files.exists(app.resolveSibling("${app.fileName}.update")))
     }
 
+    @Test
+    fun aSecondUpdateLeavesTheRunningOneAlone() {
+        val app = installedApp()
+        val staged = Files.createDirectory(app.resolveSibling("${app.fileName}.update"))
+
+        assertEquals(75, update(app, "shlock" to "exit 1"))
+        assertEquals("installed", Files.readString(app.resolve("version")))
+        assertTrue(Files.exists(staged))
+    }
+
     private fun installedApp(): Path {
         assumeTrue(Files.isExecutable(Path.of("/bin/sh")))
         val app = temporary.newFolder("Applications", "Levyra (Intel).app").toPath()
@@ -61,7 +71,7 @@ class MacAppReplacementTest {
     private fun update(app: Path, stub: Pair<String, String>): Int {
         val tools = temporary.newFolder("tools").toPath()
         val stubs = mapOf(
-            "lockf" to "shift 4\nexec \"\$@\"",
+            "shlock" to "exit 0",
             "hdiutil" to "exit 0",
             "codesign" to "exit 0",
             "open" to "exit 0",

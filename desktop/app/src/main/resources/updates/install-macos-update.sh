@@ -1,11 +1,12 @@
 #!/bin/sh
 set -eu
-if [ "${4:-}" != locked ]; then exec lockf -k -t 0 "$0.lock" /bin/sh "$0" "$1" "$2" "$3" locked; fi
 parent=$1
 image=$2
 app=$3
 next="$app.update"
 previous="$app.previous"
+lock="$app.lock"
+shlock -f "$lock" -p $$ || exit 75
 installed=$(ls -di "$app")
 mount=$(mktemp -d)
 
@@ -13,7 +14,7 @@ finish() {
     status=$?
     hdiutil detach "$mount" -force -quiet || true
     if [ ! -d "$app" ] && [ -d "$previous" ]; then mv "$previous" "$app"; fi
-    rm -rf "$next" "$previous"
+    rm -rf "$next" "$previous" "$lock"
     open "$app"
     [ "$status" -eq 0 ] || open "$image"
 }
