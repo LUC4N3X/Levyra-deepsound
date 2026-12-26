@@ -377,13 +377,15 @@ class PlaybackController(
             if (added.isEmpty()) return@launch
             val continuesPlay = start != QueueStart.ENQUEUE
             val startedIds = started.mapTo(hashSetOf()) { relayTrackOf(it).id }
-            while (relayRouter?.awaitRemote { !continuesPlay || it.queue.holdsMostOf(startedIds) } == true) {
-                val sent = routeRemote { state ->
-                    val tracks = added.take(state.maxQueue - started.size).map(::relayTrackOf)
+            var room = 0
+            while (relayRouter?.awaitRemote { room = it.maxQueue - it.queue.size; it.queue.holdsMostOf(startedIds) } == true) {
+                val tracks = added.take(room.coerceAtLeast(0)).map(::relayTrackOf).ifEmpty { return@launch }
+                val sent = routeRemote {
                     RelayCommand.Enqueue(
                         tracks = if (start == QueueStart.SHUFFLE) tracks.shuffled() else tracks,
                         next = false,
-                        continues = if (continuesPlay) startedIds.toList() else emptyList()
+                        continues = startedIds.toList(),
+                        mix = continuesPlay
                     )
                 }
                 if (sent) return@launch

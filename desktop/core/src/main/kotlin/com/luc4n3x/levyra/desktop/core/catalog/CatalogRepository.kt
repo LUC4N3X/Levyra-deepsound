@@ -26,6 +26,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -223,8 +224,16 @@ class CatalogRepository(
     suspend fun artistSongs(artist: ArtistDetail): List<Track> = withContext(dispatcher) {
         if (artist.songsBrowseId.isBlank()) return@withContext emptyList()
         pagedTracks(artist.name, ARTIST_SONGS_LIMIT, ARTIST_SONGS_CONTINUATIONS) { continuation ->
-            musicBrowse(artist.songsBrowseId, continuation = continuation)
+            browseSongsPage(artist.songsBrowseId, continuation)
         }
+    }
+
+    private suspend fun browseSongsPage(browseId: String, continuation: String): JSONObject? {
+        for (retryDelayMs in SONGS_PAGE_RETRY_DELAYS_MS) {
+            musicBrowse(browseId, continuation = continuation)?.let { return it }
+            delay(retryDelayMs)
+        }
+        return musicBrowse(browseId, continuation = continuation)
     }
 
     private suspend fun pagedTracks(
@@ -469,6 +478,7 @@ private const val PERSONAL_MIX_TRACK_LIMIT = 200
 private const val PERSONAL_MIX_CONTINUATIONS = 3
 private const val ARTIST_SONGS_LIMIT = 500
 private const val ARTIST_SONGS_CONTINUATIONS = 19
+private val SONGS_PAGE_RETRY_DELAYS_MS = longArrayOf(500L, 2_000L)
 private const val GENERATED_MIX_TTL_MS = 6L * 60L * 60L * 1_000L
 private const val MAX_GENERATED_MIX_SNAPSHOTS = 24
 

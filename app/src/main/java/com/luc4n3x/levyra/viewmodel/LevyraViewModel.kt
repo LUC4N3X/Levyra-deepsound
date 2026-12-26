@@ -287,7 +287,6 @@ import com.luc4n3x.levyra.feature.relay.RelayRepeat
 import com.luc4n3x.levyra.feature.relay.RelaySession
 import com.luc4n3x.levyra.feature.relay.RelayState
 import com.luc4n3x.levyra.feature.relay.RelayTrack
-import com.luc4n3x.levyra.feature.relay.holdsMostOf
 import com.luc4n3x.levyra.data.storypost.StoryPost
 import com.luc4n3x.levyra.data.storypost.StoryPostKind
 import com.luc4n3x.levyra.data.storypost.isStoryPost
@@ -2495,8 +2494,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
             is RelayCommand.Jump -> if (command.index in current.queue.indices) queueEngine.select(command.index)?.let(::startResolve)
             is RelayCommand.Remove -> if (command.index in current.queue.indices) removeFromQueueLocal(command.index)
-            is RelayCommand.Enqueue -> if (command.continues.isEmpty() || current.queue.map(::relayTrackOf).holdsMostOf(command.continues)) {
-                val tracks = command.tracks.map(::trackFromRelay)
+            is RelayCommand.Enqueue -> {
+                val tracks = command.tracksFor(current.queue.map(::relayTrackOf)).map(::trackFromRelay)
                 if (tracks.isNotEmpty()) {
                     if (command.next) queueEngine.playNext(tracks) else queueEngine.addLast(tracks)
                     refreshQueuePrefetch()

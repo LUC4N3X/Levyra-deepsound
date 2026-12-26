@@ -9,6 +9,7 @@ import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -52,7 +53,7 @@ class CatalogControllerArtistPreviewTest {
         assertEquals("UCartist", controller.collection.value.ref?.id)
     }
 
-    @Test fun artistActionsReachEverySongBeyondTheOnesShown() = withBlockedSections { controller, sections ->
+    @Test fun artistActionsReachEverySongBeyondTheOnesShownWhenAPageFailsOnce() = withBlockedSections { controller, sections ->
         controller.openCollection(artist)
         val early = withTimeout(5_000) { controller.collection.first { it.artist != null } }
         sections.countDown()
@@ -65,9 +66,11 @@ class CatalogControllerArtistPreviewTest {
     private fun withBlockedSections(block: suspend (CatalogController, CountDownLatch) -> Unit) = runBlocking {
         val directory = Files.createTempDirectory("levyra-artist-preview-test")
         val sections = CountDownLatch(1)
+        val failedOnce = AtomicBoolean()
         val scope = CoroutineScope(Job() + Dispatchers.Default)
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             val request = Buffer().also { chain.request().body?.writeTo(it) }.readUtf8()
+            val failed = request.contains("\"continuation\":\"next\"") && failedOnce.compareAndSet(false, true)
             val body = if (request.contains("UCartist")) {
                 ARTIST_PAGE
             } else {
@@ -78,7 +81,7 @@ class CatalogControllerArtistPreviewTest {
                     else -> """{"contents":[${album("MPREfirst", "First")},${album("MPREsecond", "Second")}]}"""
                 }
             }
-            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK").body(body.toResponseBody()).build()
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (failed) 503 else 200).message("OK").body(body.toResponseBody()).build()
         }.build()
         try {
             block(

@@ -111,7 +111,13 @@ sealed interface RelayCommand {
     data class Jump(val index: Int) : RelayCommand
     data class Remove(val index: Int) : RelayCommand
     data class PlayTracks(val tracks: List<RelayTrack>, val index: Int) : RelayCommand
-    data class Enqueue(val tracks: List<RelayTrack>, val next: Boolean, val continues: List<String> = emptyList()) : RelayCommand
+    data class Enqueue(val tracks: List<RelayTrack>, val next: Boolean, val continues: List<String> = emptyList(), val mix: Boolean = false) : RelayCommand {
+        fun tracksFor(queue: List<RelayTrack>): List<RelayTrack> = when {
+            continues.isEmpty() -> tracks
+            queue.holdsMostOf(continues) -> tracks.take((RelayPlayerState.MAX_QUEUE - queue.size).coerceAtLeast(0))
+            else -> emptyList()
+        }
+    }
     data class PlayLibrary(val trackIds: List<String>, val index: Int) : RelayCommand
 }
 

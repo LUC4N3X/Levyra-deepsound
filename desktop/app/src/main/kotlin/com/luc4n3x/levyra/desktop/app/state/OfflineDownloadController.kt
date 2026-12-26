@@ -34,8 +34,11 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
@@ -201,11 +204,13 @@ class OfflineDownloadController(
         jobs.clear()
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun start(id: String) {
         val previous = jobs[id]
         if (previous?.isActive == true) return
-        jobs[id] = scope.launch {
-            previous?.join()
+        jobs[id] = scope.launch(start = CoroutineStart.ATOMIC) {
+            withContext(NonCancellable) { previous?.join() }
+            ensureActive()
             permits.withPermit {
                 download(id)
             }
@@ -395,7 +400,7 @@ class OfflineDownloadController(
         runCatching { Files.deleteIfExists(parallelTemporary) }
 
         val completedSize = Files.size(target)
-        store.update(id) { record ->
+        finish(id, target) { record ->
             record.copy(
                 track = track,
                 status = DownloadStatus.COMPLETED,
@@ -426,6 +431,11 @@ class OfflineDownloadController(
         }
     }
 
+    @Synchronized
+    private fun finish(id: String, target: Path, completed: (DownloadRecord) -> DownloadRecord) {
+        if (store.record(id) == null) Files.deleteIfExists(target) else store.update(id, completed)
+    }
+
     private suspend fun writeDashDownload(id: String, track: Track, resolved: ResolvedAudio) {
         check(resolved.offlineAllowed && resolved.codec.equals("flac", true))
         val manifest = com.luc4n3x.levyra.desktop.core.localmusic.resolveLocalFile(resolved.url)
@@ -441,7 +451,7 @@ class OfflineDownloadController(
         currentCoroutineContext().ensureActive()
         moveAtomically(partial, target)
         val size = Files.size(target)
-        store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, target) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }
@@ -461,7 +471,7 @@ class OfflineDownloadController(
         currentCoroutineContext().ensureActive()
         moveAtomically(partial, target)
         val size = Files.size(target)
-        store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, target) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }

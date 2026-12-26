@@ -1048,9 +1048,9 @@ private fun LibraryHost(
             scope.launch { openDirectory(model.paths.downloadsDirectory.toString()) }
         },
         onCancelDownload = model.downloadController::cancel,
-        onCancelDownloads = model.downloadController::cancelAll,
-        onResumeCancelledDownloads = model.downloadController::retryCancelled,
-        onDeleteCancelledDownloads = model.downloadController::deleteCancelled,
+        onCancelDownloads = { model.changeDownloads { cancelAll() } },
+        onResumeCancelledDownloads = { model.changeDownloads { retryCancelled() } },
+        onDeleteCancelledDownloads = { model.changeDownloads { deleteCancelled() } },
         onRetryDownload = model.downloadController::retry,
         onDeleteDownload = model.downloadController::delete
     )

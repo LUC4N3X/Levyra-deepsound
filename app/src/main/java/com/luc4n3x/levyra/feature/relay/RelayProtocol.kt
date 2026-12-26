@@ -37,7 +37,7 @@ sealed interface RelayMessage {
 
 object RelayProtocol {
     const val VERSION = 1
-    const val MAX_FRAME_BYTES = 1024 * 1024
+    const val MAX_FRAME_BYTES = 3 * 1024 * 1024
     const val MAX_ARTWORK_BYTES = 512 * 1024
     const val MAX_NAME_LENGTH = 48
     private const val MAX_TEXT_LENGTH = 300
@@ -212,6 +212,7 @@ object RelayProtocol {
                 .put("tracks", tracksJson(command.tracks.take(RelayPlayerState.MAX_QUEUE)))
                 .put("next", command.next)
                 .put("continues", JSONArray(command.continues.take(RelayPlayerState.MAX_QUEUE)))
+                .put("mix", command.mix)
             is RelayCommand.PlayLibrary -> target.put("op", "playLibrary")
                 .put("ids", JSONArray(command.trackIds.take(RelayPlayerState.MAX_QUEUE)))
                 .put("index", command.index)
@@ -236,7 +237,7 @@ object RelayProtocol {
         }
         "enqueue" -> {
             val tracks = root.optJSONArray("tracks")?.let { parseTracks(it, RelayPlayerState.MAX_QUEUE) }.orEmpty()
-            if (tracks.isEmpty()) null else RelayCommand.Enqueue(tracks, root.optBoolean("next"), trackIds(root.optJSONArray("continues")))
+            if (tracks.isEmpty()) null else RelayCommand.Enqueue(tracks, root.optBoolean("next"), trackIds(root.optJSONArray("continues")), root.optBoolean("mix"))
         }
         "playLibrary" -> {
             val ids = trackIds(root.optJSONArray("ids"))

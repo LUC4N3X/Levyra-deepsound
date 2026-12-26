@@ -53,6 +53,26 @@ class RelayProtocolTest {
     }
 
     @Test
+    fun aContinuationFillsOnlyTheRoomLeftInTheQueueItFollows() {
+        val queue = (1..498).map { relayTrack("q$it") }
+        val rest = (1..5).map { relayTrack("r$it") }
+
+        assertEquals(rest.take(2), RelayCommand.Enqueue(rest, next = false, continues = listOf("q1")).tracksFor(queue))
+        assertEquals(emptyList<RelayTrack>(), RelayCommand.Enqueue(rest, next = false, continues = listOf("x")).tracksFor(queue))
+        assertEquals(rest, RelayCommand.Enqueue(rest, next = false).tracksFor(queue))
+    }
+
+    @Test
+    fun aFullQueueWithTheLongestMultibyteNamesFitsOneFrame() {
+        val name = "\u97f3".repeat(300)
+        val queue = (1..RelayPlayerState.MAX_QUEUE).map { RelayTrack(id = "id$it", title = name, artist = name, album = name) }
+
+        val decoded = RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(RelayPlayerState(queue = queue), includesQueue = true)))
+
+        assertEquals(queue, (decoded as RelayMessage.State).state.queue)
+    }
+
+    @Test
     fun aPeerThatDeclaresNoQueueLimitKeepsTheOriginalOne() {
         val state = """{"t":"state","index":0}""".toByteArray()
         val release = """{"t":"release","req":4}""".toByteArray()
@@ -89,7 +109,7 @@ class RelayProtocolTest {
             RelayCommand.Remove(2),
             RelayCommand.PlayTracks(listOf(relayTrack("x"), relayTrack("y")), 1),
             RelayCommand.Enqueue(listOf(relayTrack("z")), next = true),
-            RelayCommand.Enqueue(listOf(relayTrack("z")), next = false, continues = listOf("a", "b")),
+            RelayCommand.Enqueue(listOf(relayTrack("z")), next = false, continues = listOf("a", "b"), mix = true),
             RelayCommand.PlayLibrary(listOf("local:1", "local:2"), 1)
         )
 

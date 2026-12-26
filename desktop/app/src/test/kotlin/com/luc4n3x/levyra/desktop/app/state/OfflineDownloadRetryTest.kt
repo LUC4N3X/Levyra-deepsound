@@ -7,8 +7,11 @@ import com.luc4n3x.levyra.desktop.core.stream.*
 import java.nio.file.Files
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -97,6 +100,38 @@ class OfflineDownloadRetryTest {
             runCurrent()
             assertEquals(DownloadStatus.COMPLETED, store.record(finished.id)?.status)
             assertEquals(DownloadStatus.RESOLVING, store.record(restarted.id)?.status)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aSongCancelledTwiceWaitsForItsFirstDownloadToStopBeforeStartingAgain() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val stopped = CompletableDeferred<Unit>()
+        var attempts = 0
+        val resolver = object : StreamResolver {
+            override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
+                attempts++
+                withContext(NonCancellable) { stopped.await() }
+                awaitCancellation()
+            }
+            override fun refresh(track: Track) = Unit
+            override fun invalidate(track: Track) = Unit
+        }
+        val controller = OfflineDownloadController(backgroundScope, paths, resolver, CatalogRepository(),
+            SettingsStore.create(paths), DownloadStore.create(paths), { _, _ -> error("Unexpected transcoding") })
+        val song = Track("one", "one", "Artist", videoUrl = Track.watchUrlOf("one"))
+        try {
+            controller.enqueue(song)
+            runCurrent()
+            repeat(2) {
+                controller.cancelAll()
+                controller.retryCancelled()
+            }
+            runCurrent()
+            assertEquals(1, attempts)
+
+            stopped.complete(Unit)
+            runCurrent()
+            assertEquals(2, attempts)
         } finally { controller.shutdown() }
     }
 

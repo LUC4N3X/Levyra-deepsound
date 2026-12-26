@@ -441,11 +441,42 @@ class PlaybackRecoveryTest {
             controller.relayRouter = host
             try {
                 controller.enqueueLast(started)
+                host.publish()
                 controller.extendQueue(started, QueueStart.ENQUEUE) { rest }
                 runCurrent()
                 assertEquals((started + rest).take(limit).map { it.id }, host.queue.items.map { it.id })
             } finally { controller.shutdown() }
         }
+    }
+
+    @Test fun aQueuedArtistStaysInOrderWithinTheLimitAndNeverRefillsAnotherQueue() = runTest {
+        val started = listOf(track("one"), track("two"))
+        val rest = (1..500).map { track("deep$it") }
+        val host = RemoteHost()
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        controller.relayRouter = host
+        try {
+            controller.playShuffled((1..100).map { track("before$it") })
+            host.queue = host.queue.withShuffle(true)
+            controller.enqueueLast(started)
+            host.publish()
+            controller.extendQueue(started, QueueStart.ENQUEUE) { rest }
+            runCurrent()
+            assertEquals((started + rest).take(400).map { it.id }, host.queue.items.drop(100).map { it.id })
+
+            host.publish()
+            controller.extendQueue(started, QueueStart.ENQUEUE) { listOf(track("late")) }
+            runCurrent()
+            assertEquals(500, host.queue.items.size)
+
+            val songs = CompletableDeferred<List<Track>>()
+            controller.extendQueue(started, QueueStart.ENQUEUE) { songs.await() }
+            host.queue = PlayerQueue()
+            host.publish()
+            songs.complete(rest)
+            runCurrent()
+            assertTrue(host.queue.isEmpty)
+        } finally { controller.shutdown() }
     }
 
     @Test fun theRestOfAnArtistFollowsTheMusicBackWhenTheOtherDeviceIsLeft() = runTest {
@@ -486,9 +517,9 @@ class PlaybackRecoveryTest {
             when (val sent = command(state)) {
                 is RelayCommand.Shuffle -> queue = queue.withShuffle(sent.enabled)
                 is RelayCommand.Enqueue -> {
-                    val tracks = sent.tracks.map { Track(it.id, it.title, it.artist, videoUrl = Track.watchUrlOf(it.id)) }
+                    val tracks = sent.tracksFor(queue.items.map(::relayTrackOf)).map { Track(it.id, it.title, it.artist, videoUrl = Track.watchUrlOf(it.id)) }
                     queue = when {
-                        sent.continues.isNotEmpty() -> queue.continueFrom(queue.items.filter { it.id in sent.continues }, tracks, mix = true)
+                        sent.continues.isNotEmpty() -> queue.continueFrom(queue.items.filter { it.id in sent.continues }, tracks, sent.mix)
                         sent.next -> queue.enqueueNext(tracks)
                         else -> queue.enqueueLast(tracks)
                     }

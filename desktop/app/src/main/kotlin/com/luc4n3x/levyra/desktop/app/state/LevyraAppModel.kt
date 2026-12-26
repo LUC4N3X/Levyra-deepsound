@@ -218,6 +218,10 @@ class LevyraAppModel internal constructor(
         scope.launch { libraryStore.toggleExcludedArtist(artist) }
     }
 
+    fun changeDownloads(change: OfflineDownloadController.() -> Unit) {
+        scope.launch(Dispatchers.IO) { downloadController.change() }
+    }
+
     fun downloadArtist(artist: ArtistDetail) {
         downloadController.enqueueAll(artist.tracks) { catalogController.remainingArtistTracks(artist) }
     }

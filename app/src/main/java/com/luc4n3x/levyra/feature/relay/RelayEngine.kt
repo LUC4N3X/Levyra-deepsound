@@ -193,7 +193,7 @@ class RelayEngine(
     suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean {
         val device = _state.value.activeDeviceId ?: return false
         return _state.first { state ->
-            state.activeDeviceId != device || state.controllingRemote && state.remote?.state?.let(ready) == true
+            state.activeDeviceId != device || state.controllingRemote && link?.remote?.value?.state?.let(ready) == true
         }.activeDeviceId == device
     }
 

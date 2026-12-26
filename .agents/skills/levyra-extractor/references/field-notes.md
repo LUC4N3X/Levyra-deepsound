@@ -256,10 +256,14 @@ Verified lessons from resolver, catalog and provider work.
   longer lists, so size what you send with `maxQueue` instead of the constant.
   `Enqueue` lists in `continues` the songs it follows: the host drops it when its
   queue no longer holds most of them, because another controller can replace the
-  music before the next state, and a shuffled desktop queue mixes it in. Android
+  music before the next state, and takes only what fits. With `mix` a shuffled
+  desktop queue spreads the songs among the upcoming ones. Judge readiness on the
+  current link's snapshot, because the engine keeps the old one while it
+  reconnects. 500 songs with long names need frames above 1 MiB. Android
   mixes every `addLast` while shuffled. Never remix with `Shuffle(false)` then
   `Shuffle(true)`: it brings back songs that already played.
 - In `OfflineDownloadController` a cancelled job can still be finishing when the
-  same song starts again. The new job joins the old one, and a job writes
+  same song starts again. The new job joins the old one even when it is
+  cancelled too (`ATOMIC` plus `NonCancellable`), and a job writes
   `CANCELLED` only while it owns the song and the record is still active. Files
   of a deleted download go away when its job completes, not before.

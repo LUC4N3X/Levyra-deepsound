@@ -27,7 +27,6 @@ import com.luc4n3x.levyra.feature.relay.RelayState
 import com.luc4n3x.levyra.feature.relay.RelayTrack
 import com.luc4n3x.levyra.feature.relay.RelayTransferPolicy
 import com.luc4n3x.levyra.feature.relay.RelayTrustStore
-import com.luc4n3x.levyra.feature.relay.holdsMostOf
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicLong
@@ -208,11 +207,11 @@ class RelayController(
                 RelayCommand.ClearQueue -> playback.clearQueue()
                 is RelayCommand.PlayTracks -> playback.playTracks(command.tracks.map { it.toDesktop() }, command.index)
                 is RelayCommand.Enqueue -> {
-                    val tracks = command.tracks.map { it.toDesktop() }
+                    val queued = current.queue.items
+                    val tracks = command.tracksFor(queued.map { it.toRelay() }).map { it.toDesktop() }
                     when {
-                        command.continues.isNotEmpty() -> if (current.queue.items.map { it.toRelay() }.holdsMostOf(command.continues)) {
-                            playback.continueLocalQueue(current.queue.items.filter { it.toRelay().id in command.continues }, tracks, mix = true)
-                        }
+                        command.continues.isNotEmpty() ->
+                            playback.continueLocalQueue(queued.filter { it.toRelay().id in command.continues }, tracks, command.mix)
                         command.next -> playback.enqueueNext(tracks)
                         else -> playback.enqueueLast(tracks)
                     }
