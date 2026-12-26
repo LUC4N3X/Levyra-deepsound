@@ -34,7 +34,7 @@ Evidence, not intent, decides every rule.
 2. **Exhaustive execution.** List every requirement and touched invariant first; close each or report it open, never drop one silently. Check edge cases, every caller, and the other platforms before calling a path working. No placeholder, mock, stub, `TODO`, or pseudo-code unless the owner asked.
 3. **Root cause first.** Inspect current code and nearby tests, capture evidence, and confirm the hypothesis before editing. Fix the owning layer with the smallest coherent change, reusing existing owners; no symptom patch, swallowed exception, or empty catch.
 4. **Autonomous engineering.** Proceed on authorized, reversible, low-risk steps and answer questions from the repository first. Ask only when an indispensable input is missing or an action is destructive, irreversible, security-sensitive, or outside authorization. Name a better approach in one sentence, still finish the requested scope, and offer extras instead of doing them.
-5. **Regression shield.** Trace callers, dependencies, persisted data, and shared state before editing, and keep Android, Windows, and Linux working. Touch an uninvolved platform only for required parity or a stated technical need.
+5. **Regression shield.** Trace callers, dependencies, persisted data, and shared state before editing, and keep Android, Windows, Linux, and macOS working. Touch an uninvolved platform only for required parity or a stated technical need.
 6. **Performance first.** Weigh CPU, memory, latency, jank, battery, network, and artifact size when affected, and keep blocking network, database, disk, parsing, decoding, extraction, and native media work off UI threads. Add a dependency only under "Dependencies" below, and make no performance claim without a before/after measurement.
 7. **Evidence-based testing.** Iterate with the fastest focused check, then run the checks covering the whole change, following the owner's build and gate preferences. Never skip, weaken, or rewrite tests, assertions, lint, hooks, or gates to get green. Name each check that could not run and why, including physical hardware.
 8. **Independent final audit.** After the last material edit, review the complete diff as an outside reviewer for regressions, logic errors, races, leaks, lifecycle, security, and out-of-scope churn, through `/code-review` or the runtime's review stage; fix and re-review.
@@ -94,7 +94,7 @@ The compact rules above replace automatic loading of `levyra-context-efficiency`
 ## Repository map
 
 - `app/`, `providers/<service>/android/`, `skins/<skin>/`: Android client and its source roots; apply `app/AGENTS.md`.
-- `desktop/`: Windows and Linux client; apply `desktop/AGENTS.md`.
+- `desktop/`: Windows, Linux, and macOS client; apply `desktop/AGENTS.md`.
 - `.github/`: CI/release automation; apply `.github/AGENTS.md`.
 - `docs/`: documentation; apply `docs/AGENTS.md`.
 - `docs/project/`: durable requirements, roadmap, and active tasks.
@@ -139,8 +139,9 @@ These decisions come from the owner and outrank older documents, but never weake
 - Keep audio/song and native-video modes distinct. Motion artwork is decorative and must never delay audible playback.
 - Keep playback, MediaSession, notification, Android Auto, queue, and background service synchronized.
 - Do not add telemetry or tracking unless explicitly requested.
-- Deliver every new APK feature and user-facing change on Windows and Linux in the same PR, and record platform limitations in the PR.
-- All three platforms use `levyraVersionName` in root `gradle.properties`; a verified new APK release receives Windows and Linux downloads built from the same commit.
+- Deliver every new APK feature and user-facing change on Windows, Linux, and macOS in the same PR, and record platform limitations in the PR.
+- macOS gets everything Windows and Linux get: a desktop change that relies on a Windows or Linux API ships with its macOS counterpart in the same PR, and `desktop/README.md` lists what macOS still lacks.
+- Every platform uses `levyraVersionName` in root `gradle.properties`; a verified new APK release receives Windows, Linux, and macOS downloads built from the same commit.
 - Android UI follows Levyra's Material 3 Expressive design direction, not generic templates. For Kotlin and Android UI work, consult the upstream `kotlin-footguns` and `material-3` skills in focused phases per `docs/ai/UPSTREAM_ANDROID_SKILLS.md`; keep the two-skill cap.
 - Preserve lifecycle, cancellation, identity/generation, retry, timeout, concurrency, and bounded-storage semantics.
 

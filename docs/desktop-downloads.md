@@ -1,9 +1,9 @@
 # Download Levyra Desktop
 
-Windows and Linux run the same Desktop app: the same interface, 47 languages,
+Windows, Linux and macOS run the same Desktop app: the same interface, 47 languages,
 preferred 320 kbps audio, optional FLAC, library, downloads, lyrics, and queue.
 
-Android, Windows, and Linux downloads publish together under the shared `v<version>`
+Android, Windows, Linux, and macOS downloads publish together under the shared `v<version>`
 release tag on [GitHub Releases](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest).
 
 | System | Download | Installation |
@@ -13,6 +13,7 @@ release tag on [GitHub Releases](https://github.com/LUC4N3X/Levyra-deepsound/rel
 | Fedora / RPM-based Linux, x64 | [Latest release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest) | Download the RPM asset and install with `sudo dnf install ./LEVYRA-Linux-*-x64.rpm`; VLC comes from the Fedora repositories |
 | Any Linux desktop with Flatpak, x64 | [Latest release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest) | Download the `.flatpak` asset and install with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak` |
 | Other Linux desktops, x64 | [Latest release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest) | Install VLC, extract the `tar.gz` archive, then run `Levyra/bin/Levyra` |
+| macOS 11 or later, Apple silicon and Intel | [Latest release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest), after 3.2.13 | Install VLC, download the `arm64` DMG for Apple silicon or the `x64` DMG for Intel, and drag Levyra to Applications. On first launch, allow it in System Settings > Privacy & Security > Open Anyway |
 
 Each package includes a SHA-256 sidecar. The portable builds include their Java
 runtime and require system libVLC. The Flatpak bundle includes libVLC. Linux desktop media controls use MPRIS/D-Bus;

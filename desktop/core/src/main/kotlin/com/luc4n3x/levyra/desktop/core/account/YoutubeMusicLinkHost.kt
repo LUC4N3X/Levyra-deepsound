@@ -9,10 +9,10 @@ import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicLinkOffer
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicLinkPayload
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicLinkResult
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicLinkStatus
+import com.luc4n3x.levyra.desktop.core.localHostName
 import java.io.File
 import java.io.IOException
 import java.net.Inet4Address
-import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
@@ -328,7 +328,7 @@ internal fun localLinkDevice(): YoutubeMusicLinkDevice {
         osName.startsWith("Windows") -> System.getenv("COMPUTERNAME")
         else -> System.getenv("HOSTNAME") ?: runCatching { File("/etc/hostname").readText().trim() }.getOrNull()
     }?.takeIf { it.isNotBlank() }
-        ?: runCatching { InetAddress.getLocalHost().hostName }.getOrNull()
+        ?: localHostName()
         ?: "Levyra Desktop"
     return YoutubeMusicLinkDevice(name.take(48), osName.take(48))
 }

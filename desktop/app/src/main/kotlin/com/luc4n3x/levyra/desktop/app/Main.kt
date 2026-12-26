@@ -16,13 +16,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.SwingWindow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Tray
-import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -47,12 +49,14 @@ import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.DesktopUpdateHost
 import com.luc4n3x.levyra.desktop.app.ui.LevyraRoot
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraTitleBar
+import com.luc4n3x.levyra.desktop.app.ui.components.MacTitleBarArea
 import com.luc4n3x.levyra.desktop.app.ui.components.TextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalLevyraAppIcon
 import com.luc4n3x.levyra.desktop.app.ui.components.appIconResource
 import org.jetbrains.compose.resources.getDrawableResourceBytes
 import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraAppIconPainter
+import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarkPainter
 import com.luc4n3x.levyra.domain.LevyraAppIcon
 import androidx.compose.ui.graphics.painter.Painter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
@@ -69,9 +73,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
 
-@OptIn(ExperimentalCoilApi::class)
+@OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
     DesktopCrashHandler.install()
+    if (DesktopPlatform.isMac) System.setProperty("apple.awt.enableTemplateImages", "true")
     val initialPayload = DesktopLinkRouter.launchPayload(args)
     val instanceManager = DesktopInstanceManager.acquire(initialPayload) ?: return
     val motionScale = DesktopMotionScale()
@@ -171,6 +176,17 @@ fun main(args: Array<String>) {
             onDispose { instanceManager.close() }
         }
 
+        LaunchedEffect(Unit) {
+            MacDesktopIntegration.install(
+                onReopen = ::showMainWindow,
+                onOpenLink = { payload ->
+                    showMainWindow()
+                    routeLink(payload)
+                },
+                onQuit = ::quit
+            )
+        }
+
         LaunchedEffect(instanceManager) {
             instanceManager.requests.collect { payload ->
                 showMainWindow()
@@ -199,19 +215,22 @@ fun main(args: Array<String>) {
                     routeLink(payload)
                 }).also { it.start() }
             } else null
+            val macMedia = if (mediaKeysEnabled && DesktopPlatform.isMac) {
+                MacNowPlaying(container.playbackController, container.appModel.relayController.playerState).also { it.start() }
+            } else null
             val mediaKeys = if (mediaKeysEnabled) {
                 WindowsMediaKeys { action ->
                     when (action) {
                         MediaKeyAction.PLAY_PAUSE -> container.playbackController.togglePlayPause()
                         MediaKeyAction.NEXT -> container.playbackController.next(automatic = false)
                         MediaKeyAction.PREVIOUS -> container.playbackController.previous()
-                        MediaKeyAction.STOP -> container.playbackController.stop()
+                        MediaKeyAction.STOP -> container.playbackController.stopFromSystem()
                     }
                 }.takeIf { it.start() }
             } else {
                 null
             }
-            onDispose { mediaKeys?.stop(); linuxMedia?.close() }
+            onDispose { mediaKeys?.stop(); linuxMedia?.close(); macMedia?.close() }
         }
 
         val activeStrings = strings ?: return@awaitApplication
@@ -225,7 +244,7 @@ fun main(args: Array<String>) {
         }
 
         LevyraTray(
-            icon = appIcon,
+            icon = if (DesktopPlatform.isMac) levyraMarkPainter() else appIcon,
             strings = activeStrings,
             playbackController = container.playbackController,
             trackTooltip = playback.current?.let { track ->
@@ -242,7 +261,7 @@ fun main(args: Array<String>) {
             onQuit = ::quit
         )
 
-        Window(
+        SwingWindow(
             onCloseRequest = ::closeWindow,
             state = windowState,
             visible = windowVisible,
@@ -265,7 +284,8 @@ fun main(args: Array<String>) {
                     )
                     true
                 }
-            }
+            },
+            init = MacWindowChrome::extendContent
         ) {
             val systemDark = isSystemInDarkTheme()
             val darkWindow = when (settings.themeMode) {
@@ -277,6 +297,11 @@ fun main(args: Array<String>) {
             DisposableEffect(window, darkWindow) {
                 WindowsWindowStyling.apply(window, darkWindow)
                 onDispose { persistWindow() }
+            }
+
+            val fullscreen = windowState.placement == WindowPlacement.Fullscreen
+            LaunchedEffect(window, darkWindow, fullscreen) {
+                MacWindowChrome.style(window, darkWindow, fullscreen)
             }
 
             LaunchedEffect(restorePulse, windowVisible) {
@@ -300,33 +325,44 @@ fun main(args: Array<String>) {
                 onDispose { caption?.release() }
             }
 
+            fun toggleMaximize() {
+                windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
+                    WindowPlacement.Floating
+                } else {
+                    WindowPlacement.Maximized
+                }
+            }
+
+            val titleBar: @Composable (WindowsCaption?, Dp) -> Unit = { activeCaption, leadingInset ->
+                LevyraTheme(themeMode = settings.themeMode) {
+                    LevyraTitleBar(
+                        caption = activeCaption,
+                        leadingInset = leadingInset,
+                        searchLabel = activeStrings.searchPlaceholder,
+                        miniPlayerLabel = activeStrings.miniPlayer.takeIf { playback.current != null },
+                        miniPlayerActive = miniPlayerVisible,
+                        maximized = windowState.placement == WindowPlacement.Maximized,
+                        minimizeLabel = activeStrings.windowMinimize,
+                        maximizeLabel = activeStrings.windowMaximize,
+                        restoreLabel = activeStrings.windowRestore,
+                        closeLabel = activeStrings.close,
+                        onSearch = { container.appModel.navigate(Destination.SEARCH) },
+                        onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
+                        onMinimize = { windowState.isMinimized = true },
+                        onToggleMaximize = ::toggleMaximize,
+                        onClose = ::closeWindow
+                    )
+                }
+            }
+
             CompositionLocalProvider(LocalLevyraAppIcon provides selectedAppIcon) {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    caption?.let { activeCaption ->
-                        LevyraTheme(themeMode = settings.themeMode) {
-                            LevyraTitleBar(
-                                caption = activeCaption,
-                                searchLabel = activeStrings.searchPlaceholder,
-                                miniPlayerLabel = activeStrings.miniPlayer.takeIf { playback.current != null },
-                                miniPlayerActive = miniPlayerVisible,
-                                maximized = windowState.placement == WindowPlacement.Maximized,
-                                minimizeLabel = activeStrings.windowMinimize,
-                                maximizeLabel = activeStrings.windowMaximize,
-                                restoreLabel = activeStrings.windowRestore,
-                                closeLabel = activeStrings.close,
-                                onSearch = { container.appModel.navigate(Destination.SEARCH) },
-                                onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
-                                onMinimize = { windowState.isMinimized = true },
-                                onToggleMaximize = {
-                                    windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
-                                        WindowPlacement.Floating
-                                    } else {
-                                        WindowPlacement.Maximized
-                                    }
-                                },
-                                onClose = ::closeWindow
-                            )
+                    if (DesktopPlatform.isMac) {
+                        MacTitleBarArea(onToggleMaximize = ::toggleMaximize) {
+                            titleBar(null, if (fullscreen) TITLE_BAR_INSET else TRAFFIC_LIGHTS_INSET)
                         }
+                    } else {
+                        caption?.let { titleBar(it, TITLE_BAR_INSET) }
                     }
                     Box(modifier = Modifier.weight(1f)) {
                         DesktopUpdateHost(
@@ -437,8 +473,10 @@ private fun persistPlacement(
 ) {
     runCatching {
         val current = container.windowPlacementStore.read()
-        if (windowState.placement == WindowPlacement.Maximized) {
-            container.windowPlacementStore.write(current.copy(maximized = true))
+        if (windowState.placement != WindowPlacement.Floating) {
+            container.windowPlacementStore.write(
+                current.copy(maximized = windowState.placement == WindowPlacement.Maximized)
+            )
             return@runCatching
         }
         val position = windowState.position
@@ -500,3 +538,5 @@ private fun PlaybackUiState.withoutTransientUiTicks(): PlaybackUiState = copy(
 private const val ARTWORK_CACHE_BYTES = 512L * 1024L * 1024L
 private const val MIN_WINDOW_WIDTH = 960
 private const val MIN_WINDOW_HEIGHT = 640
+private val TITLE_BAR_INSET = 12.dp
+private val TRAFFIC_LIGHTS_INSET = 84.dp

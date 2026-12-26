@@ -30,7 +30,7 @@ Load what the first one selects. In Claude Code, the second one wins when it pri
 
 Follow the Levyra Engineering Protocol and these `AGENTS.md` sections: "Code without AI tells", "Improve what you touch", and "Dependencies". These rules decide most runs:
 
-1. Ship every APK change to Windows and Linux in the same PR, and write any platform limit in the PR body.
+1. Ship every APK change to Windows, Linux, and macOS in the same PR, and write any platform limit in the PR body.
 2. Never bump `levyraVersionName`.
 3. Add no code comments or KDoc.
 4. Put no new UI in `LevyraApp.kt`.

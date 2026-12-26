@@ -26,8 +26,8 @@ class BrowserCookieImportTest {
 
     private fun linux() = BrowserCookieImport(home, { null }, windows = false, keyringPassword = { null })
 
-    private fun firefoxProfile(rows: List<List<Any>>, containers: Boolean = true) {
-        val root = Files.createDirectories(home.resolve(".mozilla/firefox"))
+    private fun firefoxProfile(rows: List<List<Any>>, containers: Boolean = true, root: Path = home.resolve(".mozilla/firefox")) {
+        Files.createDirectories(root)
         Files.writeString(
             root.resolve("profiles.ini"),
             "[General]\nStartWithLastProfile=1\n\n[Profile0]\nName=default-release\nIsRelative=1\nPath=abc.default-release\n"
@@ -99,6 +99,30 @@ class BrowserCookieImportTest {
     }
 
     @Test
+    fun chromiumOnMacUsesTheKeychainPassword() {
+        val sealed = chromiumEncrypt("v10", "keychain", "mac".toByteArray(), iterations = 1_003)
+        assertEquals("mac", decryptChromium(sealed, ".youtube.com", 23, mac = true) { "keychain".toByteArray() })
+        try {
+            decryptChromium(sealed, ".youtube.com", 23, mac = true) { null }
+            fail("decrypted without the Keychain password")
+        } catch (error: BrowserImportException) {
+            assertEquals(BrowserImportFailure.KeyUnavailable, error.failure)
+        }
+    }
+
+    @Test
+    fun macBrowsersAreFoundInApplicationSupport() = runBlocking {
+        val support = home.resolve("Library/Application Support")
+        Files.write(Files.createDirectories(support.resolve("Google/Chrome/Default")).resolve("Cookies"), byteArrayOf(0))
+        firefoxProfile(listOf(listOf(".youtube.com", "SAPISID", "sap", "/", now + 3_600, "")), root = support.resolve("Firefox"))
+        val import = BrowserCookieImport(home, { null }, windows = false, mac = true, keyringPassword = { null })
+        val profiles = import.profiles()
+        assertEquals(listOf(BrowserKind.Firefox, BrowserKind.Chrome), profiles.map { it.kind })
+        assertEquals(listOf(BrowserProfileStatus.Ready, BrowserProfileStatus.Ready), profiles.map { it.status })
+        assertEquals("SAPISID=sap", import.cookieHeader(profiles.first()))
+    }
+
+    @Test
     fun chromiumOnWindowsIsListedAsProtected() = runBlocking {
         val network = Files.createDirectories(home.resolve("AppData/Local/Google/Chrome/User Data/Default/Network"))
         Files.write(network.resolve("Cookies"), byteArrayOf(0))
@@ -154,9 +178,9 @@ class BrowserCookieImportTest {
         assertEquals(1_700_000_000L, chromiumExpiry((1_700_000_000L + 11_644_473_600L) * 1_000_000L))
     }
 
-    private fun chromiumEncrypt(prefix: String, password: String, plain: ByteArray): ByteArray {
+    private fun chromiumEncrypt(prefix: String, password: String, plain: ByteArray, iterations: Int = 1): ByteArray {
         val key = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1")
-            .generateSecret(PBEKeySpec(password.toCharArray(), "saltysalt".toByteArray(), 1, 128)).encoded
+            .generateSecret(PBEKeySpec(password.toCharArray(), "saltysalt".toByteArray(), iterations, 128)).encoded
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
         cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(ByteArray(16) { ' '.code.toByte() }))
         return prefix.toByteArray() + cipher.doFinal(plain)

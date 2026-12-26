@@ -1,6 +1,6 @@
 # Levyra desktop field notes
 
-- Every APK feature or fix also ships on Windows and Linux in the same PR
+- Every APK feature or fix also ships on Windows, Linux, and macOS in the same PR
   (`desktop/core` for data, `desktop/app` for UI). State any platform limit in
   the PR.
 - Shared i18n under `ui/i18n/**` must not import Android-only types, or desktop
@@ -112,6 +112,38 @@
 - A launched write can still be queued when the next song starts, and
   `shutdown()` cancels it. Finished plays wait in `unsavedListens` until a write
   succeeds, and `shutdown()` writes what is left.
+- On macOS never call `InetAddress.getLocalHost()`: a `.local` name goes through
+  multicast DNS, which can block startup for tens of seconds and opens the "find
+  devices on local networks" prompt over the window. Use `localHostName()`.
+- macOS runners coalesce timers, so tests with 100 ms margins fail there. CI sets
+  `kern.timer.coalescing_enabled=0` before the desktop tests.
+- macOS Keychain access goes through `/usr/bin/security`, with secrets on stdin.
+  The app is ad-hoc signed, so its code hash changes on every update and an
+  item owned by the app itself would ask for the password after each one.
+- Never add a `RelayPlatform` id. The host signs it in the handshake and older
+  clients read an unknown id as `other`, so they reject the signature and cannot
+  connect. A Mac keeps `other`, which shows the computer icon.
+- To press a media key in a macOS test, build the `NSEvent` through ctypes and
+  post its `CGEvent`. The same event posted from JavaScript for Automation
+  returned no error and never reached the app.
+- Set `apple.awt.fullWindowContent` in the `init` of `SwingWindow`, before the
+  native window exists. Compose creates that window in `pack()` and applies the
+  size and position after it, so changing the property from the content makes AWT
+  report the still tiny frame in between, and on some starts the window stays at
+  80x66 in the right position. Waiting for `isVisible` before adding the
+  `NSToolbar` did not fix it. The smoke test starts the app 20 times to catch it.
+- The Mac app supports macOS 11, but the runners are newer. Check when a system
+  tool first shipped before a script uses it: `lockf` arrived in macOS 13, so the
+  updater locks with `shlock`, which is there from macOS 11.
+- `WindowDraggableArea` reads the pointer when it handles the press. On a slow
+  Mac a scripted drag has already moved by then, so pause after the mouse down.
+- System play, pause and stop go through `PlaybackController.play`, `pause` and
+  `stopFromSystem`. They route to the Relay device first; `stop()` is local only,
+  and Relay has no stop command, so a remote stop is a pause.
+- When the keyring holds the key of an existing Relay file and does not answer,
+  the store keeps its values in memory for that run and leaves the file alone.
+  Writing after the key comes back replaced the saved identity and unpaired every
+  device. A new install without a keyring uses the key file instead.
 
 ## Local YouTube decoder (2026-12)
 

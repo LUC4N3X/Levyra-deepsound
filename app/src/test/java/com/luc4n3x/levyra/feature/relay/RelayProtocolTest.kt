@@ -9,6 +9,11 @@ import org.junit.Test
 class RelayProtocolTest {
 
     @Test
+    fun macComputersSendAPlatformEveryVersionCanSign() {
+        assertEquals("other", RelayPlatform.current("Mac OS X").id)
+    }
+
+    @Test
     fun stateRoundTripKeepsPlayerFieldsAndQueue() {
         val queue = listOf(relayTrack("a"), relayTrack("b"))
         val state = RelayPlayerState(

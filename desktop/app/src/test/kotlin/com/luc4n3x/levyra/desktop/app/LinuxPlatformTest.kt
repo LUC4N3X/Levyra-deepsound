@@ -32,7 +32,8 @@ class LinuxPlatformTest {
         assertEquals("desktop-linux-v", DesktopUpdateTarget.detect("Linux", "amd64", "ID=linuxmint\nID_LIKE=\"ubuntu debian\"")?.tagPrefix)
         assertNull(DesktopUpdateTarget.detect("Linux", "aarch64", "ID=ubuntu"))
         assertNull(DesktopUpdateTarget.detect("Linux", "amd64", "ID=arch"))
-        assertNull(DesktopUpdateTarget.detect("Mac OS X", "amd64"))
+        assertEquals("LEVYRA-macOS-1.3.0-arm64.dmg", DesktopUpdateTarget.detect("Mac OS X", "aarch64")?.assetName("1.3.0"))
+        assertEquals("LEVYRA-macOS-1.3.0-x64.dmg", DesktopUpdateTarget.detect("Mac OS X", "x86_64")?.assetName("1.3.0"))
         assertNull(DesktopUpdateTarget.detect("Linux", "amd64", "ID=ubuntu\nID_LIKE=debian", sandboxed = true))
     }
 

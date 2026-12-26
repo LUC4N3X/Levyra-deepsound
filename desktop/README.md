@@ -1,6 +1,6 @@
 # Levyra Desktop
 
-Levyra's shared desktop client for Windows and Linux, written in Kotlin with Compose Multiplatform.
+Levyra's shared desktop client for Windows, Linux and macOS, written in Kotlin with Compose Multiplatform.
 
 It shares the Android project's YouTube extractor (`providers/youtube/extractor`), reuses the same localization catalog, and plays audio through libvlc.
 
@@ -22,14 +22,14 @@ It shares the Android project's YouTube extractor (`providers/youtube/extractor`
 - Editorial charts, Fresh Currents, genre collections, and a listening-based For You shelf
 - Playback speed between 0.75x and 2x, applied to the current track and kept across sessions
 - Sleep timer with presets or end-of-track mode, with the remaining time shown in the player
-- System-wide media keys on Windows, so playback stays controllable from the tray or the background
+- System-wide media keys on Windows and macOS, so playback stays controllable from the tray or the background
 - Full desktop player with a close action and direct offline-download control
 - Separate resizable mini player that can stay always on top
 - Single-instance protection: opening Levyra again brings the existing window to the foreground
 - `levyra://` protocol support and direct opening of YouTube and YouTube Music links
 - Automatic Windows update checks with SHA-256 verification
 - Local crash reports that can be copied directly from the error dialog
-- Artwork-derived accent color, light and dark themes, and a coordinated Windows title bar
+- Artwork-derived accent color, light and dark themes, and Levyra's own title bar on Windows and macOS
 - Official Levyra icon in the window, tray, sidebar, and installer
 
 ## First Launch
@@ -88,7 +88,7 @@ Levyra keeps only one active instance. A second launch does not initialize the L
 
 ## Deep Links
 
-On Windows, Levyra registers the user-level `levyra://` protocol without requiring administrator privileges.
+On Windows, Levyra registers the user-level `levyra://` protocol without requiring administrator privileges. On macOS the installed app declares the protocol.
 
 Examples:
 
@@ -102,7 +102,7 @@ Direct YouTube, YouTube Music, and `youtu.be` URLs are also accepted. When Levyr
 
 ## Windows Updates
 
-Android, Windows, and Linux read `levyraVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
+Android, Windows, Linux, and macOS read `levyraVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
 
 Levyra checks shared release tags and recognizes legacy Desktop release tags. When a newer version is available, Levyra:
 
@@ -189,7 +189,7 @@ desktop/
   core/      models, YouTube extractor, stream resolution, downloads, and persistence
   player/    audio-player abstraction, libvlc implementation, and playback queue
   app/       Compose UI, onboarding, Library, lifecycle, updates, and Windows packaging
-  packaging/ Windows icon used by jpackage
+  packaging/ icons and package checks for each platform
 ```
 
 - `core` does not depend on Compose. It is pure Kotlin/JVM and contains testable application logic.
@@ -249,11 +249,11 @@ cmake --build desktop/build/levyrajs
 cmake --install desktop/build/levyrajs --prefix desktop/app/resources/windows-x64
 ```
 
-On Linux, drop the `-G` option and use `desktop/app/resources/linux-x64` as the prefix. CI builds the Linux library on Ubuntu 22.04 so it loads on glibc 2.35 and later.
+On Linux, drop the `-G` option and use `desktop/app/resources/linux-x64` as the prefix. CI builds the Linux library on Ubuntu 22.04 so it loads on glibc 2.35 and later. On macOS, drop `-G` too, add `-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0`, and use `desktop/app/resources/macos-arm64` or `desktop/app/resources/macos-x64`.
 
 ## Local Data
 
-Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%\Levyra` on Windows:
+Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%\Levyra` on Windows and `~/Library/Application Support/Levyra` on macOS:
 
 | Path | Contents |
 |---|---|
@@ -286,7 +286,9 @@ Preferences, Library data, downloads, and artwork cache are stored in `%APPDATA%
 | `←` | previous track in the mini player |
 | `Esc` | close the mini player |
 
-The hardware media keys (play/pause, next, previous, stop) are registered system wide on Windows while `globalMediaKeys` is enabled, so playback stays controllable when Levyra is in the tray or behind another window. Windows assigns each media key to a single process: if another player already owns them, Levyra keeps working with its in-window shortcuts.
+The hardware media keys (play/pause, next, previous, stop) are registered system wide on Windows while `globalMediaKeys` is enabled, so playback stays controllable when Levyra is in the tray or behind another window. Windows assigns each media key to a single process: if another player already owns them, Levyra keeps working with its in-window shortcuts. On macOS the same setting also fills Now Playing in Control Center.
+
+On macOS `⌘` works in place of `Ctrl`, except with `M` and `Q`, which macOS keeps for itself.
 
 The complete list is also shown in Settings, under the keyboard shortcuts section.
 
@@ -370,3 +372,43 @@ DEB on Ubuntu and the real RPM in a Fedora container, and checks each installed 
 through MPRIS: local WAV playback, seek, pause/resume, track switching, second launch,
 exit and reopening. Real GNOME/KDE Wayland, tray extensions and hardware media keys
 still need desktop-session acceptance checks.
+
+## macOS packages
+
+macOS uses the same application, UI, translations and playback owners as Windows
+and Linux. The package is experimental: `desktop-macos.yml` builds it, but it is not
+attached to releases yet. Each Mac architecture needs its own build, made on that
+architecture with JDK 21:
+
+```bash
+brew install --cask vlc
+cd desktop
+./gradlew assemble check
+./gradlew packageReleaseDmg
+```
+
+Releases after 3.2.13 include the DMGs. Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
+Levyra to Applications. Install [VLC](https://www.videolan.org/vlc/download-macosx.html)
+for the same architecture in `/Applications`. The app is not notarized, so the first
+launch needs System Settings, Privacy & Security, Open Anyway.
+
+Data lives in `~/Library/Application Support/Levyra`. The Dock icon reopens a window
+closed to the menu bar, and quitting from the menu saves the session first.
+
+Linked accounts are encrypted with a key kept in the Keychain. If the Keychain is not
+available, the key goes in that same folder, readable only by your user, so leave the
+folder out of backups you share.
+
+Install only the DMGs in Releases. Pull request runs build DMGs too, but only for testing.
+
+Browser sign-in import reads Firefox, LibreWolf and the Chromium browsers. For Chromium
+browsers macOS asks for your approval before it hands over their Keychain password.
+In-app updates check the SHA-256, replace the app and reopen it. When the app is in a
+folder it cannot write to, the DMG opens instead. If the Mac shuts down during an update and
+Levyra is missing from Applications, rename `Levyra.app.previous` there to
+`Levyra.app`, or install the DMG again.
+
+CI installs the DMG on Apple silicon and Intel runners, plays a local WAV, moves, zooms
+and reopens the window, opens a `levyra://` link, pauses and resumes with the play
+key, quits through the macOS quit event, starts the app again and runs the updater on
+the installed copy.

@@ -115,11 +115,11 @@ internal class LinuxMprisService(
     override fun Raise() = dispatch(onRaise)
     override fun Quit() = dispatch(onQuit)
     override fun PlayPause() = dispatch(controller::togglePlayPause)
-    override fun Stop() = dispatch(controller::stop)
+    override fun Stop() = dispatch(controller::stopFromSystem)
     override fun Next() = dispatch(::nextTrack)
     override fun Previous() = dispatch { advance(controller::previous) }
-    override fun Pause() = dispatch { if (controller.state.value.status in ACTIVE) controller.togglePlayPause() }
-    override fun Play() = dispatch { if (controller.state.value.status !in ACTIVE) controller.togglePlayPause() }
+    override fun Pause() = dispatch(controller::pause)
+    override fun Play() = dispatch(controller::play)
     override fun OpenUri(uri: String) = dispatch { if (DesktopLinkRouter.launchPayload(arrayOf(uri)).isNotBlank()) onOpen(uri) }
     override fun Seek(offset: Long) = dispatch {
         val state = controller.state.value

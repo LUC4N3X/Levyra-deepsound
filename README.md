@@ -46,7 +46,7 @@ Offline downloads save to your storage as standard audio files with embedded met
 
 YouTube Music sign-in is optional. Connecting your account adds personal mixes and two-way playlist sync, and your imported music stays on your device if you sign out later. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-Android, Windows and Linux share a Kotlin and Compose Multiplatform codebase. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
+Android, Windows, Linux and macOS share a Kotlin and Compose Multiplatform codebase. The macOS version, for Apple silicon and Intel, is new and joins Releases with the version after 3.2.13. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
 
 I maintain the project independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas.
 
@@ -109,7 +109,7 @@ I maintain the project independently alongside contributors who translate the ap
 ### Playback & audio
 
 - Optional 320 kbps track matching and **lossless FLAC** streaming
-- Native playback with Media3 and ExoPlayer on Android and libVLC on Windows and Linux
+- Native playback with Media3 and ExoPlayer on Android and libVLC on Windows, Linux and macOS
 - Gapless playback, crossfade, pitch and speed control and A-B section loop
 - **AutoMix** beta on Android, with beat-matched transitions planned from on-device tempo and key detection
 - Experimental **PureDirect** USB DAC output on Android, which sends decoded PCM to the DAC at the source sample rate without the Android mixer
@@ -146,7 +146,7 @@ I maintain the project independently alongside contributors who translate the ap
 - Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
 - Android TV mode in the same APK, with side navigation, a full-screen player and a visible focus ring for the remote. It turns on by itself on a TV, and Settings can set it to Always or Never.
 - Desktop always-on-top mini player, `levyra://` deep links, global media keys and MPRIS
-- In-app updates on Android GitHub builds and SHA-256 verified updates on Windows
+- In-app updates on Android GitHub builds and SHA-256 verified updates on Windows and macOS
 
 ## Translations
 
@@ -170,7 +170,7 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 
 Contributions are welcome for bug fixes, documentation, translations, accessibility, and new features. Start with the [First Steps guide](.github/CONTRIBUTING.md), check the [contributor roadmap](https://levyra.dpdns.org/docs/roadmap/#open-to-contributors), and open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) before larger or architectural changes. Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for Windows and Linux setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
+The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for Windows, Linux and macOS setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
 ```bash
 ./gradlew :app:assembleDebug

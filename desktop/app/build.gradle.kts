@@ -217,7 +217,7 @@ compose.desktop {
         }
 
         nativeDistributions {
-            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm)
+            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Dmg)
             packageName = "Levyra"
             packageVersion = levyraDesktopVersion.substringBefore('-').substringBefore('+')
             description = "Levyra Desktop"
@@ -235,6 +235,28 @@ compose.desktop {
                 appCategory = "AudioVideo"
                 debMaintainer = "LUC4N3X"
                 rpmLicenseType = "GPL-3.0-only"
+            }
+
+            macOS {
+                iconFile.set(rootProject.file("packaging/macos/levyra.icns"))
+                bundleID = "io.github.LUC4N3X.Levyra"
+                appCategory = "public.app-category.music"
+                minimumSystemVersion = "11.0"
+                infoPlist {
+                    extraKeysRawXml = """
+                        <key>CFBundleURLTypes</key>
+                        <array>
+                            <dict>
+                                <key>CFBundleURLName</key>
+                                <string>io.github.LUC4N3X.Levyra</string>
+                                <key>CFBundleURLSchemes</key>
+                                <array>
+                                    <string>levyra</string>
+                                </array>
+                            </dict>
+                        </array>
+                    """.trimIndent()
+                }
             }
 
             windows {

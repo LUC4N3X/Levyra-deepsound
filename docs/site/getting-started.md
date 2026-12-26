@@ -31,6 +31,15 @@ Levyra is also available through the alternative Android repositories listed on 
    - Any Linux desktop with Flatpak (x64): install the bundle with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak`.
    - Other Linux desktops (x64): install VLC, extract the portable `tar.gz` archive, and run `Levyra/bin/Levyra`.
 
+## macOS
+
+macOS packages start with the release after 3.2.13.
+
+1. Install [VLC](https://www.videolan.org/vlc/download-macosx.html) in Applications.
+2. Open the [latest Levyra release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest) and download the `arm64` DMG for Apple silicon or the `x64` DMG for Intel.
+3. Drag Levyra to Applications.
+4. Launch Levyra. The first time, allow it in System Settings > Privacy & Security > Open Anyway.
+
 Choose your platform's download on the release page for that version.
 
 ## First launch
