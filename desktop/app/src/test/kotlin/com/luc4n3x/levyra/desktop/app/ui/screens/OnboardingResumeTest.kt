@@ -56,6 +56,15 @@ class OnboardingResumeTest {
         }
     }
 
+    @Test
+    fun lateProgressLeavesACompletedSetupUntouched() {
+        onboarding(openStore()).use { it.settle() }
+
+        val completed = DesktopSettings(onboardingCompleted = true, displayName = "Ada")
+        assertEquals("INTRO", lastProgress(DesktopSettings()).onboardingStep)
+        assertEquals(completed, lastProgress(completed))
+    }
+
     private fun openStore() = SettingsStore(
         JsonFileStore(
             file = folder.root.toPath().resolve("settings.json"),
@@ -69,11 +78,16 @@ class OnboardingResumeTest {
             OnboardingScreen(
                 initialSettings = store.current,
                 onLanguagePreview = {},
-                onProgress = store::update,
+                onProgress = { transform ->
+                    lastProgress = transform
+                    store.update(transform)
+                },
                 onComplete = { _, _, _, _ -> }
             )
         }
     }
+
+    private var lastProgress: (DesktopSettings) -> DesktopSettings = { it }
 
     private var frame = 0L
 

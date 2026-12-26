@@ -276,7 +276,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                             model.updateSettings { it.copy(language = language) }
                         },
                         onThemePreview = { mode -> model.updateSettings { it.copy(themeMode = mode) } },
-                        onProgress = model::updateSettings,
+                        onProgress = model::updateSettingsInBackground,
                         onComplete = { displayName, language, tastes, country ->
                             model.updateSettings {
                                 it.copy(

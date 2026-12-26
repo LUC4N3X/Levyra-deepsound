@@ -54,6 +54,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -80,7 +81,7 @@ import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 fun OnboardingScreen(
     initialSettings: DesktopSettings,
     onLanguagePreview: (AppLanguage) -> Unit,
-    onProgress: ((DesktopSettings) -> DesktopSettings) -> Unit,
+    onProgress: suspend ((DesktopSettings) -> DesktopSettings) -> Unit,
     onComplete: (String, AppLanguage, Set<String>, String) -> Unit,
     modifier: Modifier = Modifier,
     onThemePreview: (ThemeMode) -> Unit = {}
@@ -97,14 +98,17 @@ fun OnboardingScreen(
             }
         )
     }
-    LaunchedEffect(step, tastes, country) {
-        onProgress {
-            it.copy(
-                onboardingStep = step.name,
-                displayName = name,
-                selectedTasteIds = tastes,
-                contentCountry = country
-            )
+    LaunchedEffect(Unit) {
+        snapshotFlow { Triple(step, tastes, country) }.collect { (reachedStep, chosenTastes, chosenCountry) ->
+            val enteredName = name
+            onProgress { settings ->
+                if (settings.onboardingCompleted) settings else settings.copy(
+                    onboardingStep = reachedStep.name,
+                    displayName = enteredName,
+                    selectedTasteIds = chosenTastes,
+                    contentCountry = chosenCountry
+                )
+            }
         }
     }
     val strings = stringsFor(language, name)

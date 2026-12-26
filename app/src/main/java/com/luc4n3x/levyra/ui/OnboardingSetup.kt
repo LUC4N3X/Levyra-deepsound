@@ -235,11 +235,9 @@ internal fun OnboardingOverlay(
     val selected = selectedArtists.toSet()
     var name by rememberSaveable { mutableStateOf(draft.name) }
     var step by rememberSaveable { mutableStateOf(OnboardingStep.fromStorage(draft.step)) }
-    var languageCode by rememberSaveable(deviceLanguageCode) {
-        mutableStateOf(draft.languageCode.ifBlank { deviceLanguageCode })
-    }
-    LaunchedEffect(step, languageCode, name, selectedArtists) {
-        val chosenLanguage = languageCode.takeIf { it != deviceLanguageCode }.orEmpty()
+    var chosenLanguage by rememberSaveable { mutableStateOf(draft.languageCode) }
+    val languageCode = chosenLanguage.ifBlank { deviceLanguageCode }
+    LaunchedEffect(step, chosenLanguage, name, selectedArtists) {
         onDraft(OnboardingDraft(step.name, chosenLanguage, name, selected))
     }
     val strings = rememberLevyraStrings(languageCode) ?: return
@@ -318,7 +316,7 @@ internal fun OnboardingOverlay(
                         youtubeMusicAccount = youtubeMusicAccount,
                         youtubeMusicError = youtubeMusicError,
                         animated = animated,
-                        onLanguage = { languageCode = it },
+                        onLanguage = { chosenLanguage = it },
                         onAppearance = onAppearance,
                         onName = { name = preserveProfileNameInput(it) },
                         onSubmit = advance,
