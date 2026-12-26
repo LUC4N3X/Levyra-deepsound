@@ -141,7 +141,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Do not add telemetry or tracking unless explicitly requested.
 - Deliver every new APK feature and user-facing change on Windows, Linux, and macOS in the same PR, and record platform limitations in the PR.
 - macOS gets everything Windows and Linux get: a desktop change that relies on a Windows or Linux API ships with its macOS counterpart in the same PR, and `desktop/README.md` lists what macOS still lacks.
-- Every platform uses `levyraVersionName` in root `gradle.properties`; a verified new APK release receives Windows and Linux downloads built from the same commit.
+- Every platform uses `levyraVersionName` in root `gradle.properties`; a verified new APK release receives Windows, Linux, and macOS downloads built from the same commit.
 - Android UI follows Levyra's Material 3 Expressive design direction, not generic templates. For Kotlin and Android UI work, consult the upstream `kotlin-footguns` and `material-3` skills in focused phases per `docs/ai/UPSTREAM_ANDROID_SKILLS.md`; keep the two-skill cap.
 - Preserve lifecycle, cancellation, identity/generation, retry, timeout, concurrency, and bounded-storage semantics.
 

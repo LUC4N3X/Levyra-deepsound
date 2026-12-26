@@ -46,7 +46,7 @@ Offline downloads save to your storage as standard audio files with embedded met
 
 YouTube Music sign-in is optional. Connecting your account adds personal mixes and two-way playlist sync, and your imported music stays on your device if you sign out later. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-Android, Windows, Linux and macOS share a Kotlin and Compose Multiplatform codebase. The macOS version, for Apple silicon and Intel, is still in testing and is not in Releases yet. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
+Android, Windows, Linux and macOS share a Kotlin and Compose Multiplatform codebase. The macOS version, for Apple silicon and Intel, is new and joins Releases with the version after 3.2.13. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
 
 I maintain the project independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas.
 

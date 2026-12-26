@@ -16,9 +16,9 @@ Before editing a workflow, load `.agents/skills/levyra-ci-workflows/SKILL.md` an
 
 - Reuse existing Android build/release, Desktop build/release, F-Droid, extractor/config sync, validation, and duplicate-guard workflows.
 - Do not create parallel workflows that publish the same artifact or respond to the same release trigger without a documented reason.
-- Read the same `levyraVersionName` for Android, Windows, and Linux. Attach verified Windows and Linux packages from that commit to the APK release.
+- Read the same `levyraVersionName` for Android, Windows, Linux, and macOS. Attach verified Windows, Linux, and macOS packages from that commit to the APK release.
 - Build the one-time Desktop 3.2.5 packages from the main commit enabling the shared release. Preserve the existing APK tag and assets.
-- Publish the APK, Windows, and Linux downloads under one `v<version>` tag. Keep filenames platform-specific.
+- Publish the APK, Windows, Linux, and macOS downloads under one `v<version>` tag. Keep filenames platform-specific.
 - Preserve artifact names and paths consumed by later jobs.
 - Make success, no-change, skipped, cancelled, and failure outcomes semantically distinct.
 - Keep caches deterministic and prevent untrusted executable output from crossing trust boundaries.

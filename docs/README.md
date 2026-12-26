@@ -46,7 +46,7 @@ docs/
 - [`personal-collections.md`](personal-collections.md) covers M3U, M3U8 and JSON schemas and network rules for personal HTTP/HTTPS collections.
 - [`REMOTE_ANNOUNCEMENTS.md`](REMOTE_ANNOUNCEMENTS.md) covers the remote announcement feed and why F-Droid builds disable it.
 - [`SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md`](SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md) covers incoming shared links, the provider router and the download engine.
-- [`desktop-downloads.md`](desktop-downloads.md) lists Windows and Linux packages and install steps, and [`../desktop/README.md`](../desktop/README.md) covers the Desktop app internals and packaging.
+- [`desktop-downloads.md`](desktop-downloads.md) lists Windows, Linux and macOS packages and install steps, and [`../desktop/README.md`](../desktop/README.md) covers the Desktop app internals and packaging.
 
 - [PureDirect USB DAC engine and diagnostics](PUREDIRECT.md)
 - [PureDirect DAC compatibility matrix](PUREDIRECT_COMPATIBILITY.md)

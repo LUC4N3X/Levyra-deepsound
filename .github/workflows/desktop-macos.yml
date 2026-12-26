@@ -33,13 +33,23 @@ on:
       - "vendor/quickjs-ng/**"
       - ".github/workflows/desktop-macos.yml"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      release_version:
+        description: Version of the verified Android release
+        type: string
+        required: true
+      apk_commit:
+        description: Commit pinned by the verified APK release tag
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: desktop-macos-${{ github.ref }}
-  cancel-in-progress: true
+  group: desktop-macos-${{ github.ref }}-${{ inputs.release_version || 'build' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -122,10 +132,15 @@ jobs:
       - name: Prepare the checksummed macOS download
         env:
           ARCH: ${{ matrix.arch }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           set -euo pipefail
           version=$(sed -n 's/^levyraVersionName=//p' gradle.properties | tr -d '\r')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$ ]]
+          if [[ -n "$RELEASE_VERSION" && "$version" != "$RELEASE_VERSION" ]]; then
+            echo "::error::macOS version $version does not match Android release $RELEASE_VERSION"
+            exit 1
+          fi
           package="LEVYRA-macOS-$version-$ARCH.dmg"
           mkdir -p desktop/build/macos-assets
           cp desktop/app/build/compose/binaries/main-release/dmg/*.dmg "desktop/build/macos-assets/$package"
@@ -148,3 +163,53 @@ jobs:
           path: desktop/build/macos-smoke/
           if-no-files-found: ignore
           retention-days: 14
+
+  publish:
+    name: Attach macOS packages to APK release
+    if: ${{ !cancelled() && needs.test.result == 'success' && inputs.release_version != '' && github.ref == 'refs/heads/main' }}
+    needs: [test, package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Levyra-macOS-{arm64,x64}
+          path: release-assets
+          merge-multiple: true
+      - name: Upload checksummed macOS packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.release_version }}
+          APK_COMMIT: ${{ inputs.apk_commit }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          tag_commit=$(git rev-list -n1 "refs/tags/$tag")
+          [[ "$APK_COMMIT" =~ ^[0-9a-f]{40}$ && "$tag_commit" == "$APK_COMMIT" ]]
+          release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets)
+          jq -e '.isDraft == false' <<< "$release" >/dev/null
+
+          mkdir -p release-assets
+          cd release-assets
+          for arch in arm64 x64; do
+            package="LEVYRA-macOS-$VERSION-$arch.dmg"
+            checksum="$package.sha256"
+            if [[ ! -f "$package" ]]; then
+              echo "::warning::macOS $arch package is missing; attaching the other one"
+              continue
+            fi
+            sha256sum --check "$checksum"
+            if ! jq -e --arg package "$package" --arg checksum "$checksum" \
+              '[.assets[].name] | contains([$package, $checksum])' <<< "$release" >/dev/null; then
+              gh release upload "$tag" "$package" "$checksum" --clobber --repo "$GITHUB_REPOSITORY"
+            fi
+            verified=$(mktemp -d)
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$verified" --pattern "$package" --pattern "$checksum"
+            (cd "$verified" && sha256sum --check "$checksum")
+          done

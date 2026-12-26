@@ -387,7 +387,7 @@ cd desktop
 ./gradlew packageReleaseDmg
 ```
 
-Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
+Releases after 3.2.13 include the DMGs. Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
 Levyra to Applications. Install [VLC](https://www.videolan.org/vlc/download-macosx.html)
 for the same architecture in `/Applications`. The app is not notarized, so the first
 launch needs System Settings, Privacy & Security, Open Anyway.
@@ -399,14 +399,12 @@ Linked accounts are encrypted with a key kept in the Keychain. If the Keychain i
 available, the key goes in that same folder, readable only by your user, so leave the
 folder out of backups you share.
 
-Install a DMG only from a run a maintainer started on `main`: pull request runs build
-DMGs too, but only for testing.
+Install only the DMGs in Releases. Pull request runs build DMGs too, but only for testing.
 
 Browser sign-in import reads Firefox, LibreWolf and the Chromium browsers. For Chromium
 browsers macOS asks for your approval before it hands over their Keychain password.
 In-app updates check the SHA-256, replace the app and reopen it. When the app is in a
-folder it cannot write to, the DMG opens instead. Updates start
-working once a macOS build is in Releases. If the Mac shuts down during an update and
+folder it cannot write to, the DMG opens instead. If the Mac shuts down during an update and
 Levyra is missing from Applications, rename `Levyra.app.previous` there to
 `Levyra.app`, or install the DMG again.
 

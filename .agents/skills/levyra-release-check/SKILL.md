@@ -17,9 +17,9 @@ description: Automatically use for Levyra pre-merge/pre-release validation, Andr
 
 Do not change versions, publish, tag, merge, upload, or release unless those actions are separately and explicitly authorized.
 
-Android, Windows, and Linux use `levyraVersionName` from the root `gradle.properties`. Android uses `levyraVersionCode` for APK upgrades.
+Android, Windows, Linux, and macOS use `levyraVersionName` from the root `gradle.properties`. Android uses `levyraVersionCode` for APK upgrades.
 
-Verify the `v<version>` APK release, then attach Windows and Linux packages built from the same commit. The initial 3.2.5 Desktop packages use the commit enabling the shared release.
+Verify the `v<version>` APK release, then attach Windows, Linux, and macOS packages built from the same commit. The initial 3.2.5 Desktop packages use the commit enabling the shared release.
 
 ## Release-note authoring contract
 

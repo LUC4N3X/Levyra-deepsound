@@ -509,6 +509,16 @@ jobs:
       release_version: ${{ needs.release.outputs.desktop_release_version }}
       apk_commit: ${{ needs.release.outputs.desktop_apk_commit }}
 
+  desktop-macos:
+    needs: release
+    if: needs.release.outputs.desktop_release_version != '' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/desktop-macos.yml
+    with:
+      release_version: ${{ needs.release.outputs.desktop_release_version }}
+      apk_commit: ${{ needs.release.outputs.desktop_apk_commit }}
+
   fdroid:
     name: Build and Publish Reproducible F-Droid APK
     permissions:
