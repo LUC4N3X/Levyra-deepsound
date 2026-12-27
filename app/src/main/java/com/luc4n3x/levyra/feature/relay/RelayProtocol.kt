@@ -65,9 +65,9 @@ object RelayProtocol {
         for (index in 0 until tracks.length()) {
             val track = tracks.getJSONObject(index)
             track.remove("art")
-            for (field in listOf("title", "artist", "album")) {
-                if (track.has(field)) track.put(field, track.getString(field).take(COMPACT_TEXT_LENGTH))
-            }
+            track.remove("album")
+            val length = if (track.getString("id").startsWith(RelayTrack.LOCAL_ID_PREFIX)) MAX_TEXT_LENGTH else COMPACT_TEXT_LENGTH
+            for (field in listOf("title", "artist")) track.put(field, track.getString(field).take(length))
         }
     }
 

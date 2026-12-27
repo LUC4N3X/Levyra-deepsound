@@ -68,7 +68,7 @@ class RelayProtocolTest {
         val name = "\u97f3".repeat(300)
         val art = "https://lh3.googleusercontent.com/" + "\u97f3".repeat(2000)
         val queue = (1..RelayPlayerState.MAX_QUEUE).map { RelayTrack("id$it", name, name, name, artworkUrl = art) }
-        val short = queue.map { it.copy(title = name.take(80), artist = name.take(80), album = name.take(80), artworkUrl = "") }
+        val short = queue.map { it.copy(title = name.take(80), artist = name.take(80), album = "", artworkUrl = "") }
         val session = RelaySession(queue, 499, 7L, playing = true, shuffle = false, repeat = RelayRepeat.Off)
 
         assertEquals(
@@ -82,6 +82,11 @@ class RelayProtocolTest {
         assertEquals(
             RelayMessage.Command(RelayCommand.PlayTracks(short, 3)),
             RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Command(RelayCommand.PlayTracks(queue, 3))))
+        )
+        val local = queue.map { it.copy(id = "local:" + it.id.padEnd(64, '0'), artworkUrl = "") }
+        assertEquals(
+            RelayMessage.Adopt(2, session.copy(tracks = local.map { it.copy(album = "") })),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Adopt(2, session.copy(tracks = local))))
         )
     }
 

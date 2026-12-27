@@ -344,6 +344,7 @@ class PlaybackRecoveryTest {
             val local = controller.state.value
             controller.relayRouter = object : RelayRouter {
                 override val controlledDeviceId = "remote"
+                override val remoteState = RelayPlayerState()
                 override fun route(command: (RelayPlayerState) -> RelayCommand) = sent.add(command(RelayPlayerState(playing = true)))
                 override fun routePlay(tracks: List<Track>, index: Int) = false
                 override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean) = false
@@ -441,13 +442,78 @@ class PlaybackRecoveryTest {
             val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
             controller.relayRouter = host
             try {
-                controller.enqueueLast(started)
+                controller.startQueue(started, QueueStart.ENQUEUE, 0) { rest }
+                runCurrent()
                 host.publish()
-                controller.extendQueue(started, QueueStart.ENQUEUE) { rest }
                 runCurrent()
                 assertEquals((started + rest).take(limit).map { it.id }, host.queue.items.map { it.id })
             } finally { controller.shutdown() }
         }
+    }
+
+    @Test fun anOlderDeviceGetsTheWholeArtistAtOnceAndNothingAfterItsMusicChanges() = runTest {
+        val started = listOf(track("one"), track("two"))
+        val host = RemoteHost(RelayPlayerState.UNDECLARED_MAX_QUEUE)
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        controller.relayRouter = host
+        try {
+            val songs = CompletableDeferred<List<Track>>()
+            controller.startQueue(started, QueueStart.PLAY, 1) { songs.await() }
+            runCurrent()
+            assertTrue(host.queue.isEmpty)
+            songs.complete(listOf(track("three")))
+            runCurrent()
+            assertEquals(listOf("one", "two", "three"), host.queue.items.map { it.id })
+            assertEquals("two", host.queue.current?.id)
+            assertTrue(host.enqueued.isEmpty())
+
+            controller.startQueue(started, QueueStart.PLAY, 0) { CompletableDeferred<List<Track>>().await() }
+            controller.playTrack(track("other"))
+            advanceTimeBy(60_000L)
+            assertEquals(listOf("other"), host.queue.items.map { it.id })
+
+            controller.startQueue(started, QueueStart.SHUFFLE, 0) { CompletableDeferred<List<Track>>().await() }
+            advanceTimeBy(60_000L)
+            assertEquals(setOf("one", "two"), host.queue.items.map { it.id }.toSet())
+
+            controller.startQueue(listOf(track("late")), QueueStart.PLAY, 0) { CompletableDeferred<List<Track>>().await() }
+            host.controlledDeviceId = "second"
+            advanceTimeBy(60_000L)
+            assertEquals(setOf("one", "two"), host.queue.items.map { it.id }.toSet())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun songsLostWithTheConnectionAreSentAgainUntilTheOtherDeviceHasThem() = runTest {
+        val started = listOf(track("one"), track("two"))
+        val rest = listOf(track("three"), track("four"))
+        val host = RemoteHost()
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        controller.relayRouter = host
+        try {
+            controller.playTracks(started)
+            host.publish()
+            host.lost = 2
+            controller.extendQueue(started, QueueStart.PLAY) { rest }
+            runCurrent()
+            assertEquals(2, host.queue.items.size)
+            advanceTimeBy(11_000L)
+            assertEquals(listOf("one", "two", "three", "four"), host.queue.items.map { it.id })
+            host.publish()
+            advanceTimeBy(60_000L)
+            assertEquals(3, host.enqueued.size)
+
+            host.queue = PlayerQueue()
+            controller.playTracks(started)
+            host.publish()
+            host.lost = 1
+            controller.extendQueue(started, QueueStart.PLAY) { rest }
+            runCurrent()
+            host.queue = host.queue.clear().enqueueLast(listOf(track("other")))
+            host.publish()
+            advanceTimeBy(60_000L)
+            assertEquals(listOf("other"), host.queue.items.map { it.id })
+            assertEquals(4, host.enqueued.size)
+        } finally { controller.shutdown() }
     }
 
     @Test fun aQueuedArtistStaysInOrderWithinTheLimitAndNeverRefillsAnotherQueue() = runTest {
@@ -535,7 +601,10 @@ class PlaybackRecoveryTest {
     private class RemoteHost(private val maxQueue: Int = RelayPlayerState.MAX_QUEUE) : RelayRouter {
         override var controlledDeviceId = "first"
         var queue = PlayerQueue()
+        var lost = 0
+        val enqueued = mutableListOf<RelayCommand.Enqueue>()
         private val published = MutableStateFlow<RelayPlayerState?>(RelayPlayerState(maxQueue = maxQueue))
+        override val remoteState get() = published.value
 
         fun publish() {
             published.value = RelayPlayerState(shuffle = queue.shuffle, queue = queue.items.map(::relayTrackOf),
@@ -554,7 +623,9 @@ class PlaybackRecoveryTest {
             when (val sent = command(state)) {
                 is RelayCommand.Shuffle -> queue = queue.withShuffle(sent.enabled)
                 is RelayCommand.Enqueue -> {
-                    val tracks = sent.tracksFor(queue.items.map(::relayTrackOf)).map { Track(it.id, it.title, it.artist, videoUrl = Track.watchUrlOf(it.id)) }
+                    enqueued += sent
+                    if (lost-- > 0) return true
+                    val tracks = sent.tracksFor(queue.items.map(::relayTrackOf)).take(maxQueue).map { Track(it.id, it.title, it.artist, videoUrl = Track.watchUrlOf(it.id)) }
                     queue = when {
                         sent.continues.isNotEmpty() -> queue.continueFrom(queue.items.filter { it.id in sent.continues }, tracks, sent.mix)
                         sent.next -> queue.enqueueNext(tracks)

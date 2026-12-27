@@ -168,6 +168,21 @@ class OfflineDownloadRetryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun partialFilesOfADeletedDownloadAreClearedAtTheNextStart() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        fun file(name: String) = Files.write(paths.downloadsDirectory.resolve(name), byteArrayOf(1))
+        val kept = file("Artist - Paused [1a].m4a.part")
+        val song = file("Artist - Done [2b].m4a")
+        listOf("Artist - Gone [3c].m4a.part", "Artist - Gone [3c].m4a.ranges.part", "Artist - Gone [3c].mp3.part").forEach(::file)
+        val store = DownloadStore.create(paths)
+        store.upsert(DownloadRecord("paused", Track("paused", "Paused", "Artist", videoUrl = ""), DownloadStatus.CANCELLED, temporaryPath = kept.toString()))
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        try {
+            assertEquals(setOf(kept, song), Files.list(paths.downloadsDirectory).use { it.toList() }.toSet())
+        } finally { controller.shutdown() }
+    }
+
     @Test fun deletingADownloadThatIsFinishingLeavesNoAudioFile() =
         verifyFinishingDownload(restartBeforeItStops = false) { delete(it) }
 

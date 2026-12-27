@@ -48,6 +48,8 @@ import kotlinx.coroutines.withContext
 interface RelayRouter {
     val controlledDeviceId: String?
 
+    val remoteState: RelayPlayerState?
+
     fun route(command: (RelayPlayerState) -> RelayCommand): Boolean
 
     fun routePlay(tracks: List<Track>, index: Int): Boolean
@@ -173,6 +175,9 @@ class RelayController(
 
     override val controlledDeviceId: String?
         get() = engine.state.value.takeIf { it.controllingRemote }?.activeDeviceId
+
+    override val remoteState: RelayPlayerState?
+        get() = engine.state.value.remote?.state
 
     override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean = engine.awaitRemote(ready)
 

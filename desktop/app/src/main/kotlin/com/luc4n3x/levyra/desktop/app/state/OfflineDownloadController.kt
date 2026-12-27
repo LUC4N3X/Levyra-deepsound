@@ -43,7 +43,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -83,6 +82,7 @@ class OfflineDownloadController(
 
     init {
         store.reconcile(paths.downloadsDirectory)
+        deleteAbandonedPartials()
         store.current.records
             .filter { it.status == DownloadStatus.QUEUED }
             .forEach { start(it.id) }
@@ -200,6 +200,17 @@ class OfflineDownloadController(
         }
     }
 
+    private fun deleteAbandonedPartials() {
+        runCatching {
+            val claimed = store.current.records.filter { it.temporaryPath.isNotBlank() }
+                .map { Path.of(it.temporaryPath).fileName.toString().dropLast(PART_SUFFIX_LENGTH).substringBeforeLast('.') + "." }
+            val abandoned = Files.newDirectoryStream(paths.downloadsDirectory, "*.part").use { files ->
+                files.filter { file -> claimed.none(file.fileName.toString()::startsWith) }
+            }
+            abandoned.forEach { runCatching { Files.deleteIfExists(it) } }
+        }.onFailure { DesktopDiagnostics.background("abandoned download cleanup", it) }
+    }
+
     fun shutdown() {
         jobs.values.forEach(Job::cancel)
         jobs.clear()
@@ -247,14 +258,16 @@ class OfflineDownloadController(
                 resolver.refresh(original.track)
                 download(id, refreshExpired = false)
             } else {
-                publish(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) }
+                whileActive { store.update(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) } }
             }
         } catch (error: Throwable) {
-            publish(id) { record ->
-                record.copy(
-                    status = DownloadStatus.FAILED,
-                    error = error.message.orEmpty().ifBlank { error::class.simpleName.orEmpty() }
-                )
+            whileActive {
+                store.update(id) { record ->
+                    record.copy(
+                        status = DownloadStatus.FAILED,
+                        error = error.message.orEmpty().ifBlank { error::class.simpleName.orEmpty() }
+                    )
+                }
             }
         }
     }
@@ -388,20 +401,14 @@ class OfflineDownloadController(
             if (sourceExtension == "flac") {
                 com.luc4n3x.levyra.desktop.core.stream.DownloadedAudioValidation.requireFlac(sourceTemporary, track.durationMs)
             }
-            moveAtomically(sourceTemporary, target)
         } else {
             Files.deleteIfExists(mp3Temporary)
             transcodeToMp3(sourceTemporary, mp3Temporary)
             if (!Files.isRegularFile(mp3Temporary) || Files.size(mp3Temporary) <= 0L) {
                 throw IOException("La conversione MP3 non ha prodotto un file valido")
             }
-            moveAtomically(mp3Temporary, target)
         }
-        runCatching { Files.deleteIfExists(sourceTemporary) }
-        runCatching { Files.deleteIfExists(parallelTemporary) }
-
-        val completedSize = Files.size(target)
-        finish(id, target) { record ->
+        finish(id, if (preserveSource) sourceTemporary else mp3Temporary, target) { record, completedSize ->
             record.copy(
                 track = track,
                 status = DownloadStatus.COMPLETED,
@@ -415,6 +422,8 @@ class OfflineDownloadController(
                 error = ""
             )
         }
+        runCatching { Files.deleteIfExists(sourceTemporary) }
+        runCatching { Files.deleteIfExists(parallelTemporary) }
     }
 
     private suspend fun offlineSponsorSegments(track: Track, resolved: ResolvedAudio): List<SponsorSegment> {
@@ -432,14 +441,17 @@ class OfflineDownloadController(
         }
     }
 
-    private suspend fun finish(id: String, target: Path, completed: (DownloadRecord) -> DownloadRecord) {
-        if (!publish(id, completed)) Files.deleteIfExists(target)
+    private suspend fun finish(id: String, partial: Path, target: Path, completed: (DownloadRecord, Long) -> DownloadRecord) = whileActive {
+        moveAtomically(partial, target)
+        val size = Files.size(target)
+        store.update(id) { completed(it, size) }
     }
 
-    private suspend fun publish(id: String, outcome: (DownloadRecord) -> DownloadRecord): Boolean {
+    private suspend fun whileActive(action: () -> Unit) {
         val context = currentCoroutineContext()
-        return synchronized(this) {
-            context.isActive.also { active -> if (active) store.update(id, outcome) }
+        synchronized(this) {
+            context.ensureActive()
+            action()
         }
     }
 
@@ -455,10 +467,7 @@ class OfflineDownloadController(
         com.luc4n3x.levyra.desktop.core.stream.DashFlacDownload.write(manifest, partial) { written ->
             store.update(id) { it.copy(bytesDownloaded = written) }
         }
-        currentCoroutineContext().ensureActive()
-        moveAtomically(partial, target)
-        val size = Files.size(target)
-        finish(id, target) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, partial, target) { record, size -> record.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }
@@ -475,10 +484,7 @@ class OfflineDownloadController(
         com.luc4n3x.levyra.desktop.core.stream.DesktopJumoStream.shared.download(resolved.url, partial) { written, total ->
             store.update(id) { it.copy(bytesDownloaded = written, totalBytes = total) }
         }
-        currentCoroutineContext().ensureActive()
-        moveAtomically(partial, target)
-        val size = Files.size(target)
-        finish(id, target) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, partial, target) { record, size -> record.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }

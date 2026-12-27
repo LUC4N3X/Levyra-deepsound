@@ -63,6 +63,8 @@ data class RelayPlayerState(
     val queueIndex: Int = -1,
     val maxQueue: Int = MAX_QUEUE
 ) {
+    val checksContinuations: Boolean get() = maxQueue > UNDECLARED_MAX_QUEUE
+
     companion object {
         const val MAX_QUEUE = 500
         const val UNDECLARED_MAX_QUEUE = 300

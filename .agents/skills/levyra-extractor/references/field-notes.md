@@ -262,13 +262,18 @@ Verified lessons from resolver, catalog and provider work.
   desktop queue spreads the songs among the upcoming ones. Judge readiness on the
   current link's snapshot, because the engine keeps the old one while it
   reconnects. Frames stay at 1 MiB, because older versions drop the link above
-  it: `encode` shortens the names and leaves out the artwork of a queue that
-  does not fit. Android
+  it: `encode` leaves out the artwork and album of a queue that does not fit and
+  shortens the names, except those of `local:` songs, which the other device
+  matches by title and artist. A sent command can be lost with the link, so
+  the sender waits for the songs in the next state and sends them again; the
+  host ignores repeats. A host without `max` cannot check `continues`: it gets
+  the whole artist in one command, never a second one. Android
   mixes every `addLast` while shuffled. Never remix with `Shuffle(false)` then
   `Shuffle(true)`: it brings back songs that already played.
 - In `OfflineDownloadController` a cancelled job can still be finishing when the
   same song starts again. The new job joins the old one even when it is
   cancelled too (`ATOMIC` plus `NonCancellable`), and a job writes
   `CANCELLED` only while it owns the song and the record is still active. It
-  publishes a finished or failed result only if it was not cancelled. Files
-  of a deleted download go away when its job completes, not before.
+  publishes a finished or failed result, and moves the final file, only if it
+  was not cancelled. Files of a deleted download go away when its job completes,
+  and at the next start every `.part` file no record claims is removed.

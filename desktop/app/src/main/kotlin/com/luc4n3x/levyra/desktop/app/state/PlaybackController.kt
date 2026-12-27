@@ -62,6 +62,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class PlaybackUiState(
     val queue: PlayerQueue = PlayerQueue(),
@@ -371,31 +372,60 @@ class PlaybackController(
         if (wasEmpty) startSelected() else persistSession()
     }
 
+    fun startQueue(tracks: List<Track>, start: QueueStart, index: Int, remaining: suspend () -> List<Track>) {
+        val device = relayRouter?.controlledDeviceId
+        if (device == null || relayRouter?.remoteState?.checksContinuations == true) {
+            begin(tracks, start, index)
+            extendQueue(tracks, start, remaining)
+            return
+        }
+        if (start != QueueStart.ENQUEUE) abandonQueueExtensions()
+        scope.launch(queueExtensions) {
+            val whole = tracks + withTimeoutOrNull(WHOLE_QUEUE_WAIT_MS) { remaining() }.orEmpty()
+            if (relayRouter?.controlledDeviceId == device) begin(whole, start, index)
+        }
+    }
+
+    private fun begin(tracks: List<Track>, start: QueueStart, index: Int) = when (start) {
+        QueueStart.PLAY -> playTracks(tracks, index)
+        QueueStart.SHUFFLE -> playShuffled(tracks, index)
+        QueueStart.ENQUEUE -> enqueueLast(tracks)
+    }
+
     fun extendQueue(started: List<Track>, start: QueueStart, remaining: suspend () -> List<Track>) {
         if (start == QueueStart.SHUFFLE) routeRemote { RelayCommand.Shuffle(true) }
         val startedOn = relayRouter?.controlledDeviceId
         scope.launch(queueExtensions) {
             val added = remaining()
-            if (added.isEmpty()) return@launch
-            val continuesPlay = start != QueueStart.ENQUEUE
-            val startedIds = started.mapTo(hashSetOf()) { relayTrackOf(it).id }
-            val songs = added.map(::relayTrackOf)
-            var remote = RelayPlayerState()
-            while (relayRouter?.awaitRemote { remote = it; it.queue.holdsMostOf(startedIds) } == true) {
-                if (startedOn != null && relayRouter?.controlledDeviceId != startedOn) break
-                val tracks = songs.fittingIn(remote.queue, remote.maxQueue).ifEmpty { return@launch }
-                val sent = routeRemote {
-                    RelayCommand.Enqueue(
-                        tracks = if (start == QueueStart.SHUFFLE) tracks.shuffled() else tracks,
-                        next = false,
-                        continues = startedIds.toList(),
-                        mix = continuesPlay
-                    )
-                }
-                if (sent) return@launch
-            }
-            continueLocalQueue(started, added, continuesPlay)
+            if (added.isEmpty() || continueRemoteQueue(started, added, start, startedOn)) return@launch
+            continueLocalQueue(started, added, mix = start != QueueStart.ENQUEUE)
         }
+    }
+
+    private suspend fun continueRemoteQueue(started: List<Track>, added: List<Track>, start: QueueStart, startedOn: String?): Boolean {
+        val router = relayRouter ?: return false
+        val startedIds = started.mapTo(hashSetOf()) { relayTrackOf(it).id }
+        val songs = added.map(::relayTrackOf)
+        repeat(REMOTE_QUEUE_ATTEMPTS) {
+            var remote = RelayPlayerState()
+            if (!router.awaitRemote { remote = it; it.checksContinuations && it.queue.holdsMostOf(startedIds) }) return false
+            if (startedOn != null && router.controlledDeviceId != startedOn) return false
+            val tracks = songs.fittingIn(remote.queue, remote.maxQueue).ifEmpty { return true }
+            routeRemote {
+                RelayCommand.Enqueue(
+                    tracks = if (start == QueueStart.SHUFFLE) tracks.shuffled() else tracks,
+                    next = false,
+                    continues = startedIds.toList(),
+                    mix = start != QueueStart.ENQUEUE
+                )
+            }
+            val sentIds = tracks.mapTo(hashSetOf()) { it.id }
+            val settled = withTimeoutOrNull(REMOTE_QUEUE_CONFIRM_MS) {
+                router.awaitRemote { state -> state.queue.any { it.id in sentIds } || !state.queue.holdsMostOf(startedIds) }
+            }
+            if (settled == true) return true
+        }
+        return true
     }
 
     private fun abandonQueueExtensions() {
@@ -1732,5 +1762,8 @@ class PlaybackController(
         const val MAX_CAUSE_DEPTH = 8
         const val DEFAULT_VOLUME = 60
         const val REMOTE_UNMUTE_VOLUME = 50
+        const val WHOLE_QUEUE_WAIT_MS = 5_000L
+        const val REMOTE_QUEUE_CONFIRM_MS = 5_000L
+        const val REMOTE_QUEUE_ATTEMPTS = 5
     }
 }
