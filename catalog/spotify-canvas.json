@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T00:40:28Z",
+  "generatedAt": "2026-12-27T06:28:49Z",
   "items": [
     {
       "song": "All I Want for Christmas Is You",
@@ -96,7 +96,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
+      "album": "A Pentatonix Christmas Deluxe",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -353,13 +353,6 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Christmas Time Is Here - Vocal / Remastered 2026",
       "artist": "Vince Guaraldi Trio",
       "album": "A Charlie Brown Christmas (Remastered 2026)",
@@ -395,24 +388,10 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Do You Hear What I Hear? - Remastered 2006",
       "artist": "Bing Crosby",
       "album": "A Cozy Little Christmas",
       "url": "https://canvaz.scdn.co/upload/artist/6ZjFtWeHP9XN7FeKSUe80S/video/675b1ab3d66741f6bae96ef1f5dd07fa.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
-      "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -462,6 +441,13 @@
       "artist": "Slade",
       "album": "Merry Xmas Everybody",
       "url": "https://canvaz.scdn.co/upload/artist/10n5lhNDoSMUHWLlnST1yw/video/f9bbaaceea78408489b5d1b23027e34d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3552,17 +3538,10 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
