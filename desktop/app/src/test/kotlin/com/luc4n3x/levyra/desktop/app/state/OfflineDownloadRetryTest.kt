@@ -205,10 +205,14 @@ class OfflineDownloadRetryTest {
         }
     }
 
-    @Test fun partialFilesStayAfterANewDownloadReplacesAnUnreadableList() = runTest {
+    @Test fun partialFilesStayAfterANewDownloadReplacesAnUnreadableList() = verifyPartialsOutliveReplacedList("{ broken")
+
+    @Test fun partialFilesStayAfterANewDownloadReplacesAnEmptyList() = verifyPartialsOutliveReplacedList("")
+
+    private fun verifyPartialsOutliveReplacedList(list: String) = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val partial = Files.write(paths.downloadsDirectory.resolve("Artist - Paused [1a].m4a.part"), byteArrayOf(1))
-        Files.writeString(paths.downloadsFile, "{ broken")
+        Files.writeString(paths.downloadsFile, list)
         DownloadStore.create(paths).upsert(DownloadRecord("new", Track("new", "New", videoUrl = ""), DownloadStatus.CANCELLED))
         val replaced = DownloadStore.create(paths)
         assertEquals(listOf("new"), replaced.current.records.map { it.id })

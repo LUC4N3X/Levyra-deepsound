@@ -248,7 +248,8 @@ class RelayEngine(
     private suspend fun transferToLocked(deviceId: String) {
         val active = awaitConnected(deviceId) ?: return
         val remote = withTimeoutOrNull(RelayLink.DEFAULT_TIMEOUT_MS) {
-            _state.first { it.activeDeviceId != deviceId || it.remote != null }.takeIf { it.activeDeviceId == deviceId }?.remote
+            _state.first { active.remote.value != null || !active.isConnected }
+            active.remote.value
         }
         if (remote == null || link !== active || !active.isConnected) {
             notice(RelayNoticeKind.ConnectionLost, deviceName(deviceId))

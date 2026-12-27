@@ -247,8 +247,10 @@ class RelayIntegrationTest {
     @Test
     fun aReconnectedDeviceIsReadyOnlyOnceItsOwnQueueArrives() = runBlocking<Unit> {
         withTimeout(30_000) {
+            val longQueue = List(RelayPlayerState.MAX_QUEUE) { relayTrack("song$it") }
+            val phonePort = FakePlaybackPort(RelayPlayerState(track = longQueue[0], playing = true, queue = longQueue, queueIndex = 0))
             val desktopPort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), queue = listOf(relayTrack("a")), queueIndex = 0))
-            val phone = node("Phone", RelayPlatform.Android)
+            val phone = node("Phone", RelayPlatform.Android, phonePort)
             val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
             started(phone, desktop)
             pair(phone, desktop)
@@ -260,7 +262,7 @@ class RelayIntegrationTest {
             desktop.engine.state.first { !it.hosting }
             val firstState = CountDownLatch(1)
             desktopPort.onState = { firstState.await() }
-            desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")))
+            desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")), maxQueue = RelayPlayerState.UNDECLARED_MAX_QUEUE)
             desktop.engine.setVisible(true)
             desktop.engine.state.first { it.hosting }
             phone.discovery.found.value = listOf(
@@ -269,10 +271,14 @@ class RelayIntegrationTest {
             try {
                 val reconnected = phone.engine.state.first { it.link == RelayLinkStatus.Connected }
                 assertTrue(holdsA(reconnected.remote!!.state))
+                phone.engine.transferTo(desktop.id)
                 assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })
+                assertTrue(phonePort.current.playing)
             } finally {
                 firstState.countDown()
             }
+            phone.engine.state.first { it.notice?.kind == RelayNoticeKind.NothingToTransfer }
+            assertTrue(phonePort.current.playing)
 
             assertTrue(phone.engine.awaitRemote { state -> state.queue.any { it.id == "b" } })
             assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })

@@ -51,7 +51,6 @@ class JsonFileStore<T>(
             return defaultValue()
         }
         originalNeedsPreserving = false
-        if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
             .onSuccess { loaded = true }
             .getOrElse {

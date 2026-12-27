@@ -187,6 +187,6 @@
 
 ## Startup cleanup of partial downloads (PR #1717, 2026-12)
 
-- The sweep may only trust a download list that names every download. A corrupt list
-  is moved to `.invalid`, and the next download saves a new list that decodes fine but
+- The sweep may only trust a download list that names every download. A corrupt or empty
+  list is moved to `.invalid`, and the next download saves a new list that decodes fine but
   misses the older ones, so the sweep stays off while an `.invalid` copy exists.
