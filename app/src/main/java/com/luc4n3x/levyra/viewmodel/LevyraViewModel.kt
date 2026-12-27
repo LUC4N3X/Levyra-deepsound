@@ -7162,7 +7162,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         updateWidget()
     }
 
-    private fun startResolve(track: Track, autoRetryWhenOffline: Boolean = false, startPaused: Boolean = false) {
+    private fun startResolve(
+        track: Track,
+        autoRetryWhenOffline: Boolean = false,
+        startPaused: Boolean = false,
+        continuesListen: Boolean = false
+    ) {
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isTrackAllowedInLocalMode(track, _state.value)) {
             _state.update { it.copy(isResolving = false, isPlaying = false) }
             return
@@ -7184,7 +7189,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         cancelResolutionSideJobs(preserveMotionPrefetchKey = MotionArtworkIdentityKey.create(track))
         val engagementVideoId = youtubeEngagementVideoId(track)
         val requestId = playbackGeneration.begin(playbackIdentity(track)).generation
-        val request = PlaybackResolveRequest(requestId, holdPaused)
+        val request = PlaybackResolveRequest(requestId, holdPaused, continuesListen)
         PlaybackStartTimeline.shared.begin(track.id, if (startPaused) "restore" else "play")
         playJob?.cancel()
         cancelBackgroundWarmups(cancelList = true)
@@ -7326,7 +7331,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
         (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
-            ?: resolver.cached(selectedTrack, videoMode)
+            ?: resolver.cached(selectedTrack, videoMode)?.also { if (!videoMode) preferredLocalAudio.rememberRequested(track, it) }
 
     private fun isDirectLocalUri(track: Track): Boolean =
         !track.isPersonalCollectionTrack() && (
@@ -7834,7 +7839,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 playerError = null
             )
         }
-        handlePlaybackStartSideEffects(playable, startPaused)
+        if (request.continuesListen && listeningSession.listenSessionTrack != null) {
+            fetchSponsorSegments(playable)
+        } else {
+            handlePlaybackStartSideEffects(playable, startPaused)
+        }
         refreshMotionArtworkAround(playable)
         videoController.refreshVideoQualityState(playable)
         prefetchAlternateMode(playable, _state.value.isVideoMode)
@@ -8019,7 +8028,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun restartFromOtherSource(track: Track, positionMs: Long, playWhenReady: Boolean) {
         rejectPreferredLocalStream(track.streamUrl)
         pendingSeekMs = positionMs.coerceAtLeast(0L)
-        startResolve(track.withoutPreferredLocalStream(), startPaused = !playWhenReady)
+        startResolve(
+            track.withoutPreferredLocalStream(),
+            startPaused = !playWhenReady,
+            continuesListen = listeningSession.listenSessionTrack?.id == track.id
+        )
     }
 
     private fun fetchSponsorSegments(track: Track) {

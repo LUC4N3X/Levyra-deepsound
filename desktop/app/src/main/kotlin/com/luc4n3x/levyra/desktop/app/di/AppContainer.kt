@@ -280,7 +280,7 @@ class AppContainer {
                 }
             },
             resumeMain = { if (!playbackController.state.value.isPlaying) playbackController.togglePlayPause() },
-            playTracks = { tracks, start -> playbackController.playTracks(tracks.map { downloadController.completedTrack(it) ?: it }, start) },
+            playTracks = { tracks, start -> playbackController.playTracks(tracks.map { downloadController.playbackTrack(it) }, start) },
             language = { settingsStore.current.language.tag }
         ),
         youtubeMusicAccounts = youtubeMusicAccounts,

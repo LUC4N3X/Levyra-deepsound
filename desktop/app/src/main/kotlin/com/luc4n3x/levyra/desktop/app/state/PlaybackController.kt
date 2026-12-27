@@ -139,6 +139,8 @@ class PlaybackController(
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var rejectedLibraryTrackId = ""
     @Volatile private var failedStreamTrackId = ""
+    @Volatile private var silentPositionMs = 0L
+    @Volatile private var streamHeard = false
     @Volatile private var rejectedHandoffTrackId = ""
     private var handoffAttemptedTrackId: String = ""
     private var transitionActive: Boolean = false
@@ -574,6 +576,7 @@ class PlaybackController(
     private fun seekWithinTrack(positionMs: Long) {
         val safe = positionMs.coerceAtLeast(0L)
         pendingResumeMs = safe
+        silentPositionMs = safe
         player?.seekTo(safe)
         internalState.update { state -> state.copy(positionMs = safe) }
         seekFlow.tryEmit(safe)
@@ -797,8 +800,10 @@ class PlaybackController(
             withTimeoutOrNull(STREAM_WAIT_MS) {
                 val resolved = pending.await() ?: return@withTimeoutOrNull false
                 if (!isCurrentPlayback(track, generation)) return@withTimeoutOrNull false
+                silentPositionMs = startAtMs
+                streamHeard = false
                 beginPlayback(activePlayer, track, resolved, startAtMs)
-                internalState.first { it.status == PlaybackStatus.PAUSED || it.positionMs > startAtMs }
+                internalState.first { it.status == PlaybackStatus.PAUSED || streamHeard }
                 true
             } ?: false
         } finally {
@@ -1673,6 +1678,7 @@ class PlaybackController(
 
     private fun handleTimeChanged(positionMs: Long) {
         pendingResumeMs = positionMs
+        if (positionMs > silentPositionMs) streamHeard = true
         if (internalState.value.status == PlaybackStatus.PLAYING) listenTracker.tick()
         internalState.update { state -> state.copy(positionMs = positionMs) }
         maybeSkipSponsorSegment(positionMs)

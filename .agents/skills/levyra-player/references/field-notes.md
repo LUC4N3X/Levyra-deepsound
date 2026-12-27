@@ -278,9 +278,13 @@ changes.
   `fallsBackToCopy` there too, or a stream that only buffers never reaches the
   copy. The Cast receiver rejects device files, so never fall back while casting.
 - A resolved address is not a started song. On desktop the wait ends when the
-  position moves, not on the `Playing` event.
-- Desktop used downloads only when opened from Downloads. `findDownload` in
-  `PlaybackController` is what makes them a fallback for online tracks.
+  player moves past the start or seek position, not on the `Playing` event.
+- Desktop play and queue actions swap in the download before
+  `PlaybackController` sees the track. Send them all through
+  `OfflineDownloadController.playbackTrack`, which keeps the online track when
+  the preference is on; `findDownload` then supplies the fallback.
+- An online match can have a different id from the requested song, and downloads
+  are stored under the requested one. `rememberRequested` keeps that link.
 
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit

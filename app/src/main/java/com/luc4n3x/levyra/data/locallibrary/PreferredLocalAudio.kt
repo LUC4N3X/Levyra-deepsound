@@ -48,6 +48,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     private val decisions = ConcurrentHashMap<String, List<String>>()
     private val unreadableUris: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val failedStreams = RecentStreamFailures(SystemClock::elapsedRealtime)
+    private val requestedIds = ConcurrentHashMap<String, String>()
 
     @Volatile
     private var index: LocalAudioMatchIndex? = null
@@ -79,9 +80,18 @@ class PreferredLocalAudio private constructor(context: Context) {
     suspend fun streamOrCopy(track: Track, isVideoMode: Boolean = false, resolve: suspend () -> Track): Track {
         if (isVideoMode || isCasting() || !streamsFirst(track)) return resolve()
         val copy = copyOf(track.withoutPreferredLocalStream()) ?: return resolve()
-        streamWithin(STREAM_WAIT_MS, resolve)?.let { return it }
+        streamWithin(STREAM_WAIT_MS, resolve)?.let {
+            rememberRequested(track, it)
+            return it
+        }
         failedStreams.note(track.id)
         return copy
+    }
+
+    fun rememberRequested(requested: Track, streamed: Track) {
+        if (!prefersOnline() || requested.id == streamed.id) return
+        if (requestedIds.size >= MAX_DECISIONS) requestedIds.clear()
+        requestedIds[streamed.id] = requested.id
     }
 
     suspend fun fallsBackToCopy(track: Track): Boolean {
@@ -114,7 +124,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     private suspend fun copyOf(online: Track): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
-            runCatchingPreservingCancellation { downloadedCopy(online) ?: localTrackFor(online) }
+            runCatchingPreservingCancellation { downloadedCopy(online) ?: requestedCopy(online) ?: localTrackFor(online) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
         }
@@ -135,9 +145,12 @@ class PreferredLocalAudio private constructor(context: Context) {
             .onFailure { Timber.w(it, "Preferred local audio index unavailable") }
     }
 
-    private suspend fun downloadedCopy(track: Track): Track? {
-        if (track.id.isBlank()) return null
-        val uri = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(track.id) }
+    private suspend fun requestedCopy(track: Track): Track? =
+        requestedIds[track.id]?.let { downloadedCopy(track, downloadId = it) }
+
+    private suspend fun downloadedCopy(track: Track, downloadId: String = track.id): Track? {
+        if (downloadId.isBlank()) return null
+        val uri = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(downloadId) }
             .onFailure { Timber.w(it, "Download lookup failed") }
             .getOrNull()?.uri?.trim().orEmpty()
         if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null

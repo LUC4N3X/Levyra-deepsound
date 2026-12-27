@@ -208,18 +208,18 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
             isFavorite = { track -> track.id in favoriteIds },
             onPlay = { tracks, index ->
                 model.playbackController.playTracks(
-                    tracks.map { model.downloadController.completedTrack(it) ?: it },
+                    tracks.map { model.downloadController.playbackTrack(it) },
                     index
                 )
             },
             onPlayNext = { track ->
                 model.playbackController.enqueueNext(
-                    listOf(model.downloadController.completedTrack(track) ?: track)
+                    listOf(model.downloadController.playbackTrack(track))
                 )
             },
             onEnqueue = { track ->
                 model.playbackController.enqueueLast(
-                    listOf(model.downloadController.completedTrack(track) ?: track)
+                    listOf(model.downloadController.playbackTrack(track))
                 )
             },
             onToggleFavorite = { track ->
@@ -507,14 +507,14 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                                 onShuffleAll = {
                                                                     model.playbackController.playShuffled(
                                                                         collection.page.tracks.map {
-                                                                            model.downloadController.completedTrack(it) ?: it
+                                                                            model.downloadController.playbackTrack(it)
                                                                         }
                                                                     )
                                                                 },
                                                                 onEnqueueAll = {
                                                                     model.playbackController.enqueueLast(
                                                                         collection.page.tracks.map {
-                                                                            model.downloadController.completedTrack(it) ?: it
+                                                                            model.downloadController.playbackTrack(it)
                                                                         }
                                                                     )
                                                                 },
@@ -599,7 +599,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                             playlist?.let {
                                                                 model.playbackController.playShuffled(
                                                                     it.tracks.map { track ->
-                                                                        model.downloadController.completedTrack(track) ?: track
+                                                                        model.downloadController.playbackTrack(track)
                                                                     }
                                                                 )
                                                             }
@@ -960,7 +960,7 @@ private fun ExploreHost(model: LevyraAppModel, contentCountry: String, actions: 
         contentCountry = contentCountry,
         onLoad = model.exploreController::load,
         onPlay = { tracks, index ->
-            model.playbackController.playTracks(tracks.map { model.downloadController.completedTrack(it) ?: it }, index)
+            model.playbackController.playTracks(tracks.map { model.downloadController.playbackTrack(it) }, index)
         },
         onOpenStory = { url -> scope.launch { openLink(url) } },
         actions = actions,

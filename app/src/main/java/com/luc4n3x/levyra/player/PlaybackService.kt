@@ -4115,10 +4115,11 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun replaceUnplayableStream(error: PlaybackException) {
-        val track = streamedAudioTrack() ?: return abandonUnrecoverableTrack()
+        if (streamedAudioTrack() == null) return abandonUnrecoverableTrack()
+        val request = captureRecoveryRequest()
         serviceScope.launch {
-            val replaceable = PreferredLocalAudio.get(this@PlaybackService).fallsBackToCopy(track)
-            if (streamedAudioTrack()?.id != track.id) return@launch
+            val replaceable = streamFallsBackToCopy()
+            if (!isRecoveryRequestCurrent(request)) return@launch
             if (replaceable) scheduleServiceRecovery(error) else abandonUnrecoverableTrack()
         }
     }

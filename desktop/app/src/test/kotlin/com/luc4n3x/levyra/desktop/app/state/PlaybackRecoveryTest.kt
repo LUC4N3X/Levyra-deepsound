@@ -234,6 +234,20 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun seekingInAStreamThatOnlyBuffersStillReachesTheDownload() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            controller.seekTo(60_000)
+            player.events.emit(PlayerEvent.TimeChanged(60_000))
+            advanceTimeBy(12_001)
+            runCurrent()
+            assertEquals(savedCopy.url to 60_000L, player.starts.last())
+        } finally { controller.shutdown() }
+    }
+
     @Test fun preferredOnlineAudioKeepsAStreamThatStartedOrWasPausedInTime() = runTest {
         for (event in listOf(PlayerEvent.TimeChanged(500), PlayerEvent.Paused)) {
             val player = FakePlayer()
