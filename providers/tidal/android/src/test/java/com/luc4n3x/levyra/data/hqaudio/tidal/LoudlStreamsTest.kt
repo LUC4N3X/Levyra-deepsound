@@ -54,6 +54,21 @@ class LoudlStreamsTest {
     }
 
     @Test
+    fun everyLoudlRequestIdentifiesTheApp() {
+        now = 1_995_000L
+        respond = { if (it.url.encodedPath == "/api/download") 200 to grant("tidal:42", expiresAt = 9_000L) else 200 to "audio" }
+        streams.register("42", LoudlGrant.parse(grant("tidal:42")))
+        listOf(LoudlStreams.warmupUrl, LoudlStreams.prepareUrl("42"), LoudlStreams.segmentUrl("tidal:42", 1)).forEach { url ->
+            client.newCall(Request.Builder().url(url).header("User-Agent", "okhttp/5.5.1").build()).execute().close()
+        }
+        client.newCall(Request.Builder().url("https://api.tidal.com/v1/tracks/1").build()).execute().close()
+        assertEquals(listOf("/robots.txt", "/api/download", "/api/download", "/api/download/tidal:42/segment/1"), served.dropLast(1).map { it.url.encodedPath })
+        served.dropLast(1).forEach { assertEquals(LoudlStreams.USER_AGENT, it.header("User-Agent")) }
+        assertNull(served.last().header("User-Agent"))
+        assertEquals("LevyraPlayer/1.13 Desktop Music", LoudlStreams.USER_AGENT)
+    }
+
+    @Test
     fun goneSegmentRenewsTheSessionAndRetries() {
         streams.register("42", LoudlGrant.parse(grant("tidal:42")))
         respond = {
