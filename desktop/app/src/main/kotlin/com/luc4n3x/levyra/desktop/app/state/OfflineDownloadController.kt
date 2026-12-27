@@ -77,12 +77,13 @@ class OfflineDownloadController(
     private val jobs = ConcurrentHashMap<String, Job>()
     private val batches = SupervisorJob(scope.coroutineContext[Job])
     private val permits = Semaphore(MAX_CONCURRENT_DOWNLOADS)
+    private val partialCleanup: Job
 
     val downloads: StateFlow<DownloadData> = store.downloads
 
     init {
         store.reconcile(paths.downloadsDirectory)
-        deleteAbandonedPartials()
+        partialCleanup = scope.launch(Dispatchers.IO) { deleteAbandonedPartials() }
         store.current.records
             .filter { it.status == DownloadStatus.QUEUED }
             .forEach { start(it.id) }
@@ -244,6 +245,7 @@ class OfflineDownloadController(
                 artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
                 durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
             )
+            partialCleanup.join()
             withContext(Dispatchers.IO) {
                 writeResolvedDownload(id, enriched, resolved)
             }

@@ -386,14 +386,18 @@ class PlaybackController(
         }
     }
 
-    private fun begin(tracks: List<Track>, start: QueueStart, index: Int) = when (start) {
-        QueueStart.PLAY -> playTracks(tracks, index)
-        QueueStart.SHUFFLE -> playShuffled(tracks, index)
-        QueueStart.ENQUEUE -> enqueueLast(tracks)
+    private fun begin(tracks: List<Track>, start: QueueStart, index: Int) {
+        when (start) {
+            QueueStart.PLAY -> playTracks(tracks, index)
+            QueueStart.SHUFFLE -> {
+                playShuffled(tracks, index)
+                routeRemote { RelayCommand.Shuffle(true) }
+            }
+            QueueStart.ENQUEUE -> enqueueLast(tracks)
+        }
     }
 
     fun extendQueue(started: List<Track>, start: QueueStart, remaining: suspend () -> List<Track>) {
-        if (start == QueueStart.SHUFFLE) routeRemote { RelayCommand.Shuffle(true) }
         val startedOn = relayRouter?.controlledDeviceId
         scope.launch(queueExtensions) {
             val added = remaining()

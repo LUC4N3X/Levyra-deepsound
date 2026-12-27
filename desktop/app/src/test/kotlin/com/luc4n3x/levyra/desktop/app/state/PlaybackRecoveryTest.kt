@@ -389,8 +389,7 @@ class PlaybackRecoveryTest {
         val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
         controller.relayRouter = host
         try {
-            controller.playShuffled(started)
-            controller.extendQueue(started, QueueStart.SHUFFLE) { rest }
+            controller.startQueue(started, QueueStart.SHUFFLE, 0) { rest }
             advanceTimeBy(60 * 60_000L)
             assertEquals(5, host.queue.items.size)
             val skipped = host.queue.current
@@ -475,6 +474,7 @@ class PlaybackRecoveryTest {
             controller.startQueue(started, QueueStart.SHUFFLE, 0) { CompletableDeferred<List<Track>>().await() }
             advanceTimeBy(60_000L)
             assertEquals(setOf("one", "two"), host.queue.items.map { it.id }.toSet())
+            assertTrue(host.queue.shuffle)
 
             controller.startQueue(listOf(track("late")), QueueStart.PLAY, 0) { CompletableDeferred<List<Track>>().await() }
             host.controlledDeviceId = "second"

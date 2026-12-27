@@ -7,6 +7,7 @@ import com.luc4n3x.levyra.desktop.core.stream.*
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -179,6 +181,7 @@ class OfflineDownloadRetryTest {
         val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
             SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
         try {
+            backgroundScope.coroutineContext.job.children.toList().forEach { if (it !is CompletableJob) it.join() }
             assertEquals(setOf(kept, song), Files.list(paths.downloadsDirectory).use { it.toList() }.toSet())
         } finally { controller.shutdown() }
     }
