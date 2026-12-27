@@ -120,9 +120,10 @@ private class ListScrollbarSource(private val state: LazyListState) : ScrollbarS
             val info = state.layoutInfo
             val items = info.visibleItemsInfo
             if (items.isEmpty()) return 0f
-            val average = items.sumOf { it.size + info.mainAxisItemSpacing }.toFloat() / items.size
+            val sizes = IntArray(items.size) { items[it].size }.apply { sort() }
+            val typical = sizes[sizes.size / 2] + info.mainAxisItemSpacing
             val viewport = (info.viewportEndOffset - info.viewportStartOffset).toFloat()
-            return if (average > 0f) viewport / average else items.size.toFloat()
+            return if (typical > 0) viewport / typical else items.size.toFloat()
         }
     override val firstIndex: Int get() = state.firstVisibleItemIndex
     override val firstOffsetFraction: Float
@@ -285,7 +286,6 @@ private fun ScrollbarLayout(
         val thumbHeightPx = with(density) { ScrollbarThumbHeight.toPx() }
         val travelPx = (with(density) { maxHeight.toPx() } - thumbHeightPx).coerceAtLeast(1f)
         val slidePx = with(density) { ScrollbarSlide.toPx() }
-        val progressAt = { y: Float -> ((y - thumbHeightPx / 2f) / travelPx).coerceIn(0f, 1f) }
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -296,19 +296,24 @@ private fun ScrollbarLayout(
                     alpha = value
                     translationX = (1f - value) * slidePx
                 }
-                .scrollbarDrag(
-                    enabled = interactive,
-                    key = drag,
-                    onStart = { y ->
-                        onGrab()
-                        drag.start(progressAt(y))
-                    },
-                    onMove = { y -> drag.jumpTo(progressAt(y)) },
-                    onEnd = drag::end
-                )
         ) {
             ScrollbarTrack()
-            ScrollbarThumb(width = thumbWidth, offsetY = { (progress() * travelPx).roundToInt() })
+            Box(
+                modifier = Modifier
+                    .offset { IntOffset(0, (progress() * travelPx).roundToInt()) }
+                    .size(width = ScrollbarHitWidth, height = ScrollbarThumbHeight)
+                    .scrollbarDrag(
+                        enabled = interactive,
+                        drag = drag,
+                        travelPx = travelPx,
+                        onStart = {
+                            onGrab()
+                            drag.start(progress())
+                        }
+                    )
+            ) {
+                ScrollbarThumb(width = thumbWidth)
+            }
         }
         ScrollbarLabel(
             glyph = glyph,
@@ -335,14 +340,18 @@ private class ScrollbarDragState(private val source: ScrollbarSource) {
     var pendingIndex by mutableIntStateOf(-1)
         private set
 
-    fun start(target: Float) {
+    fun start(from: Float) {
         dragging = true
-        jumpTo(target)
+        progress = from
     }
 
-    fun jumpTo(target: Float) {
-        progress = target
-        pendingIndex = levyraScrollbarTargetIndex(target, source.totalItems, source.visibleItems)
+    fun moveBy(delta: Float) {
+        progress += delta
+        pendingIndex = if (progress >= 1f) {
+            source.totalItems - 1
+        } else {
+            levyraScrollbarTargetIndex(progress, source.totalItems, source.visibleItems)
+        }
     }
 
     fun end() {
@@ -350,7 +359,7 @@ private class ScrollbarDragState(private val source: ScrollbarSource) {
         pendingIndex = -1
     }
 
-    fun displayed(listProgress: Float): Float = if (dragging) progress else listProgress
+    fun displayed(listProgress: Float): Float = if (dragging) progress.coerceIn(0f, 1f) else listProgress
 }
 
 @Composable
@@ -405,12 +414,12 @@ private fun BoxScope.ScrollbarTrack() {
 }
 
 @Composable
-private fun BoxScope.ScrollbarThumb(width: Dp, offsetY: () -> Int) {
+private fun BoxScope.ScrollbarThumb(width: Dp) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier = Modifier
             .align(Alignment.TopEnd)
-            .offset { IntOffset(-ScrollbarEndInset.roundToPx(), offsetY()) }
+            .offset(x = -ScrollbarEndInset)
             .size(width = width, height = ScrollbarThumbHeight)
             .clip(
                 RoundedCornerShape(
@@ -490,20 +499,19 @@ private fun ScrollbarLabel(
 
 private fun Modifier.scrollbarDrag(
     enabled: Boolean,
-    key: Any,
-    onStart: (Float) -> Unit,
-    onMove: (Float) -> Unit,
-    onEnd: () -> Unit
+    drag: ScrollbarDragState,
+    travelPx: Float,
+    onStart: () -> Unit
 ): Modifier {
     if (!enabled) return this
-    return pointerInput(key) {
+    return pointerInput(drag, travelPx) {
         detectVerticalDragGestures(
-            onDragStart = { offset -> onStart(offset.y) },
-            onDragEnd = onEnd,
-            onDragCancel = onEnd,
-            onVerticalDrag = { change, _ ->
+            onDragStart = { onStart() },
+            onDragEnd = drag::end,
+            onDragCancel = drag::end,
+            onVerticalDrag = { change, amount ->
                 change.consume()
-                onMove(change.position.y)
+                drag.moveBy(amount / travelPx)
             }
         )
     }
