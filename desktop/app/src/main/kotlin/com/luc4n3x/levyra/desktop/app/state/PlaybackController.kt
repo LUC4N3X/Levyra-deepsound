@@ -745,20 +745,13 @@ class PlaybackController(
         }
         activePlayer.stop()
         if (track.isLocalFile) {
-            val localSource = resolveLocalSource(track)
-            if (localSource == null) {
-                internalState.update { state -> state.copy(preparingTrackId = "") }
-                messageFlow.tryEmit("File locale non disponibile: ${track.title}")
-                skipAfterFailure(track)
-                return
-            }
-            beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
+            playLocalFile(activePlayer, track, startAtMs, generation)
             return
         }
         val preferOnline = settingsStore.current.preferOnlineAudio
         val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline)
         currentCoroutineContext().ensureActive()
-        if (playbackGeneration.get() != generation || internalState.value.current?.id != track.id) return
+        if (!isCurrentPlayback(track, generation)) return
         if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id)) {
             playingLibraryTrackId = track.id
             beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
@@ -771,12 +764,26 @@ class PlaybackController(
             resolveOnlineWithinWait(track)
         }
         currentCoroutineContext().ensureActive()
-        if (playbackGeneration.get() != generation || internalState.value.current?.id != track.id) return
+        if (!isCurrentPlayback(track, generation)) return
         if (resolved == null) {
             fallBackToSavedCopy(track)
             return
         }
         beginPlayback(activePlayer, track, resolved, startAtMs)
+    }
+
+    private fun isCurrentPlayback(track: Track, generation: Long): Boolean =
+        playbackGeneration.get() == generation && internalState.value.current?.id == track.id
+
+    private fun playLocalFile(activePlayer: AudioPlayer, track: Track, startAtMs: Long, generation: Long) {
+        val localSource = resolveLocalSource(track)
+        if (localSource == null) {
+            internalState.update { state -> state.copy(preparingTrackId = "") }
+            messageFlow.tryEmit("File locale non disponibile: ${track.title}")
+            skipAfterFailure(track)
+            return
+        }
+        beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
     }
 
     private suspend fun findSavedCopy(track: Track, preferOnline: Boolean): LocalMediaSource? =

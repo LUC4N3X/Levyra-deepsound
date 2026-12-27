@@ -7300,9 +7300,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             handleUnavailableLocalTrack(track)
             return
         }
-        val instant = (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
-            ?: preferredLocalAudio.playableMatch(track, requestedVideoMode)
-            ?: resolver.cached(selectedTrack, requestedVideoMode)
+        val instant = instantlyPlayableTrack(track, selectedTrack, requestedVideoMode)
         if (instant != null) {
             if (!isCurrentPlaybackRequest(requestId)) return
             PlaybackStartTimeline.shared.mark("vm.cache.hit")
@@ -7324,6 +7322,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             publishResolveFailure(track, error, request, autoRetryWhenOffline)
         }
     }
+
+    private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
+        (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
+            ?: preferredLocalAudio.playableMatch(track, videoMode)
+            ?: resolver.cached(selectedTrack, videoMode)
 
     private fun isDirectLocalUri(track: Track): Boolean =
         !track.isPersonalCollectionTrack() && (
