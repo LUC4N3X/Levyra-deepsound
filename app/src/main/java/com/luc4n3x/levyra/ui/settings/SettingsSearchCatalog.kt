@@ -16,6 +16,7 @@ import com.luc4n3x.levyra.ui.i18n.deviceIntegrationCopy
 import com.luc4n3x.levyra.ui.i18n.iconStudioCopy
 import com.luc4n3x.levyra.ui.i18n.dockMorph
 import com.luc4n3x.levyra.ui.i18n.floatingNav
+import com.luc4n3x.levyra.ui.i18n.floatingPlayerCopy
 import com.luc4n3x.levyra.ui.i18n.musicRegionCopy
 import com.luc4n3x.levyra.ui.i18n.parametricEqCopy
 import com.luc4n3x.levyra.ui.i18n.localModeCopy
@@ -152,6 +153,7 @@ private fun MutableList<SettingsSearchEntry>.playerEntries(strings: LevyraString
     entry("player.enhance_video_metadata", strings.enhanceVideoMetadata, strings.enhanceVideoMetadataSubtitle, "video metadata", categories.player)
     entry("audio.skip_silence", strings.skipSilence, strings.skipSilenceSubtitle, "silence skip", categories.audio)
     entry("player.keep_screen_on", strings.keepScreenOn, strings.keepScreenOnSubtitle, "keep screen awake display timeout sleep", categories.player)
+    entry("player.floating_player", floatingPlayerCopy(strings.code).title, floatingPlayerCopy(strings.code).subtitle, "floating player overlay bubble popup other apps", categories.player)
     entry("smart_listening.bluetooth_resume", automation.bluetoothResume, automation.bluetoothResumeSubtitle, "bluetooth headphones car automation", categories.smartListening)
     entry("smart_listening.pause_on_mute", automation.pauseOnMute, automation.pauseOnMuteSubtitle, "mute volume automation", categories.smartListening)
     entry("downloads.auto_download_favorites", automation.autoDownloadFavorites, automation.autoDownloadFavoritesSubtitle, "download favorites automation", categories.downloads)

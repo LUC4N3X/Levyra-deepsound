@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">लिंक या बैकअप सामग्री पेस्ट करें…</string>
     <string name="playlist_import_copy_subtitle">समर्थित संगीत सेवाओं और संगत बैकअप से</string>
     <string name="playlist_import_copy_title">प्लेलिस्ट आयात करें</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">इसे इस्तेमाल करने के लिए Levyra को दूसरे ऐप्लिकेशन के ऊपर दिखने की अनुमति दें।</string>
+    <string name="floating_player_restricted_hint">अगर Android स्विच को रोकता है, तो Levyra की ऐप्लिकेशन जानकारी खोलें, तीन बिंदु वाले मेन्यू पर टैप करें और पाबंदी वाली सेटिंग की अनुमति दें।</string>
+    <string name="floating_player_subtitle">Levyra से बाहर जाने पर छोटे प्लेबैक कंट्रोल दूसरे ऐप्लिकेशन के ऊपर बनाए रखता है।</string>
+    <string name="floating_player_title">फ़्लोटिंग प्लेयर</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">शुरुआत से</string>
     <string name="fresh_discovery_allow_favorites_description">पसंदीदा गाने पहले सुने होने पर भी दिख सकते हैं</string>

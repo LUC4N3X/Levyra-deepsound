@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">લિંક અથવા બેકઅપ સામગ્રી પેસ્ટ કરો...</string>
     <string name="playlist_import_copy_subtitle">સમર્થિત સંગીત સેવાઓ અને સુસંગત બેકઅપ્સમાંથી</string>
     <string name="playlist_import_copy_title">પ્લેલિસ્ટ આયાત કરો</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">તેનો ઉપયોગ કરવા Levyra ને અન્ય ઍપની ઉપર દેખાવાની મંજૂરી આપો.</string>
+    <string name="floating_player_restricted_hint">જો Android સ્વિચને રોકે, તો Levyra ની ઍપની માહિતી ખોલો, ત્રણ ટપકાંવાળા મેનૂ પર ટૅપ કરો અને પ્રતિબંધિત સેટિંગને મંજૂરી આપો.</string>
+    <string name="floating_player_subtitle">Levyra માંથી બહાર નીકળો ત્યારે નાનાં પ્લેબૅક નિયંત્રણો અન્ય ઍપની ઉપર રાખે છે.</string>
+    <string name="floating_player_title">ફ્લોટિંગ પ્લેયર</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">બધા સમય</string>
     <string name="fresh_discovery_allow_favorites_description">મનપસંદ ગીતો તમે સાંભળ્યા હોય તો પણ દેખાઈ શકે છે</string>

@@ -415,6 +415,7 @@ private fun MiniPlayerHost(
         onPlayPause = container.playbackController::togglePlayPause,
         onPrevious = container.playbackController::previous,
         onNext = { container.playbackController.next(automatic = false) },
+        onSeek = container.playbackController::seekTo,
         onToggleFavorite = { container.appModel.toggleFavorite(current) },
         onOpenMain = onOpenMain,
         onClose = onClose

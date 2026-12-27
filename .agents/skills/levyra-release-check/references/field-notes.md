@@ -51,6 +51,13 @@ Procedures that worked, and traps that cost time.
   1.3 with density 480-560.
 - `uiautomator dump` can return stale XML: delete the dump first, fall back to
   coordinates.
+- Playback stuck with `UnknownHostException` while `ping 8.8.8.8` works: the
+  Wi-Fi has no DNS (`dumpsys connectivity` shows `DnsAddresses: [ ]`). Run
+  `svc wifi disable`, then `svc wifi enable`.
+- The snapshot has "Don't keep activities" on
+  (`settings get global always_finish_activities` returns 1), so coming back from
+  a system screen restarts the app on Home. Set it to 0 before a navigation test.
+- Android Settings hides overlay windows. Test them over the launcher or Clock.
 - Instrumented tests that need the installed app: `am instrument` with a class
   filter; `connectedAndroidTest` uninstalls the app.
 
@@ -58,6 +65,9 @@ Procedures that worked, and traps that cost time.
 - `docs/RELEASE_NOTES.md` lists only what changed and was fixed; no untested
   caveats, no emoji. The `levyra-highlights` JSON block must include every
   language (`UpdateReleaseLocalizationTest`).
+- One checkout runs one Gradle build at a time. Android and desktop both write
+  `providers/youtube/extractor/extractor/build`, and parallel runs fail in
+  `:LevyraExtractor:extractor` with "Unable to delete directory".
 - Local release-like builds need the public InnerTube key, a placeholder canvas
   URL and a throwaway keystore.
 

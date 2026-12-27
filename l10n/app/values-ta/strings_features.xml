@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">இணைப்பு அல்லது காப்புப் பிரதி உள்ளடக்கத்தை ஒட்டவும்...</string>
     <string name="playlist_import_copy_subtitle">ஆதரிக்கப்படும் இசை சேவைகள் மற்றும் இணக்கமான காப்புப்பிரதிகளிலிருந்து</string>
     <string name="playlist_import_copy_title">பிளேலிஸ்ட்டை இறக்குமதி செய்யவும்</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">இதைப் பயன்படுத்த, மற்ற ஆப்ஸின் மேல் Levyra தோன்ற அனுமதிக்கவும்.</string>
+    <string name="floating_player_restricted_hint">Android ஸ்விட்ச்சைத் தடுத்தால், Levyra-வின் ஆப்ஸ் தகவலைத் திறந்து, மூன்று புள்ளி மெனுவைத் தட்டி, கட்டுப்படுத்தப்பட்ட அமைப்புகளை அனுமதிக்கவும்.</string>
+    <string name="floating_player_subtitle">Levyra-விலிருந்து வெளியேறும்போது சிறிய இயக்கக் கட்டுப்பாடுகளை மற்ற ஆப்ஸின் மேல் வைத்திருக்கும்.</string>
+    <string name="floating_player_title">மிதக்கும் பிளேயர்</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">எல்லா நேரமும்</string>
     <string name="fresh_discovery_allow_favorites_description">நீங்கள் கேட்டிருந்தாலும் பிடித்த பாடல்கள் தோன்றும்</string>

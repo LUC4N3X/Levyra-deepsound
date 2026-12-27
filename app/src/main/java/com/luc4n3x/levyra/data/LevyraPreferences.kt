@@ -116,6 +116,7 @@ data class LevyraPreferencesSnapshot(
     val sponsorBlock: Boolean,
     val skipSilence: Boolean,
     val preferLocalAudio: Boolean = false,
+    val floatingPlayerEnabled: Boolean = false,
     val localModeEnabled: Boolean = false,
     val audioQuality: String,
     val dismissedUpdateVersion: String,
@@ -198,6 +199,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_SPONSORBLOCK] = snapshot.sponsorBlock
             mutable[KEY_SKIP_SILENCE] = snapshot.skipSilence
             mutable[KEY_PREFER_LOCAL_AUDIO] = snapshot.preferLocalAudio
+            mutable[KEY_FLOATING_PLAYER] = snapshot.floatingPlayerEnabled
             mutable[KEY_LOCAL_MODE] = snapshot.localModeEnabled
             mutable[KEY_AUDIO_QUALITY] = normalizeAudioQuality(snapshot.audioQuality)
             mutable[KEY_HIGH_QUALITY_ALTERNATIVE_AUDIO] = snapshot.highQualityAudioMode.storageValue
@@ -532,6 +534,16 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
 
     fun setPreferLocalAudio(value: Boolean) {
         write { it[KEY_PREFER_LOCAL_AUDIO] = value }
+    }
+
+    val floatingPlayerEnabledFlow: kotlinx.coroutines.flow.Flow<Boolean> = store.preferences
+        .map { it[KEY_FLOATING_PLAYER] ?: false }
+        .distinctUntilChanged()
+
+    fun floatingPlayerEnabled(): Boolean = read { it[KEY_FLOATING_PLAYER] ?: false }
+
+    fun setFloatingPlayerEnabled(value: Boolean) {
+        write { it[KEY_FLOATING_PLAYER] = value }
     }
 
     fun aiMusicFilterSettings(): com.luc4n3x.levyra.domain.AiMusicFilterSettings = read {
@@ -1086,6 +1098,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             sponsorBlock = preferences[KEY_SPONSORBLOCK] ?: DEFAULT_SPONSORBLOCK_ENABLED,
             skipSilence = preferences[KEY_SKIP_SILENCE] ?: false,
             preferLocalAudio = preferences[KEY_PREFER_LOCAL_AUDIO] ?: false,
+            floatingPlayerEnabled = preferences[KEY_FLOATING_PLAYER] ?: false,
             localModeEnabled = preferences[KEY_LOCAL_MODE] ?: false,
             audioQuality = normalizeAudioQuality(preferences[KEY_AUDIO_QUALITY].orEmpty()),
             dismissedUpdateVersion = preferences[KEY_DISMISSED_UPDATE_VERSION].orEmpty(),
@@ -1867,6 +1880,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_SPONSORBLOCK = booleanPreferencesKey("sponsorblock_enabled")
         val KEY_SKIP_SILENCE = booleanPreferencesKey("skip_silence")
         val KEY_PREFER_LOCAL_AUDIO = booleanPreferencesKey("prefer_local_audio")
+        val KEY_FLOATING_PLAYER = booleanPreferencesKey("floating_player")
         val KEY_AI_FILTER_SKIP = booleanPreferencesKey("ai_filter_skip")
         val KEY_AI_FILTER_INCLUDE_SUSPECTED = booleanPreferencesKey("ai_filter_include_suspected")
         val KEY_AI_FILTER_ALLOW_MANUAL = booleanPreferencesKey("ai_filter_allow_manual")

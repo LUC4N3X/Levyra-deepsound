@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Επικόλλησε σύνδεσμο ή περιεχόμενο αντιγράφου…</string>
     <string name="playlist_import_copy_subtitle">Από υποστηριζόμενες υπηρεσίες μουσικής και συμβατά αντίγραφα ασφαλείας</string>
     <string name="playlist_import_copy_title">Εισαγωγή playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Για να το χρησιμοποιήσεις, επίτρεψε στο Levyra να εμφανίζεται πάνω από άλλες εφαρμογές.</string>
+    <string name="floating_player_restricted_hint">Αν το Android μπλοκάρει τον διακόπτη, άνοιξε τις πληροφορίες της εφαρμογής Levyra, πάτησε το μενού με τις τρεις τελείες και επίτρεψε τις περιορισμένες ρυθμίσεις.</string>
+    <string name="floating_player_subtitle">Κρατά μικρά χειριστήρια πάνω από τις άλλες εφαρμογές όταν βγαίνεις από το Levyra.</string>
+    <string name="floating_player_title">Αιωρούμενο πρόγραμμα αναπαραγωγής</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Από πάντα</string>
     <string name="fresh_discovery_allow_favorites_description">Τα αγαπημένα τραγούδια μπορούν να εμφανίζονται ακόμη κι αν τα έχεις ακούσει</string>

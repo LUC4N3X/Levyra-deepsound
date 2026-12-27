@@ -264,6 +264,23 @@ class LevyraPreferencesStoreTest {
     }
 
     @Test
+    fun floatingPlayerStaysOffAfterAnUpdateAndSurvivesARestore() {
+        val (store, preferences) = open()
+        assertFalse(preferences.floatingPlayerEnabled())
+        assertFalse(runBlocking { preferences.floatingPlayerEnabledFlow.first() })
+
+        preferences.setFloatingPlayerEnabled(true)
+        flush(store)
+        assertTrue(reopen().floatingPlayerEnabled())
+        assertTrue(runBlocking { reopen().floatingPlayerEnabledFlow.first() })
+
+        val saved = preferences.snapshot()
+        preferences.setFloatingPlayerEnabled(false)
+        runBlocking { preferences.restoreSnapshot(saved) }
+        assertTrue(preferences.floatingPlayerEnabled())
+    }
+
+    @Test
     fun upgradedStoreWithoutVisualPerformanceKeyResolvesToFull() {
         runBlocking {
             disk.edit {

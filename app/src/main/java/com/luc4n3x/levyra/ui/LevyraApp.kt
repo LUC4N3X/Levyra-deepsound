@@ -815,6 +815,7 @@ import com.luc4n3x.levyra.ui.settings.NetworkSettingsPanel
 import com.luc4n3x.levyra.data.storypost.isStoryPost
 import com.luc4n3x.levyra.ui.storypost.StoryPostPlayer
 import com.luc4n3x.levyra.ui.settings.DeviceIntegrationSettingsPanel
+import com.luc4n3x.levyra.ui.settings.FloatingPlayerSettingsPanel
 import com.luc4n3x.levyra.ui.settings.PreferLocalAudioSettingsPanel
 import com.luc4n3x.levyra.ui.settings.DOWNLOADS_ADVANCED_SEARCH_IDS
 import com.luc4n3x.levyra.ui.settings.SETTINGS_CATEGORY_AUDIO
@@ -19432,6 +19433,7 @@ private fun SettingsOverlay(
                                     }
                                 )
                             }
+                            item { FloatingPlayerSettingsPanel() }
                             immersiveModeSettingsItems(interfaceSettings, strings, onInterfaceSettings)
                             standaloneItem { SettingsSectionLabel(strings.settingsHubCopy[SettingsHubText.Gestures]) }
                             item {

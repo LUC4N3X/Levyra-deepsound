@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Tempel tautan atau isi cadangan…</string>
     <string name="playlist_import_copy_subtitle">Dari layanan musik yang didukung dan cadangan yang kompatibel</string>
     <string name="playlist_import_copy_title">Impor playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Untuk memakainya, izinkan Levyra tampil di atas aplikasi lain.</string>
+    <string name="floating_player_restricted_hint">Jika Android memblokir tombolnya, buka info aplikasi Levyra, ketuk menu tiga titik, lalu izinkan setelan terbatas.</string>
+    <string name="floating_player_subtitle">Menampilkan kontrol pemutaran kecil di atas aplikasi lain saat kamu keluar dari Levyra.</string>
+    <string name="floating_player_title">Pemutar mengambang</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Sepanjang waktu</string>
     <string name="fresh_discovery_allow_favorites_description">Lagu favorit tetap bisa muncul meski sudah pernah kamu dengar</string>

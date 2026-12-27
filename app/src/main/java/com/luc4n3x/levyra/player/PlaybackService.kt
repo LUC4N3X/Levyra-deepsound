@@ -139,6 +139,7 @@ import com.luc4n3x.levyra.player.automix.AutoMixRenderSession
 import com.luc4n3x.levyra.player.automix.AutoMixRenderStatus
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import com.luc4n3x.levyra.feature.floatingplayer.FloatingPlayerController
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_SOURCE
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_RETRY_DELAYS_MS
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkResolver
@@ -775,6 +776,7 @@ class PlaybackService : MediaLibraryService() {
     private var audioRouteSelectionState = LevyraAudioRouteSelectionState.Idle
     private var systemMediaActions: SystemMediaActionController? = null
     private val studioWidgetSync by lazy { WidgetStudioPlaybackSync(this) }
+    private var floatingPlayer: FloatingPlayerController? = null
     private val platformTokenCommand by lazy { SessionCommand(ACTION_GET_PLATFORM_TOKEN, Bundle.EMPTY) }
     private val videoSubtitleCommand by lazy { SessionCommand(ACTION_SET_VIDEO_SUBTITLE, Bundle.EMPTY) }
 
@@ -2227,6 +2229,9 @@ class PlaybackService : MediaLibraryService() {
             .build()
             .also(systemActions::attach)
             .also(studioWidgetSync::attach)
+        floatingPlayer = FloatingPlayerController(this, forwardingPlayer).also { controller ->
+            serviceScope.launch { prefs.floatingPlayerEnabledFlow.collect(controller::setEnabled) }
+        }
         serviceScope.launch {
             autoLibrary.radioSkipTrackIds().collect { ids ->
                 liveRadioSkipTrackIds = ids
@@ -4600,6 +4605,8 @@ class PlaybackService : MediaLibraryService() {
         systemMediaActions?.detach()
         systemMediaActions = null
         studioWidgetSync.detach()
+        floatingPlayer?.setEnabled(false)
+        floatingPlayer = null
         deviceIntegration?.release()
         deviceIntegration = null
         pendingDeviceLyrics = null

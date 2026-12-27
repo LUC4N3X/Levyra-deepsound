@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">लिंक किंवा बॅकअप सामग्री पेस्ट करा...</string>
     <string name="playlist_import_copy_subtitle">समर्थित संगीत सेवा आणि सुसंगत बॅकअप पासून</string>
     <string name="playlist_import_copy_title">प्लेलिस्ट आयात करा</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">तो वापरण्यासाठी Levyra ला इतर अ‍ॅप्सच्या वर दिसण्याची परवानगी द्या.</string>
+    <string name="floating_player_restricted_hint">Android ने स्विच रोखल्यास Levyra ची अ‍ॅप माहिती उघडा, तीन बिंदूंच्या मेनूवर टॅप करा आणि प्रतिबंधित सेटिंग्जना परवानगी द्या.</string>
+    <string name="floating_player_subtitle">Levyra मधून बाहेर पडल्यावर छोटी प्लेबॅक नियंत्रणे इतर अ‍ॅप्सच्या वर ठेवतो.</string>
+    <string name="floating_player_title">फ्लोटिंग प्लेअर</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">सर्व वेळ</string>
     <string name="fresh_discovery_allow_favorites_description">आवडती गाणी तुम्ही ऐकली असली तरीही ती दिसू शकतात</string>

@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,7 +26,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +50,7 @@ import androidx.compose.ui.window.WindowState
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraSlider
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
@@ -72,6 +75,7 @@ fun MiniPlayerWindow(
     onPlayPause: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
+    onSeek: (Long) -> Unit,
     onToggleFavorite: () -> Unit,
     onOpenMain: () -> Unit,
     onClose: () -> Unit
@@ -160,6 +164,7 @@ fun MiniPlayerWindow(
                     onPlayPause = onPlayPause,
                     onPrevious = onPrevious,
                     onNext = onNext,
+                    onSeek = onSeek,
                     onToggleFavorite = onToggleFavorite,
                     onOpenMain = onOpenMain,
                     onClose = onClose
@@ -178,16 +183,12 @@ private fun MiniPlayerContent(
     onPlayPause: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
+    onSeek: (Long) -> Unit,
     onToggleFavorite: () -> Unit,
     onOpenMain: () -> Unit,
     onClose: () -> Unit
 ) {
     val track = state.current
-    val progress = if (state.durationMs > 0L) {
-        (state.positionMs.toDouble() / state.durationMs.toDouble()).toFloat().coerceIn(0f, 1f)
-    } else {
-        0f
-    }
 
     Surface(
         modifier = Modifier.fillMaxSize().padding(6.dp),
@@ -278,14 +279,28 @@ private fun MiniPlayerContent(
                     )
                 }
             }
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxWidth().height(3.dp),
-                color = LevyraBrand.cyan,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-            )
+            MiniPlayerSeekBar(state, strings.shortcutSeek, onSeek)
         }
     }
+}
+
+@Composable
+internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) {
+    var dragFraction by remember(state.current?.id) { mutableStateOf<Float?>(null) }
+    val duration = state.durationMs
+    LevyraSlider(
+        fraction = dragFraction ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,
+        onFractionChange = { dragFraction = it },
+        onChangeFinished = {
+            dragFraction?.let { onSeek((it * duration).toLong()) }
+            dragFraction = null
+        },
+        enabled = state.current != null && duration > 0L,
+        activeColor = LevyraBrand.cyan,
+        inactiveColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        description = description,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+    )
 }
 
 @Composable
@@ -317,4 +332,4 @@ private const val PREFERENCES_NODE = "Levyra/MiniPlayer"
 private const val DEFAULT_WIDTH = 520
 private const val DEFAULT_HEIGHT = 112
 private const val MIN_WIDTH = 420
-private const val MIN_HEIGHT = 100
+private const val MIN_HEIGHT = 112

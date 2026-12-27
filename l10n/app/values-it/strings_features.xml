@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Incolla link o contenuto del backup…</string>
     <string name="playlist_import_copy_subtitle">Da servizi musicali supportati e backup compatibili</string>
     <string name="playlist_import_copy_title">Importa playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Per usarlo, consenti a Levyra di mostrarsi sopra le altre app.</string>
+    <string name="floating_player_restricted_hint">Se Android blocca l’interruttore, apri le informazioni app di Levyra, tocca il menu con i tre puntini e consenti le impostazioni con limitazioni.</string>
+    <string name="floating_player_subtitle">Tiene piccoli comandi di riproduzione sopra le altre app quando esci da Levyra.</string>
+    <string name="floating_player_title">Player fluttuante</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Da sempre</string>
     <string name="fresh_discovery_allow_favorites_description">I brani preferiti possono comparire anche se li hai già ascoltati</string>

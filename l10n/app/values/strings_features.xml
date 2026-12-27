@@ -275,6 +275,12 @@
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
 
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Allow Levyra to display over other apps to use it.</string>
+    <string name="floating_player_restricted_hint">If Android blocks the switch, open Levyra’s app info, tap the three-dot menu and allow restricted settings.</string>
+    <string name="floating_player_subtitle">Keep small playback controls on top of other apps when you leave Levyra.</string>
+    <string name="floating_player_title">Floating player</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">All time</string>
     <string name="fresh_discovery_allow_favorites_description">Favorite songs can still appear even if you\'ve heard them</string>

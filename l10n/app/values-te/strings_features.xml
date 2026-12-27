@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">లింక్ లేదా బ్యాకప్ కంటెంట్‌ను అతికించండి...</string>
     <string name="playlist_import_copy_subtitle">మద్దతు ఉన్న సంగీత సేవలు మరియు అనుకూల బ్యాకప్‌ల నుండి</string>
     <string name="playlist_import_copy_title">ప్లేజాబితాని దిగుమతి చేయండి</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">దీన్ని ఉపయోగించడానికి Levyra ఇతర యాప్‌ల పైన కనిపించేలా అనుమతించండి.</string>
+    <string name="floating_player_restricted_hint">Android స్విచ్‌ను బ్లాక్ చేస్తే, Levyra యాప్ సమాచారాన్ని తెరిచి, మూడు చుక్కల మెనూను నొక్కి, పరిమిత సెట్టింగ్‌లను అనుమతించండి.</string>
+    <string name="floating_player_subtitle">మీరు Levyra నుండి బయటకు వెళ్లినప్పుడు చిన్న ప్లేబ్యాక్ కంట్రోల్స్‌ను ఇతర యాప్‌ల పైన ఉంచుతుంది.</string>
+    <string name="floating_player_title">ఫ్లోటింగ్ ప్లేయర్</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">అన్ని సమయం</string>
     <string name="fresh_discovery_allow_favorites_description">మీరు విన్నప్పటికీ ఇష్టమైన పాటలు కనిపిస్తాయి</string>

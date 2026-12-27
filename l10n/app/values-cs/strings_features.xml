@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Vložte odkaz nebo obsah zálohy…</string>
     <string name="playlist_import_copy_subtitle">Z podporovaných hudebních služeb a kompatibilních záloh</string>
     <string name="playlist_import_copy_title">Importovat playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Chcete-li ho používat, povolte Levyře zobrazení přes ostatní aplikace.</string>
+    <string name="floating_player_restricted_hint">Pokud Android přepínač zablokuje, otevřete informace o aplikaci Levyra, klepněte na nabídku se třemi tečkami a povolte omezená nastavení.</string>
+    <string name="floating_player_subtitle">Po odchodu z Levyry nechá malé ovládání přehrávání nad ostatními aplikacemi.</string>
+    <string name="floating_player_title">Plovoucí přehrávač</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Odjakživa</string>
     <string name="fresh_discovery_allow_favorites_description">Oblíbené skladby se mohou objevit, i když jste je už slyšeli</string>

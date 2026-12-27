@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Gi Levyra lov til å vises over andre apper for å bruke den.</string>
+    <string name="floating_player_restricted_hint">Hvis Android blokkerer bryteren, åpner du appinformasjonen for Levyra, trykker på menyen med tre prikker og tillater begrensede innstillinger.</string>
+    <string name="floating_player_subtitle">Beholder små avspillingsknapper over andre apper når du forlater Levyra.</string>
+    <string name="floating_player_title">Flytende spiller</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Hele tiden</string>
     <string name="fresh_discovery_allow_favorites_description">Favorittsanger kan fortsatt vises selv om du har hørt dem</string>

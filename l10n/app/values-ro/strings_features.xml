@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Lipește linkul sau conținutul copiei…</string>
     <string name="playlist_import_copy_subtitle">Din servicii muzicale acceptate și copii de siguranță compatibile</string>
     <string name="playlist_import_copy_title">Importă playlistul</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Ca să îl folosești, permite aplicației Levyra să se afișeze peste alte aplicații.</string>
+    <string name="floating_player_restricted_hint">Dacă Android blochează comutatorul, deschide informațiile aplicației Levyra, atinge meniul cu trei puncte și permite setările restricționate.</string>
+    <string name="floating_player_subtitle">Păstrează comenzi mici de redare peste celelalte aplicații când ieși din Levyra.</string>
+    <string name="floating_player_title">Player flotant</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Dintotdeauna</string>
     <string name="fresh_discovery_allow_favorites_description">Piesele favorite pot apărea chiar dacă le-ai ascultat deja</string>
