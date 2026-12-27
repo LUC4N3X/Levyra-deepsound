@@ -64,7 +64,7 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
     }
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val request = chain.request()
+        val request = chain.request().let { if (accepts(it.url)) it.newBuilder().header("User-Agent", USER_AGENT).build() else it }
         val (sessionId, index) = segmentOf(request.url) ?: return chain.proceed(request)
         val session = synchronized(sessions) { sessions[sessionId] } ?: restore(chain, sessionId)
         val grant = synchronized(session) {
@@ -104,7 +104,7 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
     }
 
     private fun requestGrant(chain: Interceptor.Chain, trackId: String): LoudlGrant =
-        chain.proceed(Request.Builder().url(prepareUrl(trackId)).build()).use { response ->
+        chain.proceed(Request.Builder().url(prepareUrl(trackId)).header("User-Agent", USER_AGENT).build()).use { response ->
             if (!response.isSuccessful) throw IOException("Lossless session renewal HTTP ${response.code}")
             val body = Buffer()
             while (body.size < MAX_GRANT_BYTES && response.body.source().read(body, MAX_GRANT_BYTES - body.size) != -1L) Unit
@@ -119,6 +119,11 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
         private const val EXPIRY_MARGIN_MS = 10_000L
         private const val MAX_SESSIONS = 64
         private const val SESSION_PREFIX = "tidal:"
+        val USER_AGENT = if (System.getProperty("java.vm.vendor") == "The Android Project") {
+            "LevyraPlayer/1.13 Android Music"
+        } else {
+            "LevyraPlayer/1.13 Desktop Music"
+        }
         val warmupUrl = "$BASE/robots.txt".toHttpUrl()
         val shared = LoudlStreams()
 
