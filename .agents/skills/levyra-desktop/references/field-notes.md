@@ -184,3 +184,9 @@
   `Suppressed` in the HTML report that CI uploads, and it comes from an earlier test.
 - A test that runs work on `Dispatchers.Default` must end with `cancelAndJoin()`.
   With `cancel()` alone the folder can be deleted while a store is still saving.
+
+## Startup cleanup of partial downloads (PR #1717, 2026-12)
+
+- The sweep may only trust a download list that names every download. A corrupt list
+  is moved to `.invalid`, and the next download saves a new list that decodes fine but
+  misses the older ones, so the sweep stays off while an `.invalid` copy exists.

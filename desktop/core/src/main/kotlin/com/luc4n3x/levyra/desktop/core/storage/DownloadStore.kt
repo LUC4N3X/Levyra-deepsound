@@ -14,7 +14,7 @@ class DownloadStore(
 
     val downloads: StateFlow<DownloadData> = state.asStateFlow()
     val current: DownloadData get() = state.value
-    val loaded: Boolean get() = store.loaded
+    val listsEveryDownload: Boolean get() = store.loaded && !store.hasPreservedOriginal
 
     fun record(id: String): DownloadRecord? = state.value.records.firstOrNull { it.id == id }
 

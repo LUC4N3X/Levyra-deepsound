@@ -205,6 +205,20 @@ class OfflineDownloadRetryTest {
         }
     }
 
+    @Test fun partialFilesStayAfterANewDownloadReplacesAnUnreadableList() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val partial = Files.write(paths.downloadsDirectory.resolve("Artist - Paused [1a].m4a.part"), byteArrayOf(1))
+        Files.writeString(paths.downloadsFile, "{ broken")
+        DownloadStore.create(paths).upsert(DownloadRecord("new", Track("new", "New", videoUrl = ""), DownloadStatus.CANCELLED))
+        val replaced = DownloadStore.create(paths)
+        assertEquals(listOf("new"), replaced.current.records.map { it.id })
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), replaced, { _, _ -> error("Unexpected transcoding") })
+        awaitStartupCleanup()
+        controller.shutdown()
+        assertTrue(Files.exists(partial))
+    }
+
     @Test fun deletingADownloadThatIsFinishingLeavesNoAudioFile() =
         verifyFinishingDownload(restartBeforeItStops = false) { delete(it) }
 

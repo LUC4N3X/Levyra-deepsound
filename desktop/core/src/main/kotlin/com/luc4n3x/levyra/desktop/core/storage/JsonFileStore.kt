@@ -26,6 +26,10 @@ class JsonFileStore<T>(
     var loaded = false
         private set
 
+    private val preservedOriginal = file.resolveSibling("${file.fileName}.invalid")
+
+    val hasPreservedOriginal: Boolean get() = !Files.notExists(preservedOriginal)
+
     fun read(): T {
         loaded = false
         val isFile = try {
@@ -86,9 +90,8 @@ class JsonFileStore<T>(
     }
 
     private fun preserveOriginal() {
-        val name = "${file.fileName}.invalid"
         for (attempt in 0..99) {
-            val target = file.resolveSibling(if (attempt == 0) name else "$name-$attempt")
+            val target = if (attempt == 0) preservedOriginal else file.resolveSibling("${preservedOriginal.fileName}-$attempt")
             try {
                 Files.move(file, target)
                 return
