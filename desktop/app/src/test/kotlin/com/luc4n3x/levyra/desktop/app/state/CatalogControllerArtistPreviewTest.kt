@@ -13,7 +13,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -94,7 +95,7 @@ class CatalogControllerArtistPreviewTest {
             )
         } finally {
             sections.countDown()
-            scope.cancel()
+            scope.coroutineContext.job.cancelAndJoin()
             directory.toFile().deleteRecursively()
         }
     }

@@ -13,7 +13,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -190,7 +190,8 @@ class OfflineDownloadRetryTest {
         verifyFinishingDownload(restartBeforeItStops = true) { cancelAll(); deleteCancelled() }
 
     private fun verifyFinishingDownload(restartBeforeItStops: Boolean, remove: OfflineDownloadController.(String) -> Unit) = runBlocking {
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        val downloads = SupervisorJob()
+        val scope = CoroutineScope(downloads + Dispatchers.Default)
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val store = DownloadStore.create(paths)
         val converted = CompletableDeferred<Unit>()
@@ -232,7 +233,7 @@ class OfflineDownloadRetryTest {
         } finally {
             finishing.countDown()
             controller.shutdown()
-            scope.cancel()
+            downloads.cancelAndJoin()
         }
     }
 
