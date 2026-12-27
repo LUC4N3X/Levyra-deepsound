@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Salli pääsy äänitiedostoihin paikallisten kopioiden käyttämiseksi</string>
     <string name="prefer_local_audio_subtitle">Toistaa vastaavan kappaleen laitteelta ennen suoratoistoa. Epävarmoissa tapauksissa Levyra suoratoistaa.</string>
     <string name="prefer_local_audio_title">Suosi paikallista ääntä</string>
+    <string name="prefer_online_audio_subtitle">Suoratoistaa valitsemallasi laadulla, kun yhteys on käytössä. Tallennetut kopiot soivat offline-tilassa tai jos suoratoisto epäonnistuu.</string>
+    <string name="prefer_online_audio_title">Suosi verkkoääntä</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mikseri</string>
     <string name="pure_direct_native_bit_perfect_applied">Käytössä</string>

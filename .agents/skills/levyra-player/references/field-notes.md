@@ -264,6 +264,20 @@ changes.
   Contract tests that read the `PlaybackService` source also live outside the
   `player` package, so run the whole `:app:testDebugUnitTest` before a push.
 
+## Prefer online audio
+- `preferOnlineAudio` is opt-in and off by default on Android and desktop. Files
+  opened from Downloads, video mode, Cast and Local Mode ignore it.
+- On Android `PreferredLocalAudio` owns the decision. Wrap each online resolve
+  in `streamOrCopy`: it waits 12 seconds for a stream, then plays the saved
+  copy. A failed stream keeps that track on its copy for five minutes.
+- `LevyraViewModel` stores a substituted download as `Offline` in the queue and
+  recents. An `Offline` track with a `videoUrl` is an online track, so
+  `streamedIdentity` restores it. Real downloads and local files have none.
+- The service and the ViewModel recover separately. Test a broken stream with
+  the app open and closed.
+- Desktop used downloads only when opened from Downloads. `findDownload` in
+  `PlaybackController` is what makes them a fallback for online tracks.
+
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
   before splitting it, and return that match as the single hit; an empty list

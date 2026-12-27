@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Дозволи приступ аудио датотекама да би се користиле локалне копије</string>
     <string name="prefer_local_audio_subtitle">Пушта одговарајућу песму са уређаја пре стриминга. Ако није сигурна, Levyra користи стриминг.</string>
     <string name="prefer_local_audio_title">Дај предност локалном звуку</string>
+    <string name="prefer_online_audio_subtitle">Кад постоји веза, стримује у изабраном квалитету. Сачуване копије се пуштају офлајн или ако стриминг не успе.</string>
+    <string name="prefer_online_audio_title">Дај предност онлајн звуку</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect миксер</string>
     <string name="pure_direct_native_bit_perfect_applied">Примењено</string>

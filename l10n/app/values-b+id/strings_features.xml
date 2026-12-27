@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Izinkan akses ke file audio untuk memakai salinan lokal</string>
     <string name="prefer_local_audio_subtitle">Memutar lagu yang cocok dari perangkat sebelum streaming. Jika ragu, Levyra melakukan streaming.</string>
     <string name="prefer_local_audio_title">Utamakan audio lokal</string>
+    <string name="prefer_online_audio_subtitle">Streaming dengan kualitas pilihanmu saat terhubung. Salinan tersimpan diputar saat offline atau jika streaming gagal.</string>
+    <string name="prefer_online_audio_title">Utamakan audio online</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mixer bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Diterapkan</string>

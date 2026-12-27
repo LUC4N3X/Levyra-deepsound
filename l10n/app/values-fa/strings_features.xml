@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">برای استفاده از نسخه‌های محلی، دسترسی به فایل‌های صوتی را مجاز کنید</string>
     <string name="prefer_local_audio_subtitle">پیش از پخش آنلاین، آهنگ مطابق را از دستگاه پخش می‌کند. در صورت تردید، Levyra پخش آنلاین را استفاده می‌کند.</string>
     <string name="prefer_local_audio_title">ترجیح صدای محلی</string>
+    <string name="prefer_online_audio_subtitle">هنگام اتصال با کیفیت انتخابی شما پخش آنلاین می‌کند. نسخه‌های ذخیره‌شده در حالت آفلاین یا هنگام خطای پخش آنلاین اجرا می‌شوند.</string>
+    <string name="prefer_online_audio_title">ترجیح صدای آنلاین</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">میکسر bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">اعمال شد</string>

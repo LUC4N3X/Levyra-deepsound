@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Yerel kopyaları kullanmak için ses dosyalarına erişim izni ver</string>
     <string name="prefer_local_audio_subtitle">Akıştan önce cihazdaki eşleşen şarkıyı çalar. Emin olunamazsa Levyra akışı kullanır.</string>
     <string name="prefer_local_audio_title">Yerel sesi tercih et</string>
+    <string name="prefer_online_audio_subtitle">Bağlantı varken seçtiğin kalitede akış yapar. Kayıtlı kopyalar çevrimdışıyken veya akış başarısız olursa çalar.</string>
+    <string name="prefer_online_audio_title">Çevrimiçi sesi tercih et</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Uygulandı</string>

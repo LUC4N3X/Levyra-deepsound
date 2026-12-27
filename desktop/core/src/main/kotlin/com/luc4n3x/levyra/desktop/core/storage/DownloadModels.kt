@@ -14,6 +14,10 @@ enum class DownloadStatus {
     CANCELLED
 }
 
+fun downloadId(track: Track): String = track.id.ifBlank {
+    "${track.title.trim().lowercase()}|${track.artist.trim().lowercase()}"
+}
+
 @Serializable
 data class DownloadRecord(
     val id: String,

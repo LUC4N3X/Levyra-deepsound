@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Luba juurdepääs helifailidele, et kasutada kohalikke koopiaid</string>
     <string name="prefer_local_audio_subtitle">Esitab vastava loo seadmest enne voogedastust. Kahtluse korral kasutab Levyra voogedastust.</string>
     <string name="prefer_local_audio_title">Eelista kohalikku heli</string>
+    <string name="prefer_online_audio_subtitle">Ühenduse korral voogedastab valitud kvaliteediga. Salvestatud koopiad mängivad võrguühenduseta või siis, kui voogedastus ebaõnnestub.</string>
+    <string name="prefer_online_audio_title">Eelista veebiheli</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Rakendatud</string>

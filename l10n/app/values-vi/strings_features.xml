@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Cho phép truy cập tệp âm thanh để dùng bản sao cục bộ</string>
     <string name="prefer_local_audio_subtitle">Phát bài hát khớp trên thiết bị trước khi phát trực tuyến. Khi không chắc chắn, Levyra sẽ phát trực tuyến.</string>
     <string name="prefer_local_audio_title">Ưu tiên âm thanh cục bộ</string>
+    <string name="prefer_online_audio_subtitle">Phát trực tuyến với chất lượng bạn chọn khi có kết nối. Bản đã lưu sẽ phát khi ngoại tuyến hoặc khi phát trực tuyến thất bại.</string>
+    <string name="prefer_online_audio_title">Ưu tiên âm thanh trực tuyến</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bộ trộn bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Đã áp dụng</string>

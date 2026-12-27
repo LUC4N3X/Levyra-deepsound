@@ -52,6 +52,7 @@ class DownloadedPlaylistTransportDeviceTest {
     private val preferences = LevyraPreferences(context)
     private val acceptedTerms = preferences.termsAcceptedVersion()
     private val preferredLocalAudio = preferences.preferLocalAudio()
+    private val preferredOnlineAudio = preferences.preferOnlineAudio()
     private val lastTrack = preferences.lastTrack()
     private val lastPositionMs = preferences.lastPositionMs()
     private val downloads = LevyraDatabase.get(context).downloadedTracksDao()
@@ -66,6 +67,7 @@ class DownloadedPlaylistTransportDeviceTest {
     fun setUp() {
         preferences.setTermsAcceptedVersion(LEGAL_TERMS_VERSION)
         preferences.setPreferLocalAudio(false)
+        preferences.setPreferOnlineAudio(false)
         runBlocking { queue.restore(emptyList(), -1, 0L) }
         savedQueue = queue.state.value
         playlist = (1..3).map { downloadedPlaylistTrack(it) }
@@ -87,6 +89,7 @@ class DownloadedPlaylistTransportDeviceTest {
         runBlocking { downloadIds.forEach { downloads.deleteById(it) } }
         preferences.saveLastPlayback(lastTrack, lastPositionMs)
         preferences.setPreferLocalAudio(preferredLocalAudio)
+        preferences.setPreferOnlineAudio(preferredOnlineAudio)
         preferences.setTermsAcceptedVersion(acceptedTerms)
         files.forEach(File::delete)
     }
@@ -313,6 +316,41 @@ class DownloadedPlaylistTransportDeviceTest {
         assertEquals(listOf(null, null, null), runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } })
     }
 
+    @Test
+    fun offlinePlaybackKeepsTheDownloadsWhenOnlineAudioIsPreferred() {
+        assumeOffline()
+        preferences.setPreferOnlineAudio(true)
+        playFirstTrack()
+        pressMediaButton("next")
+        awaitPlayingDownload(1)
+        finishTrack()
+        awaitPlayingDownload(2)
+    }
+
+    @Test
+    fun aFailedStreamFallsBackToTheDownloadWhenOnlineAudioIsPreferred() {
+        assumeOnline()
+        preferences.setPreferOnlineAudio(true)
+        val local = PreferredLocalAudio.get(context)
+        val stream = streamAddress()
+        assertEquals(null, runBlocking { local.playableMatch(playlist[1]) })
+        assertEquals(stream, runBlocking { local.streamOrCopy(playlist[1]) { playlist[1].copy(streamUrl = stream) } }.streamUrl)
+        val fallback = runBlocking { local.streamOrCopy(playlist[1]) { throw java.io.IOException("HTTP 403") } }
+        assertEquals(Uri.fromFile(files[1]).toString(), fallback.streamUrl)
+        assertEquals(fallback.streamUrl, runBlocking { local.playableMatch(playlist[1]) }?.streamUrl)
+    }
+
+    @Test
+    fun aBrokenStreamContinuesFromTheDownloadWithTheAppClosed() {
+        assumeOnline()
+        preferences.setPreferOnlineAudio(true)
+        instrumentation.runOnMainSync {
+            player.play(playlist[0].copy(streamUrl = "https://127.0.0.1:9/missing.m4a"), videoMode = false, startPositionMs = 0L)
+            player.release()
+        }
+        awaitPlayingDownload(0)
+    }
+
     private fun restartService() {
         context.getSharedPreferences("levyra.playback.service.state", Context.MODE_PRIVATE).edit()
             .putBoolean("playbackExpected", true)
@@ -364,6 +402,11 @@ class DownloadedPlaylistTransportDeviceTest {
     private fun assumeOffline() {
         val connectivity = context.getSystemService(ConnectivityManager::class.java)
         assumeTrue("Run this test in airplane mode", connectivity.activeNetwork == null)
+    }
+
+    private fun assumeOnline() {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        assumeTrue("Run this test with a network", connectivity.activeNetwork != null)
     }
 
     private fun queueWithMissingTracks(): List<Track> {

@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui.settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudQueue
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,6 +51,25 @@ internal fun PreferLocalAudioSettingsPanel() {
                 preferredLocalAudio.setEnabled(checked)
                 enabled = checked
             }
+        }
+    )
+}
+
+@Composable
+internal fun PreferOnlineAudioSettingsPanel() {
+    val context = LocalContext.current
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
+    val preferredLocalAudio = remember(context) { PreferredLocalAudio.get(context) }
+    var enabled by remember { mutableStateOf(preferredLocalAudio.prefersOnline()) }
+    SettingsToggle(
+        icon = Icons.Rounded.CloudQueue,
+        title = copy.onlineTitle,
+        subtitle = copy.onlineSubtitle,
+        checked = enabled,
+        onCheckedChange = { checked ->
+            preferredLocalAudio.setPrefersOnline(checked)
+            enabled = checked
         }
     )
 }

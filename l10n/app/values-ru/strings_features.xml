@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Разрешите доступ к аудиофайлам, чтобы использовать локальные копии</string>
     <string name="prefer_local_audio_subtitle">Воспроизводит совпадающую песню с устройства перед стримингом. При сомнении Levyra использует стриминг.</string>
     <string name="prefer_local_audio_title">Предпочитать локальное аудио</string>
+    <string name="prefer_online_audio_subtitle">При подключении использует стриминг в выбранном качестве. Сохранённые копии играют офлайн или при сбое стриминга.</string>
+    <string name="prefer_online_audio_title">Предпочитать онлайн-аудио</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
     <string name="pure_direct_native_bit_perfect_applied">Применён</string>

@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Giv adgang til lydfiler for at bruge lokale kopier</string>
     <string name="prefer_local_audio_subtitle">Afspiller det matchende nummer fra enheden før streaming. Ved tvivl streamer Levyra.</string>
     <string name="prefer_local_audio_title">Foretræk lokal lyd</string>
+    <string name="prefer_online_audio_subtitle">Streamer i din valgte kvalitet, når der er forbindelse. Gemte kopier afspilles offline, eller hvis streaming mislykkes.</string>
+    <string name="prefer_online_audio_title">Foretræk onlinelyd</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Anvendt</string>

@@ -194,6 +194,7 @@ class DesktopSettingsTest {
         assertTrue(settings.customTitleBar)
         assertFalse(settings.waveformSeekBar)
         assertFalse(settings.preferLocalAudio)
+        assertFalse(settings.preferOnlineAudio)
         assertEquals(DesktopSettings.DEFAULT_SPEED, settings.playbackSpeed, 0.001f)
     }
 

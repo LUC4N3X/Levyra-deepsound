@@ -2,7 +2,10 @@ package com.luc4n3x.levyra.data.locallibrary
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.room.InvalidationTracker
 import com.luc4n3x.levyra.data.LevyraPreferences
@@ -16,13 +19,20 @@ import com.luc4n3x.levyra.player.PlaybackService
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 
 class PreferredLocalAudio private constructor(context: Context) {
@@ -37,6 +47,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     private val observerRegistered = AtomicBoolean(false)
     private val decisions = ConcurrentHashMap<String, List<String>>()
     private val unreadableUris: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val failedStreams = RecentStreamFailures(SystemClock::elapsedRealtime)
 
     @Volatile
     private var index: LocalAudioMatchIndex? = null
@@ -52,6 +63,42 @@ class PreferredLocalAudio private constructor(context: Context) {
         if (value) scope.launch { warmUp() } else PlaybackService.clearPreparedQueueNext()
     }
 
+    fun prefersOnline(): Boolean = preferences.preferOnlineAudio()
+
+    fun setPrefersOnline(value: Boolean) {
+        preferences.setPreferOnlineAudio(value)
+        PlaybackService.clearPreparedQueueNext()
+    }
+
+    fun streamedIdentity(track: Track): Track = when {
+        !streamsFirst(track) -> track
+        track.isDownloadedOnlineTrack() -> track.copy(streamUrl = "", source = STREAMED_SOURCE)
+        else -> track.withoutPreferredLocalStream()
+    }
+
+    suspend fun streamOrCopy(track: Track, isVideoMode: Boolean = false, resolve: suspend () -> Track): Track {
+        if (isVideoMode || !streamsFirst(track)) return resolve()
+        val copy = copyOf(track.withoutPreferredLocalStream()) ?: return resolve()
+        streamWithin(STREAM_WAIT_MS, resolve)?.let { return it }
+        failedStreams.note(track.id)
+        return copy
+    }
+
+    suspend fun fallsBackToCopy(track: Track): Boolean {
+        if (!prefersOnline()) return false
+        failedStreams.note(track.id)
+        return playableMatch(track) != null
+    }
+
+    private fun streamsFirst(track: Track): Boolean =
+        prefersOnline() && !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork()
+
+    private fun hasInternetCapableNetwork(): Boolean {
+        val connectivity = appContext.getSystemService(ConnectivityManager::class.java) ?: return false
+        return connectivity.getNetworkCapabilities(connectivity.activeNetwork)
+            ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+    }
+
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(appContext, LocalMediaStoreScanner.requiredPermission()) ==
             PackageManager.PERMISSION_GRANTED
@@ -59,6 +106,10 @@ class PreferredLocalAudio private constructor(context: Context) {
     suspend fun playableMatch(track: Track, isVideoMode: Boolean = false): Track? {
         if (isVideoMode || PlaybackService.remotePlaybackStateFlow.value.connected) return null
         val online = track.withoutPreferredLocalStream()
+        return if (streamsFirst(online)) null else copyOf(online)
+    }
+
+    private suspend fun copyOf(online: Track): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
             runCatchingPreservingCancellation { downloadedCopy(online) ?: localTrackFor(online) }
@@ -155,6 +206,8 @@ class PreferredLocalAudio private constructor(context: Context) {
     companion object {
         private const val LOCAL_MEDIA_TABLE = "local_media"
         private const val MAX_DECISIONS = 2_048
+        private const val STREAM_WAIT_MS = 12_000L
+        private const val STREAMED_SOURCE = "YouTube Music"
 
         @Volatile
         private var instance: PreferredLocalAudio? = null
@@ -164,6 +217,36 @@ class PreferredLocalAudio private constructor(context: Context) {
         }
     }
 }
+
+internal class RecentStreamFailures(private val elapsedMs: () -> Long) {
+    private val failedAt = ConcurrentHashMap<String, Long>()
+
+    fun note(trackId: String) {
+        failedAt.values.removeIf(::expired)
+        failedAt[trackId] = elapsedMs()
+    }
+
+    operator fun contains(trackId: String): Boolean = failedAt[trackId]?.let { !expired(it) } ?: false
+
+    private fun expired(at: Long): Boolean = elapsedMs() - at >= STREAM_FAILURE_WINDOW_MS
+}
+
+internal suspend fun streamWithin(waitMs: Long, resolve: suspend () -> Track): Track? {
+    val pending = CoroutineScope(currentCoroutineContext().minusKey(Job)).async { resolve() }
+    return try {
+        withTimeoutOrNull(waitMs) { pending.await() }
+    } catch (error: Throwable) {
+        currentCoroutineContext().ensureActive()
+        if (error is CancellationException && error !is TimeoutCancellationException) throw error
+        Timber.w(error, "Stream unavailable; using the saved copy")
+        null
+    } finally {
+        pending.cancel()
+    }
+}
+
+internal fun Track.isDownloadedOnlineTrack(): Boolean =
+    source.equals(OFFLINE_SOURCE, ignoreCase = true) && videoUrl.isNotBlank()
 
 private val handedOutLocalStreams = RecentKeys(MAX_TRACKED_STREAMS)
 private val handedOutSubstitutions = RecentKeys(MAX_TRACKED_STREAMS)
@@ -229,5 +312,6 @@ private fun decisionKey(track: Track): String =
         .joinToString("\u001f")
 
 private const val MAX_TRACKED_STREAMS = 4_096
+internal const val STREAM_FAILURE_WINDOW_MS = 300_000L
 private const val OFFLINE_SOURCE = "Offline"
 private const val SPOTIFY_SAMPLES_SOURCE = "Spotify Samples"
