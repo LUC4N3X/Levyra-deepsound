@@ -22,7 +22,12 @@ class JsonFileStore<T>(
     @Volatile
     private var originalNeedsPreserving = false
 
+    @Volatile
+    var loaded = false
+        private set
+
     fun read(): T {
+        loaded = false
         val isFile = try {
             Files.readAttributes(file, BasicFileAttributes::class.java).isRegularFile
         } catch (missing: NoSuchFileException) {
@@ -44,6 +49,7 @@ class JsonFileStore<T>(
         originalNeedsPreserving = false
         if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
+            .onSuccess { loaded = true }
             .getOrElse {
                 quarantine()
                 defaultValue()

@@ -185,11 +185,24 @@ class OfflineDownloadRetryTest {
         store.upsert(DownloadRecord("renamed", renamed, DownloadStatus.CANCELLED,
             temporaryPath = paths.downloadsDirectory.resolve(OfflineFileName.baseName(renamed) + ".m4a.part").toString()))
         val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
-            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+            SettingsStore.create(paths), DownloadStore.create(paths), { _, _ -> error("Unexpected transcoding") })
         try {
             awaitStartupCleanup()
             assertEquals(setOf(kept, song, moved), Files.list(paths.downloadsDirectory).use { it.toList() }.toSet())
         } finally { controller.shutdown() }
+    }
+
+    @Test fun partialFilesStayWhenTheDownloadListIsMissingOrUnreadable() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val partial = Files.write(paths.downloadsDirectory.resolve("Artist - Paused [1a].m4a.part"), byteArrayOf(1))
+        Files.writeString(paths.downloadsFile, "{ broken")
+        repeat(2) {
+            val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+                SettingsStore.create(paths), DownloadStore.create(paths), { _, _ -> error("Unexpected transcoding") })
+            awaitStartupCleanup()
+            controller.shutdown()
+            assertTrue(Files.exists(partial))
+        }
     }
 
     @Test fun deletingADownloadThatIsFinishingLeavesNoAudioFile() =

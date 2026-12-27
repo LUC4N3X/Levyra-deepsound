@@ -83,7 +83,7 @@ class OfflineDownloadController(
 
     init {
         store.reconcile(paths.downloadsDirectory)
-        partialCleanup = scope.launch(Dispatchers.IO) { deleteAbandonedPartials() }
+        partialCleanup = scope.launch(Dispatchers.IO) { if (store.loaded) deleteAbandonedPartials() }
         store.current.records
             .filter { it.status == DownloadStatus.QUEUED }
             .forEach { start(it.id) }
