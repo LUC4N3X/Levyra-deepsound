@@ -5193,7 +5193,8 @@ class PlaybackService : MediaLibraryService() {
             positionMs = plan.positionMs,
             preferFreshResolution = !plan.localPlayback && (copyReady || hasInternetCapableNetwork()),
             activeRecovery = true,
-            request = plan.request
+            request = plan.request,
+            copyReady = copyReady
         )
         if (!restored && stopServiceRecoveryPausedByUser()) return true
         if (restored) {
@@ -5327,7 +5328,8 @@ class PlaybackService : MediaLibraryService() {
         positionMs: Long,
         preferFreshResolution: Boolean,
         activeRecovery: Boolean,
-        request: PlaybackRecoveryRequest
+        request: PlaybackRecoveryRequest,
+        copyReady: Boolean = false
     ): Boolean {
         val player = mediaSession?.player ?: return false
         if (!isRecoveryRequestCurrent(request)) return false
@@ -5347,7 +5349,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             }
             isLocalMediaItem(currentItem) -> currentItem
-            preferFreshResolution && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
+            preferFreshResolution && !copyReady && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
                 Timber.d("Background recovery replayed a complete cache entry")
                 LevyraMediaItemFactory.build(queueTrack, videoMode)
             }
@@ -5489,20 +5491,21 @@ class PlaybackService : MediaLibraryService() {
             Timber.d("Playback watchdog recovery deferred to load retries at %d ms", positionMs)
             return
         }
-        if (shouldDeferWatchdogForConnectivity(isCurrentPlaybackLocal(), hasInternetCapableNetwork())) {
-            Timber.d("Playback watchdog waiting for network at %d ms", positionMs)
-            return
-        }
-        Timber.w("Playback watchdog detected a stalled player at %d ms", positionMs)
         val request = captureRecoveryRequest()
         serviceRecoveryRequest = request
         serviceRecoveryJob = serviceScope.launch {
             val copyReady = streamFallsBackToCopy()
+            if (!copyReady && shouldDeferWatchdogForConnectivity(isCurrentPlaybackLocal(), hasInternetCapableNetwork())) {
+                Timber.d("Playback watchdog waiting for network at %d ms", positionMs)
+                return@launch
+            }
+            Timber.w("Playback watchdog detected a stalled player at %d ms", positionMs)
             val restored = restoreCurrentPlayback(
                 positionMs,
                 preferFreshResolution = !isCurrentPlaybackLocal() && (copyReady || hasInternetCapableNetwork()),
                 activeRecovery = true,
-                request = request
+                request = request,
+                copyReady = copyReady
             )
             if (restored) watchdogRecoveryAllowance.consume() else Timber.w("Playback watchdog recovery failed")
         }

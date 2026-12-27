@@ -276,7 +276,8 @@ changes.
 - The service and the ViewModel recover separately. Test a broken stream with
   the app open and closed. The stall watchdog is a third path: call
   `fallsBackToCopy` there too, or a stream that only buffers never reaches the
-  copy. The Cast receiver rejects device files, so never fall back while casting.
+  copy. Look for the copy before waiting for the network or replaying a complete
+  cache entry. The Cast receiver rejects device files, so never fall back while casting.
 - A resolved address is not a started song. On desktop the wait ends when the
   player moves past the start or seek position, not on the `Playing` event.
 - Desktop play and queue actions swap in the download before
