@@ -36,6 +36,8 @@ import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import com.luc4n3x.levyra.feature.relay.RelayRepeat
+import com.luc4n3x.levyra.feature.relay.fittingIn
+import com.luc4n3x.levyra.feature.relay.holdsMostOf
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicLong
@@ -45,6 +47,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -59,6 +62,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class PlaybackUiState(
     val queue: PlayerQueue = PlayerQueue(),
@@ -80,6 +84,8 @@ data class PlaybackUiState(
     val playbackRequested: Boolean
         get() = status == PlaybackStatus.PLAYING || status == PlaybackStatus.BUFFERING || status == PlaybackStatus.OPENING
 }
+
+enum class QueueStart { PLAY, SHUFFLE, ENQUEUE }
 
 class PlaybackController(
     private val scope: CoroutineScope,
@@ -109,6 +115,7 @@ class PlaybackController(
     private val outputDeviceMissingState = MutableStateFlow(false)
 
     private val playerScope = CoroutineScope(scope.coroutineContext + SupervisorJob())
+    private val queueExtensions = SupervisorJob(scope.coroutineContext[Job])
     private val transitionLock = Any()
     private val sponsorSkipTracker = SponsorSkipTracker()
     private val listenTracker = ListenTracker(elapsedMillis)
@@ -324,6 +331,7 @@ class PlaybackController(
 
     fun playTracks(tracks: List<Track>, startIndex: Int = 0) {
         if (tracks.isEmpty()) return
+        abandonQueueExtensions()
         if (routeRemotePlay(tracks, startIndex)) return
         resetManualPicks()
         markManualPick(tracks.getOrNull(startIndex.coerceIn(0, tracks.lastIndex)))
@@ -334,11 +342,12 @@ class PlaybackController(
 
     fun playTrack(track: Track) = playTracks(listOf(track))
 
-    fun playShuffled(tracks: List<Track>) {
+    fun playShuffled(tracks: List<Track>, startIndex: Int = 0) {
         if (tracks.isEmpty()) return
+        abandonQueueExtensions()
         if (routeRemotePlay(tracks.shuffled(), 0)) return
         resetManualPicks()
-        val shuffled = internalState.value.queue.copy(shuffle = true).replace(tracks, 0)
+        val shuffled = internalState.value.queue.copy(shuffle = true).replace(tracks, startIndex)
         internalState.update { state -> state.copy(queue = shuffled) }
         startSelected()
     }
@@ -361,6 +370,78 @@ class PlaybackController(
         val wasEmpty = queue.isEmpty
         internalState.update { state -> state.copy(queue = queue.enqueueLast(tracks)) }
         if (wasEmpty) startSelected() else persistSession()
+    }
+
+    fun startQueue(tracks: List<Track>, start: QueueStart, index: Int, remaining: suspend () -> List<Track>) {
+        val device = relayRouter?.controlledDeviceId
+        if (device == null || relayRouter?.remoteState?.checksContinuations == true) {
+            begin(tracks, start, index)
+            extendQueue(tracks, start, remaining)
+            return
+        }
+        if (start != QueueStart.ENQUEUE) abandonQueueExtensions()
+        scope.launch(queueExtensions) {
+            val whole = tracks + withTimeoutOrNull(WHOLE_QUEUE_WAIT_MS) { remaining() }.orEmpty()
+            if (relayRouter?.controlledDeviceId == device) begin(whole, start, index)
+        }
+    }
+
+    private fun begin(tracks: List<Track>, start: QueueStart, index: Int) {
+        when (start) {
+            QueueStart.PLAY -> playTracks(tracks, index)
+            QueueStart.SHUFFLE -> {
+                playShuffled(tracks, index)
+                routeRemote { RelayCommand.Shuffle(true) }
+            }
+            QueueStart.ENQUEUE -> enqueueLast(tracks)
+        }
+    }
+
+    fun extendQueue(started: List<Track>, start: QueueStart, remaining: suspend () -> List<Track>) {
+        val startedOn = relayRouter?.controlledDeviceId
+        scope.launch(queueExtensions) {
+            val added = remaining()
+            if (added.isEmpty() || continueRemoteQueue(started, added, start, startedOn)) return@launch
+            continueLocalQueue(started, added, mix = start != QueueStart.ENQUEUE)
+        }
+    }
+
+    private suspend fun continueRemoteQueue(started: List<Track>, added: List<Track>, start: QueueStart, startedOn: String?): Boolean {
+        val router = relayRouter ?: return false
+        val startedIds = started.mapTo(hashSetOf()) { relayTrackOf(it).id }
+        val songs = added.map(::relayTrackOf)
+        repeat(REMOTE_QUEUE_ATTEMPTS) {
+            var remote = RelayPlayerState()
+            if (!router.awaitRemote { remote = it; it.checksContinuations && it.queue.holdsMostOf(startedIds) }) return false
+            if (startedOn != null && router.controlledDeviceId != startedOn) return false
+            val tracks = songs.fittingIn(remote.queue, remote.maxQueue).ifEmpty { return true }
+            routeRemote {
+                RelayCommand.Enqueue(
+                    tracks = if (start == QueueStart.SHUFFLE) tracks.shuffled() else tracks,
+                    next = false,
+                    continues = startedIds.toList(),
+                    mix = start != QueueStart.ENQUEUE
+                )
+            }
+            val sentIds = tracks.mapTo(hashSetOf()) { it.id }
+            val settled = withTimeoutOrNull(REMOTE_QUEUE_CONFIRM_MS) {
+                router.awaitRemote { state -> state.queue.any { it.id in sentIds } || !state.queue.holdsMostOf(startedIds) }
+            }
+            if (settled == true) return true
+        }
+        return true
+    }
+
+    private fun abandonQueueExtensions() {
+        if (routingBypassed.get() != true) queueExtensions.cancelChildren()
+    }
+
+    fun continueLocalQueue(started: List<Track>, added: List<Track>, mix: Boolean) {
+        val current = internalState.value.queue
+        if (current.continueFrom(started, added, mix) === current) return
+        cancelTransition()
+        internalState.update { state -> state.copy(queue = state.queue.continueFrom(started, added, mix)) }
+        persistSession()
     }
 
     fun jumpTo(position: Int) {
@@ -387,6 +468,7 @@ class PlaybackController(
     }
 
     fun clearQueue() {
+        abandonQueueExtensions()
         if (routeRemote { RelayCommand.ClearQueue }) return
         cancelTransition()
         internalState.update { state -> state.copy(queue = state.queue.clear()) }
@@ -1684,5 +1766,8 @@ class PlaybackController(
         const val MAX_CAUSE_DEPTH = 8
         const val DEFAULT_VOLUME = 60
         const val REMOTE_UNMUTE_VOLUME = 50
+        const val WHOLE_QUEUE_WAIT_MS = 5_000L
+        const val REMOTE_QUEUE_CONFIRM_MS = 5_000L
+        const val REMOTE_QUEUE_ATTEMPTS = 5
     }
 }

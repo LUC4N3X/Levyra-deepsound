@@ -13,7 +13,17 @@ import androidx.compose.ui.window.WindowScope
 internal fun WindowScope.MacTitleBarArea(onToggleMaximize: () -> Unit, content: @Composable () -> Unit) {
     val toggleMaximize by rememberUpdatedState(onToggleMaximize)
     WindowDraggableArea(
-        modifier = Modifier.pointerInput(Unit) { detectTapGestures(onDoubleTap = { toggleMaximize() }) },
+        modifier = Modifier.pointerInput(Unit) {
+            var firstPress = window.location
+            var secondPress = firstPress
+            detectTapGestures(
+                onPress = {
+                    firstPress = secondPress
+                    secondPress = window.location
+                },
+                onDoubleTap = { if (firstPress == secondPress && secondPress == window.location) toggleMaximize() }
+            )
+        },
         content = content
     )
 }

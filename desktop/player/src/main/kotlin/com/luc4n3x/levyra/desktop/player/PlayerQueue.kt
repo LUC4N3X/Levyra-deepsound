@@ -149,6 +149,16 @@ data class PlayerQueue(
         return copy(items = items + additions, original = original + additions)
     }
 
+    fun continueFrom(started: List<Track>, added: List<Track>, mix: Boolean, random: Random = Random.Default): PlayerQueue {
+        val queued = items.mapTo(hashSetOf()) { it.playbackQueueKey }
+        if (started.count { it.playbackQueueKey in queued } * 2 <= started.size) return this
+        val extended = enqueueLast(added)
+        if (!mix || !shuffle || extended === this) return extended
+        val mixedKeys = (started + extended.items.drop(items.size)).mapTo(hashSetOf()) { it.playbackQueueKey }
+        val (mixed, picked) = extended.upcoming.partition { it.playbackQueueKey in mixedKeys }
+        return extended.copy(items = extended.items.take(extended.index + 1) + picked + mixed.shuffled(random))
+    }
+
     fun removeAt(position: Int): PlayerQueue {
         if (position !in items.indices) return this
         val removed = items[position]

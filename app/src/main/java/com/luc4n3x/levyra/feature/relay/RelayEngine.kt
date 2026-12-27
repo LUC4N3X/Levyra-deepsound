@@ -190,6 +190,13 @@ class RelayEngine(
         return true
     }
 
+    suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean {
+        val device = _state.value.activeDeviceId ?: return false
+        return _state.first { state ->
+            state.activeDeviceId != device || state.controllingRemote && link?.remote?.value?.state?.let(ready) == true
+        }.activeDeviceId == device
+    }
+
     suspend fun library(query: String, offset: Int, limit: Int): RelayLibraryPage? = link?.library(query, offset, limit)
 
     suspend fun artwork(trackId: String): ByteArray? = link?.artwork(trackId)
@@ -240,7 +247,15 @@ class RelayEngine(
 
     private suspend fun transferToLocked(deviceId: String) {
         val active = awaitConnected(deviceId) ?: return
-        val session = withContext(portContext) { port.release() }
+        val remote = withTimeoutOrNull(RelayLink.DEFAULT_TIMEOUT_MS) {
+            _state.first { active.remote.value != null || !active.isConnected }
+            active.remote.value
+        }
+        if (remote == null || link !== active || !active.isConnected) {
+            notice(RelayNoticeKind.ConnectionLost, deviceName(deviceId))
+            return
+        }
+        val session = withContext(portContext) { port.release(remote.state.maxQueue) }
         if (session == null || session.isEmpty) {
             notice(RelayNoticeKind.NothingToTransfer, deviceName(deviceId))
             return

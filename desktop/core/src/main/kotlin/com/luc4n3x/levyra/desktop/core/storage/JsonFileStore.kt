@@ -22,7 +22,16 @@ class JsonFileStore<T>(
     @Volatile
     private var originalNeedsPreserving = false
 
+    @Volatile
+    var loaded = false
+        private set
+
+    private val preservedOriginal = file.resolveSibling("${file.fileName}.invalid")
+
+    val hasPreservedOriginal: Boolean get() = !Files.notExists(preservedOriginal)
+
     fun read(): T {
+        loaded = false
         val isFile = try {
             Files.readAttributes(file, BasicFileAttributes::class.java).isRegularFile
         } catch (missing: NoSuchFileException) {
@@ -42,8 +51,8 @@ class JsonFileStore<T>(
             return defaultValue()
         }
         originalNeedsPreserving = false
-        if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
+            .onSuccess { loaded = true }
             .getOrElse {
                 quarantine()
                 defaultValue()
@@ -80,9 +89,8 @@ class JsonFileStore<T>(
     }
 
     private fun preserveOriginal() {
-        val name = "${file.fileName}.invalid"
         for (attempt in 0..99) {
-            val target = file.resolveSibling(if (attempt == 0) name else "$name-$attempt")
+            val target = if (attempt == 0) preservedOriginal else file.resolveSibling("${preservedOriginal.fileName}-$attempt")
             try {
                 Files.move(file, target)
                 return

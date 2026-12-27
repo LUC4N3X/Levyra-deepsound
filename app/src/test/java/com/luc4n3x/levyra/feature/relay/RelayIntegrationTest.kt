@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.feature.relay
 
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -9,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -181,6 +183,105 @@ class RelayIntegrationTest {
             assertEquals(61_000, adopted.positionMs)
             assertTrue(adopted.shuffle)
             assertTrue(desktopPort.current.playing)
+        }
+    }
+
+    @Test
+    fun longQueuesMoveInBothDirectionsUnlessTheOtherDeviceIsOlder() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val queue = List(RelayPlayerState.MAX_QUEUE) { relayTrack("song$it") }
+            val phonePort = FakePlaybackPort(RelayPlayerState(track = queue[450], playing = true, queue = queue, queueIndex = 450))
+            val desktopPort = FakePlaybackPort(RelayPlayerState(maxQueue = RelayPlayerState.UNDECLARED_MAX_QUEUE))
+            val phone = node("Phone", RelayPlatform.Android, phonePort)
+            val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
+            started(phone, desktop)
+            pair(phone, desktop)
+
+            phone.engine.transferTo(desktop.id)
+            phone.engine.state.first { it.notice?.kind == RelayNoticeKind.NothingToTransfer }
+            assertTrue(phonePort.current.playing)
+            assertTrue(desktopPort.adopted.isEmpty())
+
+            desktopPort.current = RelayPlayerState(volume = 9)
+            phone.engine.state.first { it.remote?.state?.volume == 9 }
+            phone.engine.transferTo(desktop.id)
+            phone.engine.state.first { it.remote?.state?.track?.id == "song450" }
+            assertEquals(queue, desktopPort.adopted.single().tracks)
+            assertEquals(450, desktopPort.adopted.single().index)
+
+            phone.engine.takeHere()
+            phone.engine.state.first { it.activeDeviceId == null }
+            assertEquals(queue, phonePort.adopted.single().tracks)
+        }
+    }
+
+    @Test
+    fun waitingForARemoteQueueOutlivesADroppedConnectionAndEndsWhenLeaving() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val desktopPort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), queue = listOf(relayTrack("a")), queueIndex = 0))
+            val phone = node("Phone", RelayPlatform.Android)
+            val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
+            started(phone, desktop)
+            assertFalse(phone.engine.awaitRemote { true })
+            pair(phone, desktop)
+            val arrival = async { phone.engine.awaitRemote { state -> state.queue.any { it.id == "b" } } }
+
+            desktop.engine.setVisible(false)
+            phone.engine.state.first { it.link is RelayLinkStatus.Lost }
+            desktop.engine.state.first { !it.hosting }
+            desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")))
+            desktop.engine.setVisible(true)
+            desktop.engine.state.first { it.hosting }
+            phone.discovery.found.value = listOf(
+                RelayEndpoint(desktop.id, desktop.name, desktop.platform, "127.0.0.1", desktop.discovery.advert!!.port)
+            )
+            assertTrue(arrival.await())
+
+            val pending = async { phone.engine.awaitRemote { state -> state.queue.any { it.id == "c" } } }
+            delay(50)
+            phone.engine.disconnect()
+            assertFalse(pending.await())
+        }
+    }
+
+    @Test
+    fun aReconnectedDeviceIsReadyOnlyOnceItsOwnQueueArrives() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val longQueue = List(RelayPlayerState.MAX_QUEUE) { relayTrack("song$it") }
+            val phonePort = FakePlaybackPort(RelayPlayerState(track = longQueue[0], playing = true, queue = longQueue, queueIndex = 0))
+            val desktopPort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), queue = listOf(relayTrack("a")), queueIndex = 0))
+            val phone = node("Phone", RelayPlatform.Android, phonePort)
+            val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
+            started(phone, desktop)
+            pair(phone, desktop)
+            val holdsA = { state: RelayPlayerState -> state.queue.any { it.id == "a" } }
+            assertTrue(phone.engine.awaitRemote(holdsA))
+
+            desktop.engine.setVisible(false)
+            phone.engine.state.first { it.link is RelayLinkStatus.Lost }
+            desktop.engine.state.first { !it.hosting }
+            val firstState = CountDownLatch(1)
+            desktopPort.onState = { firstState.await() }
+            desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")), maxQueue = RelayPlayerState.UNDECLARED_MAX_QUEUE)
+            desktop.engine.setVisible(true)
+            desktop.engine.state.first { it.hosting }
+            phone.discovery.found.value = listOf(
+                RelayEndpoint(desktop.id, desktop.name, desktop.platform, "127.0.0.1", desktop.discovery.advert!!.port)
+            )
+            try {
+                val reconnected = phone.engine.state.first { it.link == RelayLinkStatus.Connected }
+                assertTrue(holdsA(reconnected.remote!!.state))
+                phone.engine.transferTo(desktop.id)
+                assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })
+                assertTrue(phonePort.current.playing)
+            } finally {
+                firstState.countDown()
+            }
+            phone.engine.state.first { it.notice?.kind == RelayNoticeKind.NothingToTransfer }
+            assertTrue(phonePort.current.playing)
+
+            assertTrue(phone.engine.awaitRemote { state -> state.queue.any { it.id == "b" } })
+            assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })
         }
     }
 

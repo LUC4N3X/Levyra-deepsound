@@ -34,8 +34,13 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.StateFlow
@@ -70,12 +75,15 @@ class OfflineDownloadController(
         .build()
     private val parallelDownloader = DesktopParallelDownloader(baseClient)
     private val jobs = ConcurrentHashMap<String, Job>()
+    private val batches = SupervisorJob(scope.coroutineContext[Job])
     private val permits = Semaphore(MAX_CONCURRENT_DOWNLOADS)
+    private val partialCleanup: Job
 
     val downloads: StateFlow<DownloadData> = store.downloads
 
     init {
         store.reconcile(paths.downloadsDirectory)
+        partialCleanup = scope.launch(Dispatchers.IO) { if (store.listsEveryDownload) deleteAbandonedPartials() }
         store.current.records
             .filter { it.status == DownloadStatus.QUEUED }
             .forEach { start(it.id) }
@@ -89,9 +97,11 @@ class OfflineDownloadController(
         return record.takeIf { it.isPlayable && Files.isRegularFile(Path.of(it.filePath)) }?.playableTrack()
     }
 
+    @Synchronized
     fun enqueue(track: Track) {
         if (track.isLocalFile) return
         val id = downloadId(track)
+        if (jobs[id]?.isActive == true) return
         val existing = store.record(id)
         if (existing?.isPlayable == true && Files.isRegularFile(Path.of(existing.filePath))) return
         val now = System.currentTimeMillis()
@@ -115,13 +125,36 @@ class OfflineDownloadController(
         start(id)
     }
 
+    @Synchronized
     fun cancel(id: String) {
         store.update(id) { record ->
             record.copy(status = DownloadStatus.CANCELLED, error = "")
         }
-        jobs.remove(id)?.cancel()
+        jobs[id]?.cancel()
     }
 
+    fun enqueueAll(tracks: List<Track>, remaining: suspend () -> List<Track> = { emptyList() }) {
+        scope.launch(batches) {
+            enqueueWhileActive(tracks)
+            enqueueWhileActive(remaining())
+        }
+    }
+
+    private fun CoroutineScope.enqueueWhileActive(tracks: List<Track>) = tracks.forEach { track ->
+        synchronized(this@OfflineDownloadController) {
+            ensureActive()
+            enqueue(track)
+        }
+    }
+
+    @Synchronized
+    fun cancelAll() {
+        batches.cancelChildren()
+        store.cancelActive()
+        jobs.values.forEach(Job::cancel)
+    }
+
+    @Synchronized
     fun retry(id: String) {
         val record = store.record(id) ?: return
         resolver.refresh(record.track)
@@ -129,16 +162,56 @@ class OfflineDownloadController(
         start(id)
     }
 
+    @Synchronized
+    fun retryCancelled() {
+        val cancelled = cancelledRecords().asReversed()
+        cancelled.forEach { resolver.refresh(it.track) }
+        store.requeue(cancelled.mapTo(hashSetOf()) { it.id })
+        cancelled.forEach { start(it.id) }
+    }
+
+    @Synchronized
+    fun deleteCancelled() {
+        val cancelled = cancelledRecords()
+        cancelled.forEach(::discard)
+        store.removeAll(cancelled.mapTo(hashSetOf()) { it.id })
+    }
+
+    private fun cancelledRecords(): List<DownloadRecord> =
+        store.current.records.filter { it.status == DownloadStatus.CANCELLED }
+
+    @Synchronized
     fun delete(id: String) {
-        jobs.remove(id)?.cancel()
-        val record = store.record(id) ?: return
+        discard(store.record(id) ?: return)
+        store.remove(id)
+    }
+
+    private fun discard(record: DownloadRecord) {
+        val running = jobs[record.id] ?: return deleteFiles(record)
+        running.cancel()
+        running.invokeOnCompletion { deleteFiles(record) }
+    }
+
+    private fun deleteFiles(record: DownloadRecord) {
         runCatching { record.filePath.takeIf { it.isNotBlank() }?.let { Files.deleteIfExists(Path.of(it)) } }
         record.temporaryPath.takeIf { it.isNotBlank() }?.let { rawPath ->
             val temporary = Path.of(rawPath)
             runCatching { Files.deleteIfExists(temporary) }
             cleanupAuxiliaryPartials(temporary)
         }
-        store.remove(id)
+    }
+
+    private fun deleteAbandonedPartials() {
+        runCatching {
+            val claimed = store.current.records.filter { it.temporaryPath.isNotBlank() }.flatMap {
+                val recordedName = Path.of(it.temporaryPath).fileName.toString().dropLast(PART_SUFFIX_LENGTH).substringBeforeLast('.')
+                listOf("$recordedName.", "[${OfflineFileName.stableSuffix(it.track)}].")
+            }
+            val abandoned = Files.newDirectoryStream(paths.downloadsDirectory, "*.part").use { files ->
+                files.filter { file -> claimed.none(file.fileName.toString()::contains) }
+            }
+            abandoned.forEach { runCatching { Files.deleteIfExists(it) } }
+        }.onFailure { DesktopDiagnostics.background("abandoned download cleanup", it) }
     }
 
     fun shutdown() {
@@ -146,9 +219,13 @@ class OfflineDownloadController(
         jobs.clear()
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun start(id: String) {
-        if (jobs[id]?.isActive == true) return
-        jobs[id] = scope.launch {
+        val previous = jobs[id]
+        if (previous?.isActive == true) return
+        jobs[id] = scope.launch(start = CoroutineStart.ATOMIC) {
+            withContext(NonCancellable) { previous?.join() }
+            ensureActive()
             permits.withPermit {
                 download(id)
             }
@@ -170,12 +247,14 @@ class OfflineDownloadController(
                 artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
                 durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
             )
+            partialCleanup.join()
             withContext(Dispatchers.IO) {
                 writeResolvedDownload(id, enriched, resolved)
             }
         } catch (cancellation: CancellationException) {
-            if (store.record(id)?.status != DownloadStatus.CANCELLED) {
-                store.update(id) { it.copy(status = DownloadStatus.CANCELLED) }
+            val current = jobs[id]
+            if (current == null || current === currentCoroutineContext()[Job]) {
+                store.update(id) { if (it.isActive) it.copy(status = DownloadStatus.CANCELLED) else it }
             }
             throw cancellation
         } catch (error: ExpiredDownloadSource) {
@@ -183,14 +262,16 @@ class OfflineDownloadController(
                 resolver.refresh(original.track)
                 download(id, refreshExpired = false)
             } else {
-                store.update(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) }
+                whileActive { store.update(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) } }
             }
         } catch (error: Throwable) {
-            store.update(id) { record ->
-                record.copy(
-                    status = DownloadStatus.FAILED,
-                    error = error.message.orEmpty().ifBlank { error::class.simpleName.orEmpty() }
-                )
+            whileActive {
+                store.update(id) { record ->
+                    record.copy(
+                        status = DownloadStatus.FAILED,
+                        error = error.message.orEmpty().ifBlank { error::class.simpleName.orEmpty() }
+                    )
+                }
             }
         }
     }
@@ -324,20 +405,14 @@ class OfflineDownloadController(
             if (sourceExtension == "flac") {
                 com.luc4n3x.levyra.desktop.core.stream.DownloadedAudioValidation.requireFlac(sourceTemporary, track.durationMs)
             }
-            moveAtomically(sourceTemporary, target)
         } else {
             Files.deleteIfExists(mp3Temporary)
             transcodeToMp3(sourceTemporary, mp3Temporary)
             if (!Files.isRegularFile(mp3Temporary) || Files.size(mp3Temporary) <= 0L) {
                 throw IOException("La conversione MP3 non ha prodotto un file valido")
             }
-            moveAtomically(mp3Temporary, target)
         }
-        runCatching { Files.deleteIfExists(sourceTemporary) }
-        runCatching { Files.deleteIfExists(parallelTemporary) }
-
-        val completedSize = Files.size(target)
-        store.update(id) { record ->
+        finish(id, if (preserveSource) sourceTemporary else mp3Temporary, target) { record, completedSize ->
             record.copy(
                 track = track,
                 status = DownloadStatus.COMPLETED,
@@ -351,6 +426,8 @@ class OfflineDownloadController(
                 error = ""
             )
         }
+        runCatching { Files.deleteIfExists(sourceTemporary) }
+        runCatching { Files.deleteIfExists(parallelTemporary) }
     }
 
     private suspend fun offlineSponsorSegments(track: Track, resolved: ResolvedAudio): List<SponsorSegment> {
@@ -368,6 +445,20 @@ class OfflineDownloadController(
         }
     }
 
+    private suspend fun finish(id: String, partial: Path, target: Path, completed: (DownloadRecord, Long) -> DownloadRecord) = whileActive {
+        moveAtomically(partial, target)
+        val size = Files.size(target)
+        store.update(id) { completed(it, size) }
+    }
+
+    private suspend fun whileActive(action: () -> Unit) {
+        val context = currentCoroutineContext()
+        synchronized(this) {
+            context.ensureActive()
+            action()
+        }
+    }
+
     private suspend fun writeDashDownload(id: String, track: Track, resolved: ResolvedAudio) {
         check(resolved.offlineAllowed && resolved.codec.equals("flac", true))
         val manifest = com.luc4n3x.levyra.desktop.core.localmusic.resolveLocalFile(resolved.url)
@@ -380,10 +471,7 @@ class OfflineDownloadController(
         com.luc4n3x.levyra.desktop.core.stream.DashFlacDownload.write(manifest, partial) { written ->
             store.update(id) { it.copy(bytesDownloaded = written) }
         }
-        currentCoroutineContext().ensureActive()
-        moveAtomically(partial, target)
-        val size = Files.size(target)
-        store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, partial, target) { record, size -> record.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }
@@ -400,10 +488,7 @@ class OfflineDownloadController(
         com.luc4n3x.levyra.desktop.core.stream.DesktopJumoStream.shared.download(resolved.url, partial) { written, total ->
             store.update(id) { it.copy(bytesDownloaded = written, totalBytes = total) }
         }
-        currentCoroutineContext().ensureActive()
-        moveAtomically(partial, target)
-        val size = Files.size(target)
-        store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
+        finish(id, partial, target) { record, size -> record.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
             bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
             sponsorSegments = emptyList(), error = "") }
     }
@@ -681,7 +766,7 @@ internal object OfflineFileName {
         return description + suffixBlock
     }
 
-    private fun stableSuffix(track: Track): String {
+    fun stableSuffix(track: Track): String {
         val identity = track.id.ifBlank {
             buildString {
                 append(track.title.trim().lowercase(Locale.ROOT))

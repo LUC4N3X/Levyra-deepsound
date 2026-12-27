@@ -31,9 +31,13 @@ internal class FakePlaybackPort(
     val adopted = CopyOnWriteArrayList<RelaySession>()
     var acceptAdopt = true
     var onAdopted: () -> Unit = {}
+    var onState: () -> Unit = {}
     var resumed = 0
 
-    override fun state(): RelayPlayerState = current
+    override fun state(): RelayPlayerState {
+        onState()
+        return current
+    }
 
     override suspend fun execute(command: RelayCommand) {
         commands += command
@@ -64,8 +68,9 @@ internal class FakePlaybackPort(
         return RelayAdoptResult(true, skipped)
     }
 
-    override suspend fun release(): RelaySession? {
+    override suspend fun release(maxQueue: Int): RelaySession? {
         val track = current.track ?: return null
+        if (current.queue.size > maxQueue) return null
         val session = RelaySession(
             tracks = current.queue.ifEmpty { listOf(track) },
             index = current.queueIndex.coerceAtLeast(0),

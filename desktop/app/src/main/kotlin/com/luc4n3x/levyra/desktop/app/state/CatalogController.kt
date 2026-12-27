@@ -215,9 +215,9 @@ class CatalogController(
         cancelCollectionJobs()
         collectionState.value = CollectionUiState(ref = ref, loading = true)
         collectionJob = scope.launch {
-            loadCollection {
+            loadCollection { showPreview ->
                 val editorial = editorialPicks?.tracks(ref.id)
-                if (editorial == null) catalog.collection(ref)
+                if (editorial == null) catalog.collection(ref, showPreview)
                 else CollectionDetail(ref, CatalogPage(tracks = editorial.ifEmpty { error(COLLECTION_ERROR) }))
             }
         }
@@ -237,7 +237,7 @@ class CatalogController(
             loading = true
         )
         collectionJob = scope.launch {
-            loadCollection { catalog.collection(catalog.findArtist(name) ?: error(COLLECTION_ERROR)) }
+            loadCollection { showPreview -> catalog.collection(catalog.findArtist(name) ?: error(COLLECTION_ERROR), showPreview) }
         }
     }
 
@@ -248,7 +248,7 @@ class CatalogController(
         collectionState.value = CollectionUiState(loading = true, sourceUrl = trimmed)
         onOpened()
         collectionJob = scope.launch {
-            loadCollection { catalog.collectionFromUrl(trimmed) }
+            loadCollection { showPreview -> catalog.collectionFromUrl(trimmed, showPreview) }
         }
     }
 
@@ -279,6 +279,11 @@ class CatalogController(
         }
     }
 
+    suspend fun remainingArtistTracks(artist: ArtistDetail): List<Track> {
+        val shownIds = artist.tracks.mapTo(hashSetOf()) { it.id }
+        return catalog.artistSongs(artist).filterNot { it.id in shownIds }
+    }
+
     fun loadMoreCollection() {
         val current = collectionState.value
         val ref = current.ref ?: return
@@ -307,17 +312,16 @@ class CatalogController(
         }
     }
 
-    private suspend fun loadCollection(load: suspend () -> CollectionDetail) {
+    private suspend fun loadCollection(load: suspend (showPreview: (CollectionDetail) -> Unit) -> CollectionDetail) {
+        val requested = collectionState.value
         try {
-            val detail = load()
+            val detail = load { preview ->
+                collectionState.update { current ->
+                    if (current === requested) preview.toUiState().copy(loading = true, sourceUrl = requested.sourceUrl) else current
+                }
+            }
             currentCoroutineContext().ensureActive()
-            collectionState.value = CollectionUiState(
-                ref = detail.ref,
-                page = detail.page,
-                artist = detail.artist,
-                description = detail.description,
-                metadata = detail.metadata
-            )
+            collectionState.value = detail.toUiState()
             val artist = detail.artist ?: return
             coroutineScope {
                 if (artist.monthlyListeners == null) launch {
@@ -351,6 +355,14 @@ class CatalogController(
             )
         }
     }
+
+    private fun CollectionDetail.toUiState() = CollectionUiState(
+        ref = ref,
+        page = page,
+        artist = artist,
+        description = description,
+        metadata = metadata
+    )
 
     private val CollectionUiState.restorable: Boolean get() = ref != null || sourceUrl.isNotEmpty()
 

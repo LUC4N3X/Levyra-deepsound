@@ -25,7 +25,11 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.StreamingService
 import org.schabi.newpipe.extractor.channel.ChannelInfo
@@ -42,9 +46,10 @@ class CatalogRepository(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val personalBrowse: (suspend (browseId: String, language: String, continuation: String) -> JSONObject?)? = null,
     private val personalAccount: () -> String? = { null },
-    private val onSyntheticDisclosure: (track: Track, videoId: String, uploaderName: String) -> Unit = { _, _, _ -> }
+    private val onSyntheticDisclosure: (track: Track, videoId: String, uploaderName: String) -> Unit = { _, _, _ -> },
+    musicClient: OkHttpClient = ExtractorHttp.client
 ) {
-    private val music = YoutubeMusicBrowse()
+    private val music = YoutubeMusicBrowse(musicClient)
     private val artistAudience = SpotifyArtistAudience(clientFactory = { ExtractorHttp.client })
     private val service: StreamingService get() = ServiceList.YouTube
 
@@ -102,9 +107,12 @@ class CatalogRepository(
             .take(8)
     }
 
-    suspend fun collection(ref: CollectionRef): CollectionDetail = withContext(dispatcher) {
+    suspend fun collection(
+        ref: CollectionRef,
+        onArtistPreview: (CollectionDetail) -> Unit = {}
+    ): CollectionDetail = withContext(dispatcher) {
         when (ref.kind) {
-            CollectionKind.ARTIST -> artistDetail(ref)
+            CollectionKind.ARTIST -> artistDetail(ref, onArtistPreview)
             CollectionKind.ALBUM -> {
                 val browseId = ref.url.removePrefix("https://music.youtube.com/browse/")
                 if (browseId.startsWith("MPRE")) {
@@ -129,7 +137,10 @@ class CatalogRepository(
             }
         }
 
-    suspend fun collectionFromUrl(url: String): CollectionDetail = withContext(dispatcher) {
+    suspend fun collectionFromUrl(
+        url: String,
+        onArtistPreview: (CollectionDetail) -> Unit = {}
+    ): CollectionDetail = withContext(dispatcher) {
         val normalized = url.trim()
         require(normalized.isNotBlank()) { "URL vuoto" }
         val ref = CollectionRef(
@@ -138,7 +149,7 @@ class CatalogRepository(
             url = normalized,
             kind = if (isChannelUrl(normalized)) CollectionKind.ARTIST else CollectionKind.PLAYLIST
         )
-        collection(ref)
+        collection(ref, onArtistPreview)
     }
 
     private fun isChannelUrl(url: String): Boolean =
@@ -200,25 +211,49 @@ class CatalogRepository(
     private suspend fun personalMix(ref: CollectionRef, mixId: String): CollectionDetail? {
         val browse = personalBrowse ?: return null
         val language = ExtractorRuntime.localization().languageCode
-        val root = browse("VL$mixId", language, "") ?: return null
-        val collected = LinkedHashMap<String, Track>()
-        YoutubeMusicArtistPage.tracks(root, "", videos = false).forEach { collected.putIfAbsent(it.id, it) }
-        var continuation = YoutubeMusicPlaylistPageParser.continuation(root)
-        var pages = 0
-        while (continuation.isNotBlank() && collected.size < PERSONAL_MIX_TRACK_LIMIT && pages < PERSONAL_MIX_CONTINUATIONS) {
-            val page = browse("", language, continuation) ?: break
-            val pageTracks = YoutubeMusicArtistPage.tracks(page, "", videos = false)
-            if (pageTracks.isEmpty()) break
-            pageTracks.forEach { collected.putIfAbsent(it.id, it) }
-            continuation = YoutubeMusicPlaylistPageParser.continuation(page)
-            pages++
+        val tracks = pagedTracks("", PERSONAL_MIX_TRACK_LIMIT, PERSONAL_MIX_CONTINUATIONS) { continuation ->
+            browse(if (continuation.isBlank()) "VL$mixId" else "", language, continuation)
         }
-        val tracks = collected.values.take(PERSONAL_MIX_TRACK_LIMIT)
         if (tracks.isEmpty()) return null
         return CollectionDetail(
             ref = ref.copy(artworkUrl = ref.artworkUrl.ifBlank { tracks.first().artworkUrl }, itemCount = tracks.size.toLong()),
             page = CatalogPage(tracks = tracks)
         )
+    }
+
+    suspend fun artistSongs(artist: ArtistDetail): List<Track> = withContext(dispatcher) {
+        if (artist.songsBrowseId.isBlank()) return@withContext emptyList()
+        pagedTracks(artist.name, ARTIST_SONGS_LIMIT, ARTIST_SONGS_CONTINUATIONS) { continuation ->
+            browseSongsPage(artist.songsBrowseId, continuation)
+        }
+    }
+
+    private suspend fun browseSongsPage(browseId: String, continuation: String): JSONObject? {
+        for (retryDelayMs in SONGS_PAGE_RETRY_DELAYS_MS) {
+            musicBrowse(browseId, continuation = continuation)?.let { return it }
+            delay(retryDelayMs)
+        }
+        return musicBrowse(browseId, continuation = continuation)
+    }
+
+    private suspend fun pagedTracks(
+        artist: String,
+        limit: Int,
+        maxContinuations: Int,
+        browse: suspend (continuation: String) -> JSONObject?
+    ): List<Track> {
+        val collected = LinkedHashMap<String, Track>()
+        var continuation = ""
+        var continuations = 0
+        do {
+            currentCoroutineContext().ensureActive()
+            val page = browse(continuation) ?: break
+            val pageTracks = YoutubeMusicArtistPage.tracks(page, artist, videos = false)
+            if (pageTracks.isEmpty() && continuation.isNotBlank()) break
+            pageTracks.forEach { collected.putIfAbsent(it.id, it) }
+            continuation = YoutubeMusicPlaylistPageParser.continuation(page)
+        } while (continuation.isNotBlank() && collected.size < limit && continuations++ < maxContinuations)
+        return collected.values.take(limit)
     }
 
     private suspend fun fetchPlaylistDetail(ref: CollectionRef): CollectionDetail = coroutineScope {
@@ -245,12 +280,13 @@ class CatalogRepository(
         )
     }
 
-    private suspend fun artistDetail(ref: CollectionRef): CollectionDetail {
+    private suspend fun artistDetail(ref: CollectionRef, onPreview: (CollectionDetail) -> Unit): CollectionDetail {
         val id = ref.id.takeIf { it.startsWith("UC") } ?: CatalogMapper.collectionIdOf(ref.url).takeIf { it.startsWith("UC") }
         val root = id?.let { musicBrowse(it) }
         if (root != null) {
             val preview = YoutubeMusicArtistPage.parse(root, ref.copy(id = id))
             if (preview != null && preview.tracks.isNotEmpty()) {
+                onPreview(musicArtistDetail(ref, id, preview))
                 val expanded = coroutineScope {
                     YoutubeMusicArtistPage.shelves(root).mapNotNull { shelf ->
                         val endpoint = shelf.more ?: return@mapNotNull null
@@ -272,24 +308,27 @@ class CatalogRepository(
                     singles = (preview.singles + releases.filter { it.first.isSingleLike }.map { it.second }).distinctBy { it.id },
                     compilations = (preview.compilations + releases.filter { it.first == ReleaseType.Compilation }.map { it.second }).distinctBy { it.id }
                 )
-                return CollectionDetail(
-                    ref.copy(id = id, title = artist.name, artworkUrl = artist.portraitUrl, itemCount = artist.tracks.size.toLong()),
-                    CatalogPage(
-                        tracks = artist.tracks,
-                        collections = artist.albums + artist.singles + artist.compilations + artist.playlists + artist.featuredPlaylists + artist.relatedArtists
-                    ),
-                    artist
-                )
+                return musicArtistDetail(ref, id, artist)
             }
         }
         return extractorArtistDetail(ref)
     }
 
-    private fun musicBrowse(id: String, params: String = "") = music.browse(
+    private fun musicArtistDetail(ref: CollectionRef, id: String, artist: ArtistDetail) = CollectionDetail(
+        ref.copy(id = id, title = artist.name, artworkUrl = artist.portraitUrl, itemCount = artist.tracks.size.toLong()),
+        CatalogPage(
+            tracks = artist.tracks,
+            collections = artist.albums + artist.singles + artist.compilations + artist.playlists + artist.featuredPlaylists + artist.relatedArtists
+        ),
+        artist
+    )
+
+    private fun musicBrowse(id: String, params: String = "", continuation: String = "") = music.browse(
         ExtractorRuntime.localization().languageCode,
         ExtractorRuntime.contentCountry().countryCode,
         id,
-        params
+        params,
+        continuation
     )
 
     private suspend fun extractorArtistDetail(ref: CollectionRef): CollectionDetail {
@@ -437,6 +476,9 @@ private val generatedMixSnapshots = ConcurrentHashMap<String, Pair<Long, Collect
 private val generatedMixGeneration = java.util.concurrent.atomic.AtomicLong()
 private const val PERSONAL_MIX_TRACK_LIMIT = 200
 private const val PERSONAL_MIX_CONTINUATIONS = 3
+private const val ARTIST_SONGS_LIMIT = 500
+private const val ARTIST_SONGS_CONTINUATIONS = 19
+private val SONGS_PAGE_RETRY_DELAYS_MS = longArrayOf(500L, 2_000L)
 private const val GENERATED_MIX_TTL_MS = 6L * 60L * 60L * 1_000L
 private const val MAX_GENERATED_MIX_SNAPSHOTS = 24
 

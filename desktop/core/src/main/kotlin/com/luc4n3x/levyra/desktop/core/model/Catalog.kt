@@ -58,6 +58,7 @@ data class ArtistDetail(
     val bannerUrl: String = "",
     val subscriberCount: Long = -1L,
     val tracks: List<Track> = emptyList(),
+    val songsBrowseId: String = "",
     val videos: List<Track> = emptyList(),
     val albums: List<CollectionRef> = emptyList(),
     val playlists: List<CollectionRef> = emptyList(),

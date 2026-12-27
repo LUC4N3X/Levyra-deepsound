@@ -98,6 +98,29 @@ class PlayerQueueTest {
     }
 
     @Test
+    fun `shuffled additions mix with the upcoming tracks and keep picked ones next`() {
+        val more = (1..40).map { track("m$it") }
+        val queue = PlayerQueue(shuffle = true).replace(tracks, random = Random(7)).enqueueNext(listOf(more.last()))
+            .continueFrom(tracks, more, mix = true, random = Random(7))
+
+        assertEquals(listOf("a", "m40"), queue.items.take(2).map { it.id })
+        assertEquals((tracks + more).map { it.id }.toSet(), queue.items.map { it.id }.toSet())
+        assertFalse(queue.items.subList(2, 4).map { it.id }.toSet() == setOf("b", "c"))
+        assertEquals(43, queue.items.size)
+        assertEquals(listOf("a", "b", "c", "m40", "m1", "m2"), queue.withShuffle(enabled = false).items.take(6).map { it.id })
+    }
+
+    @Test
+    fun `a play continues only the queue that still holds most of what it started`() {
+        val more = listOf(track("d"))
+        val started = PlayerQueue().replace(tracks)
+
+        assertEquals(listOf("a", "c", "d"), started.removeAt(1).continueFrom(tracks, more, mix = true).items.map { it.id })
+        val other = PlayerQueue().replace(listOf(track("a"), track("z")))
+        assertEquals(other, other.continueFrom(tracks, more, mix = true))
+    }
+
+    @Test
     fun `enqueue next inserts after the current track`() {
         val queue = PlayerQueue().replace(tracks, startIndex = 0).enqueueNext(listOf(track("z")))
         assertEquals(listOf("a", "z", "b", "c"), queue.items.map { it.id })

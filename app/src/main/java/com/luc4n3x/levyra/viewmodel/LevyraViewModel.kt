@@ -509,7 +509,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
         override fun adopt(tracks: List<Track>, session: RelaySession) = adoptRelaySession(tracks, session)
 
-        override fun release(): RelaySession? = releaseRelaySession()
+        override fun release(maxQueue: Int): RelaySession? = releaseRelaySession(maxQueue)
 
         override fun resume() {
             if (!_state.value.isPlaying && _state.value.currentTrack != null) togglePlayLocal()
@@ -2496,7 +2496,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             is RelayCommand.Jump -> if (command.index in current.queue.indices) queueEngine.select(command.index)?.let(::startResolve)
             is RelayCommand.Remove -> if (command.index in current.queue.indices) removeFromQueueLocal(command.index)
             is RelayCommand.Enqueue -> {
-                val tracks = command.tracks.map(::trackFromRelay)
+                val tracks = command.tracksFor(current.queue.map(::relayTrackOf)).map(::trackFromRelay)
                 if (tracks.isNotEmpty()) {
                     if (command.next) queueEngine.playNext(tracks) else queueEngine.addLast(tracks)
                     refreshQueuePrefetch()
@@ -2518,11 +2518,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         startResolve(tracks[index], startPaused = !session.playing)
     }
 
-    private fun releaseRelaySession(): RelaySession? {
+    private fun releaseRelaySession(maxQueue: Int): RelaySession? {
         val current = _state.value
         val track = current.currentTrack ?: return null
         if (track.isLiveRadio() || current.isResolving || current.queue.isEmpty() ||
-            current.queue.size > RelayPlayerState.MAX_QUEUE || current.queueCurrentIndex !in current.queue.indices
+            current.queue.size > maxQueue || current.queueCurrentIndex !in current.queue.indices
         ) return null
         val playing = player.playWhenReady || current.isPlaying
         val session = RelaySession(

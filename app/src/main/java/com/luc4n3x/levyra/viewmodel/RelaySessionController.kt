@@ -36,7 +36,7 @@ internal interface RelayPlayerBridge {
 
     fun adopt(tracks: List<Track>, session: RelaySession)
 
-    fun release(): RelaySession?
+    fun release(maxQueue: Int): RelaySession?
 
     fun resume()
 
@@ -172,7 +172,7 @@ internal class RelaySessionController(
             return RelayAdoptResult(accepted = true, skipped = skipped)
         }
 
-        override suspend fun release(): RelaySession? = bridge.release()
+        override suspend fun release(maxQueue: Int): RelaySession? = bridge.release(maxQueue)
 
         override suspend fun resume() = bridge.resume()
 

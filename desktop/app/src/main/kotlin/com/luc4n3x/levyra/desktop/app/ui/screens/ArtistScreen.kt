@@ -79,9 +79,10 @@ internal fun ArtistScreen(
     motionEnabled: Boolean,
     actions: TrackActions,
     onBack: () -> Unit,
-    onShuffle: (List<Track>) -> Unit,
-    onEnqueue: (List<Track>) -> Unit,
-    onDownload: (List<Track>) -> Unit,
+    onPlay: (artist: ArtistDetail, index: Int) -> Unit,
+    onShuffle: (ArtistDetail) -> Unit,
+    onEnqueue: (ArtistDetail) -> Unit,
+    onDownload: (ArtistDetail) -> Unit,
     onToggleFollow: (CollectionRef) -> Unit,
     onTogglePin: (CollectionRef) -> Unit,
     onToggleExclude: (CollectionRef) -> Unit,
@@ -107,7 +108,7 @@ internal fun ArtistScreen(
         library.favorites.filter { track -> artistCreditMatches(track.artist, artist.name) }
     }
     var showFavorites by remember(ref.id) { mutableStateOf(false) }
-    val playAll = { actions.onPlay(artist.tracks, 0) }
+    val playAll = { onPlay(artist, 0) }
     val latest = remember(artist.albums, artist.singles) {
         (artist.albums + artist.singles).maxByOrNull { it.subtitle.takeLast(4).toIntOrNull() ?: 0 }
     }
@@ -129,9 +130,9 @@ internal fun ArtistScreen(
                 excluded = ref.id in library.excludedArtists,
                 onBack = onBack,
                 onPlay = playAll,
-                onShuffle = { onShuffle(artist.tracks) },
-                onEnqueue = { onEnqueue(artist.tracks) },
-                onDownload = { onDownload(artist.tracks) },
+                onShuffle = { onShuffle(artist) },
+                onEnqueue = { onEnqueue(artist) },
+                onDownload = { onDownload(artist) },
                 onFollow = { onToggleFollow(ref) },
                 onPin = { onTogglePin(ref) },
                 onExclude = { onToggleExclude(ref) }
@@ -152,7 +153,7 @@ internal fun ArtistScreen(
             }
         }
 
-        artistPopularTracks(artist.tracks, actions, strings, playAll)
+        artistPopularTracks(artist.tracks, actions.copy(onPlay = { _, index -> onPlay(artist, index) }), strings, playAll)
 
         artistShelf("albums", strings.albumsPlain, artist.albums, onOpen)
         artistShelf("singles", strings.singlesAndEps, artist.singles, onOpen)

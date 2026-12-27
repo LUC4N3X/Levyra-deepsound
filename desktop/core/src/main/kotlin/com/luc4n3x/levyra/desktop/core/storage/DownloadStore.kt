@@ -14,6 +14,7 @@ class DownloadStore(
 
     val downloads: StateFlow<DownloadData> = state.asStateFlow()
     val current: DownloadData get() = state.value
+    val listsEveryDownload: Boolean get() = store.loaded && !store.hasPreservedOriginal
 
     fun record(id: String): DownloadRecord? = state.value.records.firstOrNull { it.id == id }
 
@@ -36,8 +37,22 @@ class DownloadStore(
         data.copy(records = records)
     }
 
-    fun remove(id: String) = mutate { data ->
-        data.copy(records = data.records.filterNot { it.id == id })
+    fun cancelActive() = mutate { data ->
+        data.copy(records = data.records.map { record ->
+            if (record.isActive) record.copy(status = DownloadStatus.CANCELLED, error = "", updatedAt = nowMillis()) else record
+        })
+    }
+
+    fun requeue(ids: Set<String>) = mutate { data ->
+        data.copy(records = data.records.map { record ->
+            if (record.id in ids) record.copy(status = DownloadStatus.QUEUED, updatedAt = nowMillis()) else record
+        })
+    }
+
+    fun remove(id: String) = removeAll(setOf(id))
+
+    fun removeAll(ids: Set<String>) = mutate { data ->
+        data.copy(records = data.records.filterNot { it.id in ids })
     }
 
     fun reconcile(downloadsDirectory: Path) = mutate { data ->

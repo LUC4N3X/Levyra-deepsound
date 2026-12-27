@@ -45,6 +45,73 @@ class RelayProtocolTest {
     }
 
     @Test
+    fun aQueueReplacedByAnotherControllerNoLongerHoldsWhatWasStarted() {
+        val started = listOf("a", "b", "c")
+
+        assertEquals(true, listOf(relayTrack("a"), relayTrack("c"), relayTrack("z")).holdsMostOf(started))
+        assertEquals(false, listOf(relayTrack("a"), relayTrack("z")).holdsMostOf(started))
+    }
+
+    @Test
+    fun aContinuationFillsOnlyTheRoomLeftInTheQueueItFollows() {
+        val queue = (1..498).map { relayTrack("q$it") }
+        val rest = (1..5).map { relayTrack("r$it") }
+
+        assertEquals(rest.take(2), RelayCommand.Enqueue(rest, next = false, continues = listOf("q1")).tracksFor(queue))
+        assertEquals(rest.take(2), RelayCommand.Enqueue(queue.take(9) + rest.take(1) + rest, next = false, continues = listOf("q1")).tracksFor(queue))
+        assertEquals(emptyList<RelayTrack>(), RelayCommand.Enqueue(rest, next = false, continues = listOf("x")).tracksFor(queue))
+        assertEquals(rest, RelayCommand.Enqueue(rest, next = false).tracksFor(queue))
+    }
+
+    @Test
+    fun aFullQueueWithTheLongestNamesAndArtworkStillFitsOneFrame() {
+        val name = "\u97f3".repeat(300)
+        val art = "https://lh3.googleusercontent.com/" + "\u97f3".repeat(2000)
+        val queue = (1..RelayPlayerState.MAX_QUEUE).map { RelayTrack("id$it", name, name, name, artworkUrl = art) }
+        val short = queue.map { it.copy(title = name.take(80), artist = name.take(80), album = "", artworkUrl = "") }
+        val session = RelaySession(queue, 499, 7L, playing = true, shuffle = false, repeat = RelayRepeat.Off)
+
+        assertEquals(
+            RelayMessage.State(RelayPlayerState(track = queue[0], queue = short), includesQueue = true),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(RelayPlayerState(track = queue[0], queue = queue), includesQueue = true)))
+        )
+        assertEquals(
+            RelayMessage.Adopt(1, session.copy(tracks = short)),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Adopt(1, session)))
+        )
+        assertEquals(
+            RelayMessage.Command(RelayCommand.PlayTracks(short, 3)),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Command(RelayCommand.PlayTracks(queue, 3))))
+        )
+        val local = queue.map { it.copy(id = "local:" + it.id.padEnd(64, '0'), artworkUrl = "") }
+        assertEquals(
+            RelayMessage.Adopt(2, session.copy(tracks = local.map { it.copy(album = "") })),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Adopt(2, session.copy(tracks = local))))
+        )
+    }
+
+    @Test
+    fun aPeerThatDeclaresNoQueueLimitKeepsTheOriginalOne() {
+        val state = """{"t":"state","index":0}""".toByteArray()
+        val release = """{"t":"release","req":4}""".toByteArray()
+
+        assertEquals(300, (RelayProtocol.decode(state) as RelayMessage.State).state.maxQueue)
+        assertEquals(RelayMessage.Release(4, 300), RelayProtocol.decode(release))
+        assertEquals(RelayMessage.Release(4, 500), RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Release(4))))
+    }
+
+    @Test
+    fun aFullQueueWithLongNamesFitsInOneFrame() {
+        val queue = List(RelayPlayerState.MAX_QUEUE) { index ->
+            RelayTrack("video$index", "\u97f3".repeat(120), "\u97f3".repeat(120), "\u97f3".repeat(120), 180_000L,
+                "https://lh3.googleusercontent.com/" + "a".repeat(200), "USRC17607839", explicit = true)
+        }
+        val message = RelayMessage.State(RelayPlayerState(queue = queue, queueIndex = 499), includesQueue = true)
+
+        assertEquals(message, RelayProtocol.decode(RelayProtocol.encode(message)))
+    }
+
+    @Test
     fun commandsRoundTrip() {
         val commands = listOf(
             RelayCommand.Play,
@@ -60,6 +127,7 @@ class RelayProtocolTest {
             RelayCommand.Remove(2),
             RelayCommand.PlayTracks(listOf(relayTrack("x"), relayTrack("y")), 1),
             RelayCommand.Enqueue(listOf(relayTrack("z")), next = true),
+            RelayCommand.Enqueue(listOf(relayTrack("z")), next = false, continues = listOf("a", "b"), mix = true),
             RelayCommand.PlayLibrary(listOf("local:1", "local:2"), 1)
         )
 

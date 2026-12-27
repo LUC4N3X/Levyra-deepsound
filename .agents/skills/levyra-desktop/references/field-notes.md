@@ -145,6 +145,10 @@
   Writing after the key comes back replaced the saved identity and unpaired every
   device. A new install without a keyring uses the key file instead.
 
+- A dragged window follows the pointer, so `detectTapGestures` sees each drag as a tap.
+  Two drags within 300 ms zoomed the macOS window until the title bar compared
+  the window position at both presses (PR #1717).
+
 ## Local YouTube decoder (2026-12)
 
 - `LocalStreamDecoder` matched the synced registry on 45 of 45 real player
@@ -173,3 +177,16 @@
   which waits for the X11 display lock while its owner is frozen by the JVM exit
   safepoint. `Runtime.halt` takes the same path and does not avoid it.
 - `Timeout during pause`, 5 in 60 full smoke runs. Cause not found yet.
+
+## Tests that write to a temporary folder (PR #1717, 2026-12)
+
+- `UncaughtExceptionsBeforeTest` blames the wrong test. The real error is under
+  `Suppressed` in the HTML report that CI uploads, and it comes from an earlier test.
+- A test that runs work on `Dispatchers.Default` must end with `cancelAndJoin()`.
+  With `cancel()` alone the folder can be deleted while a store is still saving.
+
+## Startup cleanup of partial downloads (PR #1717, 2026-12)
+
+- The sweep may only trust a download list that names every download. A corrupt or empty
+  list is moved to `.invalid`, and the next download saves a new list that decodes fine but
+  misses the older ones, so the sweep stays off while an `.invalid` copy exists.

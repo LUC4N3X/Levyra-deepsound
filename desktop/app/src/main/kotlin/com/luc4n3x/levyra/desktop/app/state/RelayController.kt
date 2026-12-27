@@ -46,9 +46,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 interface RelayRouter {
+    val controlledDeviceId: String?
+
+    val remoteState: RelayPlayerState?
+
     fun route(command: (RelayPlayerState) -> RelayCommand): Boolean
 
     fun routePlay(tracks: List<Track>, index: Int): Boolean
+
+    suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean
 }
 
 class RelayController(
@@ -167,6 +173,14 @@ class RelayController(
         return engine.command(RelayCommand.PlayTracks(tracks.take(RelayPlayerState.MAX_QUEUE).map { it.toRelay() }, index))
     }
 
+    override val controlledDeviceId: String?
+        get() = engine.state.value.takeIf { it.controllingRemote }?.activeDeviceId
+
+    override val remoteState: RelayPlayerState?
+        get() = engine.state.value.remote?.state
+
+    override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean = engine.awaitRemote(ready)
+
     private inner class DesktopRelayPort : RelayPlaybackPort {
         override fun state(): RelayPlayerState {
             val current = playback.state.value
@@ -203,8 +217,14 @@ class RelayController(
                 RelayCommand.ClearQueue -> playback.clearQueue()
                 is RelayCommand.PlayTracks -> playback.playTracks(command.tracks.map { it.toDesktop() }, command.index)
                 is RelayCommand.Enqueue -> {
-                    val tracks = command.tracks.map { it.toDesktop() }
-                    if (command.next) playback.enqueueNext(tracks) else playback.enqueueLast(tracks)
+                    val queued = current.queue.items
+                    val tracks = command.tracksFor(queued.map { it.toRelay() }).map { it.toDesktop() }
+                    when {
+                        command.continues.isNotEmpty() ->
+                            playback.continueLocalQueue(queued.filter { it.toRelay().id in command.continues }, tracks, command.mix)
+                        command.next -> playback.enqueueNext(tracks)
+                        else -> playback.enqueueLast(tracks)
+                    }
                 }
                 is RelayCommand.PlayLibrary -> {
                     val byId = libraryTracks().associateBy { it.id }
@@ -236,10 +256,10 @@ class RelayController(
             return RelayAdoptResult(true, skipped)
         }
 
-        override suspend fun release(): RelaySession? {
+        override suspend fun release(maxQueue: Int): RelaySession? {
             val current = playback.state.value
             val queue = current.queue
-            if (queue.isEmpty || queue.current == null || queue.items.size > RelayPlayerState.MAX_QUEUE) return null
+            if (queue.isEmpty || queue.current == null || queue.items.size > maxQueue) return null
             val session = RelaySession(
                 tracks = queue.items.map { it.toRelay() },
                 index = queue.index,
