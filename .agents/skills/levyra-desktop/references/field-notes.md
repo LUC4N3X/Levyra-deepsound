@@ -145,6 +145,10 @@
   Writing after the key comes back replaced the saved identity and unpaired every
   device. A new install without a keyring uses the key file instead.
 
+- A dragged window follows the pointer, so `detectTapGestures` sees each drag as a tap.
+  Two drags within 300 ms zoomed the macOS window until the title bar compared
+  the window position at both presses (PR #1717).
+
 ## Local YouTube decoder (2026-12)
 
 - `LocalStreamDecoder` matched the synced registry on 45 of 45 real player
