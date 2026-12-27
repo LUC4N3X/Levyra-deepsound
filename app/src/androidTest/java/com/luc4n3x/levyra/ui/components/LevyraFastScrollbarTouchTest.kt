@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui.components
 
+import android.Manifest
+import android.os.Build
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.activity.compose.setContent
@@ -9,10 +11,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -35,6 +39,7 @@ class LevyraFastScrollbarTouchTest {
     private val density = instrumentation.targetContext.resources.displayMetrics.density
     private val listState = LazyListState()
     private val rowTaps = AtomicInteger()
+    private val bottomInset = mutableStateOf(0.dp)
 
     @Test
     fun rowsBesideTheThumbStayTappableWhileTheScrollbarIsShown() = withScrolledList { width, height ->
@@ -46,13 +51,19 @@ class LevyraFastScrollbarTouchTest {
     }
 
     @Test
-    fun draggingTheThumbReachesTheEndOfTheList() = withScrolledList { width, height ->
+    fun draggingTheThumbReachesTheEndOfTheList() = dragToTheEnd()
+
+    @Test
+    fun theDragSurvivesATrackHeightChange() = dragToTheEnd { bottomInset.value = 80.dp }
+
+    private fun dragToTheEnd(halfway: () -> Unit = {}) = withScrolledList { width, height ->
         val x = width - 12 * density
         val thumb = 52 * density
         val visible = listState.layoutInfo.visibleItemsInfo.size - 1
         val start = listState.firstVisibleItemIndex / (ROWS - visible).toFloat() * (height - thumb) + thumb / 2f
         touch(MotionEvent.ACTION_DOWN, x, start)
         repeat(DRAG_STEPS) { step ->
+            if (step == DRAG_STEPS / 2) halfway()
             touch(MotionEvent.ACTION_MOVE, x, start + (height - 1f - start) * (step + 1) / DRAG_STEPS)
             SystemClock.sleep(16)
         }
@@ -63,6 +74,7 @@ class LevyraFastScrollbarTouchTest {
     }
 
     private fun withScrolledList(check: (width: Float, height: Float) -> Unit) {
+        grantStartupPermission()
         val scrolled = CountDownLatch(1)
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             var width = 0f
@@ -78,7 +90,7 @@ class LevyraFastScrollbarTouchTest {
                                     }
                                 }
                             }
-                            LevyraExpressiveScrollbar(listState, Modifier.align(Alignment.TopEnd))
+                            LevyraExpressiveScrollbar(listState, Modifier.align(Alignment.TopEnd).padding(bottom = bottomInset.value))
                         }
                         LaunchedEffect(Unit) {
                             listState.animateScrollToItem(ROWS / 2)
@@ -93,6 +105,15 @@ class LevyraFastScrollbarTouchTest {
             SystemClock.sleep(400)
             check(width, height)
         }
+    }
+
+    private fun grantStartupPermission() {
+        val permission = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Manifest.permission.POST_NOTIFICATIONS
+            Build.VERSION.SDK_INT <= Build.VERSION_CODES.P -> Manifest.permission.WRITE_EXTERNAL_STORAGE
+            else -> return
+        }
+        instrumentation.uiAutomation.grantRuntimePermission(instrumentation.targetContext.packageName, permission)
     }
 
     private var downTime = 0L

@@ -36,6 +36,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -285,6 +286,7 @@ private fun ScrollbarLayout(
         val density = LocalDensity.current
         val thumbHeightPx = with(density) { ScrollbarThumbHeight.toPx() }
         val travelPx = (with(density) { maxHeight.toPx() } - thumbHeightPx).coerceAtLeast(1f)
+        val currentTravelPx by rememberUpdatedState(travelPx)
         val slidePx = with(density) { ScrollbarSlide.toPx() }
         Box(
             modifier = Modifier
@@ -305,7 +307,7 @@ private fun ScrollbarLayout(
                     .scrollbarDrag(
                         enabled = interactive,
                         drag = drag,
-                        travelPx = travelPx,
+                        travelPx = { currentTravelPx },
                         onStart = {
                             onGrab()
                             drag.start(progress())
@@ -500,18 +502,18 @@ private fun ScrollbarLabel(
 private fun Modifier.scrollbarDrag(
     enabled: Boolean,
     drag: ScrollbarDragState,
-    travelPx: Float,
+    travelPx: () -> Float,
     onStart: () -> Unit
 ): Modifier {
     if (!enabled) return this
-    return pointerInput(drag, travelPx) {
+    return pointerInput(drag) {
         detectVerticalDragGestures(
             onDragStart = { onStart() },
             onDragEnd = drag::end,
             onDragCancel = drag::end,
             onVerticalDrag = { change, amount ->
                 change.consume()
-                drag.moveBy(amount / travelPx)
+                drag.moveBy(amount / travelPx())
             }
         )
     }
