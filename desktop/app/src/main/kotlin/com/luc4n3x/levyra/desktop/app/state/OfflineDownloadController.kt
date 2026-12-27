@@ -203,10 +203,12 @@ class OfflineDownloadController(
 
     private fun deleteAbandonedPartials() {
         runCatching {
-            val claimed = store.current.records.filter { it.temporaryPath.isNotBlank() }
-                .map { Path.of(it.temporaryPath).fileName.toString().dropLast(PART_SUFFIX_LENGTH).substringBeforeLast('.') + "." }
+            val claimed = store.current.records.filter { it.temporaryPath.isNotBlank() }.flatMap {
+                val recordedName = Path.of(it.temporaryPath).fileName.toString().dropLast(PART_SUFFIX_LENGTH).substringBeforeLast('.')
+                listOf("$recordedName.", "[${OfflineFileName.stableSuffix(it.track)}].")
+            }
             val abandoned = Files.newDirectoryStream(paths.downloadsDirectory, "*.part").use { files ->
-                files.filter { file -> claimed.none(file.fileName.toString()::startsWith) }
+                files.filter { file -> claimed.none(file.fileName.toString()::contains) }
             }
             abandoned.forEach { runCatching { Files.deleteIfExists(it) } }
         }.onFailure { DesktopDiagnostics.background("abandoned download cleanup", it) }
@@ -764,7 +766,7 @@ internal object OfflineFileName {
         return description + suffixBlock
     }
 
-    private fun stableSuffix(track: Track): String {
+    fun stableSuffix(track: Track): String {
         val identity = track.id.ifBlank {
             buildString {
                 append(track.title.trim().lowercase(Locale.ROOT))
