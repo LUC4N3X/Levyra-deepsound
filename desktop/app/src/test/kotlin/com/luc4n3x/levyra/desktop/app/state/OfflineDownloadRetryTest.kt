@@ -17,6 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
@@ -154,6 +155,7 @@ class OfflineDownloadRetryTest {
         val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
             SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
         val song = Track("one", "one", "Artist", videoUrl = Track.watchUrlOf("one"))
+        awaitStartupCleanup()
         val partial = Files.write(paths.downloadsDirectory.resolve("one.m4a.part"), byteArrayOf(1))
         try {
             controller.enqueue(song)
@@ -181,7 +183,7 @@ class OfflineDownloadRetryTest {
         val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
             SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
         try {
-            backgroundScope.coroutineContext.job.children.toList().forEach { if (it !is CompletableJob) it.join() }
+            awaitStartupCleanup()
             assertEquals(setOf(kept, song), Files.list(paths.downloadsDirectory).use { it.toList() }.toSet())
         } finally { controller.shutdown() }
     }
@@ -268,6 +270,9 @@ class OfflineDownloadRetryTest {
             assertTrue(store.current.records.all { it.status == DownloadStatus.CANCELLED })
         } finally { controller.shutdown() }
     }
+
+    private suspend fun TestScope.awaitStartupCleanup() =
+        backgroundScope.coroutineContext.job.children.toList().forEach { if (it !is CompletableJob) it.join() }
 
     private fun verifyRetry(expired: Boolean) = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
