@@ -5,13 +5,24 @@ import com.luc4n3x.levyra.desktop.core.model.*
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -155,6 +166,59 @@ class OfflineDownloadRetryTest {
             assertFalse(Files.exists(partial))
             assertEquals(DownloadStatus.RESOLVING, store.record(song.id)?.status)
         } finally { controller.shutdown() }
+    }
+
+    @Test fun deletingADownloadThatIsFinishingLeavesNoAudioFile() =
+        verifyFinishingDownload(restartBeforeItStops = false) { delete(it) }
+
+    @Test fun aRemovedDownloadThatIsFinishingLeavesTheOneRequestedAfterItAlone() =
+        verifyFinishingDownload(restartBeforeItStops = true) { cancelAll(); deleteCancelled() }
+
+    private fun verifyFinishingDownload(restartBeforeItStops: Boolean, remove: OfflineDownloadController.(String) -> Unit) = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val store = DownloadStore.create(paths)
+        val converted = CompletableDeferred<Unit>()
+        val startedAgain = CompletableDeferred<Unit>()
+        val finishing = CountDownLatch(1)
+        val resolver = object : StreamResolver {
+            private var attempts = 0
+            override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
+                if (++attempts == 1) return ResolvedAudio("https://audio.example.com/one", "AAC", 0L, 1_000L, "", "", "")
+                startedAgain.complete(Unit)
+                awaitCancellation()
+            }
+            override fun refresh(track: Track) = Unit
+            override fun invalidate(track: Track) = Unit
+        }
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+                .body(byteArrayOf(1, 2, 3, 4).toResponseBody()).build()
+        }.build()
+        val controller = OfflineDownloadController(scope, paths, resolver, CatalogRepository(), SettingsStore.create(paths), store, { _, target ->
+            Files.write(target, byteArrayOf(5, 6))
+            converted.complete(Unit)
+            finishing.await()
+        }, client)
+        val song = Track("one", "one", "Artist", videoUrl = Track.watchUrlOf("one"))
+        try {
+            withTimeout(20_000) {
+                controller.enqueue(song)
+                converted.await()
+                controller.remove(song.id)
+                assertNull(store.record(song.id))
+                if (restartBeforeItStops) controller.enqueue(song)
+                finishing.countDown()
+                controller.enqueue(song)
+                startedAgain.await()
+            }
+            assertEquals(emptyList<String>(), Files.list(paths.downloadsDirectory).use { files -> files.map { it.fileName.toString() }.toList() })
+            assertEquals(DownloadStatus.RESOLVING, store.record(song.id)?.status)
+        } finally {
+            finishing.countDown()
+            controller.shutdown()
+            scope.cancel()
+        }
     }
 
     @Test fun cancellingStopsSongsStillBeingAddedToTheQueue() = runTest {

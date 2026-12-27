@@ -98,6 +98,11 @@ fun List<RelayTrack>.holdsMostOf(trackIds: Collection<String>): Boolean {
     return trackIds.count { it in queued } * 2 > trackIds.size
 }
 
+fun List<RelayTrack>.fittingIn(queue: List<RelayTrack>, maxQueue: Int = RelayPlayerState.MAX_QUEUE): List<RelayTrack> {
+    val queued = queue.mapTo(hashSetOf()) { it.id }
+    return filter { queued.add(it.id) }.take((maxQueue - queue.size).coerceAtLeast(0))
+}
+
 sealed interface RelayCommand {
     data object ClearQueue : RelayCommand
     data object Play : RelayCommand
@@ -114,7 +119,7 @@ sealed interface RelayCommand {
     data class Enqueue(val tracks: List<RelayTrack>, val next: Boolean, val continues: List<String> = emptyList(), val mix: Boolean = false) : RelayCommand {
         fun tracksFor(queue: List<RelayTrack>): List<RelayTrack> = when {
             continues.isEmpty() -> tracks
-            queue.holdsMostOf(continues) -> tracks.take((RelayPlayerState.MAX_QUEUE - queue.size).coerceAtLeast(0))
+            queue.holdsMostOf(continues) -> tracks.fittingIn(queue)
             else -> emptyList()
         }
     }

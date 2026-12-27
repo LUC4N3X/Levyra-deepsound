@@ -36,6 +36,7 @@ import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import com.luc4n3x.levyra.feature.relay.RelayRepeat
+import com.luc4n3x.levyra.feature.relay.fittingIn
 import com.luc4n3x.levyra.feature.relay.holdsMostOf
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -372,14 +373,17 @@ class PlaybackController(
 
     fun extendQueue(started: List<Track>, start: QueueStart, remaining: suspend () -> List<Track>) {
         if (start == QueueStart.SHUFFLE) routeRemote { RelayCommand.Shuffle(true) }
+        val startedOn = relayRouter?.controlledDeviceId
         scope.launch(queueExtensions) {
             val added = remaining()
             if (added.isEmpty()) return@launch
             val continuesPlay = start != QueueStart.ENQUEUE
             val startedIds = started.mapTo(hashSetOf()) { relayTrackOf(it).id }
-            var room = 0
-            while (relayRouter?.awaitRemote { room = it.maxQueue - it.queue.size; it.queue.holdsMostOf(startedIds) } == true) {
-                val tracks = added.take(room.coerceAtLeast(0)).map(::relayTrackOf).ifEmpty { return@launch }
+            val songs = added.map(::relayTrackOf)
+            var remote = RelayPlayerState()
+            while (relayRouter?.awaitRemote { remote = it; it.queue.holdsMostOf(startedIds) } == true) {
+                if (startedOn != null && relayRouter?.controlledDeviceId != startedOn) break
+                val tracks = songs.fittingIn(remote.queue, remote.maxQueue).ifEmpty { return@launch }
                 val sent = routeRemote {
                     RelayCommand.Enqueue(
                         tracks = if (start == QueueStart.SHUFFLE) tracks.shuffled() else tracks,

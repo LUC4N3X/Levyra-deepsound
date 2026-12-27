@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.feature.relay
 
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -9,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -226,6 +228,7 @@ class RelayIntegrationTest {
 
             desktop.engine.setVisible(false)
             phone.engine.state.first { it.link is RelayLinkStatus.Lost }
+            desktop.engine.state.first { !it.hosting }
             desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")))
             desktop.engine.setVisible(true)
             desktop.engine.state.first { it.hosting }
@@ -238,6 +241,41 @@ class RelayIntegrationTest {
             delay(50)
             phone.engine.disconnect()
             assertFalse(pending.await())
+        }
+    }
+
+    @Test
+    fun aReconnectedDeviceIsReadyOnlyOnceItsOwnQueueArrives() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val desktopPort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), queue = listOf(relayTrack("a")), queueIndex = 0))
+            val phone = node("Phone", RelayPlatform.Android)
+            val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
+            started(phone, desktop)
+            pair(phone, desktop)
+            val holdsA = { state: RelayPlayerState -> state.queue.any { it.id == "a" } }
+            assertTrue(phone.engine.awaitRemote(holdsA))
+
+            desktop.engine.setVisible(false)
+            phone.engine.state.first { it.link is RelayLinkStatus.Lost }
+            desktop.engine.state.first { !it.hosting }
+            val firstState = CountDownLatch(1)
+            desktopPort.onState = { firstState.await() }
+            desktopPort.current = desktopPort.current.copy(queue = listOf(relayTrack("b")))
+            desktop.engine.setVisible(true)
+            desktop.engine.state.first { it.hosting }
+            phone.discovery.found.value = listOf(
+                RelayEndpoint(desktop.id, desktop.name, desktop.platform, "127.0.0.1", desktop.discovery.advert!!.port)
+            )
+            try {
+                val reconnected = phone.engine.state.first { it.link == RelayLinkStatus.Connected }
+                assertTrue(holdsA(reconnected.remote!!.state))
+                assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })
+            } finally {
+                firstState.countDown()
+            }
+
+            assertTrue(phone.engine.awaitRemote { state -> state.queue.any { it.id == "b" } })
+            assertNull(withTimeoutOrNull(300) { phone.engine.awaitRemote(holdsA) })
         }
     }
 

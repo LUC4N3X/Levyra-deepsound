@@ -43,6 +43,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -246,10 +247,10 @@ class OfflineDownloadController(
                 resolver.refresh(original.track)
                 download(id, refreshExpired = false)
             } else {
-                store.update(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) }
+                publish(id) { it.copy(status = DownloadStatus.FAILED, error = error.message.orEmpty()) }
             }
         } catch (error: Throwable) {
-            store.update(id) { record ->
+            publish(id) { record ->
                 record.copy(
                     status = DownloadStatus.FAILED,
                     error = error.message.orEmpty().ifBlank { error::class.simpleName.orEmpty() }
@@ -431,9 +432,15 @@ class OfflineDownloadController(
         }
     }
 
-    @Synchronized
-    private fun finish(id: String, target: Path, completed: (DownloadRecord) -> DownloadRecord) {
-        if (store.record(id) == null) Files.deleteIfExists(target) else store.update(id, completed)
+    private suspend fun finish(id: String, target: Path, completed: (DownloadRecord) -> DownloadRecord) {
+        if (!publish(id, completed)) Files.deleteIfExists(target)
+    }
+
+    private suspend fun publish(id: String, outcome: (DownloadRecord) -> DownloadRecord): Boolean {
+        val context = currentCoroutineContext()
+        return synchronized(this) {
+            context.isActive.also { active -> if (active) store.update(id, outcome) }
+        }
     }
 
     private suspend fun writeDashDownload(id: String, track: Track, resolved: ResolvedAudio) {

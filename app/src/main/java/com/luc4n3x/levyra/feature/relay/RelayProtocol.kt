@@ -37,10 +37,11 @@ sealed interface RelayMessage {
 
 object RelayProtocol {
     const val VERSION = 1
-    const val MAX_FRAME_BYTES = 3 * 1024 * 1024
+    const val MAX_FRAME_BYTES = 1024 * 1024
     const val MAX_ARTWORK_BYTES = 512 * 1024
     const val MAX_NAME_LENGTH = 48
     private const val MAX_TEXT_LENGTH = 300
+    private const val COMPACT_TEXT_LENGTH = 80
     private const val MAX_ID_LENGTH = 160
     private const val MAX_URL_LENGTH = 2048
     private const val MAX_QUERY_LENGTH = 120
@@ -51,7 +52,24 @@ object RelayProtocol {
         "resources.tidal.com", "static.qobuz.com"
     )
 
-    fun encode(message: RelayMessage): ByteArray = toJson(message).toString().toByteArray(Charsets.UTF_8)
+    fun encode(message: RelayMessage): ByteArray {
+        val root = toJson(message)
+        val frame = root.toString().toByteArray(Charsets.UTF_8)
+        if (frame.size <= MAX_FRAME_BYTES) return frame
+        compactTracks(root)
+        return root.toString().toByteArray(Charsets.UTF_8)
+    }
+
+    private fun compactTracks(root: JSONObject) {
+        val tracks = (root.optJSONObject("session") ?: root).let { it.optJSONArray("queue") ?: it.optJSONArray("tracks") } ?: return
+        for (index in 0 until tracks.length()) {
+            val track = tracks.getJSONObject(index)
+            track.remove("art")
+            for (field in listOf("title", "artist", "album")) {
+                if (track.has(field)) track.put(field, track.getString(field).take(COMPACT_TEXT_LENGTH))
+            }
+        }
+    }
 
     fun decode(bytes: ByteArray): RelayMessage? {
         if (bytes.isEmpty() || bytes.size > MAX_FRAME_BYTES) return null

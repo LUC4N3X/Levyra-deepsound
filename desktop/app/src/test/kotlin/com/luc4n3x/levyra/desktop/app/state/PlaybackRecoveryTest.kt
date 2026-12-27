@@ -343,6 +343,7 @@ class PlaybackRecoveryTest {
             runCurrent()
             val local = controller.state.value
             controller.relayRouter = object : RelayRouter {
+                override val controlledDeviceId = "remote"
                 override fun route(command: (RelayPlayerState) -> RelayCommand) = sent.add(command(RelayPlayerState(playing = true)))
                 override fun routePlay(tracks: List<Track>, index: Int) = false
                 override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean) = false
@@ -496,7 +497,43 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun songsAlreadyQueuedElsewhereTakeNoRoomFromTheOnesStillMissing() = runTest {
+        val started = (1..5).map { track("top$it") }
+        val rest = (6..500).map { track("deep$it") }
+        val host = RemoteHost()
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        controller.relayRouter = host
+        try {
+            controller.playTracks(rest.take(100))
+            controller.enqueueLast(started)
+            host.publish()
+            controller.extendQueue(started, QueueStart.ENQUEUE) { rest }
+            runCurrent()
+            assertEquals((started + rest).map { it.id }.toSet(), host.queue.items.map { it.id }.toSet())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun theRestOfAnArtistStaysOffADeviceItWasNotStartedOn() = runTest {
+        val started = listOf(track("one"), track("two"))
+        val songs = CompletableDeferred<List<Track>>()
+        val host = RemoteHost()
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver())
+        controller.relayRouter = host
+        try {
+            controller.playTracks(started)
+            host.publish()
+            controller.extendQueue(started, QueueStart.PLAY) { songs.await() }
+            runCurrent()
+            host.controlledDeviceId = "second"
+            songs.complete(listOf(track("three")))
+            runCurrent()
+            assertEquals(started.map { it.id }, host.queue.items.map { it.id })
+            assertTrue(controller.state.value.queue.isEmpty)
+        } finally { controller.shutdown() }
+    }
+
     private class RemoteHost(private val maxQueue: Int = RelayPlayerState.MAX_QUEUE) : RelayRouter {
+        override var controlledDeviceId = "first"
         var queue = PlayerQueue()
         private val published = MutableStateFlow<RelayPlayerState?>(RelayPlayerState(maxQueue = maxQueue))
 

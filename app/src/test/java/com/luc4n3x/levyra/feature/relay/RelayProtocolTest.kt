@@ -58,18 +58,31 @@ class RelayProtocolTest {
         val rest = (1..5).map { relayTrack("r$it") }
 
         assertEquals(rest.take(2), RelayCommand.Enqueue(rest, next = false, continues = listOf("q1")).tracksFor(queue))
+        assertEquals(rest.take(2), RelayCommand.Enqueue(queue.take(9) + rest.take(1) + rest, next = false, continues = listOf("q1")).tracksFor(queue))
         assertEquals(emptyList<RelayTrack>(), RelayCommand.Enqueue(rest, next = false, continues = listOf("x")).tracksFor(queue))
         assertEquals(rest, RelayCommand.Enqueue(rest, next = false).tracksFor(queue))
     }
 
     @Test
-    fun aFullQueueWithTheLongestMultibyteNamesFitsOneFrame() {
+    fun aFullQueueWithTheLongestNamesAndArtworkStillFitsOneFrame() {
         val name = "\u97f3".repeat(300)
-        val queue = (1..RelayPlayerState.MAX_QUEUE).map { RelayTrack(id = "id$it", title = name, artist = name, album = name) }
+        val art = "https://lh3.googleusercontent.com/" + "\u97f3".repeat(2000)
+        val queue = (1..RelayPlayerState.MAX_QUEUE).map { RelayTrack("id$it", name, name, name, artworkUrl = art) }
+        val short = queue.map { it.copy(title = name.take(80), artist = name.take(80), album = name.take(80), artworkUrl = "") }
+        val session = RelaySession(queue, 499, 7L, playing = true, shuffle = false, repeat = RelayRepeat.Off)
 
-        val decoded = RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(RelayPlayerState(queue = queue), includesQueue = true)))
-
-        assertEquals(queue, (decoded as RelayMessage.State).state.queue)
+        assertEquals(
+            RelayMessage.State(RelayPlayerState(track = queue[0], queue = short), includesQueue = true),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(RelayPlayerState(track = queue[0], queue = queue), includesQueue = true)))
+        )
+        assertEquals(
+            RelayMessage.Adopt(1, session.copy(tracks = short)),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Adopt(1, session)))
+        )
+        assertEquals(
+            RelayMessage.Command(RelayCommand.PlayTracks(short, 3)),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Command(RelayCommand.PlayTracks(queue, 3))))
+        )
     }
 
     @Test

@@ -46,6 +46,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 interface RelayRouter {
+    val controlledDeviceId: String?
+
     fun route(command: (RelayPlayerState) -> RelayCommand): Boolean
 
     fun routePlay(tracks: List<Track>, index: Int): Boolean
@@ -168,6 +170,9 @@ class RelayController(
         }
         return engine.command(RelayCommand.PlayTracks(tracks.take(RelayPlayerState.MAX_QUEUE).map { it.toRelay() }, index))
     }
+
+    override val controlledDeviceId: String?
+        get() = engine.state.value.takeIf { it.controllingRemote }?.activeDeviceId
 
     override suspend fun awaitRemote(ready: (RelayPlayerState) -> Boolean): Boolean = engine.awaitRemote(ready)
 
