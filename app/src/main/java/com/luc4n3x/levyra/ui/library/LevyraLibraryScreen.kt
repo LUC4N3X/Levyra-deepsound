@@ -2412,6 +2412,21 @@ internal fun LevyraPlaylistDetailScreen(
             }
         }
 
+        if (!reorderMode) {
+            val scrollbarLabels = remember(visibleItems, trackSort) { playlistScrollbarLabels(visibleItems, trackSort) }
+            LevyraExpressiveScrollbar(
+                state = playlistListState,
+                label = { key -> scrollbarLabels[key] },
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .then(if (searchActive) Modifier.imePadding() else Modifier)
+                    .padding(
+                        top = topBarHeight,
+                        bottom = if (selectionActive) 220.dp else levyraTabContentBottomPadding(state.currentTrack != null)
+                    )
+            )
+        }
+
         ImmersiveMediaTopBar(
             title = playlist.name,
             colors = colors,
