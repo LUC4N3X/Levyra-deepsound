@@ -988,6 +988,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
+   "id": "levyra-032fa13818ecee393548",
+   "genre": "dance-party",
+   "title": "World Hold On - FISHER Rework",
+   "artist": "Bob Sinclar, FISHER, Steve Edwards",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
+   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
+  },
+  {
    "id": "levyra-eb856260d385e91e9a37",
    "genre": "dance-party",
    "title": "Satisfaction",
@@ -1006,16 +1016,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
    "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
-  },
-  {
-   "id": "levyra-032fa13818ecee393548",
-   "genre": "dance-party",
-   "title": "World Hold On - FISHER Rework",
-   "artist": "Bob Sinclar, FISHER, Steve Edwards",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
-   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1078,14 +1078,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9029ddfed3e4a7c48767ab7c08f0e60631461cbb"
   },
   {
-   "id": "levyra-3694cc14be3c6267960e",
+   "id": "levyra-57f1b340ffd0e38583ea",
    "genre": "dance-party",
-   "title": "Victory Lap",
-   "artist": "Fred again.., Skepta, PlaqueBoyMax",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273bf705b821b031cefe91d7b90",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4oLeXFyACqeem2VImYeBFe/video/9c078aa3c74646069b43d64e4db84b9d.cnvs.mp4",
-   "spotifyTrackId": "1lbNgoJ5iMrMluCyhI4OQP",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7a52939c36a748786e19a2a4d640c5852d4ae55b"
+   "title": "Space Pump (Space Jam)",
+   "artist": "Vinter",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273be012a010d3c119f18fbe11e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7kxIJLoHe2W8GFXSN17KWz/video/50533ae28434401a81ff02feee01b59d.cnvs.mp4",
+   "spotifyTrackId": "4vqZk6EL4i4lSYHMViNnuV",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ac55e1ba9d340527d4b0e772134d905c2ad4da8d"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1974,7 +1974,8 @@
    "artist": "BNXN",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c304f82b70048ac2b0d1b936",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/8d41e01a3e5d44b29da4765e1dc11375.cnvs.mp4",
-   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06"
+   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5d446d841f38ace30d7277e8635564868d3d009d"
   },
   {
    "id": "levyra-aacc863a3e76873ec6cf",
@@ -1992,7 +1993,8 @@
    "artist": "DopeNation",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734d6bd65debb0a33826a55519",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25vbw2Uw68Ny6ae7tekmky/video/7abd4712a5ef472ca73be22c90032359.cnvs.mp4",
-   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x"
+   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/04b939108cc25e5c3564f1812ccc36d450a204d1"
   },
   {
    "id": "levyra-57b6a99d47caa77d7d15",

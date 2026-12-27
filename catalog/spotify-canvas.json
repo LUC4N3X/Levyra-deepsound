@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T06:28:49Z",
+  "generatedAt": "2026-12-27T12:25:55Z",
   "items": [
     {
       "song": "All I Want for Christmas Is You",
@@ -145,7 +145,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -353,6 +353,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Christmas Time Is Here - Vocal / Remastered 2026",
       "artist": "Vince Guaraldi Trio",
       "album": "A Charlie Brown Christmas (Remastered 2026)",
@@ -441,13 +448,6 @@
       "artist": "Slade",
       "album": "Merry Xmas Everybody",
       "url": "https://canvaz.scdn.co/upload/artist/10n5lhNDoSMUHWLlnST1yw/video/f9bbaaceea78408489b5d1b23027e34d.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -791,6 +791,13 @@
       "artist": "Bryan Adams",
       "album": "Christmas EP",
       "url": "https://canvaz.scdn.co/upload/artist/3Z02hBLubJxuFJfhacLSDc/video/f9376d64ffd947d6ada874380188d50a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3433,6 +3440,13 @@
       "scope": "track"
     },
     {
+      "song": "Alabang",
+      "artist": "RAPROJECT SIX",
+      "album": "Alabang",
+      "url": "https://canvaz.scdn.co/upload/artist/02QBz6b5fpeADDbuTE1C59/video/a1f65581186b4bfeb21f54fcc43ac4bd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Totoong tayo",
       "artist": "Jin DC",
       "album": "Totoong tayo",
@@ -3538,10 +3552,10 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
+      "artist": "Gwen Stefani, Blake Shelton",
+      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
     {
