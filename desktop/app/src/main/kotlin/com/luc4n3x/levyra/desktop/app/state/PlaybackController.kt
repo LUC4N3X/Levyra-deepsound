@@ -59,6 +59,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -137,7 +138,6 @@ class PlaybackController(
     private var preparedFromLocalLibrary = false
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var rejectedLibraryTrackId = ""
-    @Volatile private var savedCopyTrackId = ""
     @Volatile private var failedStreamTrackId = ""
     @Volatile private var rejectedHandoffTrackId = ""
     private var handoffAttemptedTrackId: String = ""
@@ -710,7 +710,6 @@ class PlaybackController(
             rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
             rejectedHandoffTrackId = ""
         }
-        savedCopyTrackId = ""
         val skipLibraryFile = rejectedLibraryTrackId == track.id
         recoveryPending = false
         cancelTransition()
@@ -757,19 +756,14 @@ class PlaybackController(
             beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
             return
         }
-        val resolved = if (savedCopy == null) {
-            resolveOnline(track, hasSavedCopy = false) ?: return
-        } else {
-            savedCopyTrackId = track.id
-            resolveOnlineWithinWait(track)
-        }
-        currentCoroutineContext().ensureActive()
-        if (!isCurrentPlayback(track, generation)) return
-        if (resolved == null) {
-            fallBackToSavedCopy(track)
+        if (savedCopy != null) {
+            val started = streamStartsWithinWait(activePlayer, track, startAtMs, generation)
+            if (!started && isCurrentPlayback(track, generation)) restartAfterStreamFailure(track)
             return
         }
-        beginPlayback(activePlayer, track, resolved, startAtMs)
+        val resolved = resolveOnline(track, hasSavedCopy = false) ?: return
+        currentCoroutineContext().ensureActive()
+        if (isCurrentPlayback(track, generation)) beginPlayback(activePlayer, track, resolved, startAtMs)
     }
 
     private fun isCurrentPlayback(track: Track, generation: Long): Boolean =
@@ -792,21 +786,30 @@ class PlaybackController(
     private suspend fun resolveOnline(track: Track, hasSavedCopy: Boolean): ResolvedAudio? =
         resolvePlayable(track, hasSavedCopy)?.let { playable -> resolveStream(playable, track, hasSavedCopy) }
 
-    private suspend fun resolveOnlineWithinWait(track: Track): ResolvedAudio? {
+    private suspend fun streamStartsWithinWait(
+        activePlayer: AudioPlayer,
+        track: Track,
+        startAtMs: Long,
+        generation: Long
+    ): Boolean {
         val pending = playerScope.async { resolveOnline(track, hasSavedCopy = true) }
         return try {
-            withTimeoutOrNull(STREAM_WAIT_MS) { pending.await() }
+            withTimeoutOrNull(STREAM_WAIT_MS) {
+                val resolved = pending.await() ?: return@withTimeoutOrNull false
+                if (!isCurrentPlayback(track, generation)) return@withTimeoutOrNull false
+                beginPlayback(activePlayer, track, resolved, startAtMs)
+                internalState.first { it.status == PlaybackStatus.PAUSED || it.positionMs > startAtMs }
+                true
+            } ?: false
         } finally {
             pending.cancel()
         }
     }
 
-    private fun fallBackToSavedCopy(track: Track): Boolean {
-        if (savedCopyTrackId != track.id || internalState.value.current?.id != track.id) return false
+    private fun restartAfterStreamFailure(track: Track) {
         failedStreamTrackId = track.id
-        resolver.invalidate(track)
+        if (!track.isLocalFile) resolver.invalidate(track)
         startCurrent(internalState.value.positionMs, recovering = true)
-        return true
     }
 
     private fun beginLocalPlayback(
@@ -1696,13 +1699,9 @@ class PlaybackController(
             startCurrent(internalState.value.positionMs, recovering = true)
             return
         }
-        if (fallBackToSavedCopy(track)) return
         if (retriedTrackId != track.id) {
             retriedTrackId = track.id
-            if (!track.isLocalFile) {
-                resolver.invalidate(track)
-            }
-            startCurrent(internalState.value.positionMs, recovering = true)
+            restartAfterStreamFailure(track)
             return
         }
         messageFlow.tryEmit(reason)

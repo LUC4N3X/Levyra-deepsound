@@ -77,7 +77,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     }
 
     suspend fun streamOrCopy(track: Track, isVideoMode: Boolean = false, resolve: suspend () -> Track): Track {
-        if (isVideoMode || !streamsFirst(track)) return resolve()
+        if (isVideoMode || isCasting() || !streamsFirst(track)) return resolve()
         val copy = copyOf(track.withoutPreferredLocalStream()) ?: return resolve()
         streamWithin(STREAM_WAIT_MS, resolve)?.let { return it }
         failedStreams.note(track.id)
@@ -85,13 +85,15 @@ class PreferredLocalAudio private constructor(context: Context) {
     }
 
     suspend fun fallsBackToCopy(track: Track): Boolean {
-        if (!prefersOnline()) return false
+        if (!prefersOnline() || isCasting()) return false
         failedStreams.note(track.id)
         return playableMatch(track) != null
     }
 
     private fun streamsFirst(track: Track): Boolean =
         prefersOnline() && !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork()
+
+    private fun isCasting(): Boolean = PlaybackService.remotePlaybackStateFlow.value.connected
 
     private fun hasInternetCapableNetwork(): Boolean {
         val connectivity = appContext.getSystemService(ConnectivityManager::class.java) ?: return false
@@ -104,7 +106,7 @@ class PreferredLocalAudio private constructor(context: Context) {
             PackageManager.PERMISSION_GRANTED
 
     suspend fun playableMatch(track: Track, isVideoMode: Boolean = false): Track? {
-        if (isVideoMode || PlaybackService.remotePlaybackStateFlow.value.connected) return null
+        if (isVideoMode || isCasting()) return null
         val online = track.withoutPreferredLocalStream()
         return if (streamsFirst(online)) null else copyOf(online)
     }

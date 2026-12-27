@@ -220,6 +220,60 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun preferredOnlineAudioPlaysTheDownloadWhenTheStreamOnlyBuffers() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.Buffering(10f))
+            advanceTimeBy(12_001)
+            runCurrent()
+            assertEquals(listOf("https://audio.example/one" to 0L, savedCopy.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioKeepsAStreamThatStartedOrWasPausedInTime() = runTest {
+        for (event in listOf(PlayerEvent.TimeChanged(500), PlayerEvent.Paused)) {
+            val player = FakePlayer()
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+            try {
+                controller.playTrack(track("one"))
+                runCurrent()
+                player.events.emit(event)
+                advanceTimeBy(30_000)
+                runCurrent()
+                assertEquals(listOf("https://audio.example/one" to 0L), player.starts)
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun aPreparedNextSongContinuesFromItsDownloadWhenItsStreamBreaks() = runTest {
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy },
+            preload = true, crossfadeMs = 2_000, preferOnline = true)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            player.events.emit(PlayerEvent.TimeChanged(199_500))
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertEquals("two", controller.state.value.current?.id)
+            assertEquals(listOf("https://audio.example/two" to 0L), companion.starts)
+
+            companion.events.emit(PlayerEvent.TimeChanged(8_000))
+            companion.events.emit(PlayerEvent.Failed("NETWORK_LOST"))
+            runCurrent()
+            assertEquals(savedCopy.url to 8_000L, companion.starts.last())
+            assertEquals("two", controller.state.value.current?.id)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun preferredOnlineAudioOverridesTheLibraryFileAndABrokenCopyReturnsToTheStream() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver()

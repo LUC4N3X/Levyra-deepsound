@@ -4123,6 +4123,9 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    private suspend fun streamFallsBackToCopy(): Boolean =
+        streamedAudioTrack()?.let { PreferredLocalAudio.get(this).fallsBackToCopy(it) } == true
+
     private fun streamedAudioTrack(): Track? {
         if (!PreferredLocalAudio.get(this).prefersOnline() || isCurrentPlaybackLocal()) return null
         if (mediaSession?.player?.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) return null
@@ -5109,7 +5112,7 @@ class PlaybackService : MediaLibraryService() {
     private suspend fun runServiceRecovery(error: PlaybackException, plan: ServiceRecoveryPlan) {
         if (awaitUiRecovery(plan.localPlayback)) return
         if (!isRecoveryRequestCurrent(plan.request)) return
-        val copyReady = streamedAudioTrack()?.let { PreferredLocalAudio.get(this).fallsBackToCopy(it) } == true
+        val copyReady = streamFallsBackToCopy()
         var awaitedConnectivity = false
         while (isPlaybackRecoveryExpected()) {
             if (!isRecoveryRequestCurrent(plan.request)) return
@@ -5493,9 +5496,10 @@ class PlaybackService : MediaLibraryService() {
         val request = captureRecoveryRequest()
         serviceRecoveryRequest = request
         serviceRecoveryJob = serviceScope.launch {
+            val copyReady = streamFallsBackToCopy()
             val restored = restoreCurrentPlayback(
                 positionMs,
-                preferFreshResolution = !isCurrentPlaybackLocal() && hasInternetCapableNetwork(),
+                preferFreshResolution = !isCurrentPlaybackLocal() && (copyReady || hasInternetCapableNetwork()),
                 activeRecovery = true,
                 request = request
             )

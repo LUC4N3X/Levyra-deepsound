@@ -274,7 +274,11 @@ changes.
   recents. An `Offline` track with a `videoUrl` is an online track, so
   `streamedIdentity` restores it. Real downloads and local files have none.
 - The service and the ViewModel recover separately. Test a broken stream with
-  the app open and closed.
+  the app open and closed. The stall watchdog is a third path: call
+  `fallsBackToCopy` there too, or a stream that only buffers never reaches the
+  copy. The Cast receiver rejects device files, so never fall back while casting.
+- A resolved address is not a started song. On desktop the wait ends when the
+  position moves, not on the `Playing` event.
 - Desktop used downloads only when opened from Downloads. `findDownload` in
   `PlaybackController` is what makes them a fallback for online tracks.
 
