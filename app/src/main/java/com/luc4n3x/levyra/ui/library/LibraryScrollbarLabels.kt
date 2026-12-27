@@ -2,6 +2,8 @@ package com.luc4n3x.levyra.ui.library
 
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.Playlist
+import com.luc4n3x.levyra.domain.PlaylistItem
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.components.levyraScrollbarGlyph
 
@@ -22,6 +24,19 @@ private fun trackSortText(track: Track, sort: LibrarySort): String? = when (sort
 
 private fun alphabetical(sort: LibrarySort): Boolean =
     sort == LibrarySort.Title || sort == LibrarySort.Artist || sort == LibrarySort.Album
+
+internal fun playlistScrollbarLabels(items: List<PlaylistItem>, sort: PlaylistTrackSort): Map<String, String> {
+    if (sort != PlaylistTrackSort.TitleAscending && sort != PlaylistTrackSort.TitleDescending) return emptyMap()
+    val labels = HashMap<String, String>()
+    items.forEach { item ->
+        val title = when (item) {
+            is PlaylistItem.Song -> item.track.title
+            is PlaylistItem.Album -> item.entry.album.title
+        }
+        levyraScrollbarGlyph(title)?.let { labels["playlist-item-${item.key}"] = it }
+    }
+    return labels
+}
 
 internal fun libraryScrollbarLabels(
     category: LibraryCategory,
