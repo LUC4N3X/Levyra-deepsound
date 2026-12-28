@@ -75,13 +75,7 @@ internal class VisionOsStreamSource(
             }
             JSONObject(it.peekBody(2_097_152).string())
         }
-        val playability = response.optJSONObject("playabilityStatus")
-        if (playability?.optString("status") != "OK") {
-            if (isBotCheck(playability)) rejectVisitor(guest)
-            System.getLogger("Levyra.YouTube").log(System.Logger.Level.WARNING,
-                "VISIONOS playability=${playability?.optString("status")}")
-            return null
-        }
+        if (!isPlayable(response.optJSONObject("playabilityStatus"), guest)) return null
         val data = response.optJSONObject("streamingData") ?: return null
         val formats = data.optJSONArray("adaptiveFormats") ?: return null
         val candidates = (0 until formats.length()).mapNotNull { index ->
@@ -105,6 +99,14 @@ internal class VisionOsStreamSource(
             System.currentTimeMillis() + data.optLong("expiresInSeconds", 3_600) * 1_000L,
             details?.optString("lengthSeconds")?.toLongOrNull()?.times(1_000L) ?: track.durationMs,
             track.artworkUrl, track.title, track.artist)
+    }
+
+    private fun isPlayable(playability: JSONObject?, guest: Pair<String, Long>): Boolean {
+        val status = playability?.optString("status")
+        if (status == "OK") return true
+        if (isBotCheck(playability)) rejectVisitor(guest)
+        System.getLogger("Levyra.YouTube").log(System.Logger.Level.WARNING, "VISIONOS playability=$status")
+        return false
     }
 
     private fun rejectVisitor(guest: Pair<String, Long>): Nothing {
