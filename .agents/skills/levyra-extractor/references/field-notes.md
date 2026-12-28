@@ -203,8 +203,9 @@ Verified lessons from resolver, catalog and provider work.
   IOS and Reel refuse them. The embedded player returned `OK` for a trailer that
   allows embedding, but refused 7 of 7 music videos, and its stream URL answered 403.
   `desktopLegacyAgeGateReason` marks the age gate in every language and is absent
-  from bot checks, so use it instead of the translated reason. Audio still has the
-  `SEARCH` strategy, which looks for another upload of the same recording.
+  from bot checks. Check it first and keep the reason text as a fallback for responses
+  without it. Audio still has the `SEARCH` strategy, which looks for another upload of the
+  same recording.
 - "Please sign in" without a bot check means the client needs an account. It maps to
   `ClientRejected`; `LoginRequired` would touch the shared guest session and open the
   strategy circuit for other tracks.
