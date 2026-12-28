@@ -1188,19 +1188,38 @@ class YoutubeCanaryCapabilityCheckTest(unittest.TestCase):
         self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
 
     def test_capability_checks_ignore_clients_the_app_does_not_play_from(self):
+        for refusal in (canary.DELIVERY_SECURITY_FAILURE, canary.DELIVERY_CLIENT_FAILURE):
+            clients = [
+                self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
+                self._client("VISIONOS", refusal),
+            ]
+            for name, kind in (
+                (canary.CAPABILITY_MADE_FOR_KIDS, canary.CAPABILITY_KIND_MADE_FOR_KIDS),
+                (canary.CAPABILITY_POTOKEN, canary.CAPABILITY_KIND_POTOKEN),
+            ):
+                with self.subTest(name, refusal=refusal), CapabilityProbePatch(clients):
+                    result = canary._probe_capability_check(
+                        {"name": name, "kind": kind, "video_id": "XqZsoesa55w"}, hl="en", gl="US"
+                    )
+                    self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
+
+    def test_capability_check_is_blocked_when_no_client_delivers_the_fixture(self):
         clients = [
-            self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
-            self._client("VISIONOS", canary.DELIVERY_SECURITY_FAILURE),
+            self._client("ANDROID_MUSIC", canary.DELIVERY_CLIENT_FAILURE),
+            self._client("VISIONOS", canary.DELIVERY_CLIENT_FAILURE),
         ]
-        for name, kind in (
-            (canary.CAPABILITY_MADE_FOR_KIDS, canary.CAPABILITY_KIND_MADE_FOR_KIDS),
-            (canary.CAPABILITY_POTOKEN, canary.CAPABILITY_KIND_POTOKEN),
-        ):
-            with self.subTest(name), CapabilityProbePatch(clients):
-                result = canary._probe_capability_check(
-                    {"name": name, "kind": kind, "video_id": "XqZsoesa55w"}, hl="en", gl="US"
-                )
-                self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
+        with CapabilityProbePatch(clients):
+            result = canary._probe_capability_check(
+                {
+                    "name": canary.CAPABILITY_MADE_FOR_KIDS,
+                    "kind": canary.CAPABILITY_KIND_MADE_FOR_KIDS,
+                    "video_id": "XqZsoesa55w",
+                },
+                hl="en",
+                gl="US",
+            )
+
+        self.assertEqual(canary.CAPABILITY_STATUS_BLOCKED, result["status"])
 
     def test_capability_check_is_blocked_when_only_a_disabled_client_answers(self):
         clients = [

@@ -1116,8 +1116,12 @@ def _probe_capability_check(
 
     clients = _probe_client_matrix(video_id=video_id, hl=hl, gl=gl, **inputs)
     result["delivery_summary"] = _summarize_delivery(clients)
+    fixture_playable = bool(_playable_clients(clients))
     clients = [item for item in clients if _matrix_player_enabled(item)]
-    if not _delivery_evidence_is_conclusive(_summarize_delivery(clients)):
+    refused_by_every_client = bool(clients) and all("player" in item for item in clients)
+    if not _delivery_evidence_is_conclusive(_summarize_delivery(clients)) and not (
+        fixture_playable and refused_by_every_client
+    ):
         result.update(
             {"status": CAPABILITY_STATUS_BLOCKED, "detail": "every client probe failed on our side"}
         )

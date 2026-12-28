@@ -71,7 +71,6 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
             value.contains("confirm you’re not a bot") ||
             value.contains("confirm you are not a bot") ||
             value.contains("sign in to confirm") ||
-            value.contains("please sign in") ||
             value.contains("accedi per confermare") -> PlaybackFailureKind.LoginRequired
         value.contains("age restrict") ||
             value.contains("age-restrict") -> PlaybackFailureKind.ContentRestricted
@@ -96,7 +95,10 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
         value.contains("potoken") || value.contains("po token") -> PlaybackFailureKind.PoToken
         value.contains("n-transform") || value.contains("throttling parameter") -> PlaybackFailureKind.NTransform
         value.contains("signature") -> PlaybackFailureKind.Signature
-        value.contains("client rejected") || value.contains("invalid client") || value.contains("unsupported client") -> PlaybackFailureKind.ClientRejected
+        value.contains("client rejected") ||
+            value.contains("invalid client") ||
+            value.contains("unsupported client") ||
+            value.contains("please sign in") -> PlaybackFailureKind.ClientRejected
         value.contains("unsupported format") ||
             value.contains("format unsupported") ||
             value.contains("unsupported media") -> PlaybackFailureKind.UnsupportedFormat
