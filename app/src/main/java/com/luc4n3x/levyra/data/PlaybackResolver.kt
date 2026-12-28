@@ -5133,7 +5133,7 @@ private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
 
 private val PROGRESSIVE_STREAM_CLIENTS = setOf("VISIONOS", "ANDROID_VR")
 
-private data class ClientProfile(
+internal data class ClientProfile(
     val clientName: String,
     val clientVersion: String,
     val label: String,
