@@ -92,6 +92,20 @@ Verified lessons from resolver, catalog and provider work.
   the shared visitor would also discard the BotGuard runtime that YouTube Music
   Web needs to rescue the same song. A gated visitor is not a client failure: do
   not lower the client score unless three replacements in a row are gated.
+- A refused VISIONOS visitor is replaced and the same song is tried again, at most
+  twice. On 2026-12-28, 9 of 40 fresh visitors were gated, so about 1 song in 100
+  would still meet three gated visitors in a row. After three replacements without a
+  good stream the visitor is kept for five minutes, then replacements start again.
+- VISIONOS without a visitor always gets the bot check (12 of 12 requests on
+  2026-12-28, PC and phone), so never send the request with a blank one.
+- YouTube translates the bot check, and languages in other scripts, such as Russian,
+  Arabic and Chinese, contain none of our text markers. On VISIONOS use its shape instead:
+  `LOGIN_REQUIRED` without `messages` (private videos have it) and without
+  `desktopLegacyAgeGateReason`. The same shape came back for all 52 language codes tested. Do not use
+  it for ANDROID_MUSIC, whose plain "Please sign in" also has no `messages`.
+- With a visitor, VISIONOS 1.04 accepted 36 of 36 requests from a phone, on new,
+  resumed and reused TLS connections. Repeating a request on a new connection adds
+  nothing for this client version.
 - The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
   2 MiB on a 4 MB audio stream, and 206 at 16 MiB and 403 at 32 MiB on a 108 MB
   video. Only the tail is a reliable probe.

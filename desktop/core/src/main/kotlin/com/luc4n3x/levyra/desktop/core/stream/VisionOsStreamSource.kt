@@ -13,6 +13,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import org.schabi.newpipe.extractor.services.youtube.YoutubeJavaScriptPlayerManager
 
+private const val MAX_VISITOR_RETRIES = 2
+
 private class BlockedVisitorException : IOException("Guest visitor blocked by YouTube")
 
 internal class VisionOsStreamSource(
@@ -28,10 +30,15 @@ internal class VisionOsStreamSource(
         quality: AudioQuality,
         codec: PreferredCodec,
         verify: (String) -> StreamProbeVerdict
-    ): ResolvedAudio? = try {
-        resolveWithVisitor(track, quality, codec, verify)
-    } catch (_: BlockedVisitorException) {
-        resolveWithVisitor(track, quality, codec, verify)
+    ): ResolvedAudio? {
+        repeat(MAX_VISITOR_RETRIES) {
+            try {
+                return resolveWithVisitor(track, quality, codec, verify)
+            } catch (_: BlockedVisitorException) {
+                return@repeat
+            }
+        }
+        return resolveWithVisitor(track, quality, codec, verify)
     }
 
     private fun resolveWithVisitor(
@@ -68,9 +75,11 @@ internal class VisionOsStreamSource(
             }
             JSONObject(it.peekBody(2_097_152).string())
         }
-        if (response.optJSONObject("playabilityStatus")?.optString("status") != "OK") {
+        val playability = response.optJSONObject("playabilityStatus")
+        if (playability?.optString("status") != "OK") {
+            if (isBotCheck(playability)) rejectVisitor(guest)
             System.getLogger("Levyra.YouTube").log(System.Logger.Level.WARNING,
-                "VISIONOS playability=${response.optJSONObject("playabilityStatus")?.optString("status")}")
+                "VISIONOS playability=${playability?.optString("status")}")
             return null
         }
         val data = response.optJSONObject("streamingData") ?: return null
@@ -88,10 +97,7 @@ internal class VisionOsStreamSource(
         }.sortedByDescending { AudioStreamSelector.score(it, quality, codec) }
         val chosen = candidates.firstOrNull { candidate ->
             val verdict = verify(candidate.url)
-            if (verdict == StreamProbeVerdict.Forbidden) {
-                visitor.compareAndSet(guest, null)
-                throw BlockedVisitorException()
-            }
+            if (verdict == StreamProbeVerdict.Forbidden) rejectVisitor(guest)
             verdict.playable
         } ?: return null
         val details = response.optJSONObject("videoDetails")
@@ -100,6 +106,16 @@ internal class VisionOsStreamSource(
             details?.optString("lengthSeconds")?.toLongOrNull()?.times(1_000L) ?: track.durationMs,
             track.artworkUrl, track.title, track.artist)
     }
+
+    private fun rejectVisitor(guest: Pair<String, Long>): Nothing {
+        visitor.compareAndSet(guest, null)
+        throw BlockedVisitorException()
+    }
+
+    private fun isBotCheck(playability: JSONObject?): Boolean =
+        playability?.optString("status") == "LOGIN_REQUIRED" &&
+            !playability.has("desktopLegacyAgeGateReason") &&
+            !playability.has("messages")
 
     private fun loadVisitor(identity: JSONObject, country: String): String {
         val body = JSONObject().put("context", JSONObject().put("client", identity))

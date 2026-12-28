@@ -5,6 +5,8 @@ import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -14,7 +16,8 @@ class YoutubeDirectVisitorTest {
     private val preferences = MemoryRadioPreferences()
     private val scope = CoroutineScope(Dispatchers.Unconfined)
     private var fetches = 0
-    private val directVisitor = YoutubeDirectVisitor(preferences, scope) { visitor(++fetches) }
+    private var nowMs = 0L
+    private val directVisitor = YoutubeDirectVisitor(preferences, scope, { nowMs }) { visitor(++fetches) }
 
     @Test
     fun sharedVisitorIsUsedUntilYoutubeBlocksIt() {
@@ -68,6 +71,39 @@ class YoutubeDirectVisitorTest {
 
         assertTrue(blockCurrentVisitor())
         assertEquals(4, fetches)
+    }
+
+    @Test
+    fun replacementsResumeAfterAPause() {
+        repeat(3) { blockCurrentVisitor() }
+
+        nowMs += 5L * 60L * 1000L - 1L
+        assertFalse(blockCurrentVisitor())
+        nowMs += 1L
+
+        assertTrue(blockCurrentVisitor())
+        assertEquals(4, fetches)
+    }
+
+    @Test
+    fun aRefusedSongWaitsForTheFreshVisitor() = runBlocking {
+        val pending = CompletableDeferred<String>()
+        val slow = YoutubeDirectVisitor(preferences, scope) { pending.await() }
+        slow.replaceBlocked(SHARED, SHARED)
+
+        val replaced = async(Dispatchers.Unconfined) { slow.awaitReplacement(SHARED, SHARED) }
+        assertFalse(replaced.isCompleted)
+        pending.complete(visitor(1))
+
+        assertTrue(replaced.await())
+    }
+
+    @Test
+    fun aRefusedSongIsNotRetriedWhenNoFreshVisitorArrives() = runBlocking {
+        val offline = YoutubeDirectVisitor(preferences, scope) { throw IOException("offline") }
+        offline.replaceBlocked(SHARED, SHARED)
+
+        assertFalse(offline.awaitReplacement(SHARED, SHARED))
     }
 
     @Test

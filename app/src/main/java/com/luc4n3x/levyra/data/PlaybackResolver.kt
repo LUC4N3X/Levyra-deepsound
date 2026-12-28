@@ -3706,7 +3706,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         return try {
             val firstAttempt = runCatchingPreservingCancellation {
-                resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+                resolveWithAcceptedVisitor(track, profile, isVideoMode, preferMp4Audio, audioQuality)
             }
             val stream = firstAttempt.getOrElse { firstError ->
                 if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
@@ -3758,6 +3758,35 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             throw error
         }
+    }
+
+    private suspend fun resolveWithAcceptedVisitor(
+        track: Track,
+        profile: ClientProfile,
+        isVideoMode: Boolean,
+        preferMp4Audio: Boolean,
+        audioQuality: String
+    ): DirectStream {
+        repeat(MAX_VISITOR_RETRIES) {
+            try {
+                return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+            } catch (error: YoutubePlayerRequestException) {
+                val refused = error.refusedVisitor ?: throw error
+                if (!playbackSecurity.awaitVisitorReplacement(refused)) throw error
+            }
+        }
+        return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+    }
+
+    private fun rejectBotCheck(profile: ClientProfile, playability: JSONObject?, visitorData: String) {
+        if (profile.clientName != DIRECT_VISITOR_CLIENT || !YoutubeClientFailureAttribution.isBotCheck(playability)) return
+        val replaceable = playbackSecurity.replaceBlockedVisitor(visitorData)
+        throw YoutubePlayerRequestException(
+            null,
+            "Sign in to confirm you're not a bot",
+            YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { replaceable },
+            refusedVisitor = visitorData
+        )
     }
 
     private suspend fun resolveWithInnerTubeOnce(
@@ -3839,6 +3868,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 ?.optString("visitorData")
                 ?.takeIf { it.isNotBlank() }
                 ?.let { playbackSecurity.observeVisitorData(it, session.visitorData) }
+            rejectBotCheck(profile, root.optJSONObject("playabilityStatus"), session.visitorData)
             val playability = root.optJSONObject("playabilityStatus")
             val status = playability?.optString("status").orEmpty()
             if (status.isNotBlank() && status != "OK") {
@@ -4104,7 +4134,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                         throw YoutubePlayerRequestException(
                             null,
                             "Nessuno stream video compatibile disponibile",
-                            YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked }
+                            YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked },
+                            refusedVisitor = session.visitorData.takeIf { visitorBlocked }
                         )
                     }
                 }
@@ -4124,7 +4155,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                     YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked },
                     noPlayableStream = status == "OK" && audioCandidates.isEmpty() && sabrCandidates.isEmpty()
                         && streamingData.optString("hlsManifestUrl").isBlank()
-                        && streamingData.optString("dashManifestUrl").isBlank())
+                        && streamingData.optString("dashManifestUrl").isBlank(),
+                    refusedVisitor = session.visitorData.takeIf { visitorBlocked })
             }
             val thumbnail = details?.optJSONObject("thumbnail")?.optJSONArray("thumbnails")?.bestThumbnail().orEmpty()
             val directAudioStreams = if (bestAudioUrl.isBlank()) {
@@ -5105,6 +5137,7 @@ class PlaybackBlockedException(
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
 
 private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
+private const val MAX_VISITOR_RETRIES = 2
 
 private val PROGRESSIVE_STREAM_CLIENTS = setOf("VISIONOS", "ANDROID_VR")
 

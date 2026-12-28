@@ -72,6 +72,11 @@ internal object YoutubeClientFailureAttribution {
         return YoutubeClientFailureScope.CLIENT
     }
 
+    fun isBotCheck(playability: JSONObject?): Boolean =
+        playability?.optString("status") == "LOGIN_REQUIRED" &&
+            !playability.has("desktopLegacyAgeGateReason") &&
+            !playability.has("messages")
+
     fun scope(error: Throwable): YoutubeClientFailureScope {
         if (YoutubePlaybackSecurity.isLocalRuntimeFailure(error)) return YoutubeClientFailureScope.NOT_ATTRIBUTABLE
         val chain = generateSequence(error) { it.cause }.take(MAX_CAUSE_DEPTH).toList()

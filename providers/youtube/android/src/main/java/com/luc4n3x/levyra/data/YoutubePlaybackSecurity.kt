@@ -73,7 +73,8 @@ internal class YoutubePlayerRequestException(
     message: String,
     val playabilityScope: YoutubeClientFailureScope? = null,
     val noPlayableStream: Boolean = false,
-    val retryAfter: String? = null
+    val retryAfter: String? = null,
+    val refusedVisitor: String? = null
 ) : IllegalStateException(message)
 
 internal class YoutubePoTokenRuntimeUnavailableException(
@@ -97,7 +98,7 @@ internal class YoutubePlaybackSecurity private constructor(
     private val tokenGenerator = YoutubeWebPoTokenGenerator(appContext, httpClient)
 
     private val warmScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val directVisitor = YoutubeDirectVisitor(prefs, warmScope, ::fetchVisitorData)
+    private val directVisitor = YoutubeDirectVisitor(prefs, warmScope, fetchVisitor = ::fetchVisitorData)
     private val lastWarmAtMs = AtomicLong(0L)
 
     fun warmUp() {
@@ -125,13 +126,17 @@ internal class YoutubePlaybackSecurity private constructor(
         return readCachedSession()
     }
 
-    fun directSession(): YoutubeGuestSession {
+    suspend fun directSession(): YoutubeGuestSession {
         val shared = cachedSession()
-        return shared.copy(visitorData = directVisitor.current(shared.visitorData))
+        val visitorData = directVisitor.current(shared.visitorData)
+        return if (visitorData.isBlank()) ensureCurrentSession() else shared.copy(visitorData = visitorData)
     }
 
     fun replaceBlockedVisitor(visitorData: String): Boolean =
         directVisitor.replaceBlocked(readCachedSession().visitorData, visitorData)
+
+    suspend fun awaitVisitorReplacement(visitorData: String): Boolean =
+        directVisitor.awaitReplacement(readCachedSession().visitorData, visitorData)
 
     fun confirmDirectVisitor(visitorData: String) =
         directVisitor.confirm(readCachedSession().visitorData, visitorData)
@@ -337,6 +342,9 @@ internal class YoutubePlaybackSecurity private constructor(
             return RotationDecision(rotate = false, immediate = false, resetCounter = false)
         }
         val requestError = chain.filterIsInstance<YoutubePlayerRequestException>().firstOrNull()
+        if (requestError?.refusedVisitor != null) {
+            return RotationDecision(rotate = false, immediate = false, resetCounter = false)
+        }
         val blob = chain.joinToString(" ") { it.message.orEmpty() }.lowercase()
         val decision = evaluateFailure(blob, requestError?.httpCode)
         if (decision.rotate && YoutubeClientFailureAttribution.scope(error) == YoutubeClientFailureScope.NOT_ATTRIBUTABLE) {
