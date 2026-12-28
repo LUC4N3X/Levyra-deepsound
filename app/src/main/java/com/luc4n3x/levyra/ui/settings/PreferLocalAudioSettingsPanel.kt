@@ -14,6 +14,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository
 import com.luc4n3x.levyra.data.locallibrary.LocalMediaStoreScanner
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
+import com.luc4n3x.levyra.ui.SettingsChoiceRow
 import com.luc4n3x.levyra.ui.SettingsToggle
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.preferLocalAudioCopy
@@ -52,4 +53,20 @@ internal fun PreferLocalAudioSettingsPanel() {
             }
         }
     )
+    if (enabled) {
+        SettingsChoiceRow(
+            icon = Icons.Rounded.LibraryMusic,
+            title = copy.playbackPriorityTitle,
+            subtitle = copy.playbackPrioritySubtitle,
+            options = listOf(
+                com.luc4n3x.levyra.domain.PlaybackPriority.DOWNLOADED.storageKey to copy.playbackPriorityDownloaded,
+                com.luc4n3x.levyra.domain.PlaybackPriority.ONLINE_WHEN_CONNECTED.storageKey to copy.playbackPriorityOnline,
+                com.luc4n3x.levyra.domain.PlaybackPriority.HIGHEST_QUALITY.storageKey to copy.playbackPriorityHighest
+            ),
+            selected = preferredLocalAudio.playbackPriority().storageKey,
+            onSelect = { key ->
+                preferredLocalAudio.setPlaybackPriority(com.luc4n3x.levyra.domain.PlaybackPriority.fromStorage(key))
+            }
+        )
+    }
 }

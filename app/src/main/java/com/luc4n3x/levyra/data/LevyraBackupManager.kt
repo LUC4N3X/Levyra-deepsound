@@ -1164,6 +1164,7 @@ class LevyraBackupManager(private val context: Context) {
             .put("sponsorBlock", snapshot.sponsorBlock)
             .put("skipSilence", snapshot.skipSilence)
             .put("preferLocalAudio", snapshot.preferLocalAudio)
+            .put("playbackPriority", snapshot.playbackPriority.storageKey)
             .put("localModeEnabled", snapshot.localModeEnabled)
             .put("audioQuality", snapshot.audioQuality)
             .put("highQualityAudioMode", snapshot.highQualityAudioMode.storageValue)
@@ -1219,6 +1220,7 @@ class LevyraBackupManager(private val context: Context) {
             sponsorBlock = json.optBoolean("sponsorBlock", true),
             skipSilence = json.optBoolean("skipSilence", false),
             preferLocalAudio = json.optBoolean("preferLocalAudio", false),
+            playbackPriority = com.luc4n3x.levyra.domain.PlaybackPriority.fromStorage(json.optString("playbackPriority", null)),
             localModeEnabled = json.optBoolean("localModeEnabled", false),
             audioQuality = backupAudioQualityFromJson(json),
             highQualityAudioMode = HighQualityAudioMode.fromStorage(

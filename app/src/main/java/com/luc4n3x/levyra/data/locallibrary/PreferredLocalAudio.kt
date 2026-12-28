@@ -52,6 +52,12 @@ class PreferredLocalAudio private constructor(context: Context) {
         if (value) scope.launch { warmUp() } else PlaybackService.clearPreparedQueueNext()
     }
 
+    fun playbackPriority(): com.luc4n3x.levyra.domain.PlaybackPriority = preferences.playbackPriority()
+
+    fun setPlaybackPriority(value: com.luc4n3x.levyra.domain.PlaybackPriority) {
+        preferences.setPlaybackPriority(value)
+    }
+
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(appContext, LocalMediaStoreScanner.requiredPermission()) ==
             PackageManager.PERMISSION_GRANTED
@@ -72,6 +78,13 @@ class PreferredLocalAudio private constructor(context: Context) {
         (!isRejectedPreferredLocalStream(stored.streamUrl) && openable(stored.streamUrl)) ||
             downloadedCopy(stored) != null ||
             playableMatch(stored) != null
+    }
+
+    /** Quality label ("Auto", "High", "Low", ...) stored with this track's download, if any. */
+    suspend fun downloadedQualityKey(track: Track): String? = withContext(Dispatchers.IO) {
+        if (track.id.isBlank()) return@withContext null
+        runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(track.id)?.downloadQuality }
+            .getOrNull()?.trim()?.takeIf { it.isNotEmpty() && it != "Unknown" }
     }
 
     private suspend fun warmUp() {

@@ -108,6 +108,7 @@ import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.LevyraAutomationSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
+import com.luc4n3x.levyra.domain.PlaybackPriorityPolicy
 import com.luc4n3x.levyra.domain.ReplayGainMetadata
 import com.luc4n3x.levyra.domain.SmartAudioResolver
 import com.luc4n3x.levyra.domain.SmartResumeCause
@@ -121,6 +122,7 @@ import com.luc4n3x.levyra.domain.GentleWakeRuntimeState
 import com.luc4n3x.levyra.domain.GentleWakeSettings
 import com.luc4n3x.levyra.domain.MorningResumeSnapshot
 import com.luc4n3x.levyra.domain.MotionControlSettings
+import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.PlaybackPriorityCoordinator
 import com.luc4n3x.levyra.domain.PlaybackSleepTimerMode
 import com.luc4n3x.levyra.domain.SleepWithMusicSettings
@@ -2953,7 +2955,8 @@ class PlaybackService : MediaLibraryService() {
     private suspend fun resolveQueueTrackPersistently(
         track: com.luc4n3x.levyra.domain.Track
     ): com.luc4n3x.levyra.domain.Track? {
-        PreferredLocalAudio.get(this).playableMatch(track.withoutPreferredLocalStream())?.let { return it }
+        val gate = localAudioGate(track.withoutPreferredLocalStream())
+        gate.first?.let { return it }
         var attempts = 0
         while (isPlaybackRecoveryExpected() && !isStickyRestoreExpired()) {
             if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackTrack(track) &&
@@ -2970,11 +2973,28 @@ class PlaybackService : MediaLibraryService() {
                 .onFailure { Timber.w(it, "Background queue resolution failed") }
                 .getOrNull()
             if (resolved != null) return resolved
-            if (attempts >= ONLINE_RECOVERY_DELAYS_MS.lastIndex) return null
+            if (attempts >= ONLINE_RECOVERY_DELAYS_MS.lastIndex) break
             delay(ONLINE_RECOVERY_DELAYS_MS[attempts])
             attempts++
         }
+        gate.second?.let { return it }
         return null
+    }
+
+    /**
+     * Playback priority gate (#1721): decides whether the offline copy plays first and,
+     * when it must defer to the online stream, hands back a fallback for when streaming fails.
+     */
+    private suspend fun localAudioGate(track: com.luc4n3x.levyra.domain.Track): Pair<com.luc4n3x.levyra.domain.Track?, com.luc4n3x.levyra.domain.Track?> {
+        val local = PreferredLocalAudio.get(this)
+        val preferences = LevyraPreferences(this)
+        val priority = preferences.playbackPriority()
+        val onlineAvailable = hasInternetCapableNetwork()
+        if (PlaybackPriorityPolicy.preferDownloadedFirst(priority, onlineAvailable, local.downloadedQualityKey(track), preferences.audioQuality())) {
+            return local.playableMatch(track) to null
+        }
+        // Streaming wins: keep the offline copy warm in case the online resolution fails.
+        return null to local.playableMatch(track)
     }
 
     private suspend fun resolveQueueTrack(queueTrack: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track {
@@ -3011,26 +3031,33 @@ class PlaybackService : MediaLibraryService() {
             }
             return track.copy(videoStreamUrl = "")
         }
-        PreferredLocalAudio.get(this).playableMatch(track)?.let { return it }
+        val gate = localAudioGate(track)
+        gate.first?.let { return it }
         val hasYoutubeIdentity = track.videoUrl.contains("youtube.com", true) ||
             track.videoUrl.contains("youtu.be", true) ||
             Regex("^[A-Za-z0-9_-]{11}$").matches(track.id)
-        val candidate = if (hasYoutubeIdentity) {
-            track
-        } else {
-            if (!hasInternetCapableNetwork()) throw IOException("Connessione Internet non disponibile")
-            val match = musicRepository.searchSongMatch(track.title, track.artist, LevyraPreferences(this).languageCode())
-            match?.copy(
-                title = track.title.ifBlank { match.title },
-                artist = track.artist.ifBlank { match.artist },
-                album = track.album.ifBlank { match.album },
-                thumbnailUrl = track.thumbnailUrl.ifBlank { match.thumbnailUrl },
-                largeThumbnailUrl = track.largeThumbnailUrl.ifBlank { match.largeThumbnailUrl },
-                accentStart = track.accentStart,
-                accentEnd = track.accentEnd
-            ) ?: track
+        val resolvedOnline = runCatchingPreservingCancellation {
+            val candidate = if (hasYoutubeIdentity) {
+                track
+            } else {
+                if (!hasInternetCapableNetwork()) throw IOException("Connessione Internet non disponibile")
+                val match = musicRepository.searchSongMatch(track.title, track.artist, LevyraPreferences(this).languageCode())
+                match?.copy(
+                    title = track.title.ifBlank { match.title },
+                    artist = track.artist.ifBlank { match.artist },
+                    album = track.album.ifBlank { match.album },
+                    thumbnailUrl = track.thumbnailUrl.ifBlank { match.thumbnailUrl },
+                    largeThumbnailUrl = track.largeThumbnailUrl.ifBlank { match.largeThumbnailUrl },
+                    accentStart = track.accentStart,
+                    accentEnd = track.accentEnd
+                ) ?: track
+            }
+            resolver.resolve(candidate)
         }
-        return resolver.resolve(candidate)
+        resolvedOnline.getOrNull()?.let { return it }
+        // Priority deferred to the stream but it failed: fall back to the offline copy.
+        gate.second?.let { return it }
+        return resolvedOnline.getOrThrow()
     }
 
     private fun updateQueueTransitionSettings(settings: LevyraAudioSettings, audioNormalization: Boolean) {
