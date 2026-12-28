@@ -16,11 +16,11 @@ internal class PoTokenChallengeOrder(
     private var switchedAtMs: Long? = null
 
     @Synchronized
-    fun switchAfterRefusal(): Boolean {
+    fun switchAwayFrom(refused: PoTokenChallengeSource): Boolean {
         val now = nowMs()
         if (switchedAtMs?.let { now - it < CHALLENGE_SWITCH_PAUSE_MS } == true) return false
         switchedAtMs = now
-        preferred = otherThan(preferred)
+        preferred = otherThan(refused)
         return true
     }
 

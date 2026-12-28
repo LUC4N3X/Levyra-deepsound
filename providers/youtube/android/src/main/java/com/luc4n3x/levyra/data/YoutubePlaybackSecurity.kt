@@ -65,7 +65,8 @@ internal data class YoutubePoTokens(
     val streamingToken: String,
     val sessionGeneration: Long,
     val runtimeGeneration: Long,
-    val expiresAtMs: Long
+    val expiresAtMs: Long,
+    val challengeSource: PoTokenChallengeSource
 )
 
 internal class YoutubePlayerRequestException(
@@ -74,7 +75,8 @@ internal class YoutubePlayerRequestException(
     val playabilityScope: YoutubeClientFailureScope? = null,
     val noPlayableStream: Boolean = false,
     val retryAfter: String? = null,
-    val refusedVisitor: String? = null
+    val refusedVisitor: String? = null,
+    val tokenReplaced: Boolean = false
 ) : IllegalStateException(message)
 
 internal class YoutubePoTokenRuntimeUnavailableException(
@@ -221,11 +223,7 @@ internal class YoutubePlaybackSecurity private constructor(
         }
     }
 
-    fun rejectStreamingToken(tokens: YoutubePoTokens) {
-        if (!tokenGenerator.switchChallenge(tokens.runtimeGeneration)) return
-        lastWarmAtMs.set(0L)
-        warmUp()
-    }
+    fun replaceRefusedToken(tokens: YoutubePoTokens): Boolean = tokenGenerator.switchChallenge(tokens)
 
     suspend fun rotateIfNeeded(error: Throwable, expectedGeneration: Long? = null): Boolean {
         val decision = classifyFailure(error)
@@ -539,7 +537,8 @@ private class YoutubeWebPoTokenGenerator(
             streamingToken = streamingToken,
             sessionGeneration = generation,
             runtimeGeneration = session.version,
-            expiresAtMs = ready.runtime.validUntilMs
+            expiresAtMs = ready.runtime.validUntilMs,
+            challengeSource = ready.source
         )
     }
 
@@ -556,8 +555,10 @@ private class YoutubeWebPoTokenGenerator(
         session.deferred.await()
     }
 
-    fun switchChallenge(refusedVersion: Long): Boolean {
-        if (refusedVersion != invalidationVersion.get() || !challengeOrder.switchAfterRefusal()) return false
+    @Synchronized
+    fun switchChallenge(refused: YoutubePoTokens): Boolean {
+        if (refused.runtimeGeneration != invalidationVersion.get()) return true
+        if (!challengeOrder.switchAwayFrom(refused.challengeSource)) return false
         invalidate()
         return true
     }
@@ -599,7 +600,8 @@ private class YoutubeWebPoTokenGenerator(
                 streamingToken = cached,
                 sessionGeneration = generation,
                 runtimeGeneration = current.version,
-                expiresAtMs = ready.runtime.validUntilMs
+                expiresAtMs = ready.runtime.validUntilMs,
+                challengeSource = ready.source
             )
         )
     }
@@ -704,7 +706,7 @@ private class YoutubeWebPoTokenGenerator(
             runtime.close()
             throw error
         }
-        return ReadyPoTokenRuntime(runtime, playerToken)
+        return ReadyPoTokenRuntime(runtime, playerToken, source)
     }
 
     private fun refreshAheadIfStale(
@@ -840,7 +842,8 @@ private class YoutubeWebPoTokenGenerator(
 
     private class ReadyPoTokenRuntime(
         val runtime: YoutubePoTokenRuntime,
-        val playerToken: String
+        val playerToken: String,
+        val source: PoTokenChallengeSource
     )
 
     private companion object {

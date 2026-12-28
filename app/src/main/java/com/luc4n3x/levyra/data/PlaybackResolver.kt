@@ -3706,7 +3706,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         return try {
             val firstAttempt = runCatchingPreservingCancellation {
-                resolveWithAcceptedVisitor(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+                resolveWithAcceptedIdentity(track, profile, isVideoMode, preferMp4Audio, audioQuality)
             }
             val stream = firstAttempt.getOrElse { firstError ->
                 if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
@@ -3760,19 +3760,20 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
     }
 
-    private suspend fun resolveWithAcceptedVisitor(
+    private suspend fun resolveWithAcceptedIdentity(
         track: Track,
         profile: ClientProfile,
         isVideoMode: Boolean,
         preferMp4Audio: Boolean,
         audioQuality: String
     ): DirectStream {
-        repeat(MAX_VISITOR_RETRIES) {
+        repeat(MAX_IDENTITY_RETRIES) {
             try {
                 return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
             } catch (error: YoutubePlayerRequestException) {
-                val refused = error.refusedVisitor ?: throw error
-                if (!playbackSecurity.awaitVisitorReplacement(refused)) throw error
+                val replaced = error.tokenReplaced ||
+                    error.refusedVisitor?.let { playbackSecurity.awaitVisitorReplacement(it) } == true
+                if (!replaced) throw error
             }
         }
         return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
@@ -3920,6 +3921,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }.sortedByDescending { it.second }
 
             var visitorBlocked = false
+            var tokenReplaced = false
             var audioConfirmed = false
             val bestAudio = firstPlayableAudio(
                 candidates = audioCandidates,
@@ -3940,7 +3942,9 @@ class PlaybackResolver private constructor(private val context: Context) {
                             if (verdict == StreamProbeVerdict.Forbidden && profile.clientName == DIRECT_VISITOR_CLIENT) {
                                 visitorBlocked = playbackSecurity.replaceBlockedVisitor(session.visitorData)
                             }
-                            if (verdict == StreamProbeVerdict.Forbidden) poTokens?.let(playbackSecurity::rejectStreamingToken)
+                            if (verdict == StreamProbeVerdict.Forbidden && poTokens != null) {
+                                tokenReplaced = playbackSecurity.replaceRefusedToken(poTokens)
+                            }
                         }
                     }
                 }
@@ -4136,7 +4140,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                             null,
                             "Nessuno stream video compatibile disponibile",
                             YoutubeClientFailureScope.NOT_ATTRIBUTABLE.takeIf { visitorBlocked },
-                            refusedVisitor = session.visitorData.takeIf { visitorBlocked }
+                            refusedVisitor = session.visitorData.takeIf { visitorBlocked },
+                            tokenReplaced = tokenReplaced
                         )
                     }
                 }
@@ -4157,7 +4162,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                     noPlayableStream = status == "OK" && audioCandidates.isEmpty() && sabrCandidates.isEmpty()
                         && streamingData.optString("hlsManifestUrl").isBlank()
                         && streamingData.optString("dashManifestUrl").isBlank(),
-                    refusedVisitor = session.visitorData.takeIf { visitorBlocked })
+                    refusedVisitor = session.visitorData.takeIf { visitorBlocked },
+                    tokenReplaced = tokenReplaced)
             }
             val thumbnail = details?.optJSONObject("thumbnail")?.optJSONArray("thumbnails")?.bestThumbnail().orEmpty()
             val directAudioStreams = if (bestAudioUrl.isBlank()) {
@@ -5138,7 +5144,7 @@ class PlaybackBlockedException(
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
 
 private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
-private const val MAX_VISITOR_RETRIES = 2
+private const val MAX_IDENTITY_RETRIES = 2
 
 private val PROGRESSIVE_STREAM_CLIENTS = setOf("VISIONOS", "ANDROID_VR")
 

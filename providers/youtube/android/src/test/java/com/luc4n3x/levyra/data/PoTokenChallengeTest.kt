@@ -74,14 +74,25 @@ class PoTokenChallengeTest {
 
     @Test
     fun refusedMediaSwitchesTheFirstSourceAtMostOnceEveryTenMinutes() {
-        assertTrue(order.switchAfterRefusal())
-        assertFalse(order.switchAfterRefusal())
+        assertTrue(order.switchAwayFrom(PoTokenChallengeSource.PAGE))
+        assertFalse(order.switchAwayFrom(PoTokenChallengeSource.SERVICE))
         build { "token" }
         nowMs += 10L * 60L * 1000L
-        assertTrue(order.switchAfterRefusal())
+        assertTrue(order.switchAwayFrom(PoTokenChallengeSource.SERVICE))
         build { "token" }
 
         assertEquals(listOf(PoTokenChallengeSource.SERVICE, PoTokenChallengeSource.PAGE), tried)
+    }
+
+    @Test
+    fun refusedFallbackIsNotTheNextFirstSource() {
+        build { if (it == PoTokenChallengeSource.PAGE) error("no challenge") else "token" }
+        tried.clear()
+
+        assertTrue(order.switchAwayFrom(PoTokenChallengeSource.SERVICE))
+        build { "token" }
+
+        assertEquals(listOf(PoTokenChallengeSource.PAGE), tried)
     }
 
     private fun build(result: suspend (PoTokenChallengeSource) -> String): String = runBlocking {

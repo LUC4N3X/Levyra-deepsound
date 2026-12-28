@@ -11,14 +11,21 @@ internal data class YoutubePageChallenge(
     val eventId: String
 )
 
-private val PAGE_CHALLENGE = Regex("""ytAtN\(\{\s*['"]?R['"]?\s*:\s*(?=['"])""")
-private val PAGE_EVENT_ID = Regex(""""EVENT_ID"\s*:\s*"([^"\\]+)"""")
+private const val PAGE_CHALLENGE_MARKER = "ytAtN({"
+private const val PAGE_EVENT_ID_MARKER = "\"EVENT_ID\""
+private const val PAGE_WINDOW_CHARS = 128
+private val PAGE_CHALLENGE = Regex("""^\s*['"]?R['"]?\s*:\s*(?=['"])""")
+private val PAGE_EVENT_ID = Regex("""^\s*:\s*"([^"\\]+)"""")
 private val CONTROL_ESCAPES = mapOf('b' to '\b', 'f' to '\u000C', 'n' to '\n', 'r' to '\r', 't' to '\t')
 
 internal fun parseYoutubePageChallenge(page: String): YoutubePageChallenge {
-    val start = checkNotNull(PAGE_CHALLENGE.find(page)) { "Page without a BotGuard challenge" }.range.last + 1
-    val eventId = checkNotNull(PAGE_EVENT_ID.find(page)) { "Page without an event ID" }.groupValues[1]
-    val challenge = JSONObject(readJavaScriptString(page, start)).getJSONObject("bgChallenge")
+    val challengeStart = page.indexAfter(PAGE_CHALLENGE_MARKER)
+    val challengeKey = checkNotNull(PAGE_CHALLENGE.find(page.windowAt(challengeStart))) { "Unknown BotGuard challenge" }
+    val eventId = checkNotNull(PAGE_EVENT_ID.find(page.windowAt(page.indexAfter(PAGE_EVENT_ID_MARKER)))) {
+        "Unknown page event ID"
+    }.groupValues[1]
+    val challenge = JSONObject(readJavaScriptString(page, challengeStart + challengeKey.value.length))
+        .getJSONObject("bgChallenge")
     val rawUrl = challenge.getJSONObject("interpreterUrl")
         .getString("privateDoNotAccessOrElseTrustedResourceUrlWrappedValue")
     val interpreterUrl = (if (rawUrl.startsWith("//")) "https:$rawUrl" else rawUrl).toHttpUrl()
@@ -35,6 +42,14 @@ internal fun parseYoutubePageChallenge(page: String): YoutubePageChallenge {
         eventId = eventId
     )
 }
+
+private fun String.indexAfter(marker: String): Int {
+    val index = indexOf(marker)
+    check(index >= 0) { "Page without $marker" }
+    return index + marker.length
+}
+
+private fun String.windowAt(start: Int): String = substring(start, minOf(start + PAGE_WINDOW_CHARS, length))
 
 private fun readJavaScriptString(source: String, start: Int): String {
     val quote = source[start]
