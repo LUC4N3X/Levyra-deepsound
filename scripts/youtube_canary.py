@@ -1115,15 +1115,14 @@ def _probe_capability_check(
         return result
 
     clients = _probe_client_matrix(video_id=video_id, hl=hl, gl=gl, **inputs)
-    delivery = _summarize_delivery(clients)
-    result["delivery_summary"] = delivery
-    if not _delivery_evidence_is_conclusive(delivery):
+    result["delivery_summary"] = _summarize_delivery(clients)
+    clients = [item for item in clients if _matrix_player_enabled(item)]
+    if not _delivery_evidence_is_conclusive(_summarize_delivery(clients)):
         result.update(
             {"status": CAPABILITY_STATUS_BLOCKED, "detail": "every client probe failed on our side"}
         )
         return result
 
-    clients = [item for item in clients if _matrix_player_enabled(item)]
     if kind == CAPABILITY_KIND_MADE_FOR_KIDS:
         result["fixture_markers"] = _observed_kids_markers(html)
         playable = _playable_clients(clients)

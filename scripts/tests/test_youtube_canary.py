@@ -1202,6 +1202,25 @@ class YoutubeCanaryCapabilityCheckTest(unittest.TestCase):
                 )
                 self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
 
+    def test_capability_check_is_blocked_when_only_a_disabled_client_answers(self):
+        clients = [
+            self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
+            self._client("VISIONOS", canary.DELIVERY_TRANSPORT_FAILURE),
+        ]
+        with CapabilityProbePatch(clients):
+            result = canary._probe_capability_check(
+                {
+                    "name": canary.CAPABILITY_MADE_FOR_KIDS,
+                    "kind": canary.CAPABILITY_KIND_MADE_FOR_KIDS,
+                    "video_id": "XqZsoesa55w",
+                },
+                hl="en",
+                gl="US",
+            )
+
+        self.assertEqual(canary.CAPABILITY_STATUS_BLOCKED, result["status"])
+        self.assertEqual(2, result["delivery_summary"]["clients_probed"])
+
     def test_potoken_passes_while_only_potoken_bound_clients_are_blocked(self):
         clients = [
             self._client("VISIONOS", canary.DELIVERY_DIRECT_HEALTHY),
