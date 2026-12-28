@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T00:42:04Z",
+  "generatedAt": "2026-12-28T06:40:04Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -1130,13 +1130,6 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "My Only Wish (This Year)",
       "artist": "Britney Spears",
       "album": "My Only Wish (This Year)",
@@ -1617,6 +1610,13 @@
       "artist": "Bianca Ryan",
       "album": "Bianca Ryan",
       "url": "https://canvaz.scdn.co/upload/artist/0SGZfHICh9e4oEXS8zGOXt/video/6e8e506f0e5a491cb97d1480c464c656.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -2999,6 +2999,13 @@
       "scope": "track"
     },
     {
+      "song": "Love Options",
+      "artist": "BESTie",
+      "album": "Love Options",
+      "url": "https://canvaz.scdn.co/upload/artist/1HiZjIv6iLp9cs5vX0AJKo/video/4c8edfae66b847a9ab2fee97a045612d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Bakuretsu Aishiteru",
       "artist": "M!LK",
       "album": "Bakuretsu Aishiteru",
@@ -4158,13 +4165,6 @@
       "artist": "סטילה, Ness",
       "album": "מונולוג",
       "url": "https://canvaz.scdn.co/upload/artist/7lwdlhwSxbB36wqnOwo5Kd/video/cf8890050317428baf6029248b76a389.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
     {
