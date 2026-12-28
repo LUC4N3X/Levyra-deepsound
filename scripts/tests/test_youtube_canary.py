@@ -502,9 +502,9 @@ class YoutubeCanaryTest(unittest.TestCase):
 
     def test_web_unplayable_200_falls_back_and_keeps_web_when_nothing_plays(self):
         (primary, summary), _ = self._run_sentinel(
-            lambda name: self._playable() if name == "ANDROID_MUSIC" else {"playabilityStatus": {"status": "UNPLAYABLE"}}
+            lambda name: self._playable() if name == "IOS" else {"playabilityStatus": {"status": "UNPLAYABLE"}}
         )
-        self.assertEqual("ANDROID_MUSIC", primary)
+        self.assertEqual("IOS", primary)
         self.assertEqual("OK", summary["playability_status"])
 
         (primary, summary), _ = self._run_sentinel(lambda name: {"playabilityStatus": {"status": "UNPLAYABLE"}})

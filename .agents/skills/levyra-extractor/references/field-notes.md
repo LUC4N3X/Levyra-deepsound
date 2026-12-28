@@ -187,6 +187,14 @@ Verified lessons from resolver, catalog and provider work.
   with SABR only: no `formats`, and `adaptiveFormats` without `url` or
   `signatureCipher`, only `serverAbrStreamingUrl`. Reel muxed and Reel audio give
   no direct URL, so a Reel-only offline gate blocks every YouTube download.
+  Checked again on 2026-12-28: 6 of 6 songs had no Reel audio URL and only one
+  had a muxed one, so the playback policy tries `PERSISTED` and `DIRECT` first.
+- ANDROID_MUSIC answers `LOGIN_REQUIRED` with "Please sign in" to every anonymous
+  `player` request (2026-12-28: 8.10.52 on three hosts and 7.21.50 on one, while
+  VISIONOS played the same videos). Keep its `player` capability off; `browse` and
+  `next` still use the client. A client turned off in `config/playback_policy.json`
+  also changes in `PlaybackCompatibilityPolicy.bundled()` and in the matrix of
+  `scripts/youtube_canary.py`, with a new `revision`.
 - ANDROID_VR adaptive URLs carry neither `ratebypass` nor `pot` and answer 403
   to a plain range request. They stay rejected for downloads.
 - The offline resolver still finds a complete M4A audio stream from YouTube Music

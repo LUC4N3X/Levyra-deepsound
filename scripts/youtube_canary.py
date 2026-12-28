@@ -69,7 +69,7 @@ LEVYRA_CLIENT_MATRIX: tuple[dict[str, Any], ...] = (
         "user_agent": "com.google.android.apps.youtube.music/8.10.52 (Linux; U; Android 15) gzip",
         "requires_po_token": False,
         "client_header_name": "21",
-        "player_enabled": True,
+        "player_enabled": False,
     },
     {
         "name": "ANDROID",
