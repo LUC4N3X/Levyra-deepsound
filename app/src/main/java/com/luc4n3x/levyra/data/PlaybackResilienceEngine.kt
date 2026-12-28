@@ -66,14 +66,15 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
     val value = raw.lowercase(Locale.ROOT)
     val httpStatus = playbackHttpStatusPattern.find(raw)?.groupValues?.getOrNull(1)?.toIntOrNull()
     return when {
+        value.contains("age restrict") ||
+            value.contains("age-restrict") ||
+            value.contains("confirm your age") -> PlaybackFailureKind.ContentRestricted
         value.contains("login_required") ||
             value.contains("confirm you're not a bot") ||
             value.contains("confirm you’re not a bot") ||
             value.contains("confirm you are not a bot") ||
             value.contains("sign in to confirm") ||
             value.contains("accedi per confermare") -> PlaybackFailureKind.LoginRequired
-        value.contains("age restrict") ||
-            value.contains("age-restrict") -> PlaybackFailureKind.ContentRestricted
         value.contains("renderer process") || value.contains("webview renderer") -> PlaybackFailureKind.Renderer
         httpStatus == 403 || value.contains("forbidden") -> PlaybackFailureKind.Forbidden
         httpStatus == 410 || value.contains("gone") -> PlaybackFailureKind.Gone

@@ -34,6 +34,10 @@ class PlaybackFailureClassificationTest {
             PlaybackFailureKind.ContentRestricted,
             classifyPlaybackFailureReason("Please sign in; this video is age restricted")
         )
+        assertEquals(
+            PlaybackFailureKind.ContentRestricted,
+            classifyPlaybackFailureReason("Sign in to confirm your age")
+        )
     }
 
     @Test

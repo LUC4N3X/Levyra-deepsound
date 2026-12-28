@@ -199,6 +199,12 @@ Verified lessons from resolver, catalog and provider work.
   active on the device; loading the cached copy inherits from the bundled one. To
   turn a client back on, publish a higher `revision` with its capability set to
   `true`; leaving the client out keeps it off.
+- Age-restricted videos, checked live on 2026-12-28 without an account: VISIONOS,
+  IOS and Reel refuse them. The embedded player returned `OK` for a trailer that
+  allows embedding, but refused 7 of 7 music videos, and its stream URL answered 403.
+  `desktopLegacyAgeGateReason` marks the age gate in every language and is absent
+  from bot checks, so use it instead of the translated reason. Audio still has the
+  `SEARCH` strategy, which looks for another upload of the same recording.
 - "Please sign in" without a bot check means the client needs an account. It maps to
   `ClientRejected`; `LoginRequired` would touch the shared guest session and open the
   strategy circuit for other tracks.
