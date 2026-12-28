@@ -1523,7 +1523,7 @@ def _classify(
     thresholds = config.get("thresholds") if isinstance(config.get("thresholds"), dict) else {}
     sentinel_threshold = int(thresholds.get("required_sentinel_regressions_for_repair") or 2)
     if material_sentinels and len(material_sentinels) < sentinel_threshold:
-        downgraded = [entry for entry in material if not "Range probe regressed" in entry]
+        downgraded = [entry for entry in material if "Range probe regressed" not in entry]
         material = [entry for entry in material if "Range probe regressed" in entry]
         info.extend(downgraded)
         info.append(
