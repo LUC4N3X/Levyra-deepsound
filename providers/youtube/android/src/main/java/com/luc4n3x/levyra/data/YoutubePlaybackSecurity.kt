@@ -221,6 +221,12 @@ internal class YoutubePlaybackSecurity private constructor(
         }
     }
 
+    fun rejectStreamingToken(tokens: YoutubePoTokens) {
+        if (!tokenGenerator.switchChallenge(tokens.runtimeGeneration)) return
+        lastWarmAtMs.set(0L)
+        warmUp()
+    }
+
     suspend fun rotateIfNeeded(error: Throwable, expectedGeneration: Long? = null): Boolean {
         val decision = classifyFailure(error)
         return sessionMutex.withLock {
@@ -473,6 +479,7 @@ private class YoutubeWebPoTokenGenerator(
     private val consecutiveBuildFailures = AtomicInteger(0)
     private val nextBuildAttemptAtMs = AtomicLong(0L)
     private val nextRefreshAttemptAtMs = AtomicLong(0L)
+    private val challengeOrder = PoTokenChallengeOrder()
 
     @Volatile
     private var active: PoTokenSession? = null
@@ -547,6 +554,12 @@ private class YoutubeWebPoTokenGenerator(
     suspend fun prewarm(visitorData: String, generation: Long) {
         val session = session(visitorData, generation, discard = null)
         session.deferred.await()
+    }
+
+    fun switchChallenge(refusedVersion: Long): Boolean {
+        if (refusedVersion != invalidationVersion.get() || !challengeOrder.switchAfterRefusal()) return false
+        invalidate()
+        return true
     }
 
     fun invalidate() {
@@ -655,14 +668,7 @@ private class YoutubeWebPoTokenGenerator(
         val session = PoTokenSession(visitorData, generation, version)
         session.deferred = scope.async(start = CoroutineStart.LAZY) {
             try {
-                val runtime = YoutubePoTokenRuntime.create(context, httpClient)
-                val playerToken = try {
-                    runtime.generate(visitorData)
-                } catch (error: Throwable) {
-                    runtime.close()
-                    throw error
-                }
-                val ready = ReadyPoTokenRuntime(runtime, playerToken)
+                val ready = challengeOrder.firstWorking { source -> buildRuntime(source, visitorData) }
                 session.ready = ready
                 if (version == invalidationVersion.get()) resetBuildBackoff()
                 ready
@@ -687,6 +693,18 @@ private class YoutubeWebPoTokenGenerator(
         }
         session.deferred.start()
         return session
+    }
+
+    private suspend fun buildRuntime(source: PoTokenChallengeSource, visitorData: String): ReadyPoTokenRuntime {
+        val pageVisitor = visitorData.takeIf { source == PoTokenChallengeSource.PAGE }
+        val runtime = YoutubePoTokenRuntime.create(context, httpClient, pageVisitor)
+        val playerToken = try {
+            runtime.generate(visitorData)
+        } catch (error: Throwable) {
+            runtime.close()
+            throw error
+        }
+        return ReadyPoTokenRuntime(runtime, playerToken)
     }
 
     private fun refreshAheadIfStale(
@@ -925,9 +943,11 @@ internal object PoTokenBackoff {
 @Keep
 internal class YoutubePoTokenRuntime private constructor(
     context: Context,
-    private val httpClient: OkHttpClient
+    private val httpClient: OkHttpClient,
+    private val pageVisitor: String?
 ) {
     private val webView = WebView(context)
+    private val userAgent = if (pageVisitor == null) USER_AGENT else webView.settings.userAgentString
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val ready = CompletableDeferred<Unit>()
     private val tokenWaiters = ConcurrentHashMap<String, CompletableDeferred<String>>()
@@ -945,7 +965,7 @@ internal class YoutubePoTokenRuntime private constructor(
 
     init {
         webView.settings.javaScriptEnabled = true
-        webView.settings.userAgentString = USER_AGENT
+        webView.settings.userAgentString = userAgent
         webView.settings.blockNetworkLoads = true
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = false
@@ -1062,10 +1082,14 @@ internal class YoutubePoTokenRuntime private constructor(
         if (isUnavailable() || !initializationStarted.compareAndSet(false, true)) return
         scope.launch {
             try {
-                val challenge = requestBotguard(CREATE_URL, JSONArray().put(REQUEST_KEY).toString())
-                val parsed = parseChallengeData(challenge)
+                val script = if (pageVisitor == null) {
+                    val challenge = requestBotguard(CREATE_URL, JSONArray().put(REQUEST_KEY).toString())
+                    "const data=${parseChallengeData(challenge)};"
+                } else {
+                    pageChallengeScript(pageVisitor)
+                }
                 webView.evaluateJavascript(
-                    "try{const data=$parsed;runBotGuard(data).then(function(r){window.__levyraWebPoSignalOutput=r.webPoSignalOutput;$JS_INTERFACE.onBotguardResult(String(r.botguardResponse));}).catch(function(e){$JS_INTERFACE.onInitError(String(e));});}catch(e){$JS_INTERFACE.onInitError(String(e));}",
+                    "try{${script}runBotGuard(data).then(function(r){window.__levyraWebPoSignalOutput=r.webPoSignalOutput;$JS_INTERFACE.onBotguardResult(String(r.botguardResponse));}).catch(function(e){$JS_INTERFACE.onInitError(String(e));});}catch(e){$JS_INTERFACE.onInitError(String(e));}",
                     null
                 )
             } catch (error: CancellationException) {
@@ -1153,18 +1177,45 @@ internal class YoutubePoTokenRuntime private constructor(
         }
     }
 
-    private suspend fun requestBotguard(url: String, data: String): String = withContext(Dispatchers.IO) {
-        val request = Request.Builder()
+    private suspend fun pageChallengeScript(visitorData: String): String {
+        val page = requestText(
+            Request.Builder()
+                .url(PAGE_URL)
+                .header("User-Agent", userAgent)
+                .header("Accept", "text/html")
+                .header("X-Goog-Visitor-Id", visitorData)
+                .header("Cookie", "SOCS=CAI")
+                .build()
+        )
+        val challenge = withContext(Dispatchers.Default) { parseYoutubePageChallenge(page) }
+        val interpreter = requestText(
+            Request.Builder().url(challenge.interpreterUrl).header("User-Agent", userAgent).build()
+        )
+        val data = JSONObject()
+            .put(
+                "interpreterJavascript",
+                JSONObject().put("privateDoNotAccessOrElseSafeScriptWrappedValue", interpreter)
+            )
+            .put("program", challenge.program)
+            .put("globalName", challenge.globalName)
+        return "window.yt={config_:{EVENT_ID:${JSONObject.quote(challenge.eventId)}}};const data=$data;"
+    }
+
+    private suspend fun requestBotguard(url: String, data: String): String = requestText(
+        Request.Builder()
             .url(url)
             .post(data.toRequestBody())
-            .header("User-Agent", USER_AGENT)
+            .header("User-Agent", userAgent)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json+protobuf")
             .header("x-goog-api-key", botguardApiKey)
             .header("x-user-agent", "grpc-web-javascript/0.1")
             .build()
+    )
+
+    private suspend fun requestText(request: Request): String = withContext(Dispatchers.IO) {
         httpClient.newCall(request).execute().use { response ->
-            val body = response.body.string()
+            val body = response.peekBody(MAX_BOTGUARD_BODY_BYTES).string()
             if (!response.isSuccessful) {
                 throw YoutubePlayerRequestException(response.code, "BotGuard HTTP ${response.code}")
             }
@@ -1217,6 +1268,8 @@ internal class YoutubePoTokenRuntime private constructor(
         private val botguardApiKey = "AIzaSyDyT5W0Jh49F30Pqq" + "tyfdf7pDLFKLJoAnw"
         private const val CREATE_URL = "https://www.youtube.com/api/jnn/v1/Create"
         private const val GENERATE_URL = "https://www.youtube.com/api/jnn/v1/GenerateIT"
+        private const val PAGE_URL = "https://www.youtube.com/?app=desktop"
+        private const val MAX_BOTGUARD_BODY_BYTES = 4L * 1024L * 1024L
         private const val USER_AGENT = YoutubeWebClientIdentity.USER_AGENT
         private const val INIT_TIMEOUT_MS = 20_000L
         private const val TOKEN_TIMEOUT_MS = 12_000L
@@ -1238,10 +1291,14 @@ internal class YoutubePoTokenRuntime private constructor(
             </script></head><body></body></html>
         """.trimIndent()
 
-        suspend fun create(context: Context, httpClient: OkHttpClient): YoutubePoTokenRuntime {
+        suspend fun create(
+            context: Context,
+            httpClient: OkHttpClient,
+            pageVisitor: String?
+        ): YoutubePoTokenRuntime {
             YoutubeWebViewStartup.await(context)
             return withContext(Dispatchers.Main.immediate) {
-                val runtime = YoutubePoTokenRuntime(context.applicationContext, httpClient)
+                val runtime = YoutubePoTokenRuntime(context.applicationContext, httpClient, pageVisitor)
                 try {
                     withTimeout(INIT_TIMEOUT_MS) { runtime.ready.await() }
                     runtime
@@ -1298,7 +1355,7 @@ internal class YoutubePoTokenRuntime private constructor(
         internal fun parseIntegrityTokenData(raw: String): Pair<String, Long> {
             requireNonBlankBotguardBody(raw)
             val array = JSONArray(raw)
-            if (array.length() == 0) throw IllegalStateException("Integrity token assente")
+            if (array.isNull(0)) throw IllegalStateException("Integrity token assente")
             val bytes = decodeYoutubeBase64(array.getString(0))
             if (bytes.isEmpty()) throw IllegalStateException("Integrity token vuoto")
             val ttl = array.optLong(1, 3600L)

@@ -3940,6 +3940,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                             if (verdict == StreamProbeVerdict.Forbidden && profile.clientName == DIRECT_VISITOR_CLIENT) {
                                 visitorBlocked = playbackSecurity.replaceBlockedVisitor(session.visitorData)
                             }
+                            if (verdict == StreamProbeVerdict.Forbidden) poTokens?.let(playbackSecurity::rejectStreamingToken)
                         }
                     }
                 }

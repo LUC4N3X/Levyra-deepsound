@@ -106,6 +106,19 @@ Verified lessons from resolver, catalog and provider work.
 - With a visitor, VISIONOS 1.04 accepted 36 of 36 requests from a phone, on new,
   resumed and reused TLS connections. Repeating a request on a new connection adds
   nothing for this client version.
+- PO tokens for YouTube Music Web audio, measured on 2026-12-28 with the same URLs.
+  Without a token the first 64 KB answered 206 and the end 403. Tokens bound to the
+  video ID from the `Create` challenge passed in all 15 runtimes (6 in a phone
+  WebView, 9 in desktop Chrome). Tokens bound to the visitor never passed.
+- Tokens from the challenge inside a YouTube page need the real user agent of the
+  engine. In the phone WebView they passed 1 of 3 runtimes with our desktop user
+  agent and 8 of 8 with the native one. The home page is enough, carries the challenge
+  in 24 of 24 desktop downloads and weighs about 87 KB on the wire. Building one took
+  0.7 to 1.4 s, against 0.4 to 0.7 s for `Create`. One of 6 phone loads had no
+  challenge, so the page goes first and `Create` takes over when the page build fails
+  or its audio answers 403.
+- `GenerateIT` can answer 200 with `null` in place of the integrity token. Treat it as
+  a failed challenge.
 - The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
   2 MiB on a 4 MB audio stream, and 206 at 16 MiB and 403 at 32 MiB on a 108 MB
   video. Only the tail is a reliable probe.
