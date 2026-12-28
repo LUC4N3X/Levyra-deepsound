@@ -206,9 +206,10 @@ Verified lessons from resolver, catalog and provider work.
   from bot checks. Check it first and keep the reason text as a fallback for responses
   without it. Audio still has the `SEARCH` strategy, which looks for another upload of the
   same recording.
-- "Please sign in" without a bot check means the client needs an account. It maps to
-  `ClientRejected`; `LoginRequired` would touch the shared guest session and open the
-  strategy circuit for other tracks.
+- "Please sign in" without a bot check means the client needs an account. The
+  resolver passes only the reason text, which maps to `ClientRejected`. Keep the raw
+  `LOGIN_REQUIRED` status out of that text: it maps to `LoginRequired`, which touches
+  the shared guest session and opens the strategy circuit for other tracks.
 - ANDROID_VR adaptive URLs carry neither `ratebypass` nor `pot` and answer 403
   to a plain range request. They stay rejected for downloads.
 - The offline resolver still finds a complete M4A audio stream from YouTube Music
