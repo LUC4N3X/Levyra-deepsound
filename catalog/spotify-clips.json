@@ -958,16 +958,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
   },
   {
-   "id": "levyra-7e8226d7a02f6f0a7d93",
-   "genre": "dance-party",
-   "title": "Set Me Free",
-   "artist": "Nic Fanciulli, Robert Courtois",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
-   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
-  },
-  {
    "id": "levyra-d0c6a3df6261d6950c9d",
    "genre": "dance-party",
    "title": "Pump It Up",
@@ -978,24 +968,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fbba6422f5d54ca1c3fab33ae59bbd4e842acddb"
   },
   {
-   "id": "levyra-abcefdcdd14811510835",
+   "id": "levyra-7e8226d7a02f6f0a7d93",
    "genre": "dance-party",
-   "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
-   "artist": "Riton, Nightcrawlers, Mufasa & Hypeman, Mufasa, Dopamine",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273815cb538fd7821595b2bc8c5",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/617e7b002d6f4df8a703a096dfcc7efb.cnvs.mp4",
-   "spotifyTrackId": "4cG7HUWYHBV6R6tHn1gxrl",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
+   "title": "Set Me Free",
+   "artist": "Nic Fanciulli, Robert Courtois",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
+   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
   },
   {
-   "id": "levyra-032fa13818ecee393548",
+   "id": "levyra-046114c2c1e1bb7281bc",
    "genre": "dance-party",
-   "title": "World Hold On - FISHER Rework",
-   "artist": "Bob Sinclar, FISHER, Steve Edwards",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
-   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
+   "title": "Give It To Me - Full Vocal Mix",
+   "artist": "Matt Sassari",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
+   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
    "id": "levyra-eb856260d385e91e9a37",
@@ -1008,14 +998,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
   },
   {
-   "id": "levyra-046114c2c1e1bb7281bc",
+   "id": "levyra-032fa13818ecee393548",
    "genre": "dance-party",
-   "title": "Give It To Me - Full Vocal Mix",
-   "artist": "Matt Sassari",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
-   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
+   "title": "World Hold On - FISHER Rework",
+   "artist": "Bob Sinclar, FISHER, Steve Edwards",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
+   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
+  },
+  {
+   "id": "levyra-abcefdcdd14811510835",
+   "genre": "dance-party",
+   "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
+   "artist": "Riton, Nightcrawlers, Mufasa & Hypeman, Mufasa, Dopamine",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273815cb538fd7821595b2bc8c5",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/617e7b002d6f4df8a703a096dfcc7efb.cnvs.mp4",
+   "spotifyTrackId": "4cG7HUWYHBV6R6tHn1gxrl",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1048,16 +1048,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
-   "id": "levyra-9a72aa8d0bf7874d8d34",
-   "genre": "dance-party",
-   "title": "HIGHJACK (right back)",
-   "artist": "Alok, Łaszewo, A$AP Rocky",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
-   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
-  },
-  {
    "id": "levyra-ad26c0f6bb1b7877353e",
    "genre": "dance-party",
    "title": "H.O.U.S.E",
@@ -1066,6 +1056,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5PlfkPxwCpRRWQJBxCa0By/video/5ddc81f7a2a5492f893f198af7671a92.cnvs.mp4",
    "spotifyTrackId": "1BTZKp1hBSeApqQh1ngqpZ",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f892a3ffcb14a1d2557e105f7d5b4bdf94006794"
+  },
+  {
+   "id": "levyra-9a72aa8d0bf7874d8d34",
+   "genre": "dance-party",
+   "title": "HIGHJACK (right back)",
+   "artist": "Alok, Łaszewo, A$AP Rocky",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
+   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
   },
   {
    "id": "levyra-e38ca6ceb21d47433340",
@@ -1086,6 +1086,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7kxIJLoHe2W8GFXSN17KWz/video/50533ae28434401a81ff02feee01b59d.cnvs.mp4",
    "spotifyTrackId": "4vqZk6EL4i4lSYHMViNnuV",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ac55e1ba9d340527d4b0e772134d905c2ad4da8d"
+  },
+  {
+   "id": "levyra-52cda0d73d7036f03647",
+   "genre": "dance-party",
+   "title": "WORLDWIDE",
+   "artist": "PAWSA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273685112cb866f43208ac7e722",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/4d1488b120a849aa92c7c7a7aa613e3a.cnvs.mp4",
+   "spotifyTrackId": "1KM2SquQT02mMqDKNwVieX",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a08c9cc2067783637d060abdaded62fb362107"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1116,16 +1126,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/09OK5GXLbMSjg8lOb4wRVT/video/cd38444020d643048443ff4dfb3a06f4.cnvs.mp4",
    "spotifyTrackId": "15H4AkVcMFNG5CFTjxwIB2",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a869696986f89d9c6315aae9cdec2847caffab5"
-  },
-  {
-   "id": "levyra-52cda0d73d7036f03647",
-   "genre": "house",
-   "title": "WORLDWIDE",
-   "artist": "PAWSA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273685112cb866f43208ac7e722",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/4d1488b120a849aa92c7c7a7aa613e3a.cnvs.mp4",
-   "spotifyTrackId": "1KM2SquQT02mMqDKNwVieX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a08c9cc2067783637d060abdaded62fb362107"
   },
   {
    "id": "levyra-31f7331c61b3c2818099",
