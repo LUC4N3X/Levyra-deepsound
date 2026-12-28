@@ -3704,15 +3704,17 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         resilienceEngine.recordAttempt(profile.label, mode)
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
+        val identityRetries = IdentityRetries()
+        suspend fun resolveWithAcceptedIdentity() = identityRetries.run(::identityReplaced) {
+            resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+        }
         return try {
-            val firstAttempt = runCatchingPreservingCancellation {
-                resolveWithAcceptedIdentity(track, profile, isVideoMode, preferMp4Audio, audioQuality)
-            }
+            val firstAttempt = runCatchingPreservingCancellation { resolveWithAcceptedIdentity() }
             val stream = firstAttempt.getOrElse { firstError ->
                 if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
                 diagnosticAttempt = 2
                 RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
-                resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
+                resolveWithAcceptedIdentity()
             }
             rememberClientIdentity(stream.manifest)
             playbackSecurity.resetFailureState()
@@ -3760,27 +3762,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
     }
 
-    private suspend fun resolveWithAcceptedIdentity(
-        track: Track,
-        profile: ClientProfile,
-        isVideoMode: Boolean,
-        preferMp4Audio: Boolean,
-        audioQuality: String
-    ): DirectStream {
-        repeat(MAX_IDENTITY_RETRIES) {
-            try {
-                return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
-            } catch (error: YoutubePlayerRequestException) {
-                val replaced = error.tokenReplaced ||
-                    error.refusedVisitor?.let { playbackSecurity.awaitVisitorReplacement(it) } == true
-                if (!replaced) throw error
-            }
-        }
-        return resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
-    }
+    private suspend fun identityReplaced(error: YoutubePlayerRequestException): Boolean =
+        error.tokenReplaced || error.refusedVisitor?.let { playbackSecurity.awaitVisitorReplacement(it) } == true
 
     private fun rejectBotCheck(profile: ClientProfile, playability: JSONObject?, visitorData: String) {
-        if (profile.clientName != DIRECT_VISITOR_CLIENT || !YoutubeClientFailureAttribution.isBotCheck(playability)) return
+        if (!profile.usesDirectVisitor || !YoutubeClientFailureAttribution.isBotCheck(playability)) return
         val replaceable = playbackSecurity.replaceBlockedVisitor(visitorData)
         throw YoutubePlayerRequestException(
             null,
@@ -3804,7 +3790,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val sourceVideoUrl = "https://www.youtube.com/watch?v=$sourceVideoId"
         val session = when {
             profile.requiresPoToken -> playbackSecurity.currentSession()
-            profile.clientName == DIRECT_VISITOR_CLIENT -> playbackSecurity.directSession()
+            profile.usesDirectVisitor -> playbackSecurity.directSession()
             else -> playbackSecurity.cachedSession()
         }
         val poTokens = if (profile.requiresPoToken) playbackSecurity.poTokensForPlayback(sourceVideoId, session) else null
@@ -3939,7 +3925,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                     } else {
                         probeClientAudio(url, clientIdentity, session.visitorData, sourceVideoId).also { verdict ->
                             audioConfirmed = verdict == StreamProbeVerdict.Confirmed
-                            if (verdict == StreamProbeVerdict.Forbidden && profile.clientName == DIRECT_VISITOR_CLIENT) {
+                            if (verdict == StreamProbeVerdict.Forbidden && profile.usesDirectVisitor) {
                                 visitorBlocked = playbackSecurity.replaceBlockedVisitor(session.visitorData)
                             }
                             if (verdict == StreamProbeVerdict.Forbidden && poTokens != null) {
@@ -5144,7 +5130,6 @@ class PlaybackBlockedException(
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
 
 private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
-private const val MAX_IDENTITY_RETRIES = 2
 
 private val PROGRESSIVE_STREAM_CLIENTS = setOf("VISIONOS", "ANDROID_VR")
 
@@ -5158,6 +5143,9 @@ private data class ClientProfile(
     val tier: Int,
     val requiresPoToken: Boolean
 ) {
+    val usesDirectVisitor: Boolean
+        get() = clientName == DIRECT_VISITOR_CLIENT && !requiresPoToken
+
     val clientHeaderName: String
         get() = when (clientName) {
             "ANDROID" -> "3"

@@ -1192,7 +1192,8 @@ internal class YoutubePoTokenRuntime private constructor(
         )
         val challenge = withContext(Dispatchers.Default) { parseYoutubePageChallenge(page) }
         val interpreter = requestText(
-            Request.Builder().url(challenge.interpreterUrl).header("User-Agent", userAgent).build()
+            Request.Builder().url(challenge.interpreterUrl).header("User-Agent", userAgent).build(),
+            httpClient.newBuilder().followRedirects(false).build()
         )
         val data = JSONObject()
             .put(
@@ -1216,8 +1217,11 @@ internal class YoutubePoTokenRuntime private constructor(
             .build()
     )
 
-    private suspend fun requestText(request: Request): String = withContext(Dispatchers.IO) {
-        httpClient.newCall(request).execute().use { response ->
+    private suspend fun requestText(
+        request: Request,
+        client: OkHttpClient = httpClient
+    ): String = withContext(Dispatchers.IO) {
+        client.newCall(request).execute().use { response ->
             val body = response.peekBody(MAX_BOTGUARD_BODY_BYTES).string()
             if (!response.isSuccessful) {
                 throw YoutubePlayerRequestException(response.code, "BotGuard HTTP ${response.code}")
