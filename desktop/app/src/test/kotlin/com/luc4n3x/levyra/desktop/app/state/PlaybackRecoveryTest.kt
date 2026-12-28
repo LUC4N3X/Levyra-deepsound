@@ -170,6 +170,151 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun preferredOnlineAudioStreamsAndContinuesFromTheDownloadWhenTheStreamBreaks() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val controller = controller(backgroundScope, player, resolver, findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            assertEquals("https://audio.example/one", player.playingUrl)
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(65_000))
+            player.events.emit(PlayerEvent.Failed("NETWORK_LOST"))
+            runCurrent()
+            assertEquals(savedCopy.url to 65_000L, player.starts.last())
+            assertEquals("one", controller.state.value.current?.id)
+
+            controller.next()
+            runCurrent()
+            assertEquals("https://audio.example/two?fresh=1", player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioPlaysTheDownloadWhenTheStreamCannotBeResolved() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val controller = controller(backgroundScope, player, resolver, findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            assertEquals(listOf(savedCopy.url to 0L), player.starts)
+            assertEquals("one", controller.state.value.current?.id)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioStopsWaitingForAStalledStream() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { pending = CompletableDeferred() }
+        val controller = controller(backgroundScope, player, resolver, findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertTrue(player.starts.isEmpty())
+            advanceTimeBy(12_001)
+            runCurrent()
+            assertEquals(listOf(savedCopy.url to 0L), player.starts)
+            resolver.pending!!.complete(Unit)
+            runCurrent()
+            assertEquals(1, player.starts.size)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioPlaysTheDownloadWhenTheStreamOnlyBuffers() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.Buffering(10f))
+            advanceTimeBy(12_001)
+            runCurrent()
+            assertEquals(listOf("https://audio.example/one" to 0L, savedCopy.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun seekingInAStreamThatOnlyBuffersStillReachesTheDownload() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            controller.seekTo(60_000)
+            player.events.emit(PlayerEvent.TimeChanged(60_000))
+            advanceTimeBy(12_001)
+            runCurrent()
+            assertEquals(savedCopy.url to 60_000L, player.starts.last())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioKeepsAStreamThatStartedOrWasPausedInTime() = runTest {
+        for (event in listOf(PlayerEvent.TimeChanged(500), PlayerEvent.Paused)) {
+            val player = FakePlayer()
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)
+            try {
+                controller.playTrack(track("one"))
+                runCurrent()
+                player.events.emit(event)
+                advanceTimeBy(30_000)
+                runCurrent()
+                assertEquals(listOf("https://audio.example/one" to 0L), player.starts)
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun aPreparedNextSongContinuesFromItsDownloadWhenItsStreamBreaks() = runTest {
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy },
+            preload = true, crossfadeMs = 2_000, preferOnline = true)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            player.events.emit(PlayerEvent.TimeChanged(199_500))
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertEquals("two", controller.state.value.current?.id)
+            assertEquals(listOf("https://audio.example/two" to 0L), companion.starts)
+
+            companion.events.emit(PlayerEvent.TimeChanged(8_000))
+            companion.events.emit(PlayerEvent.Failed("NETWORK_LOST"))
+            runCurrent()
+            assertEquals(savedCopy.url to 8_000L, companion.starts.last())
+            assertEquals("two", controller.state.value.current?.id)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun preferredOnlineAudioOverridesTheLibraryFileAndABrokenCopyReturnsToTheStream() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val controller = controller(backgroundScope, player, resolver, findLibraryFile = { savedCopy }, preferOnline = true)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals("https://audio.example/one", player.playingUrl)
+            player.events.emit(PlayerEvent.Failed("HTTP_403"))
+            runCurrent()
+            assertEquals(savedCopy.url, player.playingUrl)
+            player.events.emit(PlayerEvent.Failed("File changed"))
+            runCurrent()
+            assertEquals("https://audio.example/one?fresh=1", player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun downloadsAreNotLookedUpByDefault() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { error("unexpected lookup") })
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals("https://audio.example/one", player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun recoveryResumesInPlaceAndPlayingDoesNotResetItsLimit() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver()
@@ -836,14 +981,16 @@ class PlaybackRecoveryTest {
         findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
         preload: Boolean = false,
         crossfadeMs: Int = 0,
+        findDownload: suspend (Track) -> LocalMediaSource? = { null },
+        preferOnline: Boolean = false,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
-            update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs) }
+            update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, elapsedMillis = elapsedMillis)
+            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
     }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
@@ -851,6 +998,8 @@ class PlaybackRecoveryTest {
         val local = LocalTrack(id = "scanned", path = file.toString(), title = track.title, artist = track.artist, durationMs = track.durationMs)
         return LocalLibraryIndex.of(listOf(local)) to file.toUri().toASCIIString()
     }
+
+    private val savedCopy = LocalMediaSource("file:///downloads/one.flac", "FLAC")
 
     private fun track(id: String) = Track(id, id, "Artist", videoUrl = Track.watchUrlOf(id), durationMs = 200_000)
 
@@ -864,10 +1013,12 @@ class PlaybackRecoveryTest {
     private class FakeResolver : StreamResolver {
         var invalidations = 0
         var pending: CompletableDeferred<Unit>? = null
+        var failure: Exception? = null
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
             pending?.await()
+            failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
             return ResolvedAudio("https://audio.example/${track.id}$suffix", "AAC", 0, track.durationMs, "", track.title, track.artist)
         }

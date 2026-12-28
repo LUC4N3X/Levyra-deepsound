@@ -27,6 +27,7 @@ import com.luc4n3x.levyra.desktop.app.state.LyricsController
 import com.luc4n3x.levyra.desktop.app.state.OfflineDownloadController
 import com.luc4n3x.levyra.desktop.app.state.PlaybackController
 import com.luc4n3x.levyra.desktop.app.state.RelayController
+import com.luc4n3x.levyra.desktop.app.state.resolveLocalSource
 import com.luc4n3x.levyra.desktop.app.state.SoundtrackController
 import com.luc4n3x.levyra.desktop.app.state.MoodsController
 import com.luc4n3x.levyra.desktop.app.state.HomeFeedController
@@ -125,6 +126,9 @@ class AppContainer {
         findLibraryFile = { track ->
             if (!settingsStore.current.preferLocalAudio) null
             else withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) }
+        },
+        findDownload = { track ->
+            withContext(Dispatchers.IO) { downloadStore.completedTrack(track)?.let(::resolveLocalSource) }
         },
         contentFilter = contentFilterStore
     )
@@ -276,7 +280,7 @@ class AppContainer {
                 }
             },
             resumeMain = { if (!playbackController.state.value.isPlaying) playbackController.togglePlayPause() },
-            playTracks = { tracks, start -> playbackController.playTracks(tracks.map { downloadController.completedTrack(it) ?: it }, start) },
+            playTracks = { tracks, start -> playbackController.playTracks(tracks.map { downloadController.playbackTrack(it) }, start) },
             language = { settingsStore.current.language.tag }
         ),
         youtubeMusicAccounts = youtubeMusicAccounts,

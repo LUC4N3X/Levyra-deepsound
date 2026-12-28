@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.core.storage
 
+import com.luc4n3x.levyra.desktop.core.model.Track
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +18,11 @@ class DownloadStore(
     val listsEveryDownload: Boolean get() = store.loaded && !store.hasPreservedOriginal
 
     fun record(id: String): DownloadRecord? = state.value.records.firstOrNull { it.id == id }
+
+    fun completedTrack(track: Track): Track? {
+        if (track.isOffline) return null
+        return record(downloadId(track))?.takeIf { it.isPlayable && isRegularFile(it.filePath) }?.playableTrack()
+    }
 
     fun upsert(record: DownloadRecord) = mutate { data ->
         val updated = record.copy(updatedAt = nowMillis())

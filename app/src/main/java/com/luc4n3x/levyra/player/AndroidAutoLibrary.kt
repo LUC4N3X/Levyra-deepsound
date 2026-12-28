@@ -10,6 +10,7 @@ import androidx.media3.session.SessionError
 import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.data.ChartsRepository
 import com.luc4n3x.levyra.data.locallibrary.LOCAL_MEDIA_SOURCE
+import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryCatalog
@@ -916,7 +917,13 @@ class AndroidAutoLibrary(
         !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() &&
             !track.withoutPreferredLocalStream().streamUrl.isLocalUri()
 
-    private suspend fun resolveAutoTrack(track: Track): Track = when {
+    private suspend fun resolveAutoTrack(requestedTrack: Track): Track {
+        val localAudio = PreferredLocalAudio.get(appContext)
+        val track = localAudio.streamedIdentity(requestedTrack)
+        return localAudio.streamOrCopy(track) { resolveAutoSource(track) }
+    }
+
+    private suspend fun resolveAutoSource(track: Track): Track = when {
         track.source == LOCAL_MEDIA_SOURCE && !fileStillThere(track) ->
             throw AndroidAutoBrowseException(SessionError.ERROR_IO, LevyraStrings.forCode(contentLanguage()).localFileUnavailable)
         track.streamUrl.isLocalUri() -> track

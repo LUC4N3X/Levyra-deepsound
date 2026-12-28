@@ -264,6 +264,29 @@ changes.
   Contract tests that read the `PlaybackService` source also live outside the
   `player` package, so run the whole `:app:testDebugUnitTest` before a push.
 
+## Prefer online audio
+- `preferOnlineAudio` is opt-in and off by default on Android and desktop. Files
+  opened from Downloads, video mode, Cast and Local Mode ignore it.
+- On Android `PreferredLocalAudio` owns the decision. Wrap each online resolve
+  in `streamOrCopy`: it waits 12 seconds for a stream, then plays the saved
+  copy. A failed stream keeps that track on its copy for five minutes.
+- `LevyraViewModel` stores a substituted download as `Offline` in the queue and
+  recents. An `Offline` track with a `videoUrl` is an online track, so
+  `streamedIdentity` restores it. Real downloads and local files have none.
+- The service and the ViewModel recover separately. Test a broken stream with
+  the app open and closed. The stall watchdog is a third path: call
+  `fallsBackToCopy` there too, or a stream that only buffers never reaches the
+  copy. Look for the copy before waiting for the network or replaying a complete
+  cache entry. The Cast receiver rejects device files, so never fall back while casting.
+- A resolved address is not a started song. On desktop the wait ends when the
+  player moves past the start or seek position, not on the `Playing` event.
+- Desktop play and queue actions swap in the download before
+  `PlaybackController` sees the track. Send them all through
+  `OfflineDownloadController.playbackTrack`, which keeps the online track when
+  the preference is on; `findDownload` then supplies the fallback.
+- An online match can have a different id from the requested song, and downloads
+  are stored under the requested one. `rememberRequested` keeps that link.
+
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
   before splitting it, and return that match as the single hit; an empty list

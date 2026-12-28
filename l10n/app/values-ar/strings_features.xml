@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">اسمح بالوصول إلى الملفات الصوتية لاستخدام النسخ المحلية</string>
     <string name="prefer_local_audio_subtitle">يشغّل الأغنية المطابقة من الجهاز قبل البث. عند الشك يستخدم Levyra البث.</string>
     <string name="prefer_local_audio_title">تفضيل الصوت المحلي</string>
+    <string name="prefer_online_audio_subtitle">يبث بالجودة التي اخترتها عند الاتصال. تعمل النسخ المحفوظة دون اتصال أو عند تعذّر البث.</string>
+    <string name="prefer_online_audio_title">تفضيل الصوت عبر الإنترنت</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">مازج bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">مُطبَّق</string>

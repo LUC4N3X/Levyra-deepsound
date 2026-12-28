@@ -1670,7 +1670,7 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     suspend fun prefetch(requestedTrack: Track, isVideoMode: Boolean = false): Track? {
         RuntimeHooks.cache(RuntimeSignal.CACHE_PREFETCH)
-        val track = requestedTrack.withoutPreferredLocalStream()
+        val track = preferredLocalAudio.streamedIdentity(requestedTrack.withoutPreferredLocalStream())
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return localModeLibraryStream(track)
         if (track.isPersonalCollectionTrack()) {
             return runCatchingPreservingCancellation { personalCollections.resolveForPlayback(track) }.getOrNull()

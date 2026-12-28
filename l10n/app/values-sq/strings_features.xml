@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Lejo qasjen te skedarët audio për të përdorur kopjet lokale</string>
     <string name="prefer_local_audio_subtitle">Luan këngën përkatëse nga pajisja përpara transmetimit. Në rast dyshimi, Levyra transmeton.</string>
     <string name="prefer_local_audio_title">Prefero audion lokale</string>
+    <string name="prefer_online_audio_subtitle">Transmeton me cilësinë e zgjedhur kur ka lidhje. Kopjet e ruajtura luhen pa lidhje ose nëse transmetimi dështon.</string>
+    <string name="prefer_online_audio_title">Prefero audion në internet</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">I zbatuar</string>

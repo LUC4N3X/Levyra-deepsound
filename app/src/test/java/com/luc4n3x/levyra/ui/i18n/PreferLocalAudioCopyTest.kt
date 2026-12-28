@@ -13,7 +13,7 @@ class PreferLocalAudioCopyTest {
         assertEquals(catalog, preferLocalAudioLocalizationCodes())
         catalog.forEach { code ->
             val copy = preferLocalAudioCopy(code)
-            listOf(copy.title, copy.subtitle, copy.permissionNeeded).forEach {
+            listOf(copy.title, copy.subtitle, copy.permissionNeeded, copy.onlineTitle, copy.onlineSubtitle).forEach {
                 assertTrue("$code has blank copy", it.isNotBlank())
             }
         }

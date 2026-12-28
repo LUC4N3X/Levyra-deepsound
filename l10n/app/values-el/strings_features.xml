@@ -715,6 +715,8 @@
     <string name="prefer_local_audio_permission_needed">Επιτρέψτε την πρόσβαση στα αρχεία ήχου για χρήση τοπικών αντιγράφων</string>
     <string name="prefer_local_audio_subtitle">Παίζει το αντίστοιχο τραγούδι από τη συσκευή πριν από τη ροή. Αν υπάρχει αμφιβολία, το Levyra κάνει ροή.</string>
     <string name="prefer_local_audio_title">Προτίμηση τοπικού ήχου</string>
+    <string name="prefer_online_audio_subtitle">Κάνει ροή στην ποιότητα που επέλεξες όταν υπάρχει σύνδεση. Τα αποθηκευμένα αντίγραφα παίζουν εκτός σύνδεσης ή αν αποτύχει η ροή.</string>
+    <string name="prefer_online_audio_title">Προτίμηση ήχου στο διαδίκτυο</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Μίκτης bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Εφαρμόστηκε</string>

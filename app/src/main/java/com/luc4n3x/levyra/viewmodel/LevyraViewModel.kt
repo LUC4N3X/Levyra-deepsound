@@ -1725,29 +1725,24 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             val liveRadioStation = _state.value.liveRadioStation
             if (current != null && current.isPreferredLocalSubstitute()) {
                 val playbackIntended = _state.value.isPlaying || _state.value.isResolving
-                fallBackFromPreferredLocal(current, _state.value.positionMs, playWhenReady = playbackIntended)
+                restartFromOtherSource(current, _state.value.positionMs, playWhenReady = playbackIntended)
             } else if (current?.isLiveRadio() == true && liveRadioStation != null) {
                 val playbackIntended = _state.value.isPlaying || _state.value.isResolving
                 liveRadio.tryLiveRadioSiblingStream(liveRadioStation, playWhenReady = playbackIntended, errorMessage = errorMsg)
+            } else if (current != null && streamCanFallBackToCopy(current, _state.value.isVideoMode)) {
+                val playbackIntended = _state.value.isPlaying || _state.value.isResolving
+                val requestId = playRequestId
+                viewModelScope.launch {
+                    val copyReady = preferredLocalAudio.fallsBackToCopy(current)
+                    if (requestId != playRequestId) return@launch
+                    if (copyReady) {
+                        restartFromOtherSource(current, _state.value.positionMs, playbackIntended)
+                    } else {
+                        publishPlayerError(current, errorMsg)
+                    }
+                }
             } else {
-                if (current?.isLiveRadio() != true) {
-                    current?.takeUnless(::isLocalPlaybackTrack)?.let { resolver.invalidate(it, _state.value.isVideoMode) }
-                }
-                val message = if (current?.isPersonalCollectionTrack() == true) {
-                    personalCollectionPlaybackError()
-                } else if (current?.isLiveRadio() == true) {
-                    liveRadio.liveRadioUnavailableMessage()
-                } else {
-                    cleanPlaybackError(errorMsg)
-                }
-                _state.update {
-                    it.copy(
-                        playerError = message,
-                        isPlaying = false,
-                        isResolving = false,
-                        liveRadioReconnectAttempt = 0
-                    )
-                }
+                publishPlayerError(current, errorMsg)
             }
         }
         liveRadio.observeNowPlaying()
@@ -3001,6 +2996,30 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    private fun publishPlayerError(current: Track?, errorMsg: String) {
+        if (current?.isLiveRadio() != true) {
+            current?.takeUnless(::isLocalPlaybackTrack)?.let { resolver.invalidate(it, _state.value.isVideoMode) }
+        }
+        val message = if (current?.isPersonalCollectionTrack() == true) {
+            personalCollectionPlaybackError()
+        } else if (current?.isLiveRadio() == true) {
+            liveRadio.liveRadioUnavailableMessage()
+        } else {
+            cleanPlaybackError(errorMsg)
+        }
+        _state.update {
+            it.copy(
+                playerError = message,
+                isPlaying = false,
+                isResolving = false,
+                liveRadioReconnectAttempt = 0
+            )
+        }
+    }
+
+    private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
+        !videoMode && preferredLocalAudio.prefersOnline() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+
     private fun recoverPlaybackStream(
         failedTrack: Track,
         positionMs: Long,
@@ -3009,7 +3028,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         errorMessage: String
     ) {
         if (failedTrack.isPreferredLocalSubstitute()) {
-            fallBackFromPreferredLocal(failedTrack, positionMs, playWhenReady)
+            restartFromOtherSource(failedTrack, positionMs, playWhenReady)
             return
         }
         if (isLocalPlaybackTrack(failedTrack)) return
@@ -3020,6 +3039,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         _state.update { it.copy(isResolving = true, isPlaying = playWhenReady, playerError = null) }
         streamRecoveryJob = viewModelScope.launch {
             try {
+                if (streamCanFallBackToCopy(failedTrack, videoMode) && preferredLocalAudio.fallsBackToCopy(failedTrack)) {
+                    if (transitionId == streamTransitionId) restartFromOtherSource(failedTrack, positionMs, playWhenReady)
+                    return@launch
+                }
                 val selectedSource = if (videoMode) {
                     videoController.recoveryVideoSource(failedTrack, errorMessage)
                 } else {
@@ -7139,7 +7162,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         updateWidget()
     }
 
-    private fun startResolve(track: Track, autoRetryWhenOffline: Boolean = false, startPaused: Boolean = false) {
+    private fun startResolve(
+        track: Track,
+        autoRetryWhenOffline: Boolean = false,
+        startPaused: Boolean = false,
+        continuesListen: Boolean = false
+    ) {
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isTrackAllowedInLocalMode(track, _state.value)) {
             _state.update { it.copy(isResolving = false, isPlaying = false) }
             return
@@ -7161,7 +7189,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         cancelResolutionSideJobs(preserveMotionPrefetchKey = MotionArtworkIdentityKey.create(track))
         val engagementVideoId = youtubeEngagementVideoId(track)
         val requestId = playbackGeneration.begin(playbackIdentity(track)).generation
-        val request = PlaybackResolveRequest(requestId, holdPaused)
+        val request = PlaybackResolveRequest(requestId, holdPaused, continuesListen)
         PlaybackStartTimeline.shared.begin(track.id, if (startPaused) "restore" else "play")
         playJob?.cancel()
         cancelBackgroundWarmups(cancelList = true)
@@ -7259,7 +7287,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         request: PlaybackResolveRequest,
         autoRetryWhenOffline: Boolean
     ) {
-        val track = requestedTrack.withoutPreferredLocalStream()
+        val track = preferredLocalAudio.streamedIdentity(requestedTrack.withoutPreferredLocalStream())
         val requestId = request.id
         val requestedVideoMode = _state.value.isVideoMode
         if (!requestedVideoMode && isDirectLocalUri(track)) {
@@ -7277,9 +7305,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             handleUnavailableLocalTrack(track)
             return
         }
-        val instant = localDownloadedTrack(track)
-            ?: preferredLocalAudio.playableMatch(track, requestedVideoMode)
-            ?: resolver.cached(selectedTrack, requestedVideoMode)
+        val instant = instantlyPlayableTrack(track, selectedTrack, requestedVideoMode)
         if (instant != null) {
             if (!isCurrentPlaybackRequest(requestId)) return
             PlaybackStartTimeline.shared.mark("vm.cache.hit")
@@ -7290,7 +7316,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         player.stop()
         try {
             PlaybackStartTimeline.shared.mark("vm.resolve.start")
-            val playable = resolveForPlayback(selectedTrack)
+            val playable = preferredLocalAudio.streamOrCopy(track, requestedVideoMode) { resolveForPlayback(selectedTrack) }
             PlaybackStartTimeline.shared.mark("vm.resolve.done")
             if (!isCurrentPlaybackRequest(requestId)) return
             startPlayback(preserveNativeSampleClip(track, playable), request)
@@ -7301,6 +7327,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             publishResolveFailure(track, error, request, autoRetryWhenOffline)
         }
     }
+
+    private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
+        (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
+            ?: preferredLocalAudio.playableMatch(track, videoMode)
+            ?: resolver.cached(selectedTrack, videoMode)?.also { if (!videoMode) preferredLocalAudio.rememberRequested(track, it) }
 
     private fun isDirectLocalUri(track: Track): Boolean =
         !track.isPersonalCollectionTrack() && (
@@ -7808,7 +7839,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 playerError = null
             )
         }
-        handlePlaybackStartSideEffects(playable, startPaused)
+        if (request.continuesListen && listeningSession.listenSessionTrack != null) {
+            fetchSponsorSegments(playable)
+        } else {
+            handlePlaybackStartSideEffects(playable, startPaused)
+        }
         refreshMotionArtworkAround(playable)
         videoController.refreshVideoQualityState(playable)
         prefetchAlternateMode(playable, _state.value.isVideoMode)
@@ -7990,10 +8025,14 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     fun loadMoreYoutubeCommentReplies(commentId: String) = youtubeComments.loadMoreReplies(commentId)
 
-    private fun fallBackFromPreferredLocal(track: Track, positionMs: Long, playWhenReady: Boolean) {
+    private fun restartFromOtherSource(track: Track, positionMs: Long, playWhenReady: Boolean) {
         rejectPreferredLocalStream(track.streamUrl)
         pendingSeekMs = positionMs.coerceAtLeast(0L)
-        startResolve(track.withoutPreferredLocalStream(), startPaused = !playWhenReady)
+        startResolve(
+            track.withoutPreferredLocalStream(),
+            startPaused = !playWhenReady,
+            continuesListen = listeningSession.listenSessionTrack?.id == track.id
+        )
     }
 
     private fun fetchSponsorSegments(track: Track) {
