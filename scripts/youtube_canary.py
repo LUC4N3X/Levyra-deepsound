@@ -1123,6 +1123,7 @@ def _probe_capability_check(
         )
         return result
 
+    clients = [item for item in clients if _matrix_player_enabled(item)]
     if kind == CAPABILITY_KIND_MADE_FOR_KIDS:
         result["fixture_markers"] = _observed_kids_markers(html)
         playable = _playable_clients(clients)
@@ -1182,6 +1183,13 @@ def _probe_capability_check(
 
     result.update({"status": CAPABILITY_STATUS_BLOCKED, "detail": f"unknown capability kind {kind!r}"})
     return result
+
+
+def _matrix_player_enabled(client_result: dict[str, Any]) -> bool:
+    name = str(client_result.get("client") or "")
+    return any(
+        entry["name"] == name and entry["player_enabled"] for entry in LEVYRA_CLIENT_MATRIX
+    )
 
 
 def _matrix_requires_po_token(client_result: dict[str, Any]) -> bool:

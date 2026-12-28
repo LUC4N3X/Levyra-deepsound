@@ -13,6 +13,7 @@ class PlaybackFailureClassificationTest {
             "Sign in to confirm you’re not a bot",
             "Please confirm you are not a bot",
             "Accedi per confermare di essere umano",
+            "Please sign in",
             "LOGIN_REQUIRED"
         )
 

@@ -1187,6 +1187,21 @@ class YoutubeCanaryCapabilityCheckTest(unittest.TestCase):
 
         self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
 
+    def test_capability_checks_ignore_clients_the_app_does_not_play_from(self):
+        clients = [
+            self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
+            self._client("VISIONOS", canary.DELIVERY_SECURITY_FAILURE),
+        ]
+        for name, kind in (
+            (canary.CAPABILITY_MADE_FOR_KIDS, canary.CAPABILITY_KIND_MADE_FOR_KIDS),
+            (canary.CAPABILITY_POTOKEN, canary.CAPABILITY_KIND_POTOKEN),
+        ):
+            with self.subTest(name), CapabilityProbePatch(clients):
+                result = canary._probe_capability_check(
+                    {"name": name, "kind": kind, "video_id": "XqZsoesa55w"}, hl="en", gl="US"
+                )
+                self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
+
     def test_potoken_passes_while_only_potoken_bound_clients_are_blocked(self):
         clients = [
             self._client("VISIONOS", canary.DELIVERY_DIRECT_HEALTHY),

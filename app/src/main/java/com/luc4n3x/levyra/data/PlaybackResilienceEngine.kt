@@ -71,6 +71,7 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
             value.contains("confirm you’re not a bot") ||
             value.contains("confirm you are not a bot") ||
             value.contains("sign in to confirm") ||
+            value.contains("please sign in") ||
             value.contains("accedi per confermare") -> PlaybackFailureKind.LoginRequired
         value.contains("age restrict") ||
             value.contains("age-restrict") -> PlaybackFailureKind.ContentRestricted

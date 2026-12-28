@@ -195,6 +195,9 @@ Verified lessons from resolver, catalog and provider work.
   `next` still use the client. A client turned off in `config/playback_policy.json`
   also changes in `PlaybackCompatibilityPolicy.bundled()` and in the matrix of
   `scripts/youtube_canary.py`, with a new `revision`.
+- A remote policy inherits every client it leaves out from the policy bundled in
+  the app. To turn a client back on, publish a higher `revision` with its capability
+  set to `true`; republishing the old file without the client leaves it off.
 - ANDROID_VR adaptive URLs carry neither `ratebypass` nor `pot` and answer 403
   to a plain range request. They stay rejected for downloads.
 - The offline resolver still finds a complete M4A audio stream from YouTube Music
