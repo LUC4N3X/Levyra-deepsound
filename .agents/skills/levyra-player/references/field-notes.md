@@ -353,3 +353,11 @@ changes.
   settings search. The TV interface mode is a user choice and can be off on a TV.
 - The first read of a `SharedPreferences` file blocks its caller, so
   `follow` loads the saved place on `Dispatchers.IO` before the pill can open.
+
+## Track changes made by the service (issue #1725, 2026-12)
+
+- `PlaybackService` can move the queue without the ViewModel (notification,
+  headset, automatic advance). `LevyraViewModel` learns about it only from the
+  `queueEngine.state` collector, so everything tied to the visible track must be
+  refreshed there when `queueSyncReplacedTrack` is true. Lyrics were missing,
+  and going back from the notification kept the lyrics of the next song.
