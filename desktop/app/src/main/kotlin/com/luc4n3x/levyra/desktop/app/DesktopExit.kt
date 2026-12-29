@@ -4,8 +4,11 @@ import com.sun.jna.NativeLibrary
 import kotlin.system.exitProcess
 
 internal fun exitDesktop(status: Int): Nothing {
-    if (DesktopPlatform.isLinux) skipNativeExitHandlers()
-    exitProcess(status)
+    try {
+        if (DesktopPlatform.isLinux) skipNativeExitHandlers()
+    } finally {
+        exitProcess(status)
+    }
 }
 
 private fun skipNativeExitHandlers() {
