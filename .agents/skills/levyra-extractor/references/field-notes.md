@@ -117,6 +117,15 @@ Verified lessons from resolver, catalog and provider work.
   0.7 to 1.4 s, against 0.4 to 0.7 s for `Create`. One of 6 phone loads had no
   challenge, so the page goes first and `Create` takes over when the page build fails
   or its audio answers 403.
+- Checked in the debug app on a phone on 2026-12-29. A cold start with a gated visitor
+  replaced it 0.2 s after the refusal and played the same song, 4.3 s from tap to
+  audio against 3.6 s with a good visitor and a prefetched song. With two gated
+  visitors in a row it took 5.3 s. One or two runs each. The Home prefetch usually meets the refusal before the user taps a song.
+  With only WEB_REMIX enabled, the page token served the last bytes of the file (206)
+  and the same URL without the token answered 403.
+- To repeat it, write a gated visitor into `direct_visitor_data` of the debug app with
+  `run-as` while the app is stopped, delete `levyra.db` and tap a song about 3 s after
+  launch. A gated visitor answers 206 for the first bytes of a stream and 403 for the last.
 - `GenerateIT` can answer 200 with `null` in place of the integrity token. Treat it as
   a failed challenge.
 - The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
