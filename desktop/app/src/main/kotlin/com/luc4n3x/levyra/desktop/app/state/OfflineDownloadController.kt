@@ -96,11 +96,7 @@ class OfflineDownloadController(
 
     fun playbackTrack(track: Track): Track {
         val settings = settingsStore.current
-        if (settings.preferOnlineAudio && !settings.highestQualityAudio) return track
-        val copy = completedTrack(track) ?: return track
-        if (!settings.highestQualityAudio) return copy
-        val copyWins = desktopAudioQualityRank(copy.offlineMediaLabel) >= desktopStreamQualityRank(settings.audioQuality)
-        return if (copyWins) copy else track
+        return if (settings.preferOnlineAudio || settings.highestQualityAudio) track else completedTrack(track) ?: track
     }
 
     @Synchronized

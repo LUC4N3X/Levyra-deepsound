@@ -286,6 +286,13 @@ changes.
   the preference is on; `findDownload` then supplies the fallback.
 - An online match can have a different id from the requested song, and downloads
   are stored under the requested one. `rememberRequested` keeps that link.
+- "Play the highest quality" compares tiers (`AudioQualityTier`, shared with
+  desktop). The audio quality setting alone does not describe the stream: the
+  high quality mode decides between about 130 kbps, 320 kbps and lossless. The
+  quality stored with a download can be a setting name (`Auto`, `High`), so the
+  copy is ranked by its format, stated bitrate or size over duration. After the
+  stream resolves, its real tier is checked again, because a song may have no
+  320 kbps or lossless version. Ties go to the saved copy.
 
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
