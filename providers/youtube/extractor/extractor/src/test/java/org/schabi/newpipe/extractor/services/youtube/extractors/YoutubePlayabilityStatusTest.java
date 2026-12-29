@@ -54,6 +54,11 @@ class YoutubePlayabilityStatusTest {
                 YoutubeStreamExtractor.checkPlayabilityStatus(status("{"
                         + "\"status\":\"LOGIN_REQUIRED\","
                         + "\"reason\":\"Sign in to confirm your age\"}"), "dQw4w9WgXcQ"));
+        assertThrows(AgeRestrictedContentException.class, () ->
+                YoutubeStreamExtractor.checkPlayabilityStatus(status("{"
+                        + "\"status\":\"LOGIN_REQUIRED\","
+                        + "\"reason\":\"Accedi per confermare la tua età\","
+                        + "\"desktopLegacyAgeGateReason\":1}"), "dQw4w9WgXcQ"));
     }
 
     @Test

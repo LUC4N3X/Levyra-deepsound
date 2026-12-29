@@ -69,7 +69,7 @@ LEVYRA_CLIENT_MATRIX: tuple[dict[str, Any], ...] = (
         "user_agent": "com.google.android.apps.youtube.music/8.10.52 (Linux; U; Android 15) gzip",
         "requires_po_token": False,
         "client_header_name": "21",
-        "player_enabled": True,
+        "player_enabled": False,
     },
     {
         "name": "ANDROID",
@@ -1115,9 +1115,13 @@ def _probe_capability_check(
         return result
 
     clients = _probe_client_matrix(video_id=video_id, hl=hl, gl=gl, **inputs)
-    delivery = _summarize_delivery(clients)
-    result["delivery_summary"] = delivery
-    if not _delivery_evidence_is_conclusive(delivery):
+    result["delivery_summary"] = _summarize_delivery(clients)
+    fixture_playable = bool(_playable_clients(clients))
+    clients = [item for item in clients if _matrix_player_enabled(item)]
+    refused_by_every_client = bool(clients) and all("player" in item for item in clients)
+    if not _delivery_evidence_is_conclusive(_summarize_delivery(clients)) and not (
+        fixture_playable and refused_by_every_client
+    ):
         result.update(
             {"status": CAPABILITY_STATUS_BLOCKED, "detail": "every client probe failed on our side"}
         )
@@ -1182,6 +1186,13 @@ def _probe_capability_check(
 
     result.update({"status": CAPABILITY_STATUS_BLOCKED, "detail": f"unknown capability kind {kind!r}"})
     return result
+
+
+def _matrix_player_enabled(client_result: dict[str, Any]) -> bool:
+    name = str(client_result.get("client") or "")
+    return any(
+        entry["name"] == name and entry["player_enabled"] for entry in LEVYRA_CLIENT_MATRIX
+    )
 
 
 def _matrix_requires_po_token(client_result: dict[str, Any]) -> bool:
@@ -1523,7 +1534,7 @@ def _classify(
     thresholds = config.get("thresholds") if isinstance(config.get("thresholds"), dict) else {}
     sentinel_threshold = int(thresholds.get("required_sentinel_regressions_for_repair") or 2)
     if material_sentinels and len(material_sentinels) < sentinel_threshold:
-        downgraded = [entry for entry in material if not "Range probe regressed" in entry]
+        downgraded = [entry for entry in material if "Range probe regressed" not in entry]
         material = [entry for entry in material if "Range probe regressed" in entry]
         info.extend(downgraded)
         info.append(

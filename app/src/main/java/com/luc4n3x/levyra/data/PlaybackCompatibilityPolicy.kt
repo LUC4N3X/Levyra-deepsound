@@ -76,7 +76,7 @@ internal data class PlaybackCompatibilityPolicy(
 ) {
     companion object {
         const val SCHEMA = 1
-        const val BUNDLED_REVISION = 2026091901L
+        const val BUNDLED_REVISION = 2026122801L
         const val DEFAULT_ANDROID_REEL_CLIENT_VERSION = "21.03.36"
         private val PLAYER_DISABLED = mapOf(PlaybackClientCapability.PLAYER to false)
 
@@ -84,10 +84,10 @@ internal data class PlaybackCompatibilityPolicy(
             schema = SCHEMA,
             revision = BUNDLED_REVISION,
             audioStrategies = listOf(
-                PlaybackAudioStrategy.REEL_AUDIO,
-                PlaybackAudioStrategy.REEL_MUXED,
                 PlaybackAudioStrategy.PERSISTED,
                 PlaybackAudioStrategy.DIRECT,
+                PlaybackAudioStrategy.REEL_MUXED,
+                PlaybackAudioStrategy.REEL_AUDIO,
                 PlaybackAudioStrategy.SEARCH
             ),
             videoStrategies = listOf(
@@ -99,6 +99,7 @@ internal data class PlaybackCompatibilityPolicy(
             clientOverrides = mapOf(
                 "ANDROID_VR" to PlaybackClientOverride(enabled = false),
                 "ANDROID" to PlaybackClientOverride(capabilities = PLAYER_DISABLED),
+                "ANDROID_MUSIC" to PlaybackClientOverride(capabilities = PLAYER_DISABLED),
                 "WEB_EMBEDDED_PLAYER" to PlaybackClientOverride(capabilities = PLAYER_DISABLED)
             ),
             expiresAt = 0L,

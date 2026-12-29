@@ -30,6 +30,22 @@ class PlaybackFailureClassificationTest {
             PlaybackFailureKind.ContentRestricted,
             classifyPlaybackFailureReason("This video is age restricted")
         )
+        assertEquals(
+            PlaybackFailureKind.ContentRestricted,
+            classifyPlaybackFailureReason("Please sign in; this video is age restricted")
+        )
+        assertEquals(
+            PlaybackFailureKind.ContentRestricted,
+            classifyPlaybackFailureReason("Sign in to confirm your age")
+        )
+    }
+
+    @Test
+    fun plainSignInRequestRejectsTheClientWithoutRefreshingTheGuestSession() {
+        val kind = classifyPlaybackFailureReason("Please sign in")
+
+        assertEquals(PlaybackFailureKind.ClientRejected, kind)
+        assertFalse(playbackRecoveryPlanFor(kind).refreshSecurity)
     }
 
     @Test

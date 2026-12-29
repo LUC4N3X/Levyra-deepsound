@@ -2194,7 +2194,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val playability = playerResponse.optJSONObject("playabilityStatus")
         val status = playability?.optString("status").orEmpty()
         if (status.isNotBlank() && status != "OK") {
-            val reason = playability?.optString("reason").orEmpty()
+            val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
             throw YoutubePlayerRequestException(
                 null,
                 reason.ifBlank { status },
@@ -2311,7 +2311,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val playability = playerResponse.optJSONObject("playabilityStatus")
         val status = playability?.optString("status").orEmpty()
         if (status.isNotBlank() && status != "OK") {
-            val reason = playability?.optString("reason").orEmpty()
+            val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
             throw YoutubePlayerRequestException(
                 null,
                 reason.ifBlank { status },
@@ -3842,7 +3842,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             val playability = root.optJSONObject("playabilityStatus")
             val status = playability?.optString("status").orEmpty()
             if (status.isNotBlank() && status != "OK") {
-                val reason = playability?.optString("reason").orEmpty()
+                val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
                 val subreason = playability?.optJSONObject("errorScreen")?.toString().orEmpty()
                 throw YoutubePlayerRequestException(
                     null,

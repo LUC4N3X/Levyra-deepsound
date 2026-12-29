@@ -2433,7 +2433,8 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final String reason = playabilityStatus.getString("reason");
 
         if (status.equalsIgnoreCase("login_required")) {
-            if (reason != null && isAgeRestrictionReason(reason)) {
+            if (playabilityStatus.has("desktopLegacyAgeGateReason")
+                    || (reason != null && isAgeRestrictionReason(reason))) {
                 throw new AgeRestrictedContentException(
                         "This age-restricted video cannot be watched anonymously");
             }

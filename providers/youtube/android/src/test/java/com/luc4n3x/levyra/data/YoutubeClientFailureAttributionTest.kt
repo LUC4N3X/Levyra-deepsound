@@ -49,6 +49,28 @@ class YoutubeClientFailureAttributionTest {
     }
 
     @Test
+    fun ageGateIsRecognizedInEveryLanguageAndLeavesTheGuestSessionAlone() {
+        val gated = JSONObject(
+            """{"status":"LOGIN_REQUIRED","reason":"Accedi per confermare la tua età","desktopLegacyAgeGateReason":1}"""
+        )
+        val reason = YoutubeClientFailureAttribution.playabilityReason(gated)
+
+        assertEquals(YoutubeClientFailureScope.NOT_ATTRIBUTABLE, YoutubeClientFailureAttribution.playabilityScope(gated))
+        assertEquals(PlaybackFailureKind.ContentRestricted, classifyPlaybackFailureReason(reason))
+        assertEquals(false, YoutubePlaybackSecurity.shouldRotateGuestSession(reason, null))
+    }
+
+    @Test
+    fun botCheckKeepsItsOwnReason() {
+        val blocked = JSONObject("""{"status":"LOGIN_REQUIRED","reason":"Accedi per confermare di non essere un bot"}""")
+
+        assertEquals(
+            PlaybackFailureKind.LoginRequired,
+            classifyPlaybackFailureReason(YoutubeClientFailureAttribution.playabilityReason(blocked))
+        )
+    }
+
+    @Test
     fun removedAndGeoRestrictedVideosAreNotAttributable() {
         assertEquals(
             YoutubeClientFailureScope.NOT_ATTRIBUTABLE,
