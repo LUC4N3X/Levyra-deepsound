@@ -7329,7 +7329,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
-        (if (preferredLocalAudio.streamMayReplaceCopy()) null else localDownloadedTrack(track))
+        (if (preferredLocalAudio.streamMayReplaceCopy() && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
             ?: resolver.cached(selectedTrack, videoMode)?.let { if (videoMode) it else preferredLocalAudio.acceptStream(track, it) }
 

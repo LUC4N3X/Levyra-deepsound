@@ -292,7 +292,11 @@ changes.
   quality stored with a download can be a setting name (`Auto`, `High`), so the
   copy is ranked by its format, stated bitrate or size over duration. After the
   stream resolves, its real tier is checked again, because a song may have no
-  320 kbps or lossless version. Ties go to the saved copy.
+  320 kbps or lossless version. Ties go to the saved copy, and 256 kbps does not
+  tie with 320.
+- A restored download keeps the `Offline` source but loses its address. When the
+  saved copy wins, `streamedIdentity` leaves it like that and `playableMatch`
+  rejects it, so the player still has to look up the download row.
 
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit

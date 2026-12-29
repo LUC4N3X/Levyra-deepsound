@@ -333,6 +333,19 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun highestQualityStreams320OverA256Download() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Provider · ~318 kbps" }
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "AAC · 256 kbps") },
+            highestQuality = HighQualityAudioMode.PREFER_320)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals(listOf("https://audio.example/one" to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun highestQualityReturnsToTheDownloadWhenTheStreamTurnsOutWorse() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { label = "Opus · 137 kbps · itag 251" }
