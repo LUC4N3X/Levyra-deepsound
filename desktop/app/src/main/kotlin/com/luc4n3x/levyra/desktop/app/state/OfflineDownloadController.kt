@@ -11,6 +11,7 @@ import com.luc4n3x.levyra.desktop.core.storage.DownloadData
 import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStatus
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStore
+import com.luc4n3x.levyra.desktop.core.storage.MP3_DOWNLOAD_LABEL
 import com.luc4n3x.levyra.desktop.core.storage.downloadId
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.desktop.core.stream.ResolvedAudio
@@ -422,7 +423,7 @@ class OfflineDownloadController(
                 temporaryPath = "",
                 bytesDownloaded = completedSize,
                 totalBytes = completedSize,
-                mediaLabel = if (preserveSource) resolved.label else MP3_MEDIA_LABEL,
+                mediaLabel = finishedDownloadLabel(resolved),
                 streamIdentity = currentStreamIdentity,
                 sponsorSegments = sponsorSegments,
                 error = ""
@@ -614,7 +615,6 @@ class OfflineDownloadController(
         private const val BUFFER_SIZE = 64 * 1024
         private const val PROGRESS_BYTES_INTERVAL = 512 * 1024L
         private const val PROGRESS_TIME_INTERVAL_NANOS = 250_000_000L
-        private const val MP3_MEDIA_LABEL = "MP3 · 256 kbps"
         private const val PART_SUFFIX_LENGTH = 5
     }
 }
@@ -696,6 +696,12 @@ internal object OfflinePartialFileMigration {
     }
 
     private const val PART_SUFFIX_LENGTH = 5
+}
+
+internal fun finishedDownloadLabel(resolved: ResolvedAudio): String = when {
+    resolved.codec.isNotBlank() -> resolved.label
+    resolved.sourceIdentity.isBlank() -> MP3_DOWNLOAD_LABEL
+    else -> "${resolved.label.substringBefore(" · ")} · $MP3_DOWNLOAD_LABEL"
 }
 
 internal object OfflineStreamIdentity {

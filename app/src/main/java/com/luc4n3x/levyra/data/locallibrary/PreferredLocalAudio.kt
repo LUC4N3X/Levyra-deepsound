@@ -358,8 +358,11 @@ fun Track.withoutPreferredLocalStream(): Track =
         this
     }
 
+internal fun Track.playsAlternativeAudio(): Boolean =
+    playbackManifest?.let { it.isAlternativeSource && it.selectedAudioUrl == streamUrl } == true
+
 private fun Track.hasExpiredAlternativeStream(): Boolean =
-    playbackManifest?.let { it.alternativeSource != null && it.selectedAudioUrl == streamUrl && !it.isFresh() } == true
+    playsAlternativeAudio() && playbackManifest?.isFresh() == false
 
 private fun Track.isRestoredLosslessManifest(): Boolean =
     playbackManifest == null && RetiredAudioProviders.isTidalManifestUri(streamUrl)

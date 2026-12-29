@@ -298,6 +298,7 @@ import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog
 import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
 import com.luc4n3x.levyra.data.locallibrary.isRejectedPreferredLocalStream
+import com.luc4n3x.levyra.data.locallibrary.playsAlternativeAudio
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.toLocalTrack
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
@@ -8043,9 +8044,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val savedFile = track.source.equals("Offline", ignoreCase = true) || track.isPreferredLocalSubstitute()
         if (
             !_state.value.sponsorBlockEnabled ||
-            (!savedFile && isLocalPlaybackTrack(track)) ||
             track.id.isBlank() ||
-            (!savedFile && track.id.startsWith("chart-"))
+            (!savedFile && (isLocalPlaybackTrack(track) || track.playsAlternativeAudio() || track.id.startsWith("chart-")))
         ) return
         sponsorSkipTracker.beginPlayback(track.id)
         val ticket = playbackGeneration.current()

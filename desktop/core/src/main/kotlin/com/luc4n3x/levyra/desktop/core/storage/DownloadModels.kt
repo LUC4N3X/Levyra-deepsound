@@ -14,6 +14,11 @@ enum class DownloadStatus {
     CANCELLED
 }
 
+const val MP3_DOWNLOAD_LABEL = "MP3 · 256 kbps"
+
+val Track.isYoutubeDownload: Boolean
+    get() = offlineMediaLabel == MP3_DOWNLOAD_LABEL || "itag " in offlineMediaLabel
+
 fun downloadId(track: Track): String = track.id.ifBlank {
     "${track.title.trim().lowercase()}|${track.artist.trim().lowercase()}"
 }
