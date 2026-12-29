@@ -1630,11 +1630,14 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                     )
                 }
                 val syncedTrack = _state.value.currentTrack
-                if (syncedTrack != null && queueSyncReplacedTrack(previousTrack, syncedTrack) && !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
-                    _state.update {
-                        it.copy(motionArtwork = null, motionArtworkLoading = it.animationsEnabled && !it.isVideoMode)
+                if (syncedTrack != null && queueSyncReplacedTrack(previousTrack, syncedTrack)) {
+                    lyricsController.fetch(syncedTrack)
+                    if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+                        _state.update {
+                            it.copy(motionArtwork = null, motionArtworkLoading = it.animationsEnabled && !it.isVideoMode)
+                        }
+                        refreshMotionArtworkAround(syncedTrack)
                     }
-                    refreshMotionArtworkAround(syncedTrack)
                 }
                 queueRestored.complete(Unit)
             }
