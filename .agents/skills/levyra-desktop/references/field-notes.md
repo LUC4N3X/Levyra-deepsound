@@ -176,6 +176,9 @@
 - Quit hang, 3 in 147 launch and quit loops: `exit()` runs the libGLX handler,
   which waits for the X11 display lock while its owner is frozen by the JVM exit
   safepoint. `Runtime.halt` takes the same path and does not avoid it.
+  `exitDesktop` registers `_exit` with `on_exit` right before leaving, so it runs ahead
+  of the libGLX handler. Do not call `_exit` directly: that skips the Java cleanup, and
+  the SQLite driver leaves its temporary library behind.
 - `Timeout during pause`, 5 in 60 full smoke runs. Likely cause, read in the code
   and not reproduced: libVLC keeps buffering after a seek, and a late `Buffering`
   event replaced the paused status, so MPRIS kept reporting `Playing`.
