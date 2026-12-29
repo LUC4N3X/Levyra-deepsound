@@ -287,6 +287,12 @@ changes.
 - An online match can have a different id from the requested song, and downloads
   are stored under the requested one. `rememberRequested` keeps that link.
 
+- Media3 releases an audio output on another thread and reports it later, so
+  `onAudioTrackReleased` for the old output can arrive after
+  `onAudioTrackInitialized` for the new one (`OboeAudioOutput` does the same). A
+  release says nothing about the current output: `AudioOffloadController` counts
+  the open ones and reports `none` only at zero.
+
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
   before splitting it, and return that match as the single hit; an empty list
