@@ -466,6 +466,7 @@ private fun AtelierSearchResults(
         modifier = Modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(bottom = levyraTabContentBottomPadding(state.currentTrack != null) + 16.dp)
     ) {
+        item(key = "search-results-top", contentType = "search-results-top") { Spacer(Modifier.height(1.dp)) }
         atelierSearchSuggestions(focused, suggestions, query, viewModel, leaveField)
         atelierSearchBody(
             hasRows, state, strings, copy, filter, query, content, discography, topResult, previewSongs, currentId,

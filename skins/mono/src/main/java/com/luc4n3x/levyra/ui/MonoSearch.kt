@@ -527,6 +527,7 @@ private fun MonoSearchResults(
             modifier = Modifier.fillMaxSize().imePadding(),
             contentPadding = PaddingValues(top = 6.dp, bottom = levyraTabContentBottomPadding(state.currentTrack != null) + 16.dp)
         ) {
+            item(key = "search-results-top", contentType = "search-results-top") { Spacer(Modifier.height(1.dp)) }
             if (focused && suggestions.isNotEmpty()) {
                 item(key = "suggestions-overline", contentType = "overline") {
                     MonoOverline(copy.suggestionsOverline, Modifier.padding(horizontal = MonoDesign.gutter, vertical = 8.dp))

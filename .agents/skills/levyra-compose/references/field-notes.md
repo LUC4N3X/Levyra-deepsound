@@ -189,3 +189,4 @@ Hard limits and traps found in Levyra Compose code.
   as an always present item (a 1 dp spacer while empty), and call
   `requestScrollToItem(0)` when the user edits the query. Android Default skin
   in tablet landscape: 2 of 8 searches hid the row before, 0 of 8 after.
+  Mono and Atelier got the same stable top item, not run on a device.
