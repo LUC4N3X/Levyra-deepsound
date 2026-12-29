@@ -7,6 +7,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
+import kotlin.time.TimeSource
 import kotlinx.coroutines.ChildHandle
 import kotlinx.coroutines.ChildJob
 import kotlinx.coroutines.CompletableJob
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.InternalForInheritanceCoroutinesApi
 import kotlinx.coroutines.Job
@@ -22,6 +24,8 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -70,15 +74,37 @@ class HighQualityLosslessPriorityTest {
         vararg providers: HighQualityAudioProvider,
         losslessLaneBudgetMs: Long = HighQualityAudioResolver.LOSSLESS_LANE_BUDGET_MS,
         lookupBudgetMs: Long = HighQualityAudioResolver.LOOKUP_BUDGET_MS,
-        arcodMinimumTimeoutBudgetMs: Long = 0L
+        arcodMinimumTimeoutBudgetMs: Long = 0L,
+        scope: CoroutineScope = this.scope,
+        timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic
     ) = HighQualityAudioResolver(
         providers = providers.toList(),
         mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
         scope = scope,
         losslessLaneBudgetMs = losslessLaneBudgetMs,
         lookupBudgetMs = lookupBudgetMs,
-        arcodMinimumTimeoutBudgetMs = arcodMinimumTimeoutBudgetMs
+        arcodMinimumTimeoutBudgetMs = arcodMinimumTimeoutBudgetMs,
+        timeSource = timeSource
     ).apply { this.mode = mode }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun TestScope.virtualTimeResolver(
+        vararg providers: HighQualityAudioProvider,
+        losslessLaneBudgetMs: Long = HighQualityAudioResolver.LOSSLESS_LANE_BUDGET_MS,
+        lookupBudgetMs: Long = HighQualityAudioResolver.LOOKUP_BUDGET_MS,
+        arcodMinimumTimeoutBudgetMs: Long = 0L
+    ) = resolver(
+        HighQualityAudioMode.PREFER_LOSSLESS,
+        *providers,
+        losslessLaneBudgetMs = losslessLaneBudgetMs,
+        lookupBudgetMs = lookupBudgetMs,
+        arcodMinimumTimeoutBudgetMs = arcodMinimumTimeoutBudgetMs,
+        scope = backgroundScope,
+        timeSource = testScheduler.timeSource
+    )
+
+    private suspend fun HighQualityAudioResolver.resolveInVirtualTime(): HighQualityResolution =
+        await(begin("key", query()), 5_000L)
 
     private fun HighQualityAudioResolver.resolveNow(): HighQualityResolution =
         runBlocking { await(begin("key", query()), 5_000L) }
@@ -160,7 +186,7 @@ class HighQualityLosslessPriorityTest {
     }
 
     @Test
-    fun readyJioSaavnSurvivesThePlaybackDeadlineWithoutPenalizingArcod() = runBlocking {
+    fun readyJioSaavnSurvivesThePlaybackDeadlineWithoutPenalizingArcod() = runTest {
         val tidal = losslessProvider("tidal") { ProviderStreamOutcome.Failed(ProviderFailure.NETWORK) }
         val kuwo = losslessProvider("kuwo") { ProviderStreamOutcome.Failed(ProviderFailure.NETWORK) }
         val arcodTimeouts = AtomicInteger()
@@ -170,7 +196,7 @@ class HighQualityLosslessPriorityTest {
                 arcodTimeouts.incrementAndGet()
             }
         }
-        val resolver = resolver(HighQualityAudioMode.PREFER_LOSSLESS, tidal, kuwo, arcod, jioSaavn())
+        val resolver = virtualTimeResolver(tidal, kuwo, arcod, jioSaavn())
 
         val playbackWaitMs = 1_800L
         val pending = resolver.begin("late-duration", query(), playbackWaitMs = playbackWaitMs)
@@ -179,14 +205,14 @@ class HighQualityLosslessPriorityTest {
         assertEquals("jiosaavn", (result as HighQualityResolution.Selected).stream.providerId)
         assertEquals(0, arcodTimeouts.get())
 
-        val ownTimeout = resolver(HighQualityAudioMode.PREFER_LOSSLESS, tidal, kuwo, arcod, jioSaavn(), losslessLaneBudgetMs = 500L)
+        val ownTimeout = virtualTimeResolver(tidal, kuwo, arcod, jioSaavn(), losslessLaneBudgetMs = 500L)
         val resultAfterProviderTimeout = ownTimeout.await(ownTimeout.begin("provider-timeout", query()), 2_000L)
         assertEquals("jiosaavn", (resultAfterProviderTimeout as HighQualityResolution.Selected).stream.providerId)
         assertEquals(1, arcodTimeouts.get())
     }
 
     @Test
-    fun arcodTimeoutCountsAfterPrimaryLanesUseTheirBudget() {
+    fun arcodTimeoutCountsAfterPrimaryLanesUseTheirBudget() = runTest {
         val tidal = losslessProvider("tidal") { awaitCancellation() }
         val kuwo = losslessProvider("kuwo") { awaitCancellation() }
         val arcodTimeouts = AtomicInteger()
@@ -197,18 +223,18 @@ class HighQualityLosslessPriorityTest {
             }
         }
 
-        val result = resolver(
-            HighQualityAudioMode.PREFER_LOSSLESS, tidal, kuwo, arcod, jioSaavn(),
+        val result = virtualTimeResolver(
+            tidal, kuwo, arcod, jioSaavn(),
             losslessLaneBudgetMs = 650L,
             lookupBudgetMs = 1_150L
-        ).resolveNow()
+        ).resolveInVirtualTime()
 
         assertEquals("jiosaavn", (result as HighQualityResolution.Selected).stream.providerId)
         assertEquals(1, arcodTimeouts.get())
     }
 
     @Test
-    fun arcodBackoffRequiresEnoughTimeForADownloadRead() {
+    fun arcodBackoffRequiresEnoughTimeForADownloadRead() = runTest {
         val tidal = losslessProvider("tidal") { awaitCancellation() }
         val kuwo = losslessProvider("kuwo") { awaitCancellation() }
         val arcodTimeouts = AtomicInteger()
@@ -218,36 +244,36 @@ class HighQualityLosslessPriorityTest {
                 arcodTimeouts.incrementAndGet()
             }
         }
-        val shortWindow = resolver(
-            HighQualityAudioMode.PREFER_LOSSLESS, tidal, kuwo, arcod, jioSaavn(),
+        val shortWindow = virtualTimeResolver(
+            tidal, kuwo, arcod, jioSaavn(),
             losslessLaneBudgetMs = 650L,
             lookupBudgetMs = 1_150L,
             arcodMinimumTimeoutBudgetMs = 500L
         )
-        val sufficientWindow = resolver(
-            HighQualityAudioMode.PREFER_LOSSLESS, tidal, kuwo, arcod, jioSaavn(),
+        val sufficientWindow = virtualTimeResolver(
+            tidal, kuwo, arcod, jioSaavn(),
             losslessLaneBudgetMs = 650L,
             lookupBudgetMs = 2_000L,
             arcodMinimumTimeoutBudgetMs = 500L
         )
 
-        assertEquals("jiosaavn", (shortWindow.resolveNow() as HighQualityResolution.Selected).stream.providerId)
+        assertEquals("jiosaavn", (shortWindow.resolveInVirtualTime() as HighQualityResolution.Selected).stream.providerId)
         assertEquals(1, stalledArcod.searches.size)
         assertEquals(0, arcodTimeouts.get())
 
-        assertEquals("jiosaavn", (sufficientWindow.resolveNow() as HighQualityResolution.Selected).stream.providerId)
+        assertEquals("jiosaavn", (sufficientWindow.resolveInVirtualTime() as HighQualityResolution.Selected).stream.providerId)
         assertEquals(1, arcodTimeouts.get())
     }
 
     @Test
-    fun foregroundDeadlineCutsArcodInsideTheRunningPrefetch() = runBlocking {
+    fun foregroundDeadlineCutsArcodInsideTheRunningPrefetch() = runTest {
         val tidal = losslessProvider("tidal") { ProviderStreamOutcome.Failed(ProviderFailure.NETWORK) }
         val arcodStarted = CompletableDeferred<Unit>()
         val arcod = losslessProvider("arcod") {
             arcodStarted.complete(Unit)
             awaitCancellation()
         }
-        val resolver = resolver(HighQualityAudioMode.PREFER_LOSSLESS, tidal, arcod, jioSaavn())
+        val resolver = virtualTimeResolver(tidal, arcod, jioSaavn())
         val prefetch = resolver.begin("prefetched", query(), background = true)
         withTimeout(2_000L) { arcodStarted.await() }
 
@@ -261,10 +287,10 @@ class HighQualityLosslessPriorityTest {
     }
 
     @Test
-    fun readySecondLosslessSourceDoesNotWaitForAStalledFirstSource() = runBlocking {
+    fun readySecondLosslessSourceDoesNotWaitForAStalledFirstSource() = runTest {
         val monochrome = losslessProvider("monochrome") { awaitCancellation() }
         val arcod = losslessProvider("arcod") { ProviderStreamOutcome.Resolved(flacStream(it)) }
-        val resolver = resolver(HighQualityAudioMode.PREFER_LOSSLESS, monochrome, arcod, jioSaavn())
+        val resolver = virtualTimeResolver(monochrome, arcod, jioSaavn())
 
         val result = withTimeout(1_000L) { resolver.await(resolver.begin("race", query()), 2_000L) }
 

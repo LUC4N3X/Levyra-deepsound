@@ -9,12 +9,14 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class VisionOsStreamSourceTest {
     private val sentVisitors = mutableListOf<String>()
     private var issuedVisitors = 0
+    private var refusal: String? = null
     private val source = VisionOsStreamSource(
         OkHttpClient.Builder().addInterceptor { chain ->
             val request = chain.request()
@@ -23,7 +25,7 @@ class VisionOsStreamSourceTest {
             } else {
                 val visitor = request.header("X-Goog-Visitor-Id").orEmpty()
                 sentVisitors += visitor
-                playerResponse(visitor)
+                refusal?.takeIf { visitor == "visitor1" } ?: playerResponse(visitor)
             }
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
                 .body(json.toResponseBody("application/json".toMediaType())).build()
@@ -48,14 +50,36 @@ class VisionOsStreamSourceTest {
     }
 
     @Test
-    fun secondBlockedVisitorEndsTheAttemptAndIsNotReused() {
+    fun thirdBlockedVisitorEndsTheAttemptAndIsNotReused() {
         assertThrows(java.io.IOException::class.java) {
             source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Forbidden }
         }
-        assertEquals(listOf("visitor1", "visitor2"), sentVisitors)
+        assertEquals(listOf("visitor1", "visitor2", "visitor3"), sentVisitors)
 
         source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Confirmed }
-        assertEquals("visitor3", sentVisitors.last())
+        assertEquals("visitor4", sentVisitors.last())
+    }
+
+    @Test
+    fun botCheckInAnyLanguageRetriesTheSameSongWithAFreshVisitor() {
+        refusal = """{"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Melde dich an, damit wir sehen, dass du kein Bot bist"}}"""
+
+        val resolved = source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Confirmed }
+
+        assertEquals(true, resolved?.url?.contains("visitor2"))
+        assertEquals(listOf("visitor1", "visitor2"), sentVisitors)
+    }
+
+    @Test
+    fun privateAndAgeRestrictedVideosKeepTheVisitor() {
+        listOf(
+            """{"playabilityStatus":{"status":"LOGIN_REQUIRED","messages":["Dieses Video ist privat."]}}""",
+            """{"playabilityStatus":{"status":"LOGIN_REQUIRED","desktopLegacyAgeGateReason":1}}"""
+        ).forEach { response ->
+            refusal = response
+            assertNull(source.resolve(track, AudioQuality.entries.first(), PreferredCodec.entries.first()) { StreamProbeVerdict.Confirmed })
+        }
+        assertEquals(listOf("visitor1", "visitor1"), sentVisitors)
     }
 
     @Test
