@@ -299,6 +299,7 @@ import com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog
 import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
 import com.luc4n3x.levyra.data.locallibrary.isRejectedPreferredLocalStream
 import com.luc4n3x.levyra.data.locallibrary.rejectPreferredLocalStream
+import com.luc4n3x.levyra.data.locallibrary.sponsorVideoId
 import com.luc4n3x.levyra.data.locallibrary.toLocalTrack
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.player.queue.shouldPromptForQueueDestination
@@ -2938,6 +2939,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                     refreshMotionArtworkAround(resolved)
                 }
                 rememberMusicVideoMode(targetMode)
+                refreshSponsorSegments(track, resolved)
                 videoController.refreshVideoQualityState(resolved)
                 prefetchAlternateMode(resolved, targetMode)
                 refreshQueuePrefetch()
@@ -3091,6 +3093,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 } else {
                     refreshMotionArtworkAround(resolved)
                 }
+                refreshSponsorSegments(failedTrack, resolved)
                 videoController.refreshVideoQualityState(resolved)
                 prefetchAlternateMode(resolved, videoMode)
                 updateWidget()
@@ -8035,6 +8038,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         )
     }
 
+    private fun refreshSponsorSegments(previous: Track, current: Track) {
+        if (samplesPlaybackSession != null || previous.sponsorVideoId() == current.sponsorVideoId()) return
+        fetchSponsorSegments(current)
+    }
+
     private fun fetchSponsorSegments(track: Track) {
         sponsorJob?.cancel()
         sponsorSegments = emptyList()
@@ -8043,9 +8051,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val savedFile = track.source.equals("Offline", ignoreCase = true) || track.isPreferredLocalSubstitute()
         if (
             !_state.value.sponsorBlockEnabled ||
-            (!savedFile && isLocalPlaybackTrack(track)) ||
             track.id.isBlank() ||
-            (!savedFile && track.id.startsWith("chart-"))
+            (!savedFile && (isLocalPlaybackTrack(track) || track.sponsorVideoId().isBlank() || track.id.startsWith("chart-")))
         ) return
         sponsorSkipTracker.beginPlayback(track.id)
         val ticket = playbackGeneration.current()
@@ -8057,7 +8064,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                         decodeOfflineSponsorSegments(downloadedTracksDao.byUri(track.streamUrl)?.sponsorSegmentsJson.orEmpty())
                     }
                 } else {
-                    sponsorBlockRepository.segments(track.id)
+                    sponsorBlockRepository.segments(track.sponsorVideoId())
                 }
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
@@ -9173,6 +9180,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (!isActive || transitionId != streamTransitionId) return@launch
                 videoController.videoSourceChoices.put(key, VideoSourceChoice(videoId, candidate.videoType))
                 applySelectedVideoSource(resolved, key, videoId)
+                refreshSponsorSegments(track, resolved)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch

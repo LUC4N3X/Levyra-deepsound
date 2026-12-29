@@ -9,6 +9,7 @@ import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.room.InvalidationTracker
 import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
 import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.local.LevyraDatabase
@@ -358,8 +359,14 @@ fun Track.withoutPreferredLocalStream(): Track =
         this
     }
 
+internal fun Track.sponsorVideoId(): String =
+    if (playsAlternativeAudio()) "" else PlaybackSourceIdentity.sourceVideoId(this)
+
+private fun Track.playsAlternativeAudio(): Boolean =
+    playbackManifest?.let { it.isAlternativeSource && it.selectedAudioUrl == streamUrl } == true
+
 private fun Track.hasExpiredAlternativeStream(): Boolean =
-    playbackManifest?.let { it.alternativeSource != null && it.selectedAudioUrl == streamUrl && !it.isFresh() } == true
+    playsAlternativeAudio() && playbackManifest?.isFresh() == false
 
 private fun Track.isRestoredLosslessManifest(): Boolean =
     playbackManifest == null && RetiredAudioProviders.isTidalManifestUri(streamUrl)

@@ -304,8 +304,16 @@ changes.
 - A download that wins over the stream keeps its online source, so SponsorBlock must
   load its saved segments by URI (on desktop they travel in `LocalMediaSource`).
   A copy chosen that way never fetches segments: an empty list can mean a provider
-  file whose times differ from the video. A download that desktop plays directly, with
-  both source options off, still fetches them when its list is empty.
+  file whose times differ from the video.
+- SponsorBlock times belong to the YouTube video, so only YouTube audio may ask for
+  them. A provider stream is `ResolvedAudio.sourceIdentity` on desktop (its address can
+  be a local relay, so the host proves nothing). On Android `sponsorVideoId()` is blank
+  for it and names the video that plays otherwise, so check it again after a mode
+  switch, a chosen video or a recovery. On desktop, a YouTube download with an empty
+  list still asks, because older files were saved without segments; `isYoutubeDownload`
+  recognizes it by its label.
+  Provider audio converted to MP3 is saved with the same label as YouTube, so
+  `playableTrack()` tells them apart by `streamIdentity`.
 - When a saved copy fails, exclude only that file: the other copy may still play.
 
 - Media3 releases an audio output on another thread and reports it later, so

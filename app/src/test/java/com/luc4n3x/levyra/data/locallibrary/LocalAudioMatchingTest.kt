@@ -195,6 +195,25 @@ class LocalAudioMatchingTest {
     }
 
     @Test
+    fun sponsorSegmentsFollowTheYoutubeVideoThatPlays() {
+        val source = AlternativeAudioSource("kuwo", "1", 900, AlternativeMatchVerdict.EXACT, 100)
+        val youtube = normalManifest()
+        val provider = online("Song", "Artist").copy(
+            streamUrl = youtube.selectedAudioUrl,
+            playbackManifest = youtube.copy(alternativeSource = source)
+        )
+        val video = provider.copy(
+            streamUrl = "https://video.example/clip",
+            videoUrl = "https://www.youtube.com/watch?v=lmnopqrstuv",
+            counterpartVideoId = "lmnopqrstuv",
+            audioVideoId = provider.id
+        )
+        assertEquals("", provider.sponsorVideoId())
+        assertEquals(provider.id, provider.copy(playbackManifest = youtube).sponsorVideoId())
+        assertEquals("lmnopqrstuv", video.sponsorVideoId())
+    }
+
+    @Test
     fun failedSubstitutesAreRejectedOnlyForHandedOutStreams() {
         val uri = "content://media/external/audio/media/90004"
         assertFalse(rejectPreferredLocalStream(uri))

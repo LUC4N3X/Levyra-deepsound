@@ -429,13 +429,7 @@ class PlaybackRecoveryTest {
         val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps",
             sponsorSegments = listOf(SponsorSegment(4_000, 10_000, "sponsor")))
         val requests = mutableListOf<String>()
-        val sponsorBlock = SponsorBlockRepository(
-            OkHttpClient.Builder().addInterceptor { chain ->
-                requests += chain.request().url.toString()
-                throw java.io.IOException("offline")
-            }.build(),
-            StandardTestDispatcher(testScheduler)
-        )
+        val sponsorBlock = recordingSponsorBlock(requests)
         val longer = download.copy(url = "file:///downloads/two.m4a", sponsorSegments = listOf(SponsorSegment(4_000, 20_000, "sponsor")))
         val unmarked = download.copy(url = "file:///downloads/three.m4a", sponsorSegments = emptyList())
         fun heardAt(copy: LocalMediaSource) = copy.sponsorSegments.firstOrNull()?.endMs ?: 5_000L
@@ -465,6 +459,55 @@ class PlaybackRecoveryTest {
                 assertEquals(second.url, companion.playingUrl)
                 assertEquals(heardAt(second), controller.state.value.positionMs)
                 assertTrue(requests.isEmpty())
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun onlyYoutubeStreamsAskForSegments() = runTest {
+        for (fromProvider in listOf("one", "two")) {
+            val requests = mutableListOf<String>()
+            val companion = FakePlayer()
+            val player = FakePlayer(companion)
+            val resolver = FakeResolver().apply { providerTrackId = fromProvider }
+            val controller = controller(backgroundScope, player, resolver, preload = true,
+                sponsorBlock = recordingSponsorBlock(requests))
+            try {
+                runCurrent()
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                assertEquals("https://audio.example/one", player.playingUrl)
+                assertEquals(if (fromProvider == "one") 0 else 1, requests.size)
+
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                player.events.emit(PlayerEvent.Finished)
+                runCurrent()
+                assertEquals("https://audio.example/two", companion.playingUrl)
+                assertEquals(1, requests.size)
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun onlyYoutubeDownloadsWithoutSegmentsAskForThem() = runTest {
+        fun download(label: String, streamIdentity: String) = DownloadRecord("one", track("one"),
+            filePath = "/downloads/one.m4a", mediaLabel = label, streamIdentity = streamIdentity).playableTrack()
+        val expectedRequests = listOf(
+            download("Provider · 320 kbps", "provider:source:1:900:mp4a") to 0,
+            download("Provider · FLAC", "") to 0,
+            download("MP3 · 256 kbps", "provider:source:1:900:") to 0,
+            download("MP3 · 256 kbps", "0a1b2c") to 1,
+            download("AAC · 130 kbps · itag 140", "") to 1
+        )
+        for ((download, expected) in expectedRequests) {
+            val requests = mutableListOf<String>()
+            val controller = controller(backgroundScope, FakePlayer(), FakeResolver(),
+                sponsorBlock = recordingSponsorBlock(requests))
+            try {
+                runCurrent()
+                controller.playTrack(download)
+                runCurrent()
+                assertEquals(download.offlineMediaLabel, expected, requests.size)
             } finally { controller.shutdown() }
         }
     }
@@ -1217,6 +1260,14 @@ class PlaybackRecoveryTest {
         }
     }
 
+    private fun TestScope.recordingSponsorBlock(requests: MutableList<String>) = SponsorBlockRepository(
+        OkHttpClient.Builder().addInterceptor { chain ->
+            requests += chain.request().url.toString()
+            throw java.io.IOException("offline")
+        }.build(),
+        StandardTestDispatcher(testScheduler)
+    )
+
     private fun controller(
         scope: kotlinx.coroutines.CoroutineScope,
         player: FakePlayer,
@@ -1263,13 +1314,15 @@ class PlaybackRecoveryTest {
         var failure: Exception? = null
         var label = "AAC"
         var durationMs: Long? = null
+        var providerTrackId = ""
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
             pending?.await()
             failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
-            return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist)
+            return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist,
+                sourceIdentity = if (track.id == providerTrackId) "provider:${track.id}" else "")
         }
         override fun invalidate(track: Track) { invalidations++ }
     }
