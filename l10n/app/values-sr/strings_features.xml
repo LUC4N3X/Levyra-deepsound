@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Дај предност локалном звуку</string>
     <string name="prefer_online_audio_subtitle">Кад постоји веза, стримује у изабраном квалитету. Сачуване копије се пуштају офлајн или ако стриминг не успе.</string>
     <string name="prefer_online_audio_title">Дај предност онлајн звуку</string>
+    <string name="highest_quality_audio_title">Репродукуј највиши квалитет</string>
+    <string name="highest_quality_audio_subtitle">Поређе сачувану копију са квалитетом стриминга и репродукује бољу.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect миксер</string>
     <string name="pure_direct_native_bit_perfect_applied">Примењено</string>

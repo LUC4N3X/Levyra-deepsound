@@ -94,8 +94,10 @@ class OfflineDownloadController(
 
     fun completedTrack(track: Track): Track? = store.completedTrack(track)
 
-    fun playbackTrack(track: Track): Track =
-        if (settingsStore.current.preferOnlineAudio) track else completedTrack(track) ?: track
+    fun playbackTrack(track: Track): Track {
+        val settings = settingsStore.current
+        return if (settings.preferOnlineAudio || settings.highestQualityAudio) track else completedTrack(track) ?: track
+    }
 
     @Synchronized
     fun enqueue(track: Track) {

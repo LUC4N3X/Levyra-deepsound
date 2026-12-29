@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Жергілікті аудиоға басымдық беру</string>
     <string name="prefer_online_audio_subtitle">Байланыс болғанда таңдалған сапада стриминг жасайды. Сақталған көшірмелер офлайн кезде немесе стриминг сәтсіз болса ойнатылады.</string>
     <string name="prefer_online_audio_title">Онлайн аудиоға басымдық беру</string>
+    <string name="highest_quality_audio_title">Ең жоғары сапамен ойнату</string>
+    <string name="highest_quality_audio_subtitle">Сақталған көшірмені ағын сапасымен салыстырып, жақсысын ойнатады.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
     <string name="pure_direct_native_bit_perfect_applied">Қолданылды</string>

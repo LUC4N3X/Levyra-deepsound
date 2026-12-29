@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">ترجیح صدای محلی</string>
     <string name="prefer_online_audio_subtitle">هنگام اتصال با کیفیت انتخابی شما پخش آنلاین می‌کند. نسخه‌های ذخیره‌شده در حالت آفلاین یا هنگام خطای پخش آنلاین اجرا می‌شوند.</string>
     <string name="prefer_online_audio_title">ترجیح صدای آنلاین</string>
+    <string name="highest_quality_audio_title">پخش با بالاترین کیفیت</string>
+    <string name="highest_quality_audio_subtitle">نسخه ذخیره‌شده را با کیفیت پخش جریانی مقایسه و بهترین را پخش می‌کند.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">میکسر bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">اعمال شد</string>

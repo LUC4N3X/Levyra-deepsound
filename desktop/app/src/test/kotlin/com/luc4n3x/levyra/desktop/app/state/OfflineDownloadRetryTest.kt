@@ -69,6 +69,8 @@ class OfflineDownloadRetryTest {
             settings.update { it.copy(preferOnlineAudio = true) }
             assertEquals(track, controller.playbackTrack(track))
             assertEquals(download, controller.playbackTrack(download))
+            settings.update { it.copy(preferOnlineAudio = false, highestQualityAudio = true) }
+            assertEquals(track, controller.playbackTrack(track))
         } finally { controller.shutdown() }
     }
 

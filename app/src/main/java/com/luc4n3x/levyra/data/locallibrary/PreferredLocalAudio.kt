@@ -13,7 +13,13 @@ import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
 import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
+import com.luc4n3x.levyra.domain.AudioQualityTier
+import com.luc4n3x.levyra.domain.LevyraAudioQuality
+import com.luc4n3x.levyra.domain.PlaybackStreamKind
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.audioQualityTier
+import com.luc4n3x.levyra.domain.expectedStreamTier
+import com.luc4n3x.levyra.domain.savedCopyTier
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.player.PlaybackService
 import java.util.concurrent.ConcurrentHashMap
@@ -66,42 +72,75 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     fun prefersOnline(): Boolean = preferences.preferOnlineAudio()
 
+    fun prefersHighestQuality(): Boolean = preferences.highestQualityAudio()
+
+    fun streamMayReplaceCopy(): Boolean = prefersOnline() || prefersHighestQuality()
+
+    fun setPrefersHighestQuality(value: Boolean) {
+        preferences.setHighestQualityAudio(value)
+        PlaybackService.clearPreparedQueueNext()
+    }
+
     fun setPrefersOnline(value: Boolean) {
         preferences.setPreferOnlineAudio(value)
         PlaybackService.clearPreparedQueueNext()
     }
 
-    fun streamedIdentity(track: Track): Track = when {
-        !streamsFirst(track) -> track
-        track.isDownloadedOnlineTrack() -> track.copy(streamUrl = "", source = STREAMED_SOURCE)
-        else -> track.withoutPreferredLocalStream()
-    }
+    suspend fun streamedIdentity(track: Track): Track = if (streamsFirst(track)) onlineIdentity(track) else track
+
+    private fun onlineIdentity(track: Track): Track =
+        if (track.isDownloadedOnlineTrack()) track.copy(streamUrl = "", source = STREAMED_SOURCE)
+        else track.withoutPreferredLocalStream()
 
     suspend fun streamOrCopy(track: Track, isVideoMode: Boolean = false, resolve: suspend () -> Track): Track {
         if (isVideoMode || isCasting() || !streamsFirst(track)) return resolve()
         val copy = copyOf(track.withoutPreferredLocalStream()) ?: return resolve()
-        streamWithin(STREAM_WAIT_MS, resolve)?.let {
-            rememberRequested(track, it)
-            return it
-        }
+        streamWithin(STREAM_WAIT_MS, resolve)?.let { return acceptStream(track, it) }
         failedStreams.note(track.id)
         return copy
     }
 
-    fun rememberRequested(requested: Track, streamed: Track) {
-        if (!prefersOnline() || requested.id == streamed.id) return
+    suspend fun acceptStream(track: Track, streamed: Track): Track {
+        betterCopy(track, streamed)?.let { return it }
+        rememberRequested(track, streamed)
+        return streamed
+    }
+
+    private suspend fun betterCopy(track: Track, streamed: Track): Track? {
+        if (!prefersHighestQuality() || isCasting()) return null
+        val streamTier = streamed.streamTier() ?: return null
+        val requested = track.withoutPreferredLocalStream()
+        val timed = if (requested.durationMs > 0L) requested else requested.copy(durationMs = streamed.durationMs)
+        return copyOf(timed)?.takeIf { copyTier(it) >= streamTier }
+    }
+
+    private fun rememberRequested(requested: Track, streamed: Track) {
+        if (!streamMayReplaceCopy() || requested.id == streamed.id) return
         if (requestedIds.size >= MAX_DECISIONS) requestedIds.clear()
         requestedIds[streamed.id] = requested.id
     }
 
     suspend fun fallsBackToCopy(track: Track): Boolean {
-        if (!prefersOnline() || isCasting()) return false
+        if (!streamMayReplaceCopy() || isCasting()) return false
         failedStreams.note(track.id)
         return playableMatch(track) != null
     }
 
-    private fun streamsFirst(track: Track): Boolean =
-        prefersOnline() && !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork()
+    private suspend fun streamsFirst(track: Track): Boolean =
+        !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork() &&
+            if (prefersHighestQuality()) !copyMatchesExpectedStream(track) else prefersOnline()
+
+    private suspend fun copyMatchesExpectedStream(track: Track): Boolean {
+        val copy = copyOf(onlineIdentity(track)) ?: return false
+        val dataSaver = preferences.audioQuality() == LevyraAudioQuality.LOW
+        return copyTier(copy) >= expectedStreamTier(dataSaver, preferences.highQualityAudioMode())
+    }
+
+    private suspend fun copyTier(copy: Track): AudioQualityTier = withContext(Dispatchers.IO) {
+        val mimeType = runCatching { appContext.contentResolver.getType(Uri.parse(copy.streamUrl)) }.getOrNull()
+        val format = mimeType ?: copy.streamUrl.substringAfterLast('.')
+        savedCopyTier(format, sizeOf(copy.streamUrl) ?: 0L, copy.durationMs)
+    }
 
     private fun isCasting(): Boolean = PlaybackService.remotePlaybackStateFlow.value.connected
 
@@ -124,9 +163,12 @@ class PreferredLocalAudio private constructor(context: Context) {
     private suspend fun copyOf(online: Track): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
-            runCatchingPreservingCancellation { downloadedCopy(online) ?: requestedCopy(online) ?: localTrackFor(online) }
+            val downloaded = downloadedCopy(online) ?: requestedCopy(online)
+            if (downloaded != null && !prefersHighestQuality()) return@withContext downloaded
+            val library = runCatchingPreservingCancellation { localTrackFor(online) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
+            listOfNotNull(downloaded, library).maxByOrNull { copyTier(it) }
         }
     }
 
@@ -150,11 +192,13 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     private suspend fun downloadedCopy(track: Track, downloadId: String = track.id): Track? {
         if (downloadId.isBlank()) return null
-        val uri = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(downloadId) }
+        val download = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(downloadId) }
             .onFailure { Timber.w(it, "Download lookup failed") }
-            .getOrNull()?.uri?.trim().orEmpty()
+            .getOrNull() ?: return null
+        val uri = download.uri.trim()
         if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null
-        return track.withPreferredLocalStream(uri)
+        return track.copy(durationMs = track.durationMs.takeIf { it > 0L } ?: download.durationMs)
+            .withPreferredLocalStream(uri)
     }
 
     private suspend fun localTrackFor(track: Track): Track? {
@@ -173,9 +217,11 @@ class PreferredLocalAudio private constructor(context: Context) {
         return track.withPreferredLocalStream(playable)
     }
 
-    private fun openable(uri: String): Boolean = runCatching {
-        appContext.contentResolver.openFileDescriptor(Uri.parse(uri), "r")?.use { it.statSize != 0L } ?: false
-    }.getOrDefault(false)
+    private fun openable(uri: String): Boolean = sizeOf(uri).let { it != null && it != 0L }
+
+    private fun sizeOf(uri: String): Long? = runCatching {
+        appContext.contentResolver.openFileDescriptor(Uri.parse(uri), "r")?.use { it.statSize }
+    }.getOrNull()
 
     private fun readable(uri: String): Boolean {
         val openable = openable(uri)
@@ -259,6 +305,13 @@ internal suspend fun streamWithin(waitMs: Long, resolve: suspend () -> Track): T
         pending.cancel()
     }
 }
+
+internal fun Track.streamTier(): AudioQualityTier? = playbackManifest?.streams
+    ?.firstOrNull { it.selected && it.url == streamUrl && it.kind == PlaybackStreamKind.AUDIO }
+    ?.let { stream ->
+        val bitsPerSecond = stream.averageBitrate.takeIf { it > 0 } ?: stream.bitrate
+        audioQualityTier("${stream.mimeType} ${stream.codec}", bitsPerSecond / 1_000L)
+    }
 
 internal fun Track.isDownloadedOnlineTrack(): Boolean =
     source.equals(OFFLINE_SOURCE, ignoreCase = true) && videoUrl.isNotBlank()

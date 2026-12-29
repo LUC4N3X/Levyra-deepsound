@@ -6,9 +6,11 @@ import com.luc4n3x.levyra.desktop.core.localmusic.LocalMediaSource
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalTrack
 import com.luc4n3x.levyra.desktop.core.model.*
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
+import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.feature.relay.RelayPlayerState
 import java.nio.file.Files
@@ -26,6 +28,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import okhttp3.OkHttpClient
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -319,6 +322,231 @@ class PlaybackRecoveryTest {
             runCurrent()
             assertEquals("https://audio.example/one?fresh=1", player.playingUrl)
         } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityPlaysTheBestSavedCopyWhenTheStreamCannotBeatIt() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "AAC · 128 kbps") },
+            findLibraryFile = { savedCopy }, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals(listOf(savedCopy.url to 0L), player.starts)
+            assertTrue(resolver.resolved.isEmpty())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityStreamsLosslessOverA320Download() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Provider · FLAC 16-bit/44.1 kHz" }
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps") },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals(listOf("https://audio.example/one" to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityStreams320OverA256Download() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Provider · ~318 kbps" }
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "AAC · 256 kbps") },
+            highestQuality = HighQualityAudioMode.PREFER_320)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals(listOf("https://audio.example/one" to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityReturnsToTheDownloadWhenTheStreamTurnsOutWorse() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Opus · 137 kbps · itag 251" }
+        val copy = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps")
+        val controller = controller(backgroundScope, player, resolver, findDownload = { copy },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            assertEquals(listOf(copy.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aBrokenLibraryCopyLeavesTheDownloadAsFallback() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps")
+        val controller = controller(backgroundScope, player, resolver, findDownload = { download },
+            findLibraryFile = { savedCopy }, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("File changed"))
+            runCurrent()
+            assertEquals(download.url, player.playingUrl)
+            player.events.emit(PlayerEvent.Failed("File changed"))
+            runCurrent()
+            assertNull(player.playingUrl)
+            assertEquals(listOf(savedCopy.url to 0L, download.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aLibraryCopyThatBreaksAroundAHandoffLeavesTheDownload() = runTest {
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps")
+        for (handoffStarts in listOf(true, false)) {
+            val companion = FakePlayer().apply { canStartPrepared = handoffStarts }
+            val player = FakePlayer(companion)
+            val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+            val controller = controller(backgroundScope, player, resolver, findDownload = { download },
+                findLibraryFile = { savedCopy }, preload = true, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+            try {
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                assertEquals(savedCopy.url, companion.preparedUrl)
+
+                player.events.emit(PlayerEvent.Finished)
+                runCurrent()
+                if (handoffStarts) {
+                    assertEquals(savedCopy.url, companion.playingUrl)
+                    companion.events.emit(PlayerEvent.Failed("File changed"))
+                    runCurrent()
+                }
+                assertEquals("two", controller.state.value.current?.id)
+                assertEquals(download.url, (if (handoffStarts) companion else player).playingUrl)
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun aSavedCopySkipsOnlyItsOwnSegments() = runTest {
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps",
+            sponsorSegments = listOf(SponsorSegment(4_000, 10_000, "sponsor")))
+        val requests = mutableListOf<String>()
+        val sponsorBlock = SponsorBlockRepository(
+            OkHttpClient.Builder().addInterceptor { chain ->
+                requests += chain.request().url.toString()
+                throw java.io.IOException("offline")
+            }.build(),
+            StandardTestDispatcher(testScheduler)
+        )
+        val longer = download.copy(url = "file:///downloads/two.m4a", sponsorSegments = listOf(SponsorSegment(4_000, 20_000, "sponsor")))
+        val unmarked = download.copy(url = "file:///downloads/three.m4a", sponsorSegments = emptyList())
+        fun heardAt(copy: LocalMediaSource) = copy.sponsorSegments.firstOrNull()?.endMs ?: 5_000L
+        for ((first, second) in listOf(download to longer, longer to unmarked, unmarked to savedCopy, savedCopy to download)) {
+            fun copyOf(track: Track) = if (track.id == "one") first else second
+            val companion = FakePlayer()
+            val player = FakePlayer(companion)
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { track -> copyOf(track).takeIf { it !== savedCopy } },
+                findLibraryFile = { track -> copyOf(track).takeIf { it === savedCopy } }, preload = true,
+                highestQuality = HighQualityAudioMode.PREFER_320, sponsorBlock = sponsorBlock)
+            try {
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(5_000))
+                runCurrent()
+                assertEquals(first.url, player.playingUrl)
+                assertEquals(heardAt(first), controller.state.value.positionMs)
+
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                player.events.emit(PlayerEvent.Finished)
+                runCurrent()
+                companion.events.emit(PlayerEvent.TimeChanged(5_000))
+                runCurrent()
+                assertEquals("two", controller.state.value.current?.id)
+                assertEquals(second.url, companion.playingUrl)
+                assertEquals(heardAt(second), controller.state.value.positionMs)
+                assertTrue(requests.isEmpty())
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun highestQualityMeasuresALibraryFileWithItsOwnDuration() = runTest {
+        val player = FakePlayer()
+        val libraryFile = LocalMediaSource("file:///music/one.m4a", "AAC · 44.1kHz", 8_000_000L, 200_000L)
+        val controller = controller(backgroundScope, player, FakeResolver(),
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "AAC · 128 kbps") },
+            findLibraryFile = { libraryFile }, highestQuality = HighQualityAudioMode.PREFER_320)
+        try {
+            controller.playTrack(track("one").copy(durationMs = 0L))
+            runCurrent()
+            assertEquals(listOf(libraryFile.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityMeasuresTheCopyWithTheResolvedDuration() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Opus · 137 kbps · itag 251"; durationMs = 200_000L }
+        val copy = LocalMediaSource("file:///downloads/one.m4a", "Local", 8_000_000L)
+        val controller = controller(backgroundScope, player, resolver, findDownload = { copy },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one").copy(durationMs = 0L))
+            runCurrent()
+            assertEquals(listOf(copy.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aStreamFailureDoesNotOutliveItsPlayAcrossHandoffs() = runTest {
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val resolver = FakeResolver().apply { label = "Provider · FLAC 16-bit/44.1 kHz" }
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/${it.id}.m4a", "Provider · 320 kbps") },
+            preload = true, crossfadeMs = 2_000, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            while (controller.state.value.queue.repeat != RepeatMode.ALL) controller.cycleRepeat()
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(65_000))
+            player.events.emit(PlayerEvent.Failed("NETWORK_LOST"))
+            runCurrent()
+            assertEquals("file:///downloads/one.m4a", player.playingUrl)
+
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            player.events.emit(PlayerEvent.TimeChanged(199_500))
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertEquals("two", controller.state.value.current?.id)
+
+            companion.events.emit(PlayerEvent.Playing)
+            companion.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            assertEquals("https://audio.example/one?fresh=1", player.preparedUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityPreparesTheNextSongWithTheSameRule() = runTest {
+        for ((label, expected) in listOf(
+            "Provider · FLAC 16-bit/44.1 kHz" to "https://audio.example/two",
+            "Opus · 137 kbps · itag 251" to "file:///downloads/two.m4a"
+        )) {
+            val companion = FakePlayer()
+            val player = FakePlayer(companion)
+            val resolver = FakeResolver().apply { this.label = label }
+            val controller = controller(backgroundScope, player, resolver,
+                findDownload = { LocalMediaSource("file:///downloads/${it.id}.m4a", "Provider · 320 kbps") },
+                preload = true, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+            try {
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                assertEquals(expected, companion.preparedUrl)
+            } finally { controller.shutdown() }
+        }
     }
 
     @Test fun downloadsAreNotLookedUpByDefault() = runTest {
@@ -999,14 +1227,17 @@ class PlaybackRecoveryTest {
         crossfadeMs: Int = 0,
         findDownload: suspend (Track) -> LocalMediaSource? = { null },
         preferOnline: Boolean = false,
+        highestQuality: HighQualityAudioMode? = null,
+        sponsorBlock: SponsorBlockRepository? = null,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
-            update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
+            update { it.copy(sponsorBlock = sponsorBlock != null, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
+            highestQuality?.let { mode -> update { it.copy(highestQualityAudio = true, highQualityAudioMode = mode.storageValue) } }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
+            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
     }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
@@ -1030,13 +1261,15 @@ class PlaybackRecoveryTest {
         var invalidations = 0
         var pending: CompletableDeferred<Unit>? = null
         var failure: Exception? = null
+        var label = "AAC"
+        var durationMs: Long? = null
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
             pending?.await()
             failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
-            return ResolvedAudio("https://audio.example/${track.id}$suffix", "AAC", 0, track.durationMs, "", track.title, track.artist)
+            return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist)
         }
         override fun invalidate(track: Track) { invalidations++ }
     }

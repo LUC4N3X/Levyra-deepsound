@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Foretræk lokal lyd</string>
     <string name="prefer_online_audio_subtitle">Streamer i din valgte kvalitet, når der er forbindelse. Gemte kopier afspilles offline, eller hvis streaming mislykkes.</string>
     <string name="prefer_online_audio_title">Foretræk onlinelyd</string>
+    <string name="highest_quality_audio_title">Afspil i højeste kvalitet</string>
+    <string name="highest_quality_audio_subtitle">Sammenligner den gemte kopi med streamingkvaliteten og afspiller den bedste.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Anvendt</string>

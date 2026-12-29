@@ -340,7 +340,8 @@ Verified lessons from resolver, catalog and provider work.
   and at the next start every `.part` file no record claims is removed.
 
 ## Deadline tests
-- `HighQualityAudioResolver` keeps 100 ms to return a ready stream before a
-  playback deadline. Tests that ran those deadlines on the real clock failed on
+- In the Arcod fallback race only, `HighQualityAudioResolver` keeps 100 ms
+  (`ARCOD_RETURN_MARGIN_MS`) to return a ready stream before a playback
+  deadline. Tests that ran those deadlines on the real clock failed on
   slow macOS runners (`Fallback` instead of `Selected`). Run them in `runTest`
   with `backgroundScope` and `testScheduler.timeSource` passed as `timeSource`.

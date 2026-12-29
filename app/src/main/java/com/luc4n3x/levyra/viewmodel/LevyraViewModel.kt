@@ -3018,7 +3018,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
-        !videoMode && preferredLocalAudio.prefersOnline() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+        !videoMode && preferredLocalAudio.streamMayReplaceCopy() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
 
     private fun recoverPlaybackStream(
         failedTrack: Track,
@@ -7329,9 +7329,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
-        (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
+        (if (preferredLocalAudio.streamMayReplaceCopy() && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
-            ?: resolver.cached(selectedTrack, videoMode)?.also { if (!videoMode) preferredLocalAudio.rememberRequested(track, it) }
+            ?: resolver.cached(selectedTrack, videoMode)?.let { if (videoMode) it else preferredLocalAudio.acceptStream(track, it) }
 
     private fun isDirectLocalUri(track: Track): Boolean =
         !track.isPersonalCollectionTrack() && (
@@ -8040,20 +8040,19 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         sponsorSegments = emptyList()
         sponsorSkipTracker.reset()
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
-        val downloaded = track.source.equals("Offline", ignoreCase = true)
+        val savedFile = track.source.equals("Offline", ignoreCase = true) || track.isPreferredLocalSubstitute()
         if (
             !_state.value.sponsorBlockEnabled ||
-            (!downloaded && isLocalPlaybackTrack(track)) ||
-            track.isPreferredLocalSubstitute() ||
+            (!savedFile && isLocalPlaybackTrack(track)) ||
             track.id.isBlank() ||
-            (!downloaded && track.id.startsWith("chart-"))
+            (!savedFile && track.id.startsWith("chart-"))
         ) return
         sponsorSkipTracker.beginPlayback(track.id)
         val ticket = playbackGeneration.current()
-        offlineSponsorPlayback = if (downloaded) ticket to track.streamUrl else null
+        offlineSponsorPlayback = if (savedFile) ticket to track.streamUrl else null
         sponsorJob = viewModelScope.launch {
             val result = try {
-                if (downloaded) {
+                if (savedFile) {
                     withContext(Dispatchers.IO) {
                         decodeOfflineSponsorSegments(downloadedTracksDao.byUri(track.streamUrl)?.sponsorSegmentsJson.orEmpty())
                     }

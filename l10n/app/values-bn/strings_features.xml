@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">লোকাল অডিওকে অগ্রাধিকার দিন</string>
     <string name="prefer_online_audio_subtitle">সংযোগ থাকলে আপনার বেছে নেওয়া মানে স্ট্রিম করে। অফলাইনে বা স্ট্রিমিং ব্যর্থ হলে সংরক্ষিত কপি চলে।</string>
     <string name="prefer_online_audio_title">অনলাইন অডিওকে অগ্রাধিকার দিন</string>
+    <string name="highest_quality_audio_title">সর্বোচ্চ মানের গান চালান</string>
+    <string name="highest_quality_audio_subtitle">সংরক্ষিত কপি ও স্ট্রিমিং মানের তুলনা করে ভালোটি চালায়।</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">বিট-পারফেক্ট মিক্সার</string>
     <string name="pure_direct_native_bit_perfect_applied">প্রয়োগ করা হয়েছে</string>

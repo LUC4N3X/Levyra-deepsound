@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Preferisci audio locale</string>
     <string name="prefer_online_audio_subtitle">Con la connessione attiva usa lo streaming alla qualità scelta. Le copie salvate partono offline o se lo streaming non riesce.</string>
     <string name="prefer_online_audio_title">Preferisci audio online</string>
+    <string name="highest_quality_audio_title">Riproduci alla qualità massima</string>
+    <string name="highest_quality_audio_subtitle">Confronta la copia salvata con la qualità dello streaming e riproduce la migliore.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mixer bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Applicato</string>

@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">העדפת אודיו מקומי</string>
     <string name="prefer_online_audio_subtitle">מזרים באיכות שבחרת כשיש חיבור. עותקים שמורים מתנגנים ללא חיבור או אם ההזרמה נכשלת.</string>
     <string name="prefer_online_audio_title">העדפת אודיו מקוון</string>
+    <string name="highest_quality_audio_title">נגן את האיכות הגבוהה ביותר</string>
+    <string name="highest_quality_audio_subtitle">משווה את העותק השמור לאיכות הסטרימינג ומנגן את הטוב יותר.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">מערבל bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">הוחל</string>

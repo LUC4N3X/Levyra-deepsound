@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">优先使用本地音频</string>
     <string name="prefer_online_audio_subtitle">联网时按你选择的音质流式播放。离线或流式播放失败时播放已保存的副本。</string>
     <string name="prefer_online_audio_title">优先使用在线音频</string>
+    <string name="highest_quality_audio_title">播放最高音质</string>
+    <string name="highest_quality_audio_subtitle">比较已保存副本与流媒体音质，播放更好的一个。</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">比特完美混音器</string>
     <string name="pure_direct_native_bit_perfect_applied">已应用</string>

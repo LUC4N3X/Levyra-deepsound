@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">優先使用本機音訊</string>
     <string name="prefer_online_audio_subtitle">連線時以你選擇的音質串流播放。離線或串流失敗時播放已儲存的副本。</string>
     <string name="prefer_online_audio_title">優先使用線上音訊</string>
+    <string name="highest_quality_audio_title">播放最高音質</string>
+    <string name="highest_quality_audio_subtitle">比較已儲存副本與串流音質，播放較佳者。</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">位元完美混音器</string>
     <string name="pure_direct_native_bit_perfect_applied">已套用</string>

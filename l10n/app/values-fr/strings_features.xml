@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Préférer l\'audio local</string>
     <string name="prefer_online_audio_subtitle">Diffuse en streaming à la qualité choisie quand vous êtes connecté. Les copies enregistrées sont lues hors ligne ou si le streaming échoue.</string>
     <string name="prefer_online_audio_title">Préférer l\'audio en ligne</string>
+    <string name="highest_quality_audio_title">Lire en meilleure qualité</string>
+    <string name="highest_quality_audio_subtitle">Compare la copie enregistrée à la qualité du streaming et lit la meilleure.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mixeur bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Appliqué</string>

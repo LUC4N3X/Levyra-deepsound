@@ -1,5 +1,10 @@
 package com.luc4n3x.levyra.data.locallibrary
 
+import com.luc4n3x.levyra.domain.AudioQualityTier
+import com.luc4n3x.levyra.domain.PlaybackDeliveryMethod
+import com.luc4n3x.levyra.domain.PlaybackStreamDescriptor
+import com.luc4n3x.levyra.domain.PlaybackStreamKind
+import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
 import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
@@ -82,6 +87,36 @@ class OnlineAudioPreferenceTest {
         assertFalse(track(source = "YouTube Music", videoUrl = videoUrl).isDownloadedOnlineTrack())
     }
 
+    @Test
+    fun aResolvedStreamIsRankedByWhatItReallyDelivers() {
+        assertEquals(AudioQualityTier.LOSSLESS, streamedWith("audio/flac", 0).streamTier())
+        assertEquals(AudioQualityTier.STANDARD, streamedWith("audio/webm", 137_000).streamTier())
+        assertNull(streamedWith("audio/webm", 0).streamTier())
+        assertNull(track(streamUrl = STREAM_URL).streamTier())
+    }
+
+    private fun streamedWith(mimeType: String, bitsPerSecond: Int) = track(streamUrl = STREAM_URL).copy(
+        playbackManifest = ResolvedPlaybackManifest(
+            sourceVideoId = "AaBbCcDdE01",
+            provider = "",
+            resolvedAtMs = 0L,
+            expiresAtMs = 0L,
+            durationMs = 200_000L,
+            selectedAudioUrl = STREAM_URL,
+            selectedVideoUrl = "",
+            streams = listOf(
+                PlaybackStreamDescriptor(
+                    url = STREAM_URL,
+                    kind = PlaybackStreamKind.AUDIO,
+                    deliveryMethod = PlaybackDeliveryMethod.PROGRESSIVE,
+                    mimeType = mimeType,
+                    averageBitrate = bitsPerSecond,
+                    selected = true
+                )
+            )
+        )
+    )
+
     private fun track(streamUrl: String = "", source: String = "YouTube Music", videoUrl: String = "") = Track(
         id = "AaBbCcDdE01",
         title = "Song",
@@ -101,4 +136,8 @@ class OnlineAudioPreferenceTest {
         accentStart = 0,
         accentEnd = 0
     )
+
+    private companion object {
+        const val STREAM_URL = "https://audio.example/song"
+    }
 }

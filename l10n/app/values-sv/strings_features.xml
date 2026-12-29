@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Föredra lokalt ljud</string>
     <string name="prefer_online_audio_subtitle">Streamar i vald kvalitet när du är ansluten. Sparade kopior spelas offline eller om streamingen misslyckas.</string>
     <string name="prefer_online_audio_title">Föredra ljud online</string>
+    <string name="highest_quality_audio_title">Spela i högsta kvalitet</string>
+    <string name="highest_quality_audio_subtitle">Jämför den sparade kopian med strömkvaliteten och spelar den bästa.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Tillämpad</string>

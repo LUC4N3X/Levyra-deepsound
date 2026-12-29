@@ -2,8 +2,10 @@ package com.luc4n3x.levyra.ui.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudQueue
+import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,8 +21,14 @@ import com.luc4n3x.levyra.ui.SettingsToggle
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.preferLocalAudioCopy
 
+internal fun LazyListScope.audioSourceSettingsItems() {
+    item { PreferLocalAudioSettingsPanel() }
+    item { PreferOnlineAudioSettingsPanel() }
+    item { PreferHighestQualityAudioSettingsPanel() }
+}
+
 @Composable
-internal fun PreferLocalAudioSettingsPanel() {
+private fun PreferLocalAudioSettingsPanel() {
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
@@ -56,7 +64,7 @@ internal fun PreferLocalAudioSettingsPanel() {
 }
 
 @Composable
-internal fun PreferOnlineAudioSettingsPanel() {
+private fun PreferOnlineAudioSettingsPanel() {
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
@@ -69,6 +77,25 @@ internal fun PreferOnlineAudioSettingsPanel() {
         checked = enabled,
         onCheckedChange = { checked ->
             preferredLocalAudio.setPrefersOnline(checked)
+            enabled = checked
+        }
+    )
+}
+
+@Composable
+private fun PreferHighestQualityAudioSettingsPanel() {
+    val context = LocalContext.current
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
+    val preferredLocalAudio = remember(context) { PreferredLocalAudio.get(context) }
+    var enabled by remember { mutableStateOf(preferredLocalAudio.prefersHighestQuality()) }
+    SettingsToggle(
+        icon = Icons.Rounded.Equalizer,
+        title = copy.highestQualityTitle,
+        subtitle = copy.highestQualitySubtitle,
+        checked = enabled,
+        onCheckedChange = { checked ->
+            preferredLocalAudio.setPrefersHighestQuality(checked)
             enabled = checked
         }
     )

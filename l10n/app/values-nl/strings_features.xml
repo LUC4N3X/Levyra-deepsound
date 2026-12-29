@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Lokale audio voorrang geven</string>
     <string name="prefer_online_audio_subtitle">Streamt in de gekozen kwaliteit als er verbinding is. Opgeslagen kopieën spelen offline of als streamen mislukt.</string>
     <string name="prefer_online_audio_title">Online audio voorrang geven</string>
+    <string name="highest_quality_audio_title">Hoogste kwaliteit afspelen</string>
+    <string name="highest_quality_audio_subtitle">Vergelijkt de opgeslagen kopie met de streamingkwaliteit en speelt de beste af.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Toegepast</string>

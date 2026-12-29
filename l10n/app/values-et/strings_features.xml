@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Eelista kohalikku heli</string>
     <string name="prefer_online_audio_subtitle">Ühenduse korral voogedastab valitud kvaliteediga. Salvestatud koopiad mängivad võrguühenduseta või siis, kui voogedastus ebaõnnestub.</string>
     <string name="prefer_online_audio_title">Eelista veebiheli</string>
+    <string name="highest_quality_audio_title">Esita kõrgeima kvaliteediga</string>
+    <string name="highest_quality_audio_subtitle">Võrdleb salvestatud koopiat voogedastuse kvaliteediga ja esitab parema.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Rakendatud</string>

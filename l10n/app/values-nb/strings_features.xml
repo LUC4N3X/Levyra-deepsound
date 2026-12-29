@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Foretrekk lokal lyd</string>
     <string name="prefer_online_audio_subtitle">Strømmer med valgt kvalitet når du er tilkoblet. Lagrede kopier spilles av uten nett eller hvis strømmingen mislykkes.</string>
     <string name="prefer_online_audio_title">Foretrekk lyd på nett</string>
+    <string name="highest_quality_audio_title">Spill i høyeste kvalitet</string>
+    <string name="highest_quality_audio_subtitle">Sammenligner den lagrede kopien med strømmekvaliteten og spiller den beste.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Brukt</string>

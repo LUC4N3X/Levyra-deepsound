@@ -286,6 +286,27 @@ changes.
   the preference is on; `findDownload` then supplies the fallback.
 - An online match can have a different id from the requested song, and downloads
   are stored under the requested one. `rememberRequested` keeps that link.
+- "Play the highest quality" compares tiers (`AudioQualityTier`, shared with
+  desktop). The audio quality setting alone does not describe the stream: the
+  high quality mode decides between about 130 kbps, 320 kbps and lossless. The
+  quality stored with a download can be a setting name (`Auto`, `High`), so the
+  copy is ranked by its format, stated bitrate or size over duration. After the
+  stream resolves, its real tier is checked again, because a song may have no
+  320 kbps or lossless version. Ties go to the saved copy, and 256 kbps does not
+  tie with 320.
+- A restored download keeps the `Offline` source but loses its address. When the
+  saved copy wins, `streamedIdentity` leaves it like that and `playableMatch`
+  rejects it, so the player still has to look up the download row.
+- `ContentResolver.getType` returns null for the `file://` address of a private
+  download, so its extension gives the format. A failed library lookup must not
+  discard a readable download, and `failedStreamTrackId` lasts for one play: clear
+  it on the automatic handoff too.
+- A download that wins over the stream keeps its online source, so SponsorBlock must
+  load its saved segments by URI (on desktop they travel in `LocalMediaSource`).
+  A copy chosen that way never fetches segments: an empty list can mean a provider
+  file whose times differ from the video. A download that desktop plays directly, with
+  both source options off, still fetches them when its list is empty.
+- When a saved copy fails, exclude only that file: the other copy may still play.
 
 - Media3 releases an audio output on another thread and reports it later, so
   `onAudioTrackReleased` for the old output can arrive after

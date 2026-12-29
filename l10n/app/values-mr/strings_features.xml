@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">स्थानिक ऑडिओला प्राधान्य द्या</string>
     <string name="prefer_online_audio_subtitle">कनेक्शन असताना तुम्ही निवडलेल्या गुणवत्तेत स्ट्रीम करते. ऑफलाइन असताना किंवा स्ट्रीमिंग अयशस्वी झाल्यास जतन केलेल्या प्रती वाजतात.</string>
     <string name="prefer_online_audio_title">ऑनलाइन ऑडिओला प्राधान्य द्या</string>
+    <string name="highest_quality_audio_title">सर्वोच्च गुणवत्ता प्ले करा</string>
+    <string name="highest_quality_audio_subtitle">जतन केलेल्या प्रतीची स्ट्रीमिंग गुणवत्तेशी तुलना करून चांगली प्ले करते.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">बिट-परफेक्ट मिक्सर</string>
     <string name="pure_direct_native_bit_perfect_applied">लागू</string>

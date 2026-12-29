@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">உள்ளூர் ஆடியோவை விரும்பு</string>
     <string name="prefer_online_audio_subtitle">இணைப்பு இருக்கும்போது நீங்கள் தேர்ந்தெடுத்த தரத்தில் ஸ்ட்ரீம் செய்யும். ஆஃப்லைனில் அல்லது ஸ்ட்ரீமிங் தோல்வியடைந்தால் சேமித்த நகல்கள் இயங்கும்.</string>
     <string name="prefer_online_audio_title">ஆன்லைன் ஆடியோவை விரும்பு</string>
+    <string name="highest_quality_audio_title">உயர்ந்த தரத்தில் இயக்கு</string>
+    <string name="highest_quality_audio_subtitle">சேமித்த நகலை ஸ்ட்ரீமிங் தரத்துடன் ஒப்பிட்டு சிறந்ததை இயக்கும்.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">பிட்-பர்ஃபெக்ட் மிக்சர்</string>
     <string name="pure_direct_native_bit_perfect_applied">பயன்படுத்தப்பட்டது</string>

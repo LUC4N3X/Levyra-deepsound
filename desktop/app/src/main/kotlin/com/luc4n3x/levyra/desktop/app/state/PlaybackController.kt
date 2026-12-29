@@ -2,7 +2,12 @@ package com.luc4n3x.levyra.desktop.app.state
 
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.reasonFor
+import com.luc4n3x.levyra.domain.AudioQualityTier
 import com.luc4n3x.levyra.domain.ContentFilterRules
+import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import com.luc4n3x.levyra.domain.audioQualityTier
+import com.luc4n3x.levyra.domain.expectedStreamTier
+import com.luc4n3x.levyra.domain.savedCopyTier
 import com.luc4n3x.levyra.ui.i18n.aiMusicFilterCopy
 import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.core.catalog.CatalogRepository
@@ -10,6 +15,7 @@ import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRateLimitException
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalMediaSource
 import com.luc4n3x.levyra.desktop.core.localmusic.resolveLocalFile
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
+import com.luc4n3x.levyra.desktop.core.model.AudioQuality
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerMode
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerState
 import com.luc4n3x.levyra.desktop.core.model.Track
@@ -135,13 +141,16 @@ class PlaybackController(
     private var preparedTrackId: String = ""
     private var preparedTransitionMs: Long = 0L
     private var preparedStreamLabel: String = ""
-    private var preparedFromLocalLibrary = false
+    private var preparedCopy: LocalMediaSource? = null
     @Volatile private var playingLibraryTrackId = ""
+    @Volatile private var playingCopy: LocalMediaSource? = null
     @Volatile private var rejectedLibraryTrackId = ""
+    @Volatile private var rejectedCopyUrl = ""
     @Volatile private var failedStreamTrackId = ""
     @Volatile private var silentPositionMs = 0L
     @Volatile private var streamHeard = false
     @Volatile private var rejectedHandoffTrackId = ""
+    @Volatile private var rejectedHandoffCopyUrl = ""
     private var handoffAttemptedTrackId: String = ""
     private var transitionActive: Boolean = false
     private var outgoingFinishedDuringTransition = false
@@ -229,7 +238,7 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
-                .map { it.preferLocalAudio to it.preferOnlineAudio }
+                .map { Triple(it.preferLocalAudio, it.preferOnlineAudio, it.highestQualityAudio) }
                 .distinctUntilChanged()
                 .collect { cancelTransition(onlyIfIdle = true) }
         }
@@ -711,6 +720,7 @@ class PlaybackController(
             retriedTrackId = ""
             failedStreamTrackId = ""
             rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
+            rejectedCopyUrl = if (rejectedLibraryTrackId.isEmpty()) "" else rejectedHandoffCopyUrl
             rejectedHandoffTrackId = ""
         }
         val skipLibraryFile = rejectedLibraryTrackId == track.id
@@ -750,17 +760,17 @@ class PlaybackController(
             playLocalFile(activePlayer, track, startAtMs, generation)
             return
         }
-        val preferOnline = settingsStore.current.preferOnlineAudio
-        val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline)
+        val settings = settingsStore.current
+        val brokenCopyUrl = rejectedCopyUrl
+        val savedCopy = if (skipLibraryFile && brokenCopyUrl.isEmpty()) null else findSavedCopy(track, settings, brokenCopyUrl)
         currentCoroutineContext().ensureActive()
         if (!isCurrentPlayback(track, generation)) return
-        if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id)) {
-            playingLibraryTrackId = track.id
-            beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
+        if (savedCopy != null && copyPlaysFirst(track, savedCopy, settings)) {
+            playSavedCopy(activePlayer, track, savedCopy, startAtMs, generation)
             return
         }
         if (savedCopy != null) {
-            val started = streamStartsWithinWait(activePlayer, track, startAtMs, generation)
+            val started = streamStartsWithinWait(activePlayer, track, savedCopy, startAtMs, generation)
             if (!started && isCurrentPlayback(track, generation)) restartAfterStreamFailure(track)
             return
         }
@@ -783,8 +793,53 @@ class PlaybackController(
         beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
     }
 
-    private suspend fun findSavedCopy(track: Track, preferOnline: Boolean): LocalMediaSource? =
-        (if (preferOnline) findDownload(track) else null) ?: findLibraryFile(track)
+    private suspend fun findSavedCopy(track: Track, settings: DesktopSettings, brokenCopyUrl: String = ""): LocalMediaSource? {
+        if (track.isOffline || track.live) return null
+        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio) {
+            findDownload(track)?.takeIf { it.url != brokenCopyUrl }
+        } else {
+            null
+        }
+        if (download != null && !settings.highestQualityAudio) return download
+        val libraryFile = findLibraryFile(track)?.takeIf { it.url != brokenCopyUrl }
+        return listOfNotNull(download, libraryFile).maxByOrNull { copyTier(it, track.durationMs) }
+    }
+
+    private fun copyPlaysFirst(track: Track, copy: LocalMediaSource, settings: DesktopSettings): Boolean = when {
+        failedStreamTrackId == track.id -> true
+        settings.highestQualityAudio -> copyTier(copy, track.durationMs) >= expectedStreamTier(
+            dataSaver = settings.audioQuality == AudioQuality.LOW,
+            mode = HighQualityAudioMode.fromStorage(settings.highQualityAudioMode)
+        )
+        else -> !settings.preferOnlineAudio
+    }
+
+    private fun copyMatchesStream(
+        track: Track,
+        copy: LocalMediaSource,
+        resolved: ResolvedAudio,
+        settings: DesktopSettings
+    ): Boolean {
+        if (!settings.highestQualityAudio) return false
+        val streamTier = audioQualityTier(resolved.label) ?: return false
+        val durationMs = if (track.durationMs > 0L) track.durationMs else resolved.durationMs
+        return copyTier(copy, durationMs) >= streamTier
+    }
+
+    private fun copyTier(copy: LocalMediaSource, durationMs: Long): AudioQualityTier =
+        savedCopyTier(copy.label, copy.sizeBytes, copy.durationMs.takeIf { it > 0L } ?: durationMs)
+
+    private fun playSavedCopy(
+        activePlayer: AudioPlayer,
+        track: Track,
+        copy: LocalMediaSource,
+        startAtMs: Long,
+        generation: Long
+    ) {
+        playingLibraryTrackId = track.id
+        playingCopy = copy
+        beginLocalPlayback(activePlayer, track, copy, startAtMs, generation)
+    }
 
     private suspend fun resolveOnline(track: Track, hasSavedCopy: Boolean): ResolvedAudio? =
         resolvePlayable(track, hasSavedCopy)?.let { playable -> resolveStream(playable, track, hasSavedCopy) }
@@ -792,6 +847,7 @@ class PlaybackController(
     private suspend fun streamStartsWithinWait(
         activePlayer: AudioPlayer,
         track: Track,
+        savedCopy: LocalMediaSource,
         startAtMs: Long,
         generation: Long
     ): Boolean {
@@ -800,6 +856,10 @@ class PlaybackController(
             withTimeoutOrNull(STREAM_WAIT_MS) {
                 val resolved = pending.await() ?: return@withTimeoutOrNull false
                 if (!isCurrentPlayback(track, generation)) return@withTimeoutOrNull false
+                if (copyMatchesStream(track, savedCopy, resolved, settingsStore.current)) {
+                    playSavedCopy(activePlayer, track, savedCopy, startAtMs, generation)
+                    return@withTimeoutOrNull true
+                }
                 silentPositionMs = startAtMs
                 streamHeard = false
                 beginPlayback(activePlayer, track, resolved, startAtMs)
@@ -825,7 +885,7 @@ class PlaybackController(
         generation: Long
     ) {
         if (playbackGeneration.get() != generation) return
-        clearSponsorBlockWatch()
+        startSponsorBlockWatch(track)
         internalState.update { state ->
             if (playbackGeneration.get() != generation) return@update state
             state.copy(
@@ -1070,10 +1130,12 @@ class PlaybackController(
 
     private fun startSponsorBlockWatch(track: Track) {
         clearSponsorBlockWatch()
-        if (!settingsStore.current.sponsorBlock || track.isLocalFile || playingLibraryTrackId == track.id) return
-        if (track.isOffline && track.offlineSponsorSegments.isNotEmpty()) {
+        if (!settingsStore.current.sponsorBlock || track.isLocalFile) return
+        val playsSavedCopy = playingLibraryTrackId == track.id
+        val savedSegments = if (playsSavedCopy) playingCopy?.sponsorSegments.orEmpty() else track.offlineSponsorSegments
+        if (playsSavedCopy || savedSegments.isNotEmpty()) {
             sponsorSkipTracker.bind(track.id)
-            sponsorSegments.set(track.offlineSponsorSegments)
+            sponsorSegments.set(savedSegments)
             return
         }
         val videoId = Track.videoIdOf(track.videoUrl)
@@ -1158,8 +1220,11 @@ class PlaybackController(
             val source = resolveCompanionSource(next, settings) ?: return
             currentCoroutineContext().ensureActive()
             if (!companion.prepare(source.url, 0L)) {
-                if (source.fromLocalLibrary) synchronized(transitionLock) {
-                    if (prepareJob === ownerJob) rejectedHandoffTrackId = next.id
+                if (source.savedCopy != null) synchronized(transitionLock) {
+                    if (prepareJob === ownerJob) {
+                        rejectedHandoffTrackId = next.id
+                        rejectedHandoffCopyUrl = source.url
+                    }
                 }
                 return
             }
@@ -1181,7 +1246,7 @@ class PlaybackController(
                     preparedTrackId = nextKey
                     preparedTransitionMs = transitionMs
                     preparedStreamLabel = source.label
-                    preparedFromLocalLibrary = source.fromLocalLibrary
+                    preparedCopy = source.savedCopy
                     true
                 }
             }
@@ -1206,13 +1271,13 @@ class PlaybackController(
         val url: String,
         val label: String,
         val track: Track,
-        val fromLocalLibrary: Boolean = false
+        val savedCopy: LocalMediaSource? = null
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
-        if (!settings.preferOnlineAudio && !next.isOffline && !next.live) {
-            findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
-        }
+        val savedCopy = findSavedCopy(next, settings)
+        val savedSource = savedCopy?.let { CompanionSource(it.url, it.label, next, savedCopy = it) }
+        if (savedCopy != null && copyPlaysFirst(next, savedCopy, settings)) return savedSource
         val playable = resolveHandoffTrack(next) ?: return null
         if (playable.isLocalFile) {
             val localSource = resolveLocalSource(playable) ?: return null
@@ -1226,6 +1291,7 @@ class PlaybackController(
             DesktopDiagnostics.background("handoff resolve of ${next.title}", error)
             return null
         }
+        if (savedCopy != null && copyMatchesStream(next, savedCopy, resolved, settings)) return savedSource
         val enriched = playable.copy(
             title = resolved.title.ifBlank { playable.title },
             artist = resolved.artist.ifBlank { playable.artist },
@@ -1355,12 +1421,15 @@ class PlaybackController(
         val companion: AudioPlayer?
         val shouldAdvance = synchronized(transitionLock) {
             if (transitionJob !== ownerJob) return
-            if (preparedFromLocalLibrary) rejectedHandoffTrackId = preparedTrackId
+            preparedCopy?.let { copy ->
+                rejectedHandoffTrackId = preparedTrackId
+                rejectedHandoffCopyUrl = copy.url
+            }
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }
@@ -1389,7 +1458,7 @@ class PlaybackController(
                 preparedTrackId = ""
                 preparedTransitionMs = 0L
                 preparedStreamLabel = ""
-                preparedFromLocalLibrary = false
+                preparedCopy = null
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
@@ -1402,13 +1471,14 @@ class PlaybackController(
             advanced = candidate
             outgoing = player
             streamLabel = preparedStreamLabel
-            playingLibraryTrackId = if (preparedFromLocalLibrary) candidate.current?.id.orEmpty() else ""
+            playingLibraryTrackId = if (preparedCopy != null) candidate.current?.id.orEmpty() else ""
+            playingCopy = preparedCopy
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             transitionActive = false
         }
@@ -1419,7 +1489,9 @@ class PlaybackController(
         incoming.setMuted(internalState.value.muted)
         applySpeed(settingsStore.current.playbackSpeed, incoming)
         retriedTrackId = ""
+        failedStreamTrackId = ""
         rejectedLibraryTrackId = ""
+        rejectedCopyUrl = ""
         rejectedHandoffTrackId = ""
         consecutiveFailures = 0
         pendingResumeMs = incoming.positionMs()
@@ -1459,7 +1531,7 @@ class PlaybackController(
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             pendingPrepare = prepareJob
@@ -1503,7 +1575,7 @@ class PlaybackController(
     private suspend fun prewarm(track: Track) {
         val settings = settingsStore.current
         try {
-            if (!settings.preferOnlineAudio && !track.isOffline && !track.live && findLibraryFile(track) != null) return
+            if (findSavedCopy(track, settings)?.let { copyPlaysFirst(track, it, settings) } == true) return
             val playable = if (track.videoUrl.isNotBlank()) {
                 track
             } else {
@@ -1695,7 +1767,10 @@ class PlaybackController(
     private fun handleFailure(reason: String) {
         val track = internalState.value.queue.current ?: return
         val libraryFileFailed = playingLibraryTrackId == track.id
-        if (libraryFileFailed) rejectedLibraryTrackId = track.id
+        if (libraryFileFailed) {
+            rejectedCopyUrl = if (rejectedLibraryTrackId == track.id) "" else playingCopy?.url.orEmpty()
+            rejectedLibraryTrackId = track.id
+        }
         if (internalState.value.status == PlaybackStatus.PAUSED) {
             if (!recoveryPending && !track.isLocalFile && !libraryFileFailed) resolver.invalidate(track)
             recoveryPending = true
@@ -1825,6 +1900,9 @@ internal fun resolveLocalSource(track: Track): LocalMediaSource? {
     val file = resolveLocalFile(track.offlinePath) ?: return null
     return LocalMediaSource(
         url = file.toUri().toASCIIString(),
-        label = track.offlineMediaLabel.ifBlank { "Local" }
+        label = track.offlineMediaLabel.ifBlank { "Local" },
+        sizeBytes = runCatching { java.nio.file.Files.size(file) }.getOrDefault(0L),
+        durationMs = track.durationMs,
+        sponsorSegments = track.offlineSponsorSegments
     )
 }

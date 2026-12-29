@@ -4136,7 +4136,7 @@ class PlaybackService : MediaLibraryService() {
         streamedAudioTrack()?.let { PreferredLocalAudio.get(this).fallsBackToCopy(it) } == true
 
     private fun streamedAudioTrack(): Track? {
-        if (!PreferredLocalAudio.get(this).prefersOnline() || isCurrentPlaybackLocal()) return null
+        if (!PreferredLocalAudio.get(this).streamMayReplaceCopy() || isCurrentPlaybackLocal()) return null
         if (mediaSession?.player?.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) return null
         return queueEngine.state.value.currentTrack
     }

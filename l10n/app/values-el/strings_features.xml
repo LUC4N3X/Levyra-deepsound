@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Προτίμηση τοπικού ήχου</string>
     <string name="prefer_online_audio_subtitle">Κάνει ροή στην ποιότητα που επέλεξες όταν υπάρχει σύνδεση. Τα αποθηκευμένα αντίγραφα παίζουν εκτός σύνδεσης ή αν αποτύχει η ροή.</string>
     <string name="prefer_online_audio_title">Προτίμηση ήχου στο διαδίκτυο</string>
+    <string name="highest_quality_audio_title">Αναπαραγωγή στην υψηλότερη ποιότητα</string>
+    <string name="highest_quality_audio_subtitle">Συγκρίνει το αποθηκευμένο αντίγραφο με την ποιότητα της ροής και παίζει το καλύτερο.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Μίκτης bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Εφαρμόστηκε</string>

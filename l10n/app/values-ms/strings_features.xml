@@ -723,6 +723,8 @@
     <string name="prefer_local_audio_title">Utamakan audio setempat</string>
     <string name="prefer_online_audio_subtitle">Menstrim pada kualiti pilihan anda apabila bersambung. Salinan tersimpan dimainkan di luar talian atau jika penstriman gagal.</string>
     <string name="prefer_online_audio_title">Utamakan audio dalam talian</string>
+    <string name="highest_quality_audio_title">Main kualiti tertinggi</string>
+    <string name="highest_quality_audio_subtitle">Membandingkan salinan tersimpan dengan kualiti penstriman dan memainkan yang lebih baik.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Pengadun bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Digunakan</string>

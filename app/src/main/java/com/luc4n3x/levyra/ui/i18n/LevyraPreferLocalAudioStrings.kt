@@ -5,7 +5,9 @@ internal data class PreferLocalAudioCopy(
     val subtitle: String,
     val permissionNeeded: String,
     val onlineTitle: String,
-    val onlineSubtitle: String
+    val onlineSubtitle: String,
+    val highestQualityTitle: String,
+    val highestQualitySubtitle: String
 )
 
 internal fun preferLocalAudioCopy(code: String): PreferLocalAudioCopy =
@@ -15,7 +17,9 @@ internal fun preferLocalAudioCopy(code: String): PreferLocalAudioCopy =
             subtitle = p["prefer_local_audio_subtitle"],
             permissionNeeded = p["prefer_local_audio_permission_needed"],
             onlineTitle = p["prefer_online_audio_title"],
-            onlineSubtitle = p["prefer_online_audio_subtitle"]
+            onlineSubtitle = p["prefer_online_audio_subtitle"],
+            highestQualityTitle = p["highest_quality_audio_title"],
+            highestQualitySubtitle = p["highest_quality_audio_subtitle"]
         )
     }
 
