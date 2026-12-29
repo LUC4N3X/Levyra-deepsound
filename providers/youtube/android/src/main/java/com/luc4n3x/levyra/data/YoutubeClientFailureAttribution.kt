@@ -50,7 +50,11 @@ internal object YoutubeClientFailureAttribution {
         PlaybackFailureKind.ServerError
     )
 
+    fun playabilityReason(playability: JSONObject?): String =
+        if (isAgeGated(playability)) AGE_GATE_REASON else playability?.optString("reason").orEmpty()
+
     fun playabilityScope(playability: JSONObject?): YoutubeClientFailureScope {
+        if (isAgeGated(playability)) return YoutubeClientFailureScope.NOT_ATTRIBUTABLE
         val status = playability?.optString("status").orEmpty()
         val messages = playability?.optJSONArray("messages")
         val text = buildString {
@@ -103,5 +107,9 @@ internal object YoutubeClientFailureAttribution {
         }
     }
 
+    private fun isAgeGated(playability: JSONObject?): Boolean =
+        playability?.has("desktopLegacyAgeGateReason") == true
+
+    private const val AGE_GATE_REASON = "This video is age-restricted"
     private const val MAX_CAUSE_DEPTH = 8
 }

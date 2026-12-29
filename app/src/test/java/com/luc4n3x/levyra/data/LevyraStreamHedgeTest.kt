@@ -46,10 +46,10 @@ class LevyraStreamHedgeTest {
 
         assertEquals(
             listOf(
-                PlaybackAudioStrategy.REEL_AUDIO,
                 PlaybackAudioStrategy.PERSISTED,
                 PlaybackAudioStrategy.DIRECT,
                 PlaybackAudioStrategy.REEL_MUXED,
+                PlaybackAudioStrategy.REEL_AUDIO,
                 PlaybackAudioStrategy.SEARCH
             ),
             orderAudioStrategiesForQuality(bundled, "High")
