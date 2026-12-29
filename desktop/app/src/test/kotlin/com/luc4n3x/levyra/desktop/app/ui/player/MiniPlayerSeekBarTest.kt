@@ -53,6 +53,27 @@ class MiniPlayerSeekBarTest {
         }
     }
 
+    @Test
+    fun aDragStaysIgnoredWhenItsTrackComesBack() {
+        val seeks = mutableListOf<Long>()
+        var state by mutableStateOf(playing(durationMs = 200_000L))
+        ImageComposeScene(432, 16) { MiniPlayerSeekBar(state, "Seek") { seeks += it } }.use { scene ->
+            scene.pointer(PointerEventType.Press, 116f)
+            scene.pointer(PointerEventType.Move, 216f)
+            state = playing(durationMs = 300_000L, id = "b")
+            scene.pointer(PointerEventType.Move, 266f)
+            state = playing(durationMs = 200_000L)
+            scene.pointer(PointerEventType.Move, 316f)
+            scene.pointer(PointerEventType.Release, 316f)
+            assertEquals(emptyList<Long>(), seeks)
+            scene.pointer(PointerEventType.Press, 116f)
+            scene.pointer(PointerEventType.Move, 216f)
+            scene.pointer(PointerEventType.Move, 316f)
+            scene.pointer(PointerEventType.Release, 316f)
+            assertEquals(listOf(150_000L), seeks)
+        }
+    }
+
     private fun playing(durationMs: Long, id: String = "a") = PlaybackUiState(
         queue = PlayerQueue(items = listOf(Track(id = id, title = id, videoUrl = "https://example.com/$id")), index = 0),
         durationMs = durationMs

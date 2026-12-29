@@ -150,9 +150,10 @@ private fun FloatingPlayerSeek(
     val strings = LocalLevyraStrings.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var positionMs by remember(state) { mutableLongStateOf(state.positionMs) }
-    var draggedMediaId by remember { mutableStateOf<String?>(null) }
+    val currentSong = remember(state.mediaId) { Any() }
+    var draggedSong by remember { mutableStateOf<Any?>(null) }
     var dragFraction by remember { mutableStateOf<Float?>(null) }
-    val shownDrag = dragFraction?.takeIf { draggedMediaId == state.mediaId }
+    val shownDrag = dragFraction?.takeIf { draggedSong === currentSong }
     LaunchedEffect(state, lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             positionMs = actions.positionMs()
@@ -170,15 +171,15 @@ private fun FloatingPlayerSeek(
     LevyraSlider(
         value = fraction,
         onValueChange = {
-            if (draggedMediaId == null) draggedMediaId = state.mediaId
+            if (draggedSong == null) draggedSong = currentSong
             dragFraction = it
         },
         onValueChangeFinished = {
-            dragFraction?.takeIf { draggedMediaId == state.mediaId }?.let { target ->
+            dragFraction?.takeIf { draggedSong === currentSong }?.let { target ->
                 positionMs = (target * state.durationMs).toLong()
                 actions.seekTo(positionMs)
             }
-            draggedMediaId = null
+            draggedSong = null
             dragFraction = null
         },
         modifier = modifier

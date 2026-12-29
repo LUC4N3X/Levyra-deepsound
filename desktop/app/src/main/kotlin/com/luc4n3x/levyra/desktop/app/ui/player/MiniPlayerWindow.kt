@@ -286,19 +286,19 @@ private fun MiniPlayerContent(
 
 @Composable
 internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) {
-    val trackId = state.current?.id
-    var draggedTrackId by remember { mutableStateOf<String?>(null) }
+    val currentTrack = remember(state.current?.id) { Any() }
+    var draggedTrack by remember { mutableStateOf<Any?>(null) }
     var dragFraction by remember { mutableStateOf<Float?>(null) }
     val duration = state.durationMs
     LevyraSlider(
-        fraction = dragFraction?.takeIf { draggedTrackId == trackId } ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,
+        fraction = dragFraction?.takeIf { draggedTrack === currentTrack } ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,
         onFractionChange = {
-            if (draggedTrackId == null) draggedTrackId = trackId
+            if (draggedTrack == null) draggedTrack = currentTrack
             dragFraction = it
         },
         onChangeFinished = {
-            dragFraction?.takeIf { draggedTrackId == trackId }?.let { onSeek((it * duration).toLong()) }
-            draggedTrackId = null
+            dragFraction?.takeIf { draggedTrack === currentTrack }?.let { onSeek((it * duration).toLong()) }
+            draggedTrack = null
             dragFraction = null
         },
         enabled = state.current != null && duration > 0L,
