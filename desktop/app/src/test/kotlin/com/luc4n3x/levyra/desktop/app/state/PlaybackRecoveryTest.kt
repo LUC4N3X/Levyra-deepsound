@@ -378,6 +378,35 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aLibraryCopyThatBreaksAroundAHandoffLeavesTheDownload() = runTest {
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps")
+        for (handoffStarts in listOf(true, false)) {
+            val companion = FakePlayer().apply { canStartPrepared = handoffStarts }
+            val player = FakePlayer(companion)
+            val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+            val controller = controller(backgroundScope, player, resolver, findDownload = { download },
+                findLibraryFile = { savedCopy }, preload = true, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+            try {
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                assertEquals(savedCopy.url, companion.preparedUrl)
+
+                player.events.emit(PlayerEvent.Finished)
+                runCurrent()
+                if (handoffStarts) {
+                    assertEquals(savedCopy.url, companion.playingUrl)
+                    companion.events.emit(PlayerEvent.Failed("File changed"))
+                    runCurrent()
+                }
+                assertEquals("two", controller.state.value.current?.id)
+                assertEquals(download.url, (if (handoffStarts) companion else player).playingUrl)
+            } finally { controller.shutdown() }
+        }
+    }
+
     @Test fun highestQualityMeasuresALibraryFileWithItsOwnDuration() = runTest {
         val player = FakePlayer()
         val libraryFile = LocalMediaSource("file:///music/one.m4a", "AAC · 44.1kHz", 8_000_000L, 200_000L)

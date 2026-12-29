@@ -141,7 +141,7 @@ class PlaybackController(
     private var preparedTrackId: String = ""
     private var preparedTransitionMs: Long = 0L
     private var preparedStreamLabel: String = ""
-    private var preparedFromLocalLibrary = false
+    private var preparedCopyUrl = ""
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var playingCopyUrl = ""
     @Volatile private var rejectedLibraryTrackId = ""
@@ -150,6 +150,7 @@ class PlaybackController(
     @Volatile private var silentPositionMs = 0L
     @Volatile private var streamHeard = false
     @Volatile private var rejectedHandoffTrackId = ""
+    @Volatile private var rejectedHandoffCopyUrl = ""
     private var handoffAttemptedTrackId: String = ""
     private var transitionActive: Boolean = false
     private var outgoingFinishedDuringTransition = false
@@ -719,7 +720,7 @@ class PlaybackController(
             retriedTrackId = ""
             failedStreamTrackId = ""
             rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
-            rejectedCopyUrl = ""
+            rejectedCopyUrl = if (rejectedLibraryTrackId.isEmpty()) "" else rejectedHandoffCopyUrl
             rejectedHandoffTrackId = ""
         }
         val skipLibraryFile = rejectedLibraryTrackId == track.id
@@ -1218,7 +1219,10 @@ class PlaybackController(
             currentCoroutineContext().ensureActive()
             if (!companion.prepare(source.url, 0L)) {
                 if (source.fromLocalLibrary) synchronized(transitionLock) {
-                    if (prepareJob === ownerJob) rejectedHandoffTrackId = next.id
+                    if (prepareJob === ownerJob) {
+                        rejectedHandoffTrackId = next.id
+                        rejectedHandoffCopyUrl = source.url
+                    }
                 }
                 return
             }
@@ -1240,7 +1244,7 @@ class PlaybackController(
                     preparedTrackId = nextKey
                     preparedTransitionMs = transitionMs
                     preparedStreamLabel = source.label
-                    preparedFromLocalLibrary = source.fromLocalLibrary
+                    preparedCopyUrl = if (source.fromLocalLibrary) source.url else ""
                     true
                 }
             }
@@ -1415,12 +1419,15 @@ class PlaybackController(
         val companion: AudioPlayer?
         val shouldAdvance = synchronized(transitionLock) {
             if (transitionJob !== ownerJob) return
-            if (preparedFromLocalLibrary) rejectedHandoffTrackId = preparedTrackId
+            if (preparedCopyUrl.isNotEmpty()) {
+                rejectedHandoffTrackId = preparedTrackId
+                rejectedHandoffCopyUrl = preparedCopyUrl
+            }
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopyUrl = ""
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }
@@ -1449,7 +1456,7 @@ class PlaybackController(
                 preparedTrackId = ""
                 preparedTransitionMs = 0L
                 preparedStreamLabel = ""
-                preparedFromLocalLibrary = false
+                preparedCopyUrl = ""
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
@@ -1462,14 +1469,14 @@ class PlaybackController(
             advanced = candidate
             outgoing = player
             streamLabel = preparedStreamLabel
-            playingLibraryTrackId = if (preparedFromLocalLibrary) candidate.current?.id.orEmpty() else ""
-            playingCopyUrl = ""
+            playingLibraryTrackId = if (preparedCopyUrl.isNotEmpty()) candidate.current?.id.orEmpty() else ""
+            playingCopyUrl = preparedCopyUrl
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopyUrl = ""
             handoffAttemptedTrackId = ""
             transitionActive = false
         }
@@ -1522,7 +1529,7 @@ class PlaybackController(
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedFromLocalLibrary = false
+            preparedCopyUrl = ""
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             pendingPrepare = prepareJob
