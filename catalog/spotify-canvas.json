@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T00:45:39Z",
+  "generatedAt": "2026-12-29T06:31:18Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -348,7 +348,7 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "The Art of Loving",
+      "album": "Man I Need",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
@@ -465,9 +465,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -504,13 +504,6 @@
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6zlR5ttMfMNmwf2lecU9Cc/video/c376916e9524470db551c735393b9866.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "Man I Need",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1790,7 +1783,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -3115,6 +3108,13 @@
       "artist": "The Neighbourhood",
       "album": "Hard To Imagine The Neighbourhood Ever Changing",
       "url": "https://canvaz.scdn.co/upload/artist/77SW9BnxLY8rJ0RciFqkHh/video/0cd13f8254c44c5d91d9318f72d80703.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "The One That Got Away",
+      "artist": "Katy Perry",
+      "album": "Teenage Dream",
+      "url": "https://canvaz.scdn.co/upload/artist/6jJ0s89eD6GaHleKKya26X/video/f374d8ce515d475489868ec09202c9a1.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4910,13 +4910,6 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Last Thing You Need (from GTAVI: The Album)",
       "artist": "Morgan Wallen, Grand Theft Auto VI",
       "album": "Last Thing You Need (from GTAVI: The Album)",
@@ -5096,6 +5089,13 @@
       "artist": "J Balvin, Bad Bunny",
       "album": "OASIS",
       "url": "https://canvaz.scdn.co/upload/artist/1vyhD5VmyZ7KMfW5gqLgo5/video/146e1d380a254754a481eddbe30d3d90.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5803,13 +5803,6 @@
       "artist": "Blessd, Anuel AA, Yan Block, Luar La L, Kris R., ROA",
       "album": "EL MEJOR HOMBRE DEL MUNDO",
       "url": "https://canvaz.scdn.co/upload/artist/1TA5sGRlKUJXBN4ZyJuDIX/video/24c3ba1b8fd84489842a82e0b87dae25.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "El Teléfono",
-      "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
