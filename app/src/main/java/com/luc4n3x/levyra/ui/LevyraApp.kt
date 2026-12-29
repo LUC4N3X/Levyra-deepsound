@@ -815,7 +815,7 @@ import com.luc4n3x.levyra.ui.settings.NetworkSettingsPanel
 import com.luc4n3x.levyra.data.storypost.isStoryPost
 import com.luc4n3x.levyra.ui.storypost.StoryPostPlayer
 import com.luc4n3x.levyra.ui.settings.DeviceIntegrationSettingsPanel
-import com.luc4n3x.levyra.ui.settings.PreferLocalAudioSettingsPanel
+import com.luc4n3x.levyra.ui.settings.audioSourceSettingsItems
 import com.luc4n3x.levyra.ui.settings.DOWNLOADS_ADVANCED_SEARCH_IDS
 import com.luc4n3x.levyra.ui.settings.SETTINGS_CATEGORY_AUDIO
 import com.luc4n3x.levyra.ui.settings.settingsCategoryTitle
@@ -20251,9 +20251,7 @@ private fun SettingsOverlay(
                                 )
                             }
                             item { com.luc4n3x.levyra.ui.settings.LocalModeSettingsPanel() }
-                            item { PreferLocalAudioSettingsPanel() }
-                            item { com.luc4n3x.levyra.ui.settings.PreferOnlineAudioSettingsPanel() }
-                            item { com.luc4n3x.levyra.ui.settings.PreferHighestQualityAudioSettingsPanel() }
+                            audioSourceSettingsItems()
                             item { com.luc4n3x.levyra.ui.settings.LiveRadioSongArtworkSettingsPanel() }
                             item { DeviceIntegrationSettingsPanel() }
                             item {

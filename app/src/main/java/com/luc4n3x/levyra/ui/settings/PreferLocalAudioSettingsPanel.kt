@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.ui.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudQueue
 import androidx.compose.material.icons.rounded.Equalizer
@@ -20,8 +21,14 @@ import com.luc4n3x.levyra.ui.SettingsToggle
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.preferLocalAudioCopy
 
+internal fun LazyListScope.audioSourceSettingsItems() {
+    item { PreferLocalAudioSettingsPanel() }
+    item { PreferOnlineAudioSettingsPanel() }
+    item { PreferHighestQualityAudioSettingsPanel() }
+}
+
 @Composable
-internal fun PreferLocalAudioSettingsPanel() {
+private fun PreferLocalAudioSettingsPanel() {
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
@@ -57,7 +64,7 @@ internal fun PreferLocalAudioSettingsPanel() {
 }
 
 @Composable
-internal fun PreferOnlineAudioSettingsPanel() {
+private fun PreferOnlineAudioSettingsPanel() {
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
@@ -76,7 +83,7 @@ internal fun PreferOnlineAudioSettingsPanel() {
 }
 
 @Composable
-internal fun PreferHighestQualityAudioSettingsPanel() {
+private fun PreferHighestQualityAudioSettingsPanel() {
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
