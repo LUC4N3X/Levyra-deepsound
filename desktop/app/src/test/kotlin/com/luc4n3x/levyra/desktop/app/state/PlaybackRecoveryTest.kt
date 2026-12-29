@@ -234,6 +234,22 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun lateBufferingAfterASeekDoesNotUndoAPause() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            controller.seekTo(5_000)
+            controller.pause()
+            player.events.emit(PlayerEvent.Paused)
+            player.events.emit(PlayerEvent.Buffering(100f))
+            runCurrent()
+            assertEquals(PlaybackStatus.PAUSED, controller.state.value.status)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun seekingInAStreamThatOnlyBuffersStillReachesTheDownload() = runTest {
         val player = FakePlayer()
         val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { savedCopy }, preferOnline = true)

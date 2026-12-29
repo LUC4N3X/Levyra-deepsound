@@ -1635,7 +1635,7 @@ class PlaybackController(
             is PlayerEvent.Opening ->
                 internalState.update { state -> state.copy(status = PlaybackStatus.OPENING) }
 
-            is PlayerEvent.Buffering -> if (internalState.value.status != PlaybackStatus.PLAYING) {
+            is PlayerEvent.Buffering -> if (internalState.value.status !in SETTLED_STATUSES) {
                 internalState.update { state -> state.copy(status = PlaybackStatus.BUFFERING) }
             }
 
