@@ -12,6 +12,7 @@ import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStatus
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStore
 import com.luc4n3x.levyra.desktop.core.storage.MP3_DOWNLOAD_LABEL
+import com.luc4n3x.levyra.desktop.core.storage.PROVIDER_IDENTITY_PREFIX
 import com.luc4n3x.levyra.desktop.core.storage.downloadId
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.desktop.core.stream.ResolvedAudio
@@ -423,7 +424,7 @@ class OfflineDownloadController(
                 temporaryPath = "",
                 bytesDownloaded = completedSize,
                 totalBytes = completedSize,
-                mediaLabel = finishedDownloadLabel(resolved),
+                mediaLabel = if (preserveSource) resolved.label else MP3_DOWNLOAD_LABEL,
                 streamIdentity = currentStreamIdentity,
                 sponsorSegments = sponsorSegments,
                 error = ""
@@ -698,19 +699,13 @@ internal object OfflinePartialFileMigration {
     private const val PART_SUFFIX_LENGTH = 5
 }
 
-internal fun finishedDownloadLabel(resolved: ResolvedAudio): String = when {
-    resolved.codec.isNotBlank() -> resolved.label
-    resolved.sourceIdentity.isBlank() -> MP3_DOWNLOAD_LABEL
-    else -> "${resolved.label.substringBefore(" · ")} · $MP3_DOWNLOAD_LABEL"
-}
-
 internal object OfflineStreamIdentity {
     private val stableQueryKeys = listOf("itag", "clen", "dur", "lmt", "mime", "id")
     private const val HASH_BYTES = 16
 
     fun from(track: Track, resolved: ResolvedAudio): String {
         if (resolved.sourceIdentity.isNotBlank() && resolved.contentLength > 0L) {
-            return "provider:${resolved.sourceIdentity}:${resolved.contentLength}:${resolved.codec}"
+            return "$PROVIDER_IDENTITY_PREFIX${resolved.sourceIdentity}:${resolved.contentLength}:${resolved.codec}"
         }
         val query = runCatching { URI(resolved.url).rawQuery }.getOrNull().orEmpty()
         val parameters = query

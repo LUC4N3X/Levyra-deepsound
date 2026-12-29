@@ -490,23 +490,24 @@ class PlaybackRecoveryTest {
     }
 
     @Test fun onlyYoutubeDownloadsWithoutSegmentsAskForThem() = runTest {
-        fun converted(sourceIdentity: String) = finishedDownloadLabel(
-            ResolvedAudio("", "Provider · 320 kbps", 0, 0, "", "", "", sourceIdentity = sourceIdentity))
-        val expectedRequests = mapOf(
-            "Provider · 320 kbps" to 0,
-            converted("provider:one") to 0,
-            converted("") to 1,
-            "AAC · 130 kbps · itag 140" to 1
+        fun download(label: String, streamIdentity: String) = DownloadRecord("one", track("one"),
+            filePath = "/downloads/one.m4a", mediaLabel = label, streamIdentity = streamIdentity).playableTrack()
+        val expectedRequests = listOf(
+            download("Provider · 320 kbps", "provider:source:1:900:mp4a") to 0,
+            download("Provider · FLAC", "") to 0,
+            download("MP3 · 256 kbps", "provider:source:1:900:") to 0,
+            download("MP3 · 256 kbps", "0a1b2c") to 1,
+            download("AAC · 130 kbps · itag 140", "") to 1
         )
-        for ((label, expected) in expectedRequests) {
+        for ((download, expected) in expectedRequests) {
             val requests = mutableListOf<String>()
             val controller = controller(backgroundScope, FakePlayer(), FakeResolver(),
                 sponsorBlock = recordingSponsorBlock(requests))
             try {
                 runCurrent()
-                controller.playTrack(track("one").copy(offlinePath = "/downloads/one.m4a", offlineMediaLabel = label))
+                controller.playTrack(download)
                 runCurrent()
-                assertEquals(label, expected, requests.size)
+                assertEquals(download.offlineMediaLabel, expected, requests.size)
             } finally { controller.shutdown() }
         }
     }

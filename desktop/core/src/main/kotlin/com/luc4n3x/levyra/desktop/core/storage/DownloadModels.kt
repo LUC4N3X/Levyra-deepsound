@@ -15,6 +15,7 @@ enum class DownloadStatus {
 }
 
 const val MP3_DOWNLOAD_LABEL = "MP3 · 256 kbps"
+const val PROVIDER_IDENTITY_PREFIX = "provider:"
 
 val Track.isYoutubeDownload: Boolean
     get() = offlineMediaLabel == MP3_DOWNLOAD_LABEL || "itag " in offlineMediaLabel
@@ -54,9 +55,16 @@ data class DownloadRecord(
     val isPlayable: Boolean
         get() = status == DownloadStatus.COMPLETED && filePath.isNotBlank()
 
+    private val playableLabel: String
+        get() = if (mediaLabel == MP3_DOWNLOAD_LABEL && streamIdentity.startsWith(PROVIDER_IDENTITY_PREFIX)) {
+            "${streamIdentity.removePrefix(PROVIDER_IDENTITY_PREFIX).substringBefore(':')} · $mediaLabel"
+        } else {
+            mediaLabel
+        }
+
     fun playableTrack(): Track = track.copy(
         offlinePath = filePath,
-        offlineMediaLabel = mediaLabel,
+        offlineMediaLabel = playableLabel,
         offlineSponsorSegments = sponsorSegments
     )
 }
