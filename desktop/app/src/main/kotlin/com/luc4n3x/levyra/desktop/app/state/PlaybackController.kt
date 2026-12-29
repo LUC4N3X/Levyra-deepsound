@@ -143,7 +143,9 @@ class PlaybackController(
     private var preparedStreamLabel: String = ""
     private var preparedFromLocalLibrary = false
     @Volatile private var playingLibraryTrackId = ""
+    @Volatile private var playingCopyUrl = ""
     @Volatile private var rejectedLibraryTrackId = ""
+    @Volatile private var rejectedCopyUrl = ""
     @Volatile private var failedStreamTrackId = ""
     @Volatile private var silentPositionMs = 0L
     @Volatile private var streamHeard = false
@@ -717,6 +719,7 @@ class PlaybackController(
             retriedTrackId = ""
             failedStreamTrackId = ""
             rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
+            rejectedCopyUrl = ""
             rejectedHandoffTrackId = ""
         }
         val skipLibraryFile = rejectedLibraryTrackId == track.id
@@ -757,7 +760,8 @@ class PlaybackController(
             return
         }
         val settings = settingsStore.current
-        val savedCopy = if (skipLibraryFile) null else findSavedCopy(track, settings)
+        val brokenCopyUrl = rejectedCopyUrl
+        val savedCopy = if (skipLibraryFile && brokenCopyUrl.isEmpty()) null else findSavedCopy(track, settings, brokenCopyUrl)
         currentCoroutineContext().ensureActive()
         if (!isCurrentPlayback(track, generation)) return
         if (savedCopy != null && copyPlaysFirst(track, savedCopy, settings)) {
@@ -788,12 +792,16 @@ class PlaybackController(
         beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
     }
 
-    private suspend fun findSavedCopy(track: Track, settings: DesktopSettings): LocalMediaSource? {
+    private suspend fun findSavedCopy(track: Track, settings: DesktopSettings, brokenCopyUrl: String = ""): LocalMediaSource? {
         if (track.isOffline || track.live) return null
-        if (settings.highestQualityAudio) {
-            return listOfNotNull(findDownload(track), findLibraryFile(track)).maxByOrNull { copyTier(it, track.durationMs) }
+        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio) {
+            findDownload(track)?.takeIf { it.url != brokenCopyUrl }
+        } else {
+            null
         }
-        return (if (settings.preferOnlineAudio) findDownload(track) else null) ?: findLibraryFile(track)
+        if (download != null && !settings.highestQualityAudio) return download
+        val libraryFile = findLibraryFile(track)?.takeIf { it.url != brokenCopyUrl }
+        return listOfNotNull(download, libraryFile).maxByOrNull { copyTier(it, track.durationMs) }
     }
 
     private fun copyPlaysFirst(track: Track, copy: LocalMediaSource, settings: DesktopSettings): Boolean = when {
@@ -828,6 +836,7 @@ class PlaybackController(
         generation: Long
     ) {
         playingLibraryTrackId = track.id
+        playingCopyUrl = copy.url
         beginLocalPlayback(activePlayer, track, copy, startAtMs, generation)
     }
 
@@ -1454,6 +1463,7 @@ class PlaybackController(
             outgoing = player
             streamLabel = preparedStreamLabel
             playingLibraryTrackId = if (preparedFromLocalLibrary) candidate.current?.id.orEmpty() else ""
+            playingCopyUrl = ""
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
@@ -1472,6 +1482,7 @@ class PlaybackController(
         retriedTrackId = ""
         failedStreamTrackId = ""
         rejectedLibraryTrackId = ""
+        rejectedCopyUrl = ""
         rejectedHandoffTrackId = ""
         consecutiveFailures = 0
         pendingResumeMs = incoming.positionMs()
@@ -1747,7 +1758,10 @@ class PlaybackController(
     private fun handleFailure(reason: String) {
         val track = internalState.value.queue.current ?: return
         val libraryFileFailed = playingLibraryTrackId == track.id
-        if (libraryFileFailed) rejectedLibraryTrackId = track.id
+        if (libraryFileFailed) {
+            rejectedCopyUrl = if (rejectedLibraryTrackId == track.id) "" else playingCopyUrl
+            rejectedLibraryTrackId = track.id
+        }
         if (internalState.value.status == PlaybackStatus.PAUSED) {
             if (!recoveryPending && !track.isLocalFile && !libraryFileFailed) resolver.invalidate(track)
             recoveryPending = true

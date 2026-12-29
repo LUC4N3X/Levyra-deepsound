@@ -301,6 +301,9 @@ changes.
   download, so its extension gives the format. A failed library lookup must not
   discard a readable download, and `failedStreamTrackId` lasts for one play: clear
   it on the automatic handoff too.
+- A download that wins over the stream keeps its online source, so SponsorBlock must
+  load its saved segments by URI. When a saved copy fails, exclude only that file:
+  the other copy may still play.
 
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit

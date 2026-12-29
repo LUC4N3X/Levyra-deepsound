@@ -359,6 +359,23 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aBrokenLibraryCopyLeavesTheDownloadAsFallback() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps")
+        val controller = controller(backgroundScope, player, resolver, findDownload = { download },
+            findLibraryFile = { savedCopy }, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("File changed"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("File changed"))
+            runCurrent()
+            assertEquals(listOf(savedCopy.url to 0L, download.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun highestQualityMeasuresTheCopyWithTheResolvedDuration() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { label = "Opus · 137 kbps · itag 251"; durationMs = 200_000L }

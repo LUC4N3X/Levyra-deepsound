@@ -8040,20 +8040,19 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         sponsorSegments = emptyList()
         sponsorSkipTracker.reset()
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
-        val downloaded = track.source.equals("Offline", ignoreCase = true)
+        val savedFile = track.source.equals("Offline", ignoreCase = true) || track.isPreferredLocalSubstitute()
         if (
             !_state.value.sponsorBlockEnabled ||
-            (!downloaded && isLocalPlaybackTrack(track)) ||
-            track.isPreferredLocalSubstitute() ||
+            (!savedFile && isLocalPlaybackTrack(track)) ||
             track.id.isBlank() ||
-            (!downloaded && track.id.startsWith("chart-"))
+            (!savedFile && track.id.startsWith("chart-"))
         ) return
         sponsorSkipTracker.beginPlayback(track.id)
         val ticket = playbackGeneration.current()
-        offlineSponsorPlayback = if (downloaded) ticket to track.streamUrl else null
+        offlineSponsorPlayback = if (savedFile) ticket to track.streamUrl else null
         sponsorJob = viewModelScope.launch {
             val result = try {
-                if (downloaded) {
+                if (savedFile) {
                     withContext(Dispatchers.IO) {
                         decodeOfflineSponsorSegments(downloadedTracksDao.byUri(track.streamUrl)?.sponsorSegmentsJson.orEmpty())
                     }
