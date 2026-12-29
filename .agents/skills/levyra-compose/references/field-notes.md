@@ -183,3 +183,9 @@ Hard limits and traps found in Levyra Compose code.
 - An overlay with `pointerInput` hides the rows below it from touch, even for taps it ignores. `LevyraExpressiveScrollbar` took touches along its full height and swallowed the row menu for 1.4 s after each scroll. Only the thumb takes touches now (`LevyraFastScrollbarTouchTest`).
 - A drag to the bottom must target the last item: the estimate from row sizes ignores the bottom `contentPadding` and stopped short of the end.
 - Estimate visible rows from the median item size. A tall hero in the average makes a short playlist look long, so the bar shows near the top and then disappears.
+- Late rows above the first item (#1736): a lazy list keeps its first visible
+  key in place, so search suggestions that arrived after the results were
+  inserted off screen, under the search bar. Keep a row that can appear late
+  as an always present item (a 1 dp spacer while empty), and call
+  `requestScrollToItem(0)` when the user edits the query. Android Default skin
+  in tablet landscape: 2 of 8 searches hid the row before, 0 of 8 after.
