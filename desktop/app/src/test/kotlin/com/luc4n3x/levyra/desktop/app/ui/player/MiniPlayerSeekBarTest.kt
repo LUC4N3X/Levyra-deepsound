@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.desktop.app.ui.player
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.geometry.Offset
@@ -36,8 +39,22 @@ class MiniPlayerSeekBarTest {
         }
     }
 
-    private fun playing(durationMs: Long) = PlaybackUiState(
-        queue = PlayerQueue(items = listOf(Track(id = "a", title = "A", videoUrl = "https://example.com/a")), index = 0),
+    @Test
+    fun aDragHeldAcrossATrackChangeDoesNotSeekTheNewTrack() {
+        val seeks = mutableListOf<Long>()
+        var state by mutableStateOf(playing(durationMs = 200_000L))
+        ImageComposeScene(432, 16) { MiniPlayerSeekBar(state, "Seek") { seeks += it } }.use { scene ->
+            scene.pointer(PointerEventType.Press, 116f)
+            scene.pointer(PointerEventType.Move, 216f)
+            state = playing(durationMs = 300_000L, id = "b")
+            scene.pointer(PointerEventType.Move, 316f)
+            scene.pointer(PointerEventType.Release, 316f)
+            assertEquals(emptyList<Long>(), seeks)
+        }
+    }
+
+    private fun playing(durationMs: Long, id: String = "a") = PlaybackUiState(
+        queue = PlayerQueue(items = listOf(Track(id = id, title = id, videoUrl = "https://example.com/$id")), index = 0),
         durationMs = durationMs
     )
 

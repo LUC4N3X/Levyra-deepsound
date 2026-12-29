@@ -27,6 +27,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -285,8 +286,8 @@ private fun MiniPlayerContent(
 }
 
 @Composable
-internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) {
-    var dragFraction by remember(state.current?.id) { mutableStateOf<Float?>(null) }
+internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) = key(state.current?.id) {
+    var dragFraction by remember { mutableStateOf<Float?>(null) }
     val duration = state.durationMs
     LevyraSlider(
         fraction = dragFraction ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,

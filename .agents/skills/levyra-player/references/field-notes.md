@@ -283,7 +283,15 @@ changes.
   and Android Auto share one state. Never give the overlay the raw player.
 - The window has its own lifecycle and drops to `CREATED` with the screen off,
   so the position ticker stops while the music keeps playing.
-- The position is stored as a fraction of the free space. The pill then keeps
-  its corner after a rotation, a collapse or a font size change.
+- The saved horizontal position is the place of the cover, not of the whole
+  pill, because the cover is the only part with the same size open and closed.
+  Saving the pill position moved the cover 430 px sideways when the pill
+  closed in the middle of the screen. A pill at an edge is saved as 0 or 1, so
+  it keeps that edge after a rotation, a collapse or a font size change. In
+  right-to-left languages the cover is on the right side of the pill.
 - When the permission is revoked with the pill open, Android hides the window
   and the service keeps playing. The next open checks `canDrawOverlays` again.
+- TV support is decided by `isTelevision()` in the service, the setting and the
+  settings search. The TV interface mode is a user choice and can be off on a TV.
+- The first read of a `SharedPreferences` file blocks its caller, so
+  `follow` loads the saved place on `Dispatchers.IO` before the pill can open.

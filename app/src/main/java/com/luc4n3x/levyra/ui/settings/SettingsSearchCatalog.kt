@@ -69,12 +69,13 @@ internal fun settingsSearchEntries(
     strings: LevyraStrings,
     locale: Locale,
     updatesAvailable: Boolean,
-    aaudioOutputAvailable: Boolean
+    aaudioOutputAvailable: Boolean,
+    floatingPlayerAvailable: Boolean
 ): List<SettingsSearchEntry> {
     val categories = SettingsSearchCategories(strings, locale)
     return buildList {
         appearanceEntries(strings, categories)
-        playerEntries(strings, categories)
+        playerEntries(strings, categories, floatingPlayerAvailable)
         audioEntries(strings, categories, aaudioOutputAvailable)
         libraryEntries(strings, categories)
         systemEntries(strings, categories, updatesAvailable)
@@ -118,7 +119,11 @@ private fun MutableList<SettingsSearchEntry>.appearanceEntries(strings: LevyraSt
     entry("home.top_charts", strings.top50Charts, strings.showChartsCountry, "charts top 50", categories.home)
 }
 
-private fun MutableList<SettingsSearchEntry>.playerEntries(strings: LevyraStrings, categories: SettingsSearchCategories) {
+private fun MutableList<SettingsSearchEntry>.playerEntries(
+    strings: LevyraStrings,
+    categories: SettingsSearchCategories,
+    floatingPlayerAvailable: Boolean
+) {
     val automation = strings.automationCopy()
     entry("player.video_quality", strings.videoQuality, strings.videoQualitySubtitle, "video quality resolution 1080p 720p", categories.player)
     entry("player.music_video_preference", strings.musicVideoPreference, strings.musicVideoPreferenceSubtitle, "music video audio song mode remember", categories.player)
@@ -153,7 +158,10 @@ private fun MutableList<SettingsSearchEntry>.playerEntries(strings: LevyraString
     entry("player.enhance_video_metadata", strings.enhanceVideoMetadata, strings.enhanceVideoMetadataSubtitle, "video metadata", categories.player)
     entry("audio.skip_silence", strings.skipSilence, strings.skipSilenceSubtitle, "silence skip", categories.audio)
     entry("player.keep_screen_on", strings.keepScreenOn, strings.keepScreenOnSubtitle, "keep screen awake display timeout sleep", categories.player)
-    entry("player.floating_player", floatingPlayerCopy(strings.code).title, floatingPlayerCopy(strings.code).subtitle, "floating player overlay bubble popup other apps", categories.player)
+    if (floatingPlayerAvailable) {
+        val floatingPlayer = floatingPlayerCopy(strings.code)
+        entry("player.floating_player", floatingPlayer.title, floatingPlayer.subtitle, "floating player overlay bubble popup other apps", categories.player)
+    }
     entry("smart_listening.bluetooth_resume", automation.bluetoothResume, automation.bluetoothResumeSubtitle, "bluetooth headphones car automation", categories.smartListening)
     entry("smart_listening.pause_on_mute", automation.pauseOnMute, automation.pauseOnMuteSubtitle, "mute volume automation", categories.smartListening)
     entry("downloads.auto_download_favorites", automation.autoDownloadFavorites, automation.autoDownloadFavoritesSubtitle, "download favorites automation", categories.downloads)

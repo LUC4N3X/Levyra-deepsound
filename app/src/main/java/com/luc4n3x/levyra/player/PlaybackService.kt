@@ -71,6 +71,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.MainActivity
+import com.luc4n3x.levyra.isTelevision
 import com.luc4n3x.levyra.automix.plan.AutoMixPreferences
 import com.luc4n3x.levyra.automix.plan.PlannerInput
 import com.luc4n3x.levyra.automix.plan.TransitionPlan
@@ -2229,8 +2230,10 @@ class PlaybackService : MediaLibraryService() {
             .build()
             .also(systemActions::attach)
             .also(studioWidgetSync::attach)
-        floatingPlayer = FloatingPlayerController(this, forwardingPlayer).also { controller ->
-            serviceScope.launch { prefs.floatingPlayerEnabledFlow.collect(controller::setEnabled) }
+        if (!isTelevision()) {
+            floatingPlayer = FloatingPlayerController(this, forwardingPlayer).also { controller ->
+                serviceScope.launch { controller.follow(prefs.floatingPlayerEnabledFlow) }
+            }
         }
         serviceScope.launch {
             autoLibrary.radioSkipTrackIds().collect { ids ->

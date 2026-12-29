@@ -12,6 +12,9 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import com.luc4n3x.levyra.ui.floatingplayer.FloatingPlayerActions
 import com.luc4n3x.levyra.ui.floatingplayer.FloatingPlayerUiState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 @OptIn(UnstableApi::class)
 internal class FloatingPlayerController(
@@ -22,6 +25,11 @@ internal class FloatingPlayerController(
     private var enabled = false
     private var dismissed = false
     private var window: FloatingPlayerWindow? = null
+
+    suspend fun follow(enabledSetting: Flow<Boolean>) = enabledSetting.collect { value ->
+        if (value) withContext(Dispatchers.IO) { FloatingPlayerWindow.loadPlacement(context) }
+        setEnabled(value)
+    }
 
     fun setEnabled(value: Boolean) {
         if (enabled == value) return

@@ -800,6 +800,7 @@ import com.luc4n3x.levyra.domain.YoutubeComment
 import com.luc4n3x.levyra.domain.YoutubeCommentsState
 import com.luc4n3x.levyra.domain.YoutubeEngagementState
 import com.luc4n3x.levyra.LevyraLaunchActions
+import com.luc4n3x.levyra.isTelevision
 import com.luc4n3x.levyra.domain.LevyraNetworkSettings
 import com.luc4n3x.levyra.domain.LevyraNetworkSettingsError
 import com.luc4n3x.levyra.domain.LevyraNetworkTestOutcome
@@ -18765,7 +18766,8 @@ private fun SettingsOverlay(
                 strings = strings,
                 locale = categoryLocale,
                 updatesAvailable = BuildConfig.UPSTREAM_UPDATES_ENABLED,
-                aaudioOutputAvailable = NativeAudioIntegration.isAaudioOutputSupported()
+                aaudioOutputAvailable = NativeAudioIntegration.isAaudioOutputSupported(),
+                floatingPlayerAvailable = !batteryContext.isTelevision()
             ),
             locale = categoryLocale
         )

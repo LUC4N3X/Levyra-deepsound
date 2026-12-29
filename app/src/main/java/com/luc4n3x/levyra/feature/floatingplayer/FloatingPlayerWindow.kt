@@ -19,6 +19,7 @@ import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +45,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraTheme
 import kotlin.math.hypot
+import kotlin.math.roundToInt
 import timber.log.Timber
 
 internal class FloatingPlayerWindow private constructor(
@@ -57,10 +59,12 @@ internal class FloatingPlayerWindow private constructor(
     override val savedStateRegistry: SavedStateRegistry get() = savedStateController.savedStateRegistry
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
-    private val store = context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
+    private val store = placementStore(context)
     private var anchor = FloatingPlayerAnchor().let {
         FloatingPlayerAnchor(store.getFloat(KEY_X, it.x), store.getFloat(KEY_Y, it.y))
     }
+    private val languageCode = LevyraPreferences(context).languageCode()
+    private val rtl = LevyraLanguageCatalog.isRtl(languageCode)
     private var expanded by mutableStateOf(store.getBoolean(KEY_EXPANDED, true))
     private var state by mutableStateOf(initialState)
     private val root = FloatingPlayerLayout(context, ::drag, ::savePlacement, ::place)
@@ -93,9 +97,8 @@ internal class FloatingPlayerWindow private constructor(
     private fun show() {
         savedStateController.performRestore(null)
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
-        val languageCode = LevyraPreferences(context).languageCode()
         val strings = LevyraStrings.forCode(languageCode)
-        val direction = if (LevyraLanguageCatalog.isRtl(languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
+        val direction = if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
         root.setViewTreeLifecycleOwner(this)
         root.setViewTreeSavedStateRegistryOwner(this)
         root.addView(
@@ -140,7 +143,7 @@ internal class FloatingPlayerWindow private constructor(
     private fun drag(deltaX: Float, deltaY: Float) {
         val area = availableArea()
         anchor = FloatingPlayerAnchor(
-            x = floatingPlayerFraction(anchor.x, deltaX, area.width, root.width),
+            x = horizontal(area).drag(anchor.x, deltaX),
             y = floatingPlayerFraction(anchor.y, deltaY, area.height, root.height)
         )
         place()
@@ -149,13 +152,20 @@ internal class FloatingPlayerWindow private constructor(
     private fun place() {
         if (lifecycleRegistry.currentState == Lifecycle.State.DESTROYED) return
         val area = availableArea()
-        val x = floatingPlayerOffset(anchor.x, area.width, root.width)
+        val x = horizontal(area).left(anchor.x).roundToInt()
         val y = floatingPlayerOffset(anchor.y, area.height, root.height)
         if (params.x == x && params.y == y) return
         params.x = x
         params.y = y
         windowManager.updateViewLayout(root, params)
     }
+
+    private fun horizontal(area: Size) = FloatingPlayerWidth(
+        screen = area.width,
+        pill = root.width,
+        cover = minOf(root.width, root.height),
+        coverOnRight = rtl
+    )
 
     private fun savePlacement() = store.edit {
         putFloat(KEY_X, anchor.x)
@@ -182,6 +192,13 @@ internal class FloatingPlayerWindow private constructor(
         private const val KEY_X = "x"
         private const val KEY_Y = "y"
         private const val KEY_EXPANDED = "expanded"
+
+        private fun placementStore(context: Context) = context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
+
+        @WorkerThread
+        fun loadPlacement(context: Context) {
+            placementStore(context).contains(KEY_X)
+        }
 
         fun open(context: Context, state: FloatingPlayerUiState, actions: FloatingPlayerActions): FloatingPlayerWindow? {
             val window = FloatingPlayerWindow(overlayContext(context), state, actions)
@@ -252,7 +269,8 @@ private class FloatingPlayerLayout(
             MotionEvent.ACTION_MOVE -> {
                 if (draggable && !dragging) {
                     dragging = hypot(event.rawX - downX, event.rawY - downY) > touchSlop
-                } else if (dragging) {
+                }
+                if (dragging) {
                     onDrag(event.rawX - lastX, event.rawY - lastY)
                 }
             }
