@@ -756,9 +756,7 @@ class PlaybackController(
         val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline, highestQuality)
         currentCoroutineContext().ensureActive()
         if (!isCurrentPlayback(track, generation)) return
-        if (savedCopy != null &&
-            ((!preferOnline && !highestQuality) || copyOutranksStream(savedCopy) || failedStreamTrackId == track.id)
-        ) {
+        if (savedCopy != null && savedCopyShouldPlay(track, savedCopy, preferOnline, highestQuality)) {
             playingLibraryTrackId = track.id
             beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
             return
@@ -789,6 +787,12 @@ class PlaybackController(
 
     private suspend fun findSavedCopy(track: Track, preferOnline: Boolean, highestQuality: Boolean = false): LocalMediaSource? =
         (if (preferOnline || highestQuality) findDownload(track) else null) ?: findLibraryFile(track)
+
+    private fun savedCopyShouldPlay(track: Track, savedCopy: LocalMediaSource, preferOnline: Boolean, highestQuality: Boolean): Boolean {
+        if (failedStreamTrackId == track.id) return true
+        if (!highestQuality) return !preferOnline
+        return copyOutranksStream(savedCopy)
+    }
 
     private fun copyOutranksStream(copy: LocalMediaSource): Boolean {
         val settings = settingsStore.current
@@ -1851,14 +1855,26 @@ internal fun desktopStreamQualityRank(quality: AudioQuality): Int = when (qualit
     AudioQuality.HIGH -> 320
 }
 
+private val desktopSlashResolution = Regex("(\\d{2,3})\\s*/\\s*(\\d{1,2})")
+private val desktopBitRateResolution = Regex("(\\d{1,2})\\s*-bit\\s*/\\s*(\\d{2,3})")
+
 internal fun desktopAudioQualityRank(label: String?): Int {
     val text = label?.lowercase() ?: return 0
     val flac = "flac" in text || "lossless" in text
-    val res = Regex("(\\d{2,3})/(\\d{1,2})").find(text)?.groupValues
-    if ("hi-res" in text || (flac && res != null && (res[1].toInt() >= 48 || res[2].toInt() > 16))) return 2_304
+    if ("hi-res" in text || (flac && desktopResolutionIsHiRes(text))) return 2_304
     if (flac) return 1_411
     val kbps = Regex("(\\d{2,4})\\s*kbps").find(text)?.groupValues?.get(1)?.toIntOrNull()
     return kbps ?: 0
+}
+
+private fun desktopResolutionIsHiRes(text: String): Boolean {
+    desktopSlashResolution.find(text)?.destructured?.let { (rate, depth) ->
+        return rate.toInt() >= 48 || depth.toInt() > 16
+    }
+    desktopBitRateResolution.find(text)?.destructured?.let { (depth, rate) ->
+        return rate.toInt() >= 48 || depth.toInt() > 16
+    }
+    return false
 }
 
 internal fun resolveLocalSource(track: Track): LocalMediaSource? {

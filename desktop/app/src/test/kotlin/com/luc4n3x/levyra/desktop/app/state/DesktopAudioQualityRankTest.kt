@@ -9,6 +9,13 @@ import org.junit.Test
 class DesktopAudioQualityRankTest {
 
     @Test
+    fun hiResLabelsInBothFormatsRankAtTheTop() {
+        assertEquals(2304, desktopAudioQualityRank("Provider · FLAC 24-bit/96 kHz"))
+        assertEquals(2304, desktopAudioQualityRank("Provider · FLAC 96/24"))
+        assertEquals(1411, desktopAudioQualityRank("Provider · FLAC 44.1/16"))
+    }
+
+    @Test
     fun losslessDownloadLabelsRankAboveAnyStreamQuality() {
         assertEquals(1411, desktopAudioQualityRank("Jumo · FLAC"))
         assertEquals(2304, desktopAudioQualityRank("Provider · FLAC 96/24"))
