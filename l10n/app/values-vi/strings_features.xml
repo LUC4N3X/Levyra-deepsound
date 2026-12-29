@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Dán liên kết hoặc nội dung bản sao lưu…</string>
     <string name="playlist_import_copy_subtitle">Từ các dịch vụ nhạc được hỗ trợ và bản sao lưu tương thích</string>
     <string name="playlist_import_copy_title">Nhập playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Để sử dụng, hãy cho phép Levyra hiển thị trên các ứng dụng khác.</string>
+    <string name="floating_player_restricted_hint">Nếu Android chặn công tắc, hãy mở thông tin ứng dụng của Levyra, nhấn vào trình đơn ba chấm rồi cho phép chế độ cài đặt bị hạn chế.</string>
+    <string name="floating_player_subtitle">Giữ các nút điều khiển nhỏ phía trên ứng dụng khác khi bạn rời khỏi Levyra.</string>
+    <string name="floating_player_title">Trình phát nổi</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Mọi lúc</string>
     <string name="fresh_discovery_allow_favorites_description">Bài yêu thích vẫn có thể xuất hiện dù bạn đã nghe</string>

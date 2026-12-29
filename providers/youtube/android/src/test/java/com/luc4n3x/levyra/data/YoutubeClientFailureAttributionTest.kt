@@ -2,6 +2,8 @@ package com.luc4n3x.levyra.data
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -49,6 +51,28 @@ class YoutubeClientFailureAttributionTest {
     }
 
     @Test
+    fun ageGateIsRecognizedInEveryLanguageAndLeavesTheGuestSessionAlone() {
+        val gated = JSONObject(
+            """{"status":"LOGIN_REQUIRED","reason":"Accedi per confermare la tua età","desktopLegacyAgeGateReason":1}"""
+        )
+        val reason = YoutubeClientFailureAttribution.playabilityReason(gated)
+
+        assertEquals(YoutubeClientFailureScope.NOT_ATTRIBUTABLE, YoutubeClientFailureAttribution.playabilityScope(gated))
+        assertEquals(PlaybackFailureKind.ContentRestricted, classifyPlaybackFailureReason(reason))
+        assertEquals(false, YoutubePlaybackSecurity.shouldRotateGuestSession(reason, null))
+    }
+
+    @Test
+    fun botCheckKeepsItsOwnReason() {
+        val blocked = JSONObject("""{"status":"LOGIN_REQUIRED","reason":"Accedi per confermare di non essere un bot"}""")
+
+        assertEquals(
+            PlaybackFailureKind.LoginRequired,
+            classifyPlaybackFailureReason(YoutubeClientFailureAttribution.playabilityReason(blocked))
+        )
+    }
+
+    @Test
     fun removedAndGeoRestrictedVideosAreNotAttributable() {
         assertEquals(
             YoutubeClientFailureScope.NOT_ATTRIBUTABLE,
@@ -58,6 +82,17 @@ class YoutubeClientFailureAttributionTest {
             YoutubeClientFailureScope.NOT_ATTRIBUTABLE,
             playability("""{"status":"UNPLAYABLE","reason":"This video is no longer available due to a copyright claim"}""")
         )
+    }
+
+    @Test
+    fun botCheckIsRecognizedByItsShapeInEveryLanguage() {
+        fun isBotCheck(json: String) = YoutubeClientFailureAttribution.isBotCheck(JSONObject(json))
+
+        assertTrue(isBotCheck("""{"status":"LOGIN_REQUIRED","reason":"Connectez-vous pour confirmer que vous n'êtes pas un robot"}"""))
+        assertFalse(isBotCheck("""{"status":"LOGIN_REQUIRED","reason":"Bitte melde dich an.","messages":["Dieses Video ist privat."]}"""))
+        assertFalse(isBotCheck("""{"status":"LOGIN_REQUIRED","desktopLegacyAgeGateReason":1}"""))
+        assertFalse(isBotCheck("""{"status":"OK"}"""))
+        assertFalse(YoutubeClientFailureAttribution.isBotCheck(null))
     }
 
     @Test

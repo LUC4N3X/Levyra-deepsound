@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Plak een link of back-upinhoud…</string>
     <string name="playlist_import_copy_subtitle">Van ondersteunde muziekdiensten en compatibele back-ups</string>
     <string name="playlist_import_copy_title">Playlist importeren</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Sta toe dat Levyra over andere apps wordt weergegeven om dit te gebruiken.</string>
+    <string name="floating_player_restricted_hint">Als Android de schakelaar blokkeert, open je de app-info van Levyra, tik je op het menu met drie puntjes en sta je beperkte instellingen toe.</string>
+    <string name="floating_player_subtitle">Houdt kleine afspeelknoppen boven andere apps zichtbaar als je Levyra verlaat.</string>
+    <string name="floating_player_title">Zwevende speler</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Altijd</string>
     <string name="fresh_discovery_allow_favorites_description">Favoriete nummers kunnen verschijnen, ook als je ze al hebt gehoord</string>

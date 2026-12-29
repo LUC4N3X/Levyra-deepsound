@@ -305,6 +305,12 @@ changes.
   load its saved segments by URI. When a saved copy fails, exclude only that file:
   the other copy may still play.
 
+- Media3 releases an audio output on another thread and reports it later, so
+  `onAudioTrackReleased` for the old output can arrive after
+  `onAudioTrackInitialized` for the new one (`OboeAudioOutput` does the same). A
+  release says nothing about the current output: `AudioOffloadController` counts
+  the open ones and reports `none` only at zero.
+
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
   before splitting it, and return that match as the single hit; an empty list
@@ -315,3 +321,24 @@ changes.
   after two seconds and adds portraits when they arrive. A pair joined only by
   an ampersand waits for the lookup.
 - The content lambda of `LevyraNowPlayingContent` is close to the dex register limit: after #1704 it captured 78 values and R8 builds failed ART verification at launch (`VerifyError ... copy-reference ... type=BooleanConstant`), while 76 captures in #1702 launched. Debug builds hide it. Keep new player state in one remembered holder (`PlayerArtistPickerState`, `PlayerArtistHits`) and new sheets in their own composables (`NowPlayingDeckSheet`, `NowPlayingCreditsSheet`, `NowPlayingArtistPicker`): that took the method from 241 to 226 registers. To check an R8 APK without installing it, push it to `/data/local/tmp` and run `/apex/com.android.art/bin/dex2oat64 --dex-file=<apk> --oat-file=<odex> --compiler-filter=verify`; ART logs `Verification error` lines under the `dex2oat64` logcat tag (1 for the broken build, 0 after the fix).
+
+## Floating player (#1718)
+- The overlay belongs to `PlaybackService`, not to the activity: it has to stay
+  after the app is swiped away from recents and close when the service ends.
+  `ProcessLifecycleOwner` says whether the app is on screen.
+- Every action goes through `forwardingPlayer`, so the overlay, the notification
+  and Android Auto share one state. Never give the overlay the raw player.
+- The window has its own lifecycle and drops to `CREATED` with the screen off,
+  so the position ticker stops while the music keeps playing.
+- The saved horizontal position is the place of the cover, not of the whole
+  pill, because the cover is the only part with the same size open and closed.
+  Saving the pill position moved the cover 430 px sideways when the pill
+  closed in the middle of the screen. A pill at an edge is saved as 0 or 1, so
+  it keeps that edge after a rotation, a collapse or a font size change. In
+  right-to-left languages the cover is on the right side of the pill.
+- When the permission is revoked with the pill open, Android hides the window
+  and the service keeps playing. The next open checks `canDrawOverlays` again.
+- TV support is decided by `isTelevision()` in the service, the setting and the
+  settings search. The TV interface mode is a user choice and can be off on a TV.
+- The first read of a `SharedPreferences` file blocks its caller, so
+  `follow` loads the saved place on `Dispatchers.IO` before the pill can open.

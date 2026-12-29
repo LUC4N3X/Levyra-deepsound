@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Klistra in länk eller säkerhetskopia…</string>
     <string name="playlist_import_copy_subtitle">Från stödda musiktjänster och kompatibla säkerhetskopior</string>
     <string name="playlist_import_copy_title">Importera spellista</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Tillåt att Levyra visas över andra appar för att använda den.</string>
+    <string name="floating_player_restricted_hint">Om Android blockerar reglaget öppnar du appinformationen för Levyra, trycker på trepunktsmenyn och tillåter begränsade inställningar.</string>
+    <string name="floating_player_subtitle">Behåller små uppspelningsknappar ovanpå andra appar när du lämnar Levyra.</string>
+    <string name="floating_player_title">Flytande spelare</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Hela tiden</string>
     <string name="fresh_discovery_allow_favorites_description">Favoritlåtar kan visas även om du redan har hört dem</string>

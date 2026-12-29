@@ -355,6 +355,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     constraints { implementation(libs.androidx.navigationevent) }
     if (!isFdroidBuild) implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -411,6 +412,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.mockito.core)
     testImplementation(libs.json)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.okhttp.tls)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

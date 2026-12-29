@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">วางลิงก์หรือเนื้อหาข้อมูลสำรอง…</string>
     <string name="playlist_import_copy_subtitle">จากบริการเพลงที่รองรับและข้อมูลสำรองที่เข้ากันได้</string>
     <string name="playlist_import_copy_title">นำเข้าเพลย์ลิสต์</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">หากต้องการใช้ โปรดอนุญาตให้ Levyra แสดงทับแอปอื่น</string>
+    <string name="floating_player_restricted_hint">หาก Android บล็อกสวิตช์ ให้เปิดข้อมูลแอปของ Levyra แตะเมนูสามจุด แล้วอนุญาตการตั้งค่าที่จำกัด</string>
+    <string name="floating_player_subtitle">แสดงปุ่มควบคุมการเล่นขนาดเล็กทับแอปอื่นเมื่อคุณออกจาก Levyra</string>
+    <string name="floating_player_title">เครื่องเล่นแบบลอย</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">ตลอดเวลา</string>
     <string name="fresh_discovery_allow_favorites_description">เพลงโปรดยังอาจปรากฏแม้คุณเคยฟังแล้ว</string>

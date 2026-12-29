@@ -66,14 +66,15 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
     val value = raw.lowercase(Locale.ROOT)
     val httpStatus = playbackHttpStatusPattern.find(raw)?.groupValues?.getOrNull(1)?.toIntOrNull()
     return when {
+        value.contains("age restrict") ||
+            value.contains("age-restrict") ||
+            value.contains("confirm your age") -> PlaybackFailureKind.ContentRestricted
         value.contains("login_required") ||
             value.contains("confirm you're not a bot") ||
             value.contains("confirm you’re not a bot") ||
             value.contains("confirm you are not a bot") ||
             value.contains("sign in to confirm") ||
             value.contains("accedi per confermare") -> PlaybackFailureKind.LoginRequired
-        value.contains("age restrict") ||
-            value.contains("age-restrict") -> PlaybackFailureKind.ContentRestricted
         value.contains("renderer process") || value.contains("webview renderer") -> PlaybackFailureKind.Renderer
         httpStatus == 403 || value.contains("forbidden") -> PlaybackFailureKind.Forbidden
         httpStatus == 410 || value.contains("gone") -> PlaybackFailureKind.Gone
@@ -95,7 +96,10 @@ internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
         value.contains("potoken") || value.contains("po token") -> PlaybackFailureKind.PoToken
         value.contains("n-transform") || value.contains("throttling parameter") -> PlaybackFailureKind.NTransform
         value.contains("signature") -> PlaybackFailureKind.Signature
-        value.contains("client rejected") || value.contains("invalid client") || value.contains("unsupported client") -> PlaybackFailureKind.ClientRejected
+        value.contains("client rejected") ||
+            value.contains("invalid client") ||
+            value.contains("unsupported client") ||
+            value.contains("please sign in") -> PlaybackFailureKind.ClientRejected
         value.contains("unsupported format") ||
             value.contains("format unsupported") ||
             value.contains("unsupported media") -> PlaybackFailureKind.UnsupportedFormat

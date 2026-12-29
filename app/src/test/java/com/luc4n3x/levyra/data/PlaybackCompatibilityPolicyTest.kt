@@ -15,10 +15,10 @@ class PlaybackCompatibilityPolicyTest {
 
         assertEquals(
             listOf(
-                PlaybackAudioStrategy.REEL_AUDIO,
-                PlaybackAudioStrategy.REEL_MUXED,
                 PlaybackAudioStrategy.PERSISTED,
                 PlaybackAudioStrategy.DIRECT,
+                PlaybackAudioStrategy.REEL_MUXED,
+                PlaybackAudioStrategy.REEL_AUDIO,
                 PlaybackAudioStrategy.SEARCH
             ),
             policy.audioStrategies
@@ -38,6 +38,9 @@ class PlaybackCompatibilityPolicyTest {
                 "ANDROID" to PlaybackClientOverride(
                     capabilities = mapOf(PlaybackClientCapability.PLAYER to false)
                 ),
+                "ANDROID_MUSIC" to PlaybackClientOverride(
+                    capabilities = mapOf(PlaybackClientCapability.PLAYER to false)
+                ),
                 "WEB_EMBEDDED_PLAYER" to PlaybackClientOverride(
                     capabilities = mapOf(PlaybackClientCapability.PLAYER to false)
                 )
@@ -55,7 +58,8 @@ class PlaybackCompatibilityPolicyTest {
         assertTrue(policy.isClientCapabilityEnabled("ANDROID", PlaybackClientCapability.BROWSE))
         assertFalse(policy.isClientCapabilityEnabled("WEB_EMBEDDED_PLAYER", PlaybackClientCapability.PLAYER))
         assertTrue(policy.isClientCapabilityEnabled("IOS", PlaybackClientCapability.PLAYER))
-        assertTrue(policy.isClientCapabilityEnabled("ANDROID_MUSIC", PlaybackClientCapability.PLAYER))
+        assertFalse(policy.isClientCapabilityEnabled("ANDROID_MUSIC", PlaybackClientCapability.PLAYER))
+        assertTrue(policy.isClientCapabilityEnabled("ANDROID_MUSIC", PlaybackClientCapability.BROWSE))
     }
 
     @Test
@@ -461,7 +465,7 @@ class PlaybackCompatibilityPolicyTest {
         assertTrue(parsed.isClientCapabilityEnabled("VISIONOS", PlaybackClientCapability.PLAYER))
         assertFalse(parsed.isClientCapabilityEnabled("VISIONOS", PlaybackClientCapability.STREAMING))
 
-        assertTrue(parsed.isClientCapabilityEnabled("ANDROID_MUSIC", PlaybackClientCapability.PLAYER))
+        assertTrue(parsed.isClientCapabilityEnabled("IOS", PlaybackClientCapability.PLAYER))
         assertTrue(parsed.isClientCapabilityEnabled("IOS", PlaybackClientCapability.STREAMING))
     }
 

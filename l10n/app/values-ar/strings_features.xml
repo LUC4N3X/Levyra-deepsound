@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">الصق الرابط أو محتوى النسخة الاحتياطية…</string>
     <string name="playlist_import_copy_subtitle">من خدمات الموسيقى المدعومة والنسخ الاحتياطية المتوافقة</string>
     <string name="playlist_import_copy_title">استيراد قائمة تشغيل</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">لاستخدامه، اسمح لتطبيق Levyra بالظهور فوق التطبيقات الأخرى.</string>
+    <string name="floating_player_restricted_hint">إذا حظر Android المفتاح، فافتح معلومات تطبيق Levyra واضغط على قائمة النقاط الثلاث واسمح بالإعدادات المحظورة.</string>
+    <string name="floating_player_subtitle">يُبقي عناصر تحكم صغيرة فوق التطبيقات الأخرى عند الخروج من Levyra.</string>
+    <string name="floating_player_title">المشغّل العائم</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">منذ البداية</string>
     <string name="fresh_discovery_allow_favorites_description">قد تظهر الأغاني المفضلة حتى لو استمعت إليها من قبل</string>

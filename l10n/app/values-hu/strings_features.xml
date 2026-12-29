@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">A használatához engedélyezd, hogy a Levyra megjelenjen más alkalmazások felett.</string>
+    <string name="floating_player_restricted_hint">Ha az Android letiltja a kapcsolót, nyisd meg a Levyra alkalmazásinformációit, koppints a hárompontos menüre, és engedélyezd a korlátozott beállításokat.</string>
+    <string name="floating_player_subtitle">Kis lejátszásvezérlőt tart a többi alkalmazás felett, amikor kilépsz a Levyrából.</string>
+    <string name="floating_player_title">Lebegő lejátszó</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Mindig</string>
     <string name="fresh_discovery_allow_favorites_description">A kedvenc dalok akkor is megjelenhetnek, ha már hallottad őket</string>

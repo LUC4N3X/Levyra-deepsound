@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">I-paste ang link o laman ng backup…</string>
     <string name="playlist_import_copy_subtitle">Mula sa mga suportadong music service at compatible na backup</string>
     <string name="playlist_import_copy_title">Mag-import ng playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Para magamit ito, payagan ang Levyra na lumabas sa ibabaw ng ibang app.</string>
+    <string name="floating_player_restricted_hint">Kung i-block ng Android ang switch, buksan ang impormasyon ng app ng Levyra, i-tap ang menu na may tatlong tuldok, at payagan ang mga pinaghihigpitang setting.</string>
+    <string name="floating_player_subtitle">Pinapanatili ang maliliit na kontrol sa pag-play sa ibabaw ng ibang app kapag lumabas ka sa Levyra.</string>
+    <string name="floating_player_title">Lumulutang na player</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Kahit kailan</string>
     <string name="fresh_discovery_allow_favorites_description">Puwede pa ring lumabas ang mga paboritong kanta kahit napakinggan mo na</string>

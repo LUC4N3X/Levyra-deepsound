@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Пайдалану үшін Levyra қолданбасына басқа қолданбалардың үстінен көрсетілуге рұқсат беріңіз.</string>
+    <string name="floating_player_restricted_hint">Android ауыстырғышты бұғаттаса, Levyra қолданбасы туралы ақпаратты ашып, үш нүктелі мәзірді түртіп, шектелген параметрлерге рұқсат беріңіз.</string>
+    <string name="floating_player_subtitle">Levyra қолданбасынан шыққанда, шағын басқару түймелерін басқа қолданбалардың үстінде қалдырады.</string>
+    <string name="floating_player_title">Қалқымалы ойнатқыш</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Барлық уақыт</string>
     <string name="fresh_discovery_allow_favorites_description">Таңдаулы әндер бұрын тыңдалған болса да шыға береді</string>

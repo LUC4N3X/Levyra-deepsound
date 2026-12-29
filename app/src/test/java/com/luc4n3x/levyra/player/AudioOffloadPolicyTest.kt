@@ -1,9 +1,12 @@
 package com.luc4n3x.levyra.player
 
 import androidx.media3.common.C
+import androidx.media3.common.Timeline
 import androidx.media3.common.TrackSelectionParameters
 import androidx.media3.common.TrackSelectionParameters.AudioOffloadPreferences
 import androidx.media3.common.audio.AudioProcessor
+import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.audio.AudioSink
 import com.luc4n3x.levyra.data.backupAudioSettingsFromJson
 import com.luc4n3x.levyra.data.backupAudioSettingsToJson
 import com.luc4n3x.levyra.domain.AudioOffloadPreference
@@ -91,6 +94,22 @@ class AudioOffloadPolicyTest {
         assertEquals(AudioOffloadOutput.PCM, audioOffloadOutputOf(offload = false, encoding = C.ENCODING_PCM_16BIT))
         assertEquals(AudioOffloadOutput.PCM, audioOffloadOutputOf(offload = false, encoding = C.ENCODING_PCM_FLOAT))
         assertEquals(AudioOffloadOutput.PASSTHROUGH, audioOffloadOutputOf(offload = false, encoding = C.ENCODING_E_AC3))
+    }
+
+    @Test
+    fun outputPath_survivesTheLateReleaseOfThePreviousAudioTrack() {
+        val controller = AudioOffloadController(log = {})
+        val eventTime = AnalyticsListener.EventTime(0L, Timeline.EMPTY, 0, null, 0L, Timeline.EMPTY, 0, null, 0L, 0L)
+        val previous = AudioSink.AudioTrackConfig(C.ENCODING_PCM_16BIT, 44_100, 12, false, false, 4_096)
+        val current = AudioSink.AudioTrackConfig(C.ENCODING_PCM_FLOAT, 48_000, 12, false, false, 4_096)
+
+        controller.onAudioTrackInitialized(eventTime, previous)
+        controller.onAudioTrackInitialized(eventTime, current)
+        controller.onAudioTrackReleased(eventTime, previous)
+        assertEquals(AudioOffloadOutput.PCM, controller.state.output)
+
+        controller.onAudioTrackReleased(eventTime, current)
+        assertEquals(AudioOffloadOutput.NONE, controller.state.output)
     }
 
     @Test

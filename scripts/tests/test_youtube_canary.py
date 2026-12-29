@@ -502,9 +502,9 @@ class YoutubeCanaryTest(unittest.TestCase):
 
     def test_web_unplayable_200_falls_back_and_keeps_web_when_nothing_plays(self):
         (primary, summary), _ = self._run_sentinel(
-            lambda name: self._playable() if name == "ANDROID_MUSIC" else {"playabilityStatus": {"status": "UNPLAYABLE"}}
+            lambda name: self._playable() if name == "IOS" else {"playabilityStatus": {"status": "UNPLAYABLE"}}
         )
-        self.assertEqual("ANDROID_MUSIC", primary)
+        self.assertEqual("IOS", primary)
         self.assertEqual("OK", summary["playability_status"])
 
         (primary, summary), _ = self._run_sentinel(lambda name: {"playabilityStatus": {"status": "UNPLAYABLE"}})
@@ -1186,6 +1186,59 @@ class YoutubeCanaryCapabilityCheckTest(unittest.TestCase):
             )
 
         self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
+
+    def test_capability_checks_ignore_clients_the_app_does_not_play_from(self):
+        for refusal in (canary.DELIVERY_SECURITY_FAILURE, canary.DELIVERY_CLIENT_FAILURE):
+            clients = [
+                self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
+                self._client("VISIONOS", refusal),
+            ]
+            for name, kind in (
+                (canary.CAPABILITY_MADE_FOR_KIDS, canary.CAPABILITY_KIND_MADE_FOR_KIDS),
+                (canary.CAPABILITY_POTOKEN, canary.CAPABILITY_KIND_POTOKEN),
+            ):
+                with self.subTest(name, refusal=refusal), CapabilityProbePatch(clients):
+                    result = canary._probe_capability_check(
+                        {"name": name, "kind": kind, "video_id": "XqZsoesa55w"}, hl="en", gl="US"
+                    )
+                    self.assertEqual(canary.CAPABILITY_STATUS_FAIL, result["status"])
+
+    def test_capability_check_is_blocked_when_no_client_delivers_the_fixture(self):
+        clients = [
+            self._client("ANDROID_MUSIC", canary.DELIVERY_CLIENT_FAILURE),
+            self._client("VISIONOS", canary.DELIVERY_CLIENT_FAILURE),
+        ]
+        with CapabilityProbePatch(clients):
+            result = canary._probe_capability_check(
+                {
+                    "name": canary.CAPABILITY_MADE_FOR_KIDS,
+                    "kind": canary.CAPABILITY_KIND_MADE_FOR_KIDS,
+                    "video_id": "XqZsoesa55w",
+                },
+                hl="en",
+                gl="US",
+            )
+
+        self.assertEqual(canary.CAPABILITY_STATUS_BLOCKED, result["status"])
+
+    def test_capability_check_is_blocked_when_only_a_disabled_client_answers(self):
+        clients = [
+            self._client("ANDROID_MUSIC", canary.DELIVERY_DIRECT_HEALTHY),
+            self._client("VISIONOS", canary.DELIVERY_TRANSPORT_FAILURE),
+        ]
+        with CapabilityProbePatch(clients):
+            result = canary._probe_capability_check(
+                {
+                    "name": canary.CAPABILITY_MADE_FOR_KIDS,
+                    "kind": canary.CAPABILITY_KIND_MADE_FOR_KIDS,
+                    "video_id": "XqZsoesa55w",
+                },
+                hl="en",
+                gl="US",
+            )
+
+        self.assertEqual(canary.CAPABILITY_STATUS_BLOCKED, result["status"])
+        self.assertEqual(2, result["delivery_summary"]["clients_probed"])
 
     def test_potoken_passes_while_only_potoken_bound_clients_are_blocked(self):
         clients = [

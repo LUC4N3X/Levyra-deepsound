@@ -92,6 +92,43 @@ Verified lessons from resolver, catalog and provider work.
   the shared visitor would also discard the BotGuard runtime that YouTube Music
   Web needs to rescue the same song. A gated visitor is not a client failure: do
   not lower the client score unless three replacements in a row are gated.
+- A refused VISIONOS visitor is replaced and the same song is tried again, at most
+  twice. On 2026-12-28, 9 of 40 fresh visitors were gated, so about 1 song in 100
+  would still meet three gated visitors in a row. After three replacements without a
+  good stream the visitor is kept for five minutes, then replacements start again.
+- VISIONOS without a visitor always gets the bot check (12 of 12 requests on
+  2026-12-28, PC and phone), so never send the request with a blank one.
+- YouTube translates the bot check, and languages in other scripts, such as Russian,
+  Arabic and Chinese, contain none of our text markers. On VISIONOS use its shape instead:
+  `LOGIN_REQUIRED` without `messages` (private videos have it) and without
+  `desktopLegacyAgeGateReason`. The same shape came back for all 52 language codes tested. Do not use
+  it for ANDROID_MUSIC, whose plain "Please sign in" also has no `messages`.
+- With a visitor, VISIONOS 1.04 accepted 36 of 36 requests from a phone, on new,
+  resumed and reused TLS connections. Repeating a request on a new connection adds
+  nothing for this client version.
+- PO tokens for YouTube Music Web audio, measured on 2026-12-28 with the same URLs.
+  Without a token the first 64 KB answered 206 and the end 403. Tokens bound to the
+  video ID from the `Create` challenge passed in all 15 runtimes (6 in a phone
+  WebView, 9 in desktop Chrome). Tokens bound to the visitor never passed.
+- Tokens from the challenge inside a YouTube page need the real user agent of the
+  engine. In the phone WebView they passed 1 of 3 runtimes with our desktop user
+  agent and 8 of 8 with the native one. The home page is enough, carries the challenge
+  in 24 of 24 desktop downloads and weighs about 87 KB on the wire. Building one took
+  0.7 to 1.4 s, against 0.4 to 0.7 s for `Create`. One of 6 phone loads had no
+  challenge, so the page goes first and `Create` takes over when the page build fails
+  or its audio answers 403.
+- Checked in the debug app on a phone on 2026-12-29. A cold start with a gated visitor
+  replaced it 0.2 s after the refusal and played the same song, 4.3 s from tap to
+  audio against 3.6 s with a good visitor and a prefetched song. With two gated
+  visitors in a row it took 5.3 s. One or two runs each. The Home prefetch usually meets the refusal before the user taps a song.
+  With only WEB_REMIX enabled, the page token served the last bytes of the file (206)
+  and the same URL without the token answered 403.
+- To repeat it, use a debug app installed only for the test, because deleting
+  `levyra.db` also erases its playlists, favorites and history. With the app stopped,
+  write a gated visitor into `direct_visitor_data` with `run-as`, delete `levyra.db`
+  and the `levyra_stream_cache` preferences, and tap a song about 3 s after launch. A gated visitor answers 206 for the first bytes of a stream and 403 for the last.
+- `GenerateIT` can answer 200 with `null` in place of the integrity token. Treat it as
+  a failed challenge.
 - The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
   2 MiB on a 4 MB audio stream, and 206 at 16 MiB and 403 at 32 MiB on a 108 MB
   video. Only the tail is a reliable probe.
@@ -187,6 +224,29 @@ Verified lessons from resolver, catalog and provider work.
   with SABR only: no `formats`, and `adaptiveFormats` without `url` or
   `signatureCipher`, only `serverAbrStreamingUrl`. Reel muxed and Reel audio give
   no direct URL, so a Reel-only offline gate blocks every YouTube download.
+  Checked again on 2026-12-28: 6 of 6 songs had no Reel audio URL and only one
+  had a muxed one, so the playback policy tries `PERSISTED` and `DIRECT` first.
+- ANDROID_MUSIC answers `LOGIN_REQUIRED` with "Please sign in" to every anonymous
+  `player` request (2026-12-28: 8.10.52 on three hosts and 7.21.50 on one, while
+  VISIONOS played the same videos). Keep its `player` capability off; `browse` and
+  `next` still use the client. A client turned off in `config/playback_policy.json`
+  also changes in `PlaybackCompatibilityPolicy.bundled()` and in the matrix of
+  `scripts/youtube_canary.py`, with a new `revision`.
+- A refresh inherits every client the remote policy leaves out from the policy
+  active on the device; loading the cached copy inherits from the bundled one. To
+  turn a client back on, publish a higher `revision` with its capability set to
+  `true`; leaving the client out keeps it off.
+- Age-restricted videos, checked live on 2026-12-28 without an account: VISIONOS,
+  IOS and Reel refuse them. The embedded player returned `OK` for a trailer that
+  allows embedding, but refused 7 of 7 music videos, and its stream URL answered 403.
+  `desktopLegacyAgeGateReason` marks the age gate in every language and is absent
+  from bot checks. Check it first and keep the reason text as a fallback for responses
+  without it. Audio still has the `SEARCH` strategy, which looks for another upload of the
+  same recording.
+- "Please sign in" without a bot check means the client needs an account. The
+  resolver passes only the reason text, which maps to `ClientRejected`. Keep the raw
+  `LOGIN_REQUIRED` status out of that text: it maps to `LoginRequired`, which touches
+  the shared guest session and opens the strategy circuit for other tracks.
 - ANDROID_VR adaptive URLs carry neither `ratebypass` nor `pot` and answer 403
   to a plain range request. They stay rejected for downloads.
 - The offline resolver still finds a complete M4A audio stream from YouTube Music
@@ -278,3 +338,10 @@ Verified lessons from resolver, catalog and provider work.
   publishes a finished or failed result, and moves the final file, only if it
   was not cancelled. Files of a deleted download go away when its job completes,
   and at the next start every `.part` file no record claims is removed.
+
+## Deadline tests
+- In the Arcod fallback race only, `HighQualityAudioResolver` keeps 100 ms
+  (`ARCOD_RETURN_MARGIN_MS`) to return a ready stream before a playback
+  deadline. Tests that ran those deadlines on the real clock failed on
+  slow macOS runners (`Fallback` instead of `Selected`). Run them in `runTest`
+  with `backgroundScope` and `testScheduler.timeSource` passed as `timeSource`.
