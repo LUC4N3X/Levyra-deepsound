@@ -4136,7 +4136,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             val details = root.optJSONObject("videoDetails")
             val duration = details?.optString("lengthSeconds")?.toLongOrNull()?.times(1000L) ?: 0L
             val sabrAudioStreams = sabrAudioDescriptors(sabrDelivery, sabrCandidates, duration, audioQuality)
-            if (bestAudioUrl.isBlank() && sabrAudioStreams.isEmpty()) {
+            if (bestAudioUrl.isBlank() && (sabrAudioStreams.isEmpty() || visitorBlocked || tokenReplaced)) {
                 Timber.w(
                     "InnerTube audio unresolved client=%s shape=%s sabrContext=%s",
                     profile.clientName,
