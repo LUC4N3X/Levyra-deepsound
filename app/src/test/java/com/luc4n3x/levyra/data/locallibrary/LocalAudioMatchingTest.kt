@@ -195,17 +195,22 @@ class LocalAudioMatchingTest {
     }
 
     @Test
-    fun onlyTheProviderStreamCountsAsAlternativeAudio() {
+    fun sponsorSegmentsFollowTheYoutubeVideoThatPlays() {
         val source = AlternativeAudioSource("kuwo", "1", 900, AlternativeMatchVerdict.EXACT, 100)
         val youtube = normalManifest()
         val provider = online("Song", "Artist").copy(
             streamUrl = youtube.selectedAudioUrl,
             playbackManifest = youtube.copy(alternativeSource = source)
         )
-        assertTrue(provider.playsAlternativeAudio())
-        assertFalse(provider.copy(playbackManifest = youtube).playsAlternativeAudio())
-        assertFalse(provider.copy(streamUrl = "https://video.example/clip").playsAlternativeAudio())
-        assertFalse(provider.copy(playbackManifest = null).playsAlternativeAudio())
+        val video = provider.copy(
+            streamUrl = "https://video.example/clip",
+            videoUrl = "https://www.youtube.com/watch?v=lmnopqrstuv",
+            counterpartVideoId = "lmnopqrstuv",
+            audioVideoId = provider.id
+        )
+        assertEquals("", provider.sponsorVideoId())
+        assertEquals(provider.id, provider.copy(playbackManifest = youtube).sponsorVideoId())
+        assertEquals("lmnopqrstuv", video.sponsorVideoId())
     }
 
     @Test
