@@ -303,9 +303,10 @@ changes.
   it on the automatic handoff too.
 - A download that wins over the stream keeps its online source, so SponsorBlock must
   load its saved segments by URI (on desktop they travel in `LocalMediaSource`).
-  A saved copy never fetches segments: an empty list can mean a provider file whose
-  times differ from the video. When a saved copy fails, exclude only that file:
-  the other copy may still play.
+  A copy chosen that way never fetches segments: an empty list can mean a provider
+  file whose times differ from the video. A download that desktop plays directly, with
+  both source options off, still fetches them when its list is empty.
+- When a saved copy fails, exclude only that file: the other copy may still play.
 
 - Media3 releases an audio output on another thread and reports it later, so
   `onAudioTrackReleased` for the old output can arrive after

@@ -420,12 +420,15 @@ class PlaybackRecoveryTest {
             }.build(),
             StandardTestDispatcher(testScheduler)
         )
-        val copies = listOf(download to 10_000L, download.copy(sponsorSegments = emptyList()) to 5_000L, savedCopy to 5_000L)
-        for ((copy, heardAt) in copies) {
+        val longer = download.copy(url = "file:///downloads/two.m4a", sponsorSegments = listOf(SponsorSegment(4_000, 20_000, "sponsor")))
+        val unmarked = download.copy(url = "file:///downloads/three.m4a", sponsorSegments = emptyList())
+        fun heardAt(copy: LocalMediaSource) = copy.sponsorSegments.firstOrNull()?.endMs ?: 5_000L
+        for ((first, second) in listOf(download to longer, longer to unmarked, unmarked to savedCopy, savedCopy to download)) {
+            fun copyOf(track: Track) = if (track.id == "one") first else second
             val companion = FakePlayer()
             val player = FakePlayer(companion)
-            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { copy.takeIf { it !== savedCopy } },
-                findLibraryFile = { copy.takeIf { it === savedCopy } }, preload = true,
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { track -> copyOf(track).takeIf { it !== savedCopy } },
+                findLibraryFile = { track -> copyOf(track).takeIf { it === savedCopy } }, preload = true,
                 highestQuality = HighQualityAudioMode.PREFER_320, sponsorBlock = sponsorBlock)
             try {
                 controller.playTracks(listOf(track("one"), track("two")))
@@ -433,8 +436,8 @@ class PlaybackRecoveryTest {
                 player.events.emit(PlayerEvent.Playing)
                 player.events.emit(PlayerEvent.TimeChanged(5_000))
                 runCurrent()
-                assertEquals(copy.url, player.playingUrl)
-                assertEquals(heardAt, controller.state.value.positionMs)
+                assertEquals(first.url, player.playingUrl)
+                assertEquals(heardAt(first), controller.state.value.positionMs)
 
                 player.events.emit(PlayerEvent.TimeChanged(198_000))
                 runCurrent()
@@ -443,8 +446,8 @@ class PlaybackRecoveryTest {
                 companion.events.emit(PlayerEvent.TimeChanged(5_000))
                 runCurrent()
                 assertEquals("two", controller.state.value.current?.id)
-                assertEquals(copy.url, companion.playingUrl)
-                assertEquals(heardAt, controller.state.value.positionMs)
+                assertEquals(second.url, companion.playingUrl)
+                assertEquals(heardAt(second), controller.state.value.positionMs)
                 assertTrue(requests.isEmpty())
             } finally { controller.shutdown() }
         }
