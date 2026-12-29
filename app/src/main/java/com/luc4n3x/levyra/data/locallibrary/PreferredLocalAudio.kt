@@ -15,6 +15,7 @@ import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.audioQualityRank
+import com.luc4n3x.levyra.domain.highestQualityCopyWins
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.player.PlaybackService
 import java.util.concurrent.ConcurrentHashMap
@@ -107,6 +108,9 @@ class PreferredLocalAudio private constructor(context: Context) {
         failedStreams.note(track.id)
         return playableMatch(track) != null
     }
+
+    suspend fun instantDownloadAllowed(downloadQuality: String?): Boolean =
+        !prefersOnline() && (!prefersHighestQuality() || highestQualityCopyWins(downloadQuality, preferences.audioQuality()))
 
     private suspend fun streamsFirst(track: Track): Boolean =
         !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork() &&

@@ -230,7 +230,7 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
-                .map { it.preferLocalAudio to it.preferOnlineAudio }
+                .map { Triple(it.preferLocalAudio, it.preferOnlineAudio, it.highestQualityAudio) }
                 .distinctUntilChanged()
                 .collect { cancelTransition(onlyIfIdle = true) }
         }
@@ -756,7 +756,9 @@ class PlaybackController(
         val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline, highestQuality)
         currentCoroutineContext().ensureActive()
         if (!isCurrentPlayback(track, generation)) return
-        if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id || copyOutranksStream(savedCopy))) {
+        if (savedCopy != null &&
+            ((!preferOnline && !highestQuality) || copyOutranksStream(savedCopy) || failedStreamTrackId == track.id)
+        ) {
             playingLibraryTrackId = track.id
             beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
             return
@@ -1224,10 +1226,15 @@ class PlaybackController(
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
-        if (!settings.preferOnlineAudio && !next.isOffline && !next.live ||
-            highestQualityCopyPreferred(next, settings)
-        ) {
+        if (!settings.preferOnlineAudio && !next.isOffline && !next.live) {
             findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
+        }
+        if (settings.highestQualityAudio && !next.isOffline && !next.live) {
+            findDownload(next)?.let { copy ->
+                if (desktopAudioQualityRank(copy.label) >= desktopStreamQualityRank(settings.audioQuality)) {
+                    return CompanionSource(copy.url, copy.label, next)
+                }
+            }
         }
         val playable = resolveHandoffTrack(next) ?: return null
         if (playable.isLocalFile) {

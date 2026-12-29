@@ -3018,7 +3018,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
-        !videoMode && preferredLocalAudio.prefersOnline() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+        !videoMode && (preferredLocalAudio.prefersOnline() || preferredLocalAudio.prefersHighestQuality()) &&
+            !track.isLiveRadio() && !isLocalPlaybackTrack(track)
 
     private fun recoverPlaybackStream(
         failedTrack: Track,
@@ -7329,7 +7330,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
-        (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track))
+        (if (preferredLocalAudio.prefersOnline()) null else localDownloadedTrack(track, respectQualityGate = true))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
             ?: resolver.cached(selectedTrack, videoMode)?.also { if (!videoMode) preferredLocalAudio.rememberRequested(track, it) }
 
@@ -7414,12 +7415,13 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    private suspend fun localDownloadedTrack(track: Track): Track? {
+    private suspend fun localDownloadedTrack(track: Track, respectQualityGate: Boolean = false): Track? {
         if (track.id.isBlank() || _state.value.isVideoMode) return null
         val entity = withContext(Dispatchers.IO) {
             runCatching { downloadedTracksDao.byTrackId(track.id) }.getOrNull()
         } ?: return null
         if (entity.uri.isBlank() || isRejectedPreferredLocalStream(entity.uri.trim())) return null
+        if (respectQualityGate && !preferredLocalAudio.instantDownloadAllowed(entity.downloadQuality)) return null
         val uri = android.net.Uri.parse(entity.uri)
         val readable = withContext(Dispatchers.IO) {
             runCatching {
