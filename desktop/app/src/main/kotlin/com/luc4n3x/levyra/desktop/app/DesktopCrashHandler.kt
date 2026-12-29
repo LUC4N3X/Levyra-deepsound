@@ -26,7 +26,6 @@ import javax.swing.JScrollPane
 import javax.swing.JTextArea
 import javax.swing.SwingUtilities
 import javax.swing.UIManager
-import kotlin.system.exitProcess
 
 internal object DesktopCrashHandler {
     private val handling = AtomicBoolean(false)
@@ -83,7 +82,7 @@ internal object DesktopCrashHandler {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             if (!handling.compareAndSet(false, true)) {
                 throwable.printStackTrace()
-                exitProcess(1)
+                exitDesktop(1)
             }
 
             val report = buildReport(thread, throwable)
@@ -97,7 +96,7 @@ internal object DesktopCrashHandler {
             }.onFailure {
                 System.err.println(report)
             }
-            exitProcess(1)
+            exitDesktop(1)
         }
     }
 

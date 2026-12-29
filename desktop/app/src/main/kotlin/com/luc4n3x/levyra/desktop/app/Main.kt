@@ -31,7 +31,6 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.awaitApplication
 import androidx.compose.runtime.SideEffect
 import kotlinx.coroutines.runBlocking
-import kotlin.system.exitProcess
 import androidx.compose.ui.window.rememberWindowState
 import coil3.ImageLoader
 import coil3.annotation.ExperimentalCoilApi
@@ -391,7 +390,7 @@ fun main(args: Array<String>) {
             )
         }
     } }
-    exitProcess(0)
+    exitDesktop(0)
 }
 
 @Composable
