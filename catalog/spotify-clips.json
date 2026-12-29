@@ -848,16 +848,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c235ae094c8f54c91f24e1f68c13ed83e0992bab"
   },
   {
-   "id": "levyra-932f3bbf987a271def9f",
-   "genre": "dance-party",
-   "title": "Loco Loco",
-   "artist": "Gordo, Reinier Zonneveld",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
-   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
-  },
-  {
    "id": "levyra-9828b5bdff66418cf9a6",
    "genre": "dance-party",
    "title": "Talk To You (ft. 54 Ultra)",
@@ -866,6 +856,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4p5WgeiPSPpqPDs7T6OkWf/video/e4610477aa0e4044b1c3668dabdec012.cnvs.mp4",
    "spotifyTrackId": "0kl6Ozan3fuUdCl6TlB15v",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b55c8fa4e31192a3e35ad53d3e889733f9cd9da1"
+  },
+  {
+   "id": "levyra-932f3bbf987a271def9f",
+   "genre": "dance-party",
+   "title": "Loco Loco",
+   "artist": "Gordo, Reinier Zonneveld",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
+   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
   },
   {
    "id": "levyra-f7576d5b255e0312ee0d",
@@ -1984,7 +1984,8 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
@@ -1993,7 +1994,8 @@
    "artist": "DopeNation",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734d6bd65debb0a33826a55519",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25vbw2Uw68Ny6ae7tekmky/video/7abd4712a5ef472ca73be22c90032359.cnvs.mp4",
-   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x"
+   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/04b939108cc25e5c3564f1812ccc36d450a204d1"
   },
   {
    "id": "levyra-57b6a99d47caa77d7d15",
