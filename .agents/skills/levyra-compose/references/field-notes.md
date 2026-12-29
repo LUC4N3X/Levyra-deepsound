@@ -190,3 +190,13 @@ Hard limits and traps found in Levyra Compose code.
   `requestScrollToItem(0)` when the user edits the query. Android Default skin
   in tablet landscape: 2 of 8 searches hid the row before, 0 of 8 after.
   Mono and Atelier got the same stable top item, not run on a device.
+
+## Full-screen overlays and touches (issue #1725, 2026-12)
+
+- An overlay that must stop touches from reaching the screen behind it uses
+  `blockTouchesBehind()` from `OverlayTouches.kt`, an empty `pointerInput`.
+  Being hit is enough, so it must never consume events. The `Final` pass runs
+  from parent to child: a parent that consumes there makes `clickable` cancel
+  the press on the first `MOVE`, and lists drop drags that have not passed the
+  touch slop. A finger almost always produces a `MOVE`, `adb shell input tap`
+  does not, so test with `input swipe x y x+3 y+3 80`.

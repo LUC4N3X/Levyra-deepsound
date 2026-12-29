@@ -219,7 +219,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.Spring
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -2052,23 +2051,6 @@ internal fun Modifier.pressable(
     onLongClick = onLongClick,
     haptic = haptic
 )
-
-private fun Modifier.blockTouchesBehind(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) awaitPointerEvent()
-    }
-}
-
-private fun Modifier.consumeOverlayTouches(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) {
-            val event = awaitPointerEvent(PointerEventPass.Final)
-            event.changes.forEach { change ->
-                if (!change.isConsumed) change.consume()
-            }
-        }
-    }
-}
 
 @Composable
 fun LevyraApp(
@@ -7793,7 +7775,7 @@ private fun LyricsOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .consumeOverlayTouches()
+            .blockTouchesBehind()
     ) {
         val studioSettings = state.lyricsStudioSettings
         val lyricsDepthBlur = lyricsAnimationsEnabled &&
