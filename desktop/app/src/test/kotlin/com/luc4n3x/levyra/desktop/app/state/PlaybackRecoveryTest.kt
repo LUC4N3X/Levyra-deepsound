@@ -28,6 +28,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import okhttp3.OkHttpClient
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -408,15 +409,24 @@ class PlaybackRecoveryTest {
         }
     }
 
-    @Test fun aWinningDownloadSkipsItsSavedSegmentsAndALibraryFileDoesNot() = runTest {
+    @Test fun aSavedCopySkipsOnlyItsOwnSegments() = runTest {
         val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps",
             sponsorSegments = listOf(SponsorSegment(4_000, 10_000, "sponsor")))
-        for ((copy, heardAt) in listOf(download to 10_000L, savedCopy to 5_000L)) {
+        val requests = mutableListOf<String>()
+        val sponsorBlock = SponsorBlockRepository(
+            OkHttpClient.Builder().addInterceptor { chain ->
+                requests += chain.request().url.toString()
+                throw java.io.IOException("offline")
+            }.build(),
+            StandardTestDispatcher(testScheduler)
+        )
+        val copies = listOf(download to 10_000L, download.copy(sponsorSegments = emptyList()) to 5_000L, savedCopy to 5_000L)
+        for ((copy, heardAt) in copies) {
             val companion = FakePlayer()
             val player = FakePlayer(companion)
-            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { copy.takeIf { it === download } },
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { copy.takeIf { it !== savedCopy } },
                 findLibraryFile = { copy.takeIf { it === savedCopy } }, preload = true,
-                highestQuality = HighQualityAudioMode.PREFER_320, sponsorBlock = true)
+                highestQuality = HighQualityAudioMode.PREFER_320, sponsorBlock = sponsorBlock)
             try {
                 controller.playTracks(listOf(track("one"), track("two")))
                 runCurrent()
@@ -435,6 +445,7 @@ class PlaybackRecoveryTest {
                 assertEquals("two", controller.state.value.current?.id)
                 assertEquals(copy.url, companion.playingUrl)
                 assertEquals(heardAt, controller.state.value.positionMs)
+                assertTrue(requests.isEmpty())
             } finally { controller.shutdown() }
         }
     }
@@ -1198,16 +1209,16 @@ class PlaybackRecoveryTest {
         findDownload: suspend (Track) -> LocalMediaSource? = { null },
         preferOnline: Boolean = false,
         highestQuality: HighQualityAudioMode? = null,
-        sponsorBlock: Boolean = false,
+        sponsorBlock: SponsorBlockRepository? = null,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
-            update { it.copy(sponsorBlock = sponsorBlock, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
+            update { it.copy(sponsorBlock = sponsorBlock != null, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
             highestQuality?.let { mode -> update { it.copy(highestQualityAudio = true, highQualityAudioMode = mode.storageValue) } }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
+            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
     }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {

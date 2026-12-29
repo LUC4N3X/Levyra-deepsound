@@ -302,8 +302,9 @@ changes.
   discard a readable download, and `failedStreamTrackId` lasts for one play: clear
   it on the automatic handoff too.
 - A download that wins over the stream keeps its online source, so SponsorBlock must
-  load its saved segments by URI (on desktop they travel in `LocalMediaSource`; null
-  means a personal file, which never skips). When a saved copy fails, exclude only that file:
+  load its saved segments by URI (on desktop they travel in `LocalMediaSource`).
+  A saved copy never fetches segments: an empty list can mean a provider file whose
+  times differ from the video. When a saved copy fails, exclude only that file:
   the other copy may still play.
 
 - Media3 releases an audio output on another thread and reports it later, so

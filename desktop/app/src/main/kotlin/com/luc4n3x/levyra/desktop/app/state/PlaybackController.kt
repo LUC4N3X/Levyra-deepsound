@@ -1131,12 +1131,9 @@ class PlaybackController(
     private fun startSponsorBlockWatch(track: Track) {
         clearSponsorBlockWatch()
         if (!settingsStore.current.sponsorBlock || track.isLocalFile) return
-        val savedSegments = if (playingLibraryTrackId == track.id) {
-            playingCopy?.sponsorSegments ?: return
-        } else {
-            track.offlineSponsorSegments
-        }
-        if (savedSegments.isNotEmpty()) {
+        val playsSavedCopy = playingLibraryTrackId == track.id
+        val savedSegments = if (playsSavedCopy) playingCopy?.sponsorSegments.orEmpty() else track.offlineSponsorSegments
+        if (playsSavedCopy || savedSegments.isNotEmpty()) {
             sponsorSkipTracker.bind(track.id)
             sponsorSegments.set(savedSegments)
             return
