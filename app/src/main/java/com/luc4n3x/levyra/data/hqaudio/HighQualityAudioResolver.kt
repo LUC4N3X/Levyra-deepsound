@@ -29,6 +29,7 @@ import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
+import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
@@ -72,7 +73,8 @@ class HighQualityAudioResolver(
     private val clock: () -> Long = System::currentTimeMillis,
     private val lookupBudgetMs: Long = LOOKUP_BUDGET_MS,
     private val losslessLaneBudgetMs: Long = LOSSLESS_LANE_BUDGET_MS,
-    private val arcodMinimumTimeoutBudgetMs: Long = 0L
+    private val arcodMinimumTimeoutBudgetMs: Long = 0L,
+    private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic
 ) {
     constructor(
         provider: HighQualityAudioProvider,
@@ -210,7 +212,7 @@ class HighQualityAudioResolver(
             } else {
                 inFlight.size - backgroundLookups.size >= MAX_IN_FLIGHT_LOOKUPS
             }
-            val foregroundDeadline = playbackWaitMs?.takeUnless { queued }?.let { TimeSource.Monotonic.markNow() + it.milliseconds }
+            val foregroundDeadline = playbackWaitMs?.takeUnless { queued }?.let { timeSource.markNow() + it.milliseconds }
             reuseLookupOrPromotePrefetch(identityKey, !queued && !busy, foregroundDeadline)?.let { return it }
             if (busy) return completed(HighQualityFallbackReason.BUSY)
             if (queued && !admitBackgroundLookup()) return completed(HighQualityFallbackReason.BUSY)
@@ -251,7 +253,7 @@ class HighQualityAudioResolver(
     private fun reuseLookupOrPromotePrefetch(
         identityKey: String,
         canPromote: Boolean,
-        playbackDeadline: TimeSource.Monotonic.ValueTimeMark?
+        playbackDeadline: ComparableTimeMark?
     ): Deferred<HighQualityResolution>? {
         val existing = inFlight[identityKey] ?: return null
         if (!canPromote || !queuedBackground.remove(identityKey)) {
@@ -264,10 +266,10 @@ class HighQualityAudioResolver(
         return null
     }
 
-    private class PlaybackDeadline(initial: TimeSource.Monotonic.ValueTimeMark?) {
+    private class PlaybackDeadline(initial: ComparableTimeMark?) {
         private val mark = MutableStateFlow(initial)
 
-        fun tighten(candidate: TimeSource.Monotonic.ValueTimeMark) {
+        fun tighten(candidate: ComparableTimeMark) {
             mark.update { current -> if (current == null || candidate < current) candidate else current }
         }
 
@@ -282,7 +284,7 @@ class HighQualityAudioResolver(
             }
         }
 
-        private fun remainingMs(deadline: TimeSource.Monotonic.ValueTimeMark, marginMs: Long): Long =
+        private fun remainingMs(deadline: ComparableTimeMark, marginMs: Long): Long =
             (-deadline.elapsedNow()).inWholeMilliseconds - marginMs
     }
 
@@ -391,7 +393,7 @@ class HighQualityAudioResolver(
         others: List<HighQualityProviderLane>,
         playbackDeadline: PlaybackDeadline?
     ): HighQualityResolution = coroutineScope {
-        val started = TimeSource.Monotonic.markNow()
+        val started = timeSource.markNow()
         val alternative = if (others.isEmpty()) null else async { resolveByPriority(identityKey, query, others) }
         try {
             val preferred = resolveByPriority(identityKey, query, primary)

@@ -338,3 +338,9 @@ Verified lessons from resolver, catalog and provider work.
   publishes a finished or failed result, and moves the final file, only if it
   was not cancelled. Files of a deleted download go away when its job completes,
   and at the next start every `.part` file no record claims is removed.
+
+## Deadline tests
+- `HighQualityAudioResolver` keeps 100 ms to return a ready stream before a
+  playback deadline. Tests that ran those deadlines on the real clock failed on
+  slow macOS runners (`Fallback` instead of `Selected`). Run them in `runTest`
+  with `backgroundScope` and `testScheduler.timeSource` passed as `timeSource`.

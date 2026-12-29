@@ -411,6 +411,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.mockito.core)
     testImplementation(libs.json)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.okhttp.tls)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

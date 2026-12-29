@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data.hqaudio
 
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import kotlinx.coroutines.*
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -30,15 +31,12 @@ class QobuzPriorityTest {
         } finally { scope.cancel() }
     }
 
-    @Test fun stalledQobuzDoesNotDelayReadyTidalOrConsumeItsBudget() = runBlocking {
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-        try {
-            val qobuz = provider("qobuz") { awaitCancellation() }
-            val tidal = provider("tidal") { stream(it) }
-            val resolver = HighQualityAudioResolver(listOf(qobuz, tidal), HighQualityMappingStore(InMemoryMappingStorage()), scope).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
-            val result = withTimeout(500) { resolver.begin("key", query()).await() }
-            assertEquals("tidal", (result as HighQualityResolution.Selected).stream.providerId)
-        } finally { scope.cancel() }
+    @Test fun stalledQobuzDoesNotDelayReadyTidalOrConsumeItsBudget() = runTest {
+        val qobuz = provider("qobuz") { awaitCancellation() }
+        val tidal = provider("tidal") { stream(it) }
+        val resolver = HighQualityAudioResolver(listOf(qobuz, tidal), HighQualityMappingStore(InMemoryMappingStorage()), backgroundScope).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
+        val result = withTimeout(500) { resolver.begin("key", query()).await() }
+        assertEquals("tidal", (result as HighQualityResolution.Selected).stream.providerId)
     }
 
     @Test fun disabledQobuzAnd320ModeMakeNoQobuzRequests() = runBlocking {
