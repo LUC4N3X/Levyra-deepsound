@@ -20253,6 +20253,7 @@ private fun SettingsOverlay(
                             item { com.luc4n3x.levyra.ui.settings.LocalModeSettingsPanel() }
                             item { PreferLocalAudioSettingsPanel() }
                             item { com.luc4n3x.levyra.ui.settings.PreferOnlineAudioSettingsPanel() }
+                            item { com.luc4n3x.levyra.ui.settings.PreferHighestQualityAudioSettingsPanel() }
                             item { com.luc4n3x.levyra.ui.settings.LiveRadioSongArtworkSettingsPanel() }
                             item { DeviceIntegrationSettingsPanel() }
                             item {

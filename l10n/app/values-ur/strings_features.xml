@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">مقامی آڈیو کو ترجیح دیں۔</string>
     <string name="prefer_online_audio_subtitle">کنکشن ہونے پر آپ کے منتخب کردہ معیار میں اسٹریم کرتا ہے۔ آف لائن ہونے یا اسٹریمنگ ناکام ہونے پر محفوظ کاپیاں چلتی ہیں۔</string>
     <string name="prefer_online_audio_title">آن لائن آڈیو کو ترجیح دیں</string>
+    <string name="highest_quality_audio_title">سب سے اعلیٰ معیار میں چلائیں</string>
+    <string name="highest_quality_audio_subtitle">محفوظ کاپی کو اسٹریمنگ معیار سے موازنہ کر کے بہتر چلاتا ہے۔</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">bit-perfect مکسر</string>
     <string name="pure_direct_native_bit_perfect_applied">لاگو</string>

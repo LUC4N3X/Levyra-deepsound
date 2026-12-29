@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">로컬 오디오 우선</string>
     <string name="prefer_online_audio_subtitle">연결되어 있으면 선택한 음질로 스트리밍합니다. 오프라인이거나 스트리밍에 실패하면 저장된 곡을 재생합니다.</string>
     <string name="prefer_online_audio_title">온라인 오디오 우선</string>
+    <string name="highest_quality_audio_title">최고 품질로 재생</string>
+    <string name="highest_quality_audio_subtitle">저장된 사본과 스트리밍 음질을 비교해 더 나은 쪽을 재생합니다.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">비트 퍼펙트 믹서</string>
     <string name="pure_direct_native_bit_perfect_applied">적용됨</string>

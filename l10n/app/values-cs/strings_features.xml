@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Upřednostnit místní zvuk</string>
     <string name="prefer_online_audio_subtitle">Při připojení streamuje ve zvolené kvalitě. Uložené kopie se přehrají offline nebo když streamování selže.</string>
     <string name="prefer_online_audio_title">Upřednostnit online zvuk</string>
+    <string name="highest_quality_audio_title">Přehrát nejvyšší kvalitu</string>
+    <string name="highest_quality_audio_subtitle">Porovná uloženou kopii s kvalitou streamování a přehraje lepší.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixér</string>
     <string name="pure_direct_native_bit_perfect_applied">Použito</string>

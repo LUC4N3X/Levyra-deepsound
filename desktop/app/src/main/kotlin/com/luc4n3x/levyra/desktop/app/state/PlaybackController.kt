@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRateLimitException
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalMediaSource
 import com.luc4n3x.levyra.desktop.core.localmusic.resolveLocalFile
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
+import com.luc4n3x.levyra.desktop.core.model.AudioQuality
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerMode
 import com.luc4n3x.levyra.desktop.core.model.SleepTimerState
 import com.luc4n3x.levyra.desktop.core.model.Track
@@ -751,10 +752,11 @@ class PlaybackController(
             return
         }
         val preferOnline = settingsStore.current.preferOnlineAudio
-        val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline)
+        val highestQuality = settingsStore.current.highestQualityAudio
+        val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline, highestQuality)
         currentCoroutineContext().ensureActive()
         if (!isCurrentPlayback(track, generation)) return
-        if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id)) {
+        if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id || copyOutranksStream(savedCopy))) {
             playingLibraryTrackId = track.id
             beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
             return
@@ -783,8 +785,20 @@ class PlaybackController(
         beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
     }
 
-    private suspend fun findSavedCopy(track: Track, preferOnline: Boolean): LocalMediaSource? =
-        (if (preferOnline) findDownload(track) else null) ?: findLibraryFile(track)
+    private suspend fun findSavedCopy(track: Track, preferOnline: Boolean, highestQuality: Boolean = false): LocalMediaSource? =
+        (if (preferOnline || highestQuality) findDownload(track) else null) ?: findLibraryFile(track)
+
+    private fun copyOutranksStream(copy: LocalMediaSource): Boolean {
+        val settings = settingsStore.current
+        if (!settings.highestQualityAudio) return false
+        return desktopAudioQualityRank(copy.label) >= desktopStreamQualityRank(settings.audioQuality)
+    }
+
+    private suspend fun highestQualityCopyPreferred(track: Track, settings: DesktopSettings): Boolean {
+        if (!settings.highestQualityAudio || track.isOffline || track.live) return false
+        val copy = findDownload(track) ?: return false
+        return desktopAudioQualityRank(copy.label) >= desktopStreamQualityRank(settings.audioQuality)
+    }
 
     private suspend fun resolveOnline(track: Track, hasSavedCopy: Boolean): ResolvedAudio? =
         resolvePlayable(track, hasSavedCopy)?.let { playable -> resolveStream(playable, track, hasSavedCopy) }
@@ -1210,7 +1224,9 @@ class PlaybackController(
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
-        if (!settings.preferOnlineAudio && !next.isOffline && !next.live) {
+        if (!settings.preferOnlineAudio && !next.isOffline && !next.live ||
+            highestQualityCopyPreferred(next, settings)
+        ) {
             findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
         }
         val playable = resolveHandoffTrack(next) ?: return null
@@ -1504,6 +1520,7 @@ class PlaybackController(
         val settings = settingsStore.current
         try {
             if (!settings.preferOnlineAudio && !track.isOffline && !track.live && findLibraryFile(track) != null) return
+            if (highestQualityCopyPreferred(track, settings) && findDownload(track) != null) return
             val playable = if (track.videoUrl.isNotBlank()) {
                 track
             } else {
@@ -1819,6 +1836,22 @@ class PlaybackController(
         const val REMOTE_QUEUE_CONFIRM_MS = 5_000L
         const val REMOTE_QUEUE_ATTEMPTS = 5
     }
+}
+
+internal fun desktopStreamQualityRank(quality: AudioQuality): Int = when (quality) {
+    AudioQuality.LOW -> 96
+    AudioQuality.BALANCED -> 160
+    AudioQuality.HIGH -> 320
+}
+
+internal fun desktopAudioQualityRank(label: String?): Int {
+    val text = label?.lowercase() ?: return 0
+    val flac = "flac" in text || "lossless" in text
+    val res = Regex("(\\d{2,3})/(\\d{1,2})").find(text)?.groupValues
+    if ("hi-res" in text || (flac && res != null && (res[1].toInt() >= 48 || res[2].toInt() > 16))) return 2_304
+    if (flac) return 1_411
+    val kbps = Regex("(\\d{2,4})\\s*kbps").find(text)?.groupValues?.get(1)?.toIntOrNull()
+    return kbps ?: 0
 }
 
 internal fun resolveLocalSource(track: Track): LocalMediaSource? {

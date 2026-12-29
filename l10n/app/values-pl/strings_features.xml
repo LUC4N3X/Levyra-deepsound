@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Preferuj lokalne audio</string>
     <string name="prefer_online_audio_subtitle">Przy połączeniu streamuje w wybranej jakości. Zapisane kopie są odtwarzane offline lub gdy streaming się nie powiedzie.</string>
     <string name="prefer_online_audio_title">Preferuj audio online</string>
+    <string name="highest_quality_audio_title">Odtwórz w najwyższej jakości</string>
+    <string name="highest_quality_audio_subtitle">Porównuje zapisaną kopię z jakością strumienia i odtwarza lepszą.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Zastosowany</string>

@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">ローカル音源を優先</string>
     <string name="prefer_online_audio_subtitle">接続中は選択した音質でストリーミングします。オフライン時やストリーミングに失敗したときは保存済みの曲を再生します。</string>
     <string name="prefer_online_audio_title">オンライン音源を優先</string>
+    <string name="highest_quality_audio_title">最高音質を再生</string>
+    <string name="highest_quality_audio_subtitle">保存済みのコピーとストリーミング音質を比較し、良い方を再生します。</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">ビットパーフェクトミキサー</string>
     <string name="pure_direct_native_bit_perfect_applied">適用済み</string>

@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Preferiraj lokalni zvuk</string>
     <string name="prefer_online_audio_subtitle">Kad postoji veza, streama u odabranoj kvaliteti. Spremljene kopije reproduciraju se izvan mreže ili ako streaming ne uspije.</string>
     <string name="prefer_online_audio_title">Preferiraj online zvuk</string>
+    <string name="highest_quality_audio_title">Reproduciraj najvišu kvalitetu</string>
+    <string name="highest_quality_audio_subtitle">Uspoređuje spremljenu kopiju s kvalitetom strujanja i reproducira bolju.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Primijenjeno</string>

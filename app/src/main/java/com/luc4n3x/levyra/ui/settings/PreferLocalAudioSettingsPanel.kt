@@ -4,6 +4,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudQueue
+import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -69,6 +70,25 @@ internal fun PreferOnlineAudioSettingsPanel() {
         checked = enabled,
         onCheckedChange = { checked ->
             preferredLocalAudio.setPrefersOnline(checked)
+            enabled = checked
+        }
+    )
+}
+
+@Composable
+internal fun PreferHighestQualityAudioSettingsPanel() {
+    val context = LocalContext.current
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { preferLocalAudioCopy(strings.code) }
+    val preferredLocalAudio = remember(context) { PreferredLocalAudio.get(context) }
+    var enabled by remember { mutableStateOf(preferredLocalAudio.prefersHighestQuality()) }
+    SettingsToggle(
+        icon = Icons.Rounded.Equalizer,
+        title = copy.highestQualityTitle,
+        subtitle = copy.highestQualitySubtitle,
+        checked = enabled,
+        onCheckedChange = { checked ->
+            preferredLocalAudio.setPrefersHighestQuality(checked)
             enabled = checked
         }
     )

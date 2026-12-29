@@ -14,6 +14,7 @@ import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.audioQualityRank
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.player.PlaybackService
 import java.util.concurrent.ConcurrentHashMap
@@ -66,12 +67,19 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     fun prefersOnline(): Boolean = preferences.preferOnlineAudio()
 
+    fun prefersHighestQuality(): Boolean = preferences.highestQualityAudio()
+
+    fun setPrefersHighestQuality(value: Boolean) {
+        preferences.setHighestQualityAudio(value)
+        PlaybackService.clearPreparedQueueNext()
+    }
+
     fun setPrefersOnline(value: Boolean) {
         preferences.setPreferOnlineAudio(value)
         PlaybackService.clearPreparedQueueNext()
     }
 
-    fun streamedIdentity(track: Track): Track = when {
+    suspend fun streamedIdentity(track: Track): Track = when {
         !streamsFirst(track) -> track
         track.isDownloadedOnlineTrack() -> track.copy(streamUrl = "", source = STREAMED_SOURCE)
         else -> track.withoutPreferredLocalStream()
@@ -89,19 +97,30 @@ class PreferredLocalAudio private constructor(context: Context) {
     }
 
     fun rememberRequested(requested: Track, streamed: Track) {
-        if (!prefersOnline() || requested.id == streamed.id) return
+        if ((!prefersOnline() && !prefersHighestQuality()) || requested.id == streamed.id) return
         if (requestedIds.size >= MAX_DECISIONS) requestedIds.clear()
         requestedIds[streamed.id] = requested.id
     }
 
     suspend fun fallsBackToCopy(track: Track): Boolean {
-        if (!prefersOnline() || isCasting()) return false
+        if ((!prefersOnline() && !prefersHighestQuality()) || isCasting()) return false
         failedStreams.note(track.id)
         return playableMatch(track) != null
     }
 
-    private fun streamsFirst(track: Track): Boolean =
-        prefersOnline() && !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork()
+    private suspend fun streamsFirst(track: Track): Boolean =
+        !LocalModePolicy.isEnabled() && track.id !in failedStreams && hasInternetCapableNetwork() &&
+            if (prefersHighestQuality()) downloadQualityRank(track) < audioQualityRank(preferences.audioQuality())
+            else prefersOnline()
+
+    private suspend fun downloadQualityRank(track: Track): Int = withContext(Dispatchers.IO) {
+        if (track.id.isBlank()) return@withContext 0
+        val row = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(track.id) }
+            .getOrNull() ?: return@withContext 0
+        val uri = row.uri.trim()
+        if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return@withContext 0
+        audioQualityRank(row.downloadQuality)
+    }
 
     private fun isCasting(): Boolean = PlaybackService.remotePlaybackStateFlow.value.connected
 

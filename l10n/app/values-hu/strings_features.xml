@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Helyi hang előnyben részesítése</string>
     <string name="prefer_online_audio_subtitle">Kapcsolat esetén a választott minőségben streamel. A mentett másolatok offline vagy sikertelen streamelés esetén szólnak.</string>
     <string name="prefer_online_audio_title">Online hang előnyben részesítése</string>
+    <string name="highest_quality_audio_title">Lejátszás a legmagasabb minőségben</string>
+    <string name="highest_quality_audio_subtitle">Összehasonlítja a mentett másolatot a streaming minőségével és a jobbat játssza.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect keverő</string>
     <string name="pure_direct_native_bit_perfect_applied">Alkalmazva</string>

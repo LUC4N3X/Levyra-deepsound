@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Prefereix l\'àudio local</string>
     <string name="prefer_online_audio_subtitle">Fa streaming amb la qualitat triada quan hi ha connexió. Les còpies desades sonen sense connexió o si el streaming falla.</string>
     <string name="prefer_online_audio_title">Prefereix l\'àudio en línia</string>
+    <string name="highest_quality_audio_title">Reprodueix la màxima qualitat</string>
+    <string name="highest_quality_audio_subtitle">Compara la còpia desada amb la qualitat de retransmissió i reprodueix la millor.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mesclador bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Aplicat</string>

@@ -757,6 +757,12 @@ private fun SettingsPrimaryPages(
                 onCheckedChange = { value -> onUpdate { it.copy(preferOnlineAudio = value) } }
             )
             SettingsToggle(
+                title = preferLocalAudio.highestQualityTitle,
+                body = preferLocalAudio.highestQualitySubtitle,
+                checked = settings.highestQualityAudio,
+                onCheckedChange = { value -> onUpdate { it.copy(highestQualityAudio = value) } }
+            )
+            SettingsToggle(
                 title = strings.settingsSponsorBlock,
                 body = strings.settingsSponsorBlockBody,
                 checked = settings.sponsorBlock,

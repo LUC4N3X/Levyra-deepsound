@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Віддавати перевагу локальному аудіо</string>
     <string name="prefer_online_audio_subtitle">За наявності з\'єднання використовує стримінг у вибраній якості. Збережені копії грають офлайн або в разі збою стримінгу.</string>
     <string name="prefer_online_audio_title">Віддавати перевагу онлайн-аудіо</string>
+    <string name="highest_quality_audio_title">Відтворити у найкращій якості</string>
+    <string name="highest_quality_audio_subtitle">Порівнює збережену копію з якістю потоку та відтворює кращу.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect мікшер</string>
     <string name="pure_direct_native_bit_perfect_applied">Застосовано</string>

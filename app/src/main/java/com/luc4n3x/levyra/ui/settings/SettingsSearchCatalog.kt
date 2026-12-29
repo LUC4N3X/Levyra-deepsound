@@ -242,6 +242,7 @@ private fun MutableList<SettingsSearchEntry>.systemEntries(
     entry("system.local_mode", localModeCopy(strings.code).title, localModeCopy(strings.code).subtitle, "local mode offline simple player device music storage files", categories.system)
     entry("system.prefer_local_audio", preferLocalAudioCopy(strings.code).title, preferLocalAudioCopy(strings.code).subtitle, "local offline device files storage mp3 flac library", categories.system)
     entry("system.prefer_online_audio", preferLocalAudioCopy(strings.code).onlineTitle, preferLocalAudioCopy(strings.code).onlineSubtitle, "online streaming downloads offline quality priority flac", categories.system)
+    entry("system.highest_quality_audio", preferLocalAudioCopy(strings.code).highestQualityTitle, preferLocalAudioCopy(strings.code).highestQualitySubtitle, "highest quality downloads streaming lossless hi-res flac bitrate priority", categories.system)
     entry("system.playback_diagnostics", strings.playbackDiagnostics, strings.playbackDiagnosticsSubtitle, "diagnostics logs debug", categories.system)
     entry("system.export_diagnostics", strings.exportSafeDiagnostics, strings.safeDiagnosticsSubtitle, "diagnostics logs export", categories.system)
     entry("content.redo_questionnaire", strings.redoQuestionnaire, strings.redoQuestionnaireSubtitle, "onboarding genres taste", categories.content)

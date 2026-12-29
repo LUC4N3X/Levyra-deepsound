@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Prefero audion lokale</string>
     <string name="prefer_online_audio_subtitle">Transmeton me cilësinë e zgjedhur kur ka lidhje. Kopjet e ruajtura luhen pa lidhje ose nëse transmetimi dështon.</string>
     <string name="prefer_online_audio_title">Prefero audion në internet</string>
+    <string name="highest_quality_audio_title">Luaj me cilësinë më të lartë</string>
+    <string name="highest_quality_audio_subtitle">Krahason kopjen e ruajtur me cilësinë e transmetimit dhe luan atë më të mirën.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">I zbatuar</string>

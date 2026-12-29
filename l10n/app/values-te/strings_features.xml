@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">స్థానిక ఆడియోకు ప్రాధాన్యత ఇవ్వండి</string>
     <string name="prefer_online_audio_subtitle">కనెక్షన్ ఉన్నప్పుడు మీరు ఎంచుకున్న నాణ్యతలో స్ట్రీమ్ చేస్తుంది. ఆఫ్‌లైన్‌లో ఉన్నప్పుడు లేదా స్ట్రీమింగ్ విఫలమైతే సేవ్ చేసిన కాపీలు ప్లే అవుతాయి.</string>
     <string name="prefer_online_audio_title">ఆన్‌లైన్ ఆడియోకు ప్రాధాన్యత ఇవ్వండి</string>
+    <string name="highest_quality_audio_title">అత్యుత్తమ నాణ్యతతో ప్లే చేయి</string>
+    <string name="highest_quality_audio_subtitle">సేవ్ చేసిన కాపీని స్ట్రీమింగ్ నాణ్యతతో పోల్చి మెరుగైనది ప్లే చేస్తుంది.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">బిట్-పర్ఫెక్ట్ మిక్సర్</string>
     <string name="pure_direct_native_bit_perfect_applied">వర్తింపజేయబడింది</string>

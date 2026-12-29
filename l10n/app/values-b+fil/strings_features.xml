@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Unahin ang lokal na audio</string>
     <string name="prefer_online_audio_subtitle">Nag-i-stream sa napili mong kalidad kapag may koneksyon. Tumutugtog ang mga naka-save na kopya kapag offline o kapag pumalya ang streaming.</string>
     <string name="prefer_online_audio_title">Unahin ang online na audio</string>
+    <string name="highest_quality_audio_title">Maglaro ng pinakamataas na kalidad</string>
+    <string name="highest_quality_audio_subtitle">Kukumparahin ang naka-save na kopya sa kalidad ng streaming at magpapapatugtog ng mas maganda.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Nailapat</string>

@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">સ્થાનિક ઑડિયો પસંદ કરો</string>
     <string name="prefer_online_audio_subtitle">કનેક્શન હોય ત્યારે તમે પસંદ કરેલી ગુણવત્તામાં સ્ટ્રીમ કરે છે. ઑફલાઇન હોય અથવા સ્ટ્રીમિંગ નિષ્ફળ જાય ત્યારે સાચવેલી નકલો વાગે છે.</string>
     <string name="prefer_online_audio_title">ઑનલાઇન ઑડિયો પસંદ કરો</string>
+    <string name="highest_quality_audio_title">સૌથી ઉચ્ચ ગુણવત્તા ચલાવો</string>
+    <string name="highest_quality_audio_subtitle">સાચવેલી નકલને સ્ટ્રીમિંગ ગુણવત્તા સાથે સરખાવી સારી ચલાવે છે.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">બિટ-પરફેક્ટ મિક્સર</string>
     <string name="pure_direct_native_bit_perfect_applied">લાગુ</string>

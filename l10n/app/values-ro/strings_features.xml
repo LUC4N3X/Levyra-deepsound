@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Preferă audio local</string>
     <string name="prefer_online_audio_subtitle">Redă în streaming la calitatea aleasă când există conexiune. Copiile salvate se redau offline sau dacă streamingul eșuează.</string>
     <string name="prefer_online_audio_title">Preferă audio online</string>
+    <string name="highest_quality_audio_title">Redă la cea mai bună calitate</string>
+    <string name="highest_quality_audio_subtitle">Compară copia salvată cu calitatea streaming și redă varianta mai bună.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mixer bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Aplicat</string>

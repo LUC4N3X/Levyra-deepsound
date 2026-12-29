@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">ใช้เสียงในเครื่องก่อน</string>
     <string name="prefer_online_audio_subtitle">สตรีมด้วยคุณภาพที่คุณเลือกเมื่อเชื่อมต่ออยู่ ระบบจะเล่นสำเนาที่บันทึกไว้เมื่อออฟไลน์หรือสตรีมไม่สำเร็จ</string>
     <string name="prefer_online_audio_title">ใช้เสียงออนไลน์ก่อน</string>
+    <string name="highest_quality_audio_title">เล่นด้วยคุณภาพสูงสุด</string>
+    <string name="highest_quality_audio_subtitle">เปรียบเทียบสำเนาที่บันทึกไว้กับคุณภาพสตรีมมิงแล้วเล่นฝั่งที่ดีกว่า</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">มิกเซอร์ bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">ใช้แล้ว</string>

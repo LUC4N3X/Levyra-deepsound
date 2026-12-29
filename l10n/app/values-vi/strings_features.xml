@@ -717,6 +717,8 @@
     <string name="prefer_local_audio_title">Ưu tiên âm thanh cục bộ</string>
     <string name="prefer_online_audio_subtitle">Phát trực tuyến với chất lượng bạn chọn khi có kết nối. Bản đã lưu sẽ phát khi ngoại tuyến hoặc khi phát trực tuyến thất bại.</string>
     <string name="prefer_online_audio_title">Ưu tiên âm thanh trực tuyến</string>
+    <string name="highest_quality_audio_title">Phát với chất lượng cao nhất</string>
+    <string name="highest_quality_audio_subtitle">So sánh bản sao đã lưu với chất lượng phát trực tuyến và phát bản tốt hơn.</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bộ trộn bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Đã áp dụng</string>
