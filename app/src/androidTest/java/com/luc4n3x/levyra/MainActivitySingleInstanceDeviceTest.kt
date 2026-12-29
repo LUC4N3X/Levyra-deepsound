@@ -6,8 +6,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import com.luc4n3x.levyra.ui.restartLevyra
 import org.junit.After
-import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -22,10 +24,24 @@ class MainActivitySingleInstanceDeviceTest {
 
     @Test
     fun openingFromPlaybackNotificationReusesTheOpenScreen() {
-        open(requireNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)))
-        repeat(3) { open(Intent(context, MainActivity::class.java)) }
+        val screen = openFromLauncher()
+        repeat(3) {
+            open(Intent(context, MainActivity::class.java))
+            assertSame(screen, liveMainActivities().single())
+        }
+    }
 
-        assertEquals(1, liveMainActivities().size)
+    @Test
+    fun restartReplacesTheOpenScreen() {
+        val screen = openFromLauncher()
+        instrumentation.runOnMainSync { restartLevyra(screen) }
+        Thread.sleep(3_000L)
+        assertNotSame(screen, liveMainActivities().single())
+    }
+
+    private fun openFromLauncher(): Activity {
+        open(requireNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)))
+        return liveMainActivities().single()
     }
 
     private fun open(intent: Intent) {
