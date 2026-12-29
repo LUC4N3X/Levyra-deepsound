@@ -40,6 +40,7 @@ class AudioQualityTierTest {
         assertEquals(AudioQualityTier.HIGH_BITRATE, savedCopyTier("audio/mp4", 6_400_000L, 200_000L))
         assertEquals(AudioQualityTier.LOSSLESS, savedCopyTier("audio/mp4", 22_000_000L, 200_000L))
         assertEquals(AudioQualityTier.LOSSLESS, savedCopyTier("audio/flac", 0L, 0L))
+        assertEquals(AudioQualityTier.LOSSLESS, savedCopyTier("flac", 10_000_000L, 200_000L))
         assertEquals(AudioQualityTier.LOW, savedCopyTier("audio/mp4", 8_000_000L, 0L))
     }
 }

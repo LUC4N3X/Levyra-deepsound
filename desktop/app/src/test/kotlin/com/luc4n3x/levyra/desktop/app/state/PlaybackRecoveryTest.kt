@@ -359,6 +359,51 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun highestQualityMeasuresTheCopyWithTheResolvedDuration() = runTest {
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { label = "Opus · 137 kbps · itag 251"; durationMs = 200_000L }
+        val copy = LocalMediaSource("file:///downloads/one.m4a", "Local", 8_000_000L)
+        val controller = controller(backgroundScope, player, resolver, findDownload = { copy },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTrack(track("one").copy(durationMs = 0L))
+            runCurrent()
+            assertEquals(listOf(copy.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aStreamFailureDoesNotOutliveItsPlayAcrossHandoffs() = runTest {
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val resolver = FakeResolver().apply { label = "Provider · FLAC 16-bit/44.1 kHz" }
+        val controller = controller(backgroundScope, player, resolver,
+            findDownload = { LocalMediaSource("file:///downloads/${it.id}.m4a", "Provider · 320 kbps") },
+            preload = true, crossfadeMs = 2_000, highestQuality = HighQualityAudioMode.PREFER_LOSSLESS)
+        try {
+            controller.playTracks(listOf(track("one"), track("two")))
+            while (controller.state.value.queue.repeat != RepeatMode.ALL) controller.cycleRepeat()
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(65_000))
+            player.events.emit(PlayerEvent.Failed("NETWORK_LOST"))
+            runCurrent()
+            assertEquals("file:///downloads/one.m4a", player.playingUrl)
+
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            player.events.emit(PlayerEvent.TimeChanged(199_500))
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertEquals("two", controller.state.value.current?.id)
+
+            companion.events.emit(PlayerEvent.Playing)
+            companion.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            assertEquals("https://audio.example/one?fresh=1", player.preparedUrl)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun highestQualityPreparesTheNextSongWithTheSameRule() = runTest {
         for ((label, expected) in listOf(
             "Provider · FLAC 16-bit/44.1 kHz" to "https://audio.example/two",
@@ -1093,13 +1138,14 @@ class PlaybackRecoveryTest {
         var pending: CompletableDeferred<Unit>? = null
         var failure: Exception? = null
         var label = "AAC"
+        var durationMs: Long? = null
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
             pending?.await()
             failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
-            return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, track.durationMs, "", track.title, track.artist)
+            return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist)
         }
         override fun invalidate(track: Track) { invalidations++ }
     }

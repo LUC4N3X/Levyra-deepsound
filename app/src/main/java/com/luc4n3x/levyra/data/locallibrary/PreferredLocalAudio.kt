@@ -109,7 +109,9 @@ class PreferredLocalAudio private constructor(context: Context) {
     private suspend fun betterCopy(track: Track, streamed: Track): Track? {
         if (!prefersHighestQuality() || isCasting()) return null
         val streamTier = streamed.streamTier() ?: return null
-        return copyOf(track.withoutPreferredLocalStream())?.takeIf { copyTier(it) >= streamTier }
+        val requested = track.withoutPreferredLocalStream()
+        val timed = if (requested.durationMs > 0L) requested else requested.copy(durationMs = streamed.durationMs)
+        return copyOf(timed)?.takeIf { copyTier(it) >= streamTier }
     }
 
     private fun rememberRequested(requested: Track, streamed: Track) {
@@ -136,7 +138,8 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     private suspend fun copyTier(copy: Track): AudioQualityTier = withContext(Dispatchers.IO) {
         val mimeType = runCatching { appContext.contentResolver.getType(Uri.parse(copy.streamUrl)) }.getOrNull()
-        savedCopyTier(mimeType.orEmpty(), sizeOf(copy.streamUrl) ?: 0L, copy.durationMs)
+        val format = mimeType ?: copy.streamUrl.substringAfterLast('.')
+        savedCopyTier(format, sizeOf(copy.streamUrl) ?: 0L, copy.durationMs)
     }
 
     private fun isCasting(): Boolean = PlaybackService.remotePlaybackStateFlow.value.connected
@@ -160,16 +163,12 @@ class PreferredLocalAudio private constructor(context: Context) {
     private suspend fun copyOf(online: Track): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
-            runCatchingPreservingCancellation {
-                val downloaded = downloadedCopy(online) ?: requestedCopy(online)
-                if (prefersHighestQuality()) {
-                    listOfNotNull(downloaded, localTrackFor(online)).maxByOrNull { copyTier(it) }
-                } else {
-                    downloaded ?: localTrackFor(online)
-                }
-            }
+            val downloaded = downloadedCopy(online) ?: requestedCopy(online)
+            if (downloaded != null && !prefersHighestQuality()) return@withContext downloaded
+            val library = runCatchingPreservingCancellation { localTrackFor(online) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
+            listOfNotNull(downloaded, library).maxByOrNull { copyTier(it) }
         }
     }
 

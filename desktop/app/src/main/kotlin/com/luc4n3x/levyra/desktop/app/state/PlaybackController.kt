@@ -791,14 +791,14 @@ class PlaybackController(
     private suspend fun findSavedCopy(track: Track, settings: DesktopSettings): LocalMediaSource? {
         if (track.isOffline || track.live) return null
         if (settings.highestQualityAudio) {
-            return listOfNotNull(findDownload(track), findLibraryFile(track)).maxByOrNull { copyTier(track, it) }
+            return listOfNotNull(findDownload(track), findLibraryFile(track)).maxByOrNull { copyTier(it, track.durationMs) }
         }
         return (if (settings.preferOnlineAudio) findDownload(track) else null) ?: findLibraryFile(track)
     }
 
     private fun copyPlaysFirst(track: Track, copy: LocalMediaSource, settings: DesktopSettings): Boolean = when {
         failedStreamTrackId == track.id -> true
-        settings.highestQualityAudio -> copyTier(track, copy) >= expectedStreamTier(
+        settings.highestQualityAudio -> copyTier(copy, track.durationMs) >= expectedStreamTier(
             dataSaver = settings.audioQuality == AudioQuality.LOW,
             mode = HighQualityAudioMode.fromStorage(settings.highQualityAudioMode)
         )
@@ -813,11 +813,12 @@ class PlaybackController(
     ): Boolean {
         if (!settings.highestQualityAudio) return false
         val streamTier = audioQualityTier(resolved.label) ?: return false
-        return copyTier(track, copy) >= streamTier
+        val durationMs = if (track.durationMs > 0L) track.durationMs else resolved.durationMs
+        return copyTier(copy, durationMs) >= streamTier
     }
 
-    private fun copyTier(track: Track, copy: LocalMediaSource): AudioQualityTier =
-        savedCopyTier(copy.label, copy.sizeBytes, track.durationMs)
+    private fun copyTier(copy: LocalMediaSource, durationMs: Long): AudioQualityTier =
+        savedCopyTier(copy.label, copy.sizeBytes, durationMs)
 
     private fun playSavedCopy(
         activePlayer: AudioPlayer,
@@ -1469,6 +1470,7 @@ class PlaybackController(
         incoming.setMuted(internalState.value.muted)
         applySpeed(settingsStore.current.playbackSpeed, incoming)
         retriedTrackId = ""
+        failedStreamTrackId = ""
         rejectedLibraryTrackId = ""
         rejectedHandoffTrackId = ""
         consecutiveFailures = 0

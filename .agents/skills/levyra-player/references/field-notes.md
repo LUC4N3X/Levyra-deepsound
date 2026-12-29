@@ -297,6 +297,10 @@ changes.
 - A restored download keeps the `Offline` source but loses its address. When the
   saved copy wins, `streamedIdentity` leaves it like that and `playableMatch`
   rejects it, so the player still has to look up the download row.
+- `ContentResolver.getType` returns null for the `file://` address of a private
+  download, so its extension gives the format. A failed library lookup must not
+  discard a readable download, and `failedStreamTrackId` lasts for one play: clear
+  it on the automatic handoff too.
 
 ## Artist picker
 - Artist names can contain a comma or an ampersand. Look up the whole credit
