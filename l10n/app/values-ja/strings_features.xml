@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">ローカルのコピーを使うには音声ファイルへのアクセスを許可してください</string>
     <string name="prefer_local_audio_subtitle">ストリーミングの前に端末内の一致する曲を再生します。確信が持てない場合はストリーミングを使います。</string>
     <string name="prefer_local_audio_title">ローカル音源を優先</string>
+    <string name="prefer_online_audio_subtitle">接続中は選択した音質でストリーミングします。オフライン時やストリーミングに失敗したときは保存済みの曲を再生します。</string>
+    <string name="prefer_online_audio_title">オンライン音源を優先</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">ビットパーフェクトミキサー</string>
     <string name="pure_direct_native_bit_perfect_applied">適用済み</string>

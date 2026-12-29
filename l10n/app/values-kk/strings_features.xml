@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">Жергілікті көшірмелерді пайдалану үшін аудиофайлдарға рұқсат беріңіз</string>
     <string name="prefer_local_audio_subtitle">Стримингтен бұрын құрылғыдағы сәйкес әнді ойнатады. Күмән болса, Levyra стримингті қолданады.</string>
     <string name="prefer_local_audio_title">Жергілікті аудиоға басымдық беру</string>
+    <string name="prefer_online_audio_subtitle">Байланыс болғанда таңдалған сапада стриминг жасайды. Сақталған көшірмелер офлайн кезде немесе стриминг сәтсіз болса ойнатылады.</string>
+    <string name="prefer_online_audio_title">Онлайн аудиоға басымдық беру</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
     <string name="pure_direct_native_bit_perfect_applied">Қолданылды</string>

@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">مقامی کاپیاں استعمال کرنے کے لیے آڈیو فائلوں تک رسائی کی اجازت دیں۔</string>
     <string name="prefer_local_audio_subtitle">اس ڈیوائس کو اسٹریم کرنے سے پہلے اس سے مماثل گانا چلاتا ہے۔ اگر یقین نہیں ہے تو، Levyra سٹریمز۔</string>
     <string name="prefer_local_audio_title">مقامی آڈیو کو ترجیح دیں۔</string>
+    <string name="prefer_online_audio_subtitle">کنکشن ہونے پر آپ کے منتخب کردہ معیار میں اسٹریم کرتا ہے۔ آف لائن ہونے یا اسٹریمنگ ناکام ہونے پر محفوظ کاپیاں چلتی ہیں۔</string>
+    <string name="prefer_online_audio_title">آن لائن آڈیو کو ترجیح دیں</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">bit-perfect مکسر</string>
     <string name="pure_direct_native_bit_perfect_applied">لاگو</string>

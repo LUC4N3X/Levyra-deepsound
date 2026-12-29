@@ -228,9 +228,9 @@ class LevyraAppModel internal constructor(
     }
 
     fun queueArtist(artist: ArtistDetail, start: QueueStart, index: Int = 0) {
-        val started = artist.tracks.map { downloadController.completedTrack(it) ?: it }
+        val started = artist.tracks.map { downloadController.playbackTrack(it) }
         playbackController.startQueue(started, start, index) {
-            catalogController.remainingArtistTracks(artist).map { downloadController.completedTrack(it) ?: it }
+            catalogController.remainingArtistTracks(artist).map { downloadController.playbackTrack(it) }
         }
     }
 

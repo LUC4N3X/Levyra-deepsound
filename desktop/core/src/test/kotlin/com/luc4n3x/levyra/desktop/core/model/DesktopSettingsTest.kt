@@ -16,6 +16,12 @@ class DesktopSettingsTest {
     }
 
     @Test
+    fun onlineAudioPreferenceStaysOffForExistingSettings() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertFalse(json.decodeFromString(DesktopSettings.serializer(), "{\"preferLocalAudio\":true}").preferOnlineAudio)
+    }
+
+    @Test
     fun headphoneModeDefaultsOffAndRoundTripsInExistingSettingsJson() {
         val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
         assertFalse(json.decodeFromString(DesktopSettings.serializer(), "{}").headphoneSpatializationEnabled)
@@ -194,6 +200,7 @@ class DesktopSettingsTest {
         assertTrue(settings.customTitleBar)
         assertFalse(settings.waveformSeekBar)
         assertFalse(settings.preferLocalAudio)
+        assertFalse(settings.preferOnlineAudio)
         assertEquals(DesktopSettings.DEFAULT_SPEED, settings.playbackSpeed, 0.001f)
     }
 

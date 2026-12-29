@@ -169,6 +169,7 @@ data class DesktopSettings(
     val minimizeToTray: Boolean = true,
     val preloadNextTrack: Boolean = true,
     val preferLocalAudio: Boolean = false,
+    val preferOnlineAudio: Boolean = false,
     val sponsorBlock: Boolean = true,
     val crossfadeMs: Int = 0,
     val smartCrossfade: Boolean = true,

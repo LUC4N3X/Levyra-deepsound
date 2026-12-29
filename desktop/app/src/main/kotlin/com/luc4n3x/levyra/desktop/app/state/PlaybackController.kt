@@ -46,6 +46,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
@@ -58,6 +59,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -97,6 +99,7 @@ class PlaybackController(
     private val sponsorBlock: SponsorBlockRepository,
     private val playerFactory: () -> AudioPlayer,
     private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
+    private val findDownload: suspend (Track) -> LocalMediaSource? = { null },
     private val contentFilter: ContentFilterStore? = null,
     elapsedMillis: () -> Long = { System.nanoTime() / 1_000_000L }
 ) {
@@ -135,6 +138,9 @@ class PlaybackController(
     private var preparedFromLocalLibrary = false
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var rejectedLibraryTrackId = ""
+    @Volatile private var failedStreamTrackId = ""
+    @Volatile private var silentPositionMs = 0L
+    @Volatile private var streamHeard = false
     @Volatile private var rejectedHandoffTrackId = ""
     private var handoffAttemptedTrackId: String = ""
     private var transitionActive: Boolean = false
@@ -223,7 +229,7 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
-                .map { it.preferLocalAudio }
+                .map { it.preferLocalAudio to it.preferOnlineAudio }
                 .distinctUntilChanged()
                 .collect { cancelTransition(onlyIfIdle = true) }
         }
@@ -570,6 +576,7 @@ class PlaybackController(
     private fun seekWithinTrack(positionMs: Long) {
         val safe = positionMs.coerceAtLeast(0L)
         pendingResumeMs = safe
+        silentPositionMs = safe
         player?.seekTo(safe)
         internalState.update { state -> state.copy(positionMs = safe) }
         seekFlow.tryEmit(safe)
@@ -702,6 +709,7 @@ class PlaybackController(
         playingLibraryTrackId = ""
         if (!recovering) {
             retriedTrackId = ""
+            failedStreamTrackId = ""
             rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
             rejectedHandoffTrackId = ""
         }
@@ -739,37 +747,74 @@ class PlaybackController(
         }
         activePlayer.stop()
         if (track.isLocalFile) {
-            val localSource = resolveLocalSource(track)
-            if (localSource == null) {
-                internalState.update { state -> state.copy(preparingTrackId = "") }
-                messageFlow.tryEmit("File locale non disponibile: ${track.title}")
-                skipAfterFailure(track)
-                return
-            }
-            beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
+            playLocalFile(activePlayer, track, startAtMs, generation)
             return
         }
-        val libraryFile = if (skipLibraryFile || track.isOffline || track.live) null else findLibraryFile(track)
+        val preferOnline = settingsStore.current.preferOnlineAudio
+        val savedCopy = if (skipLibraryFile || track.isOffline || track.live) null else findSavedCopy(track, preferOnline)
         currentCoroutineContext().ensureActive()
-        if (playbackGeneration.get() != generation || internalState.value.current?.id != track.id) return
-        if (libraryFile != null) {
+        if (!isCurrentPlayback(track, generation)) return
+        if (savedCopy != null && (!preferOnline || failedStreamTrackId == track.id)) {
             playingLibraryTrackId = track.id
-            beginLocalPlayback(activePlayer, track, libraryFile, startAtMs, generation)
+            beginLocalPlayback(activePlayer, track, savedCopy, startAtMs, generation)
             return
         }
-        val playable = resolvePlayable(track) ?: return
-        val resolved = resolveStream(playable, track) ?: return
+        if (savedCopy != null) {
+            val started = streamStartsWithinWait(activePlayer, track, startAtMs, generation)
+            if (!started && isCurrentPlayback(track, generation)) restartAfterStreamFailure(track)
+            return
+        }
+        val resolved = resolveOnline(track, hasSavedCopy = false) ?: return
         currentCoroutineContext().ensureActive()
-        if (playbackGeneration.get() != generation || internalState.value.current?.id != track.id) return
-        beginPlayback(activePlayer, track, resolved, startAtMs)
+        if (isCurrentPlayback(track, generation)) beginPlayback(activePlayer, track, resolved, startAtMs)
     }
 
-    private fun resolveLocalSource(track: Track): LocalMediaSource? {
-        val file = resolveLocalFile(track.offlinePath) ?: return null
-        return LocalMediaSource(
-            url = file.toUri().toASCIIString(),
-            label = track.offlineMediaLabel.ifBlank { "Local" }
-        )
+    private fun isCurrentPlayback(track: Track, generation: Long): Boolean =
+        playbackGeneration.get() == generation && internalState.value.current?.id == track.id
+
+    private fun playLocalFile(activePlayer: AudioPlayer, track: Track, startAtMs: Long, generation: Long) {
+        val localSource = resolveLocalSource(track)
+        if (localSource == null) {
+            internalState.update { state -> state.copy(preparingTrackId = "") }
+            messageFlow.tryEmit("File locale non disponibile: ${track.title}")
+            skipAfterFailure(track)
+            return
+        }
+        beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
+    }
+
+    private suspend fun findSavedCopy(track: Track, preferOnline: Boolean): LocalMediaSource? =
+        (if (preferOnline) findDownload(track) else null) ?: findLibraryFile(track)
+
+    private suspend fun resolveOnline(track: Track, hasSavedCopy: Boolean): ResolvedAudio? =
+        resolvePlayable(track, hasSavedCopy)?.let { playable -> resolveStream(playable, track, hasSavedCopy) }
+
+    private suspend fun streamStartsWithinWait(
+        activePlayer: AudioPlayer,
+        track: Track,
+        startAtMs: Long,
+        generation: Long
+    ): Boolean {
+        val pending = playerScope.async { resolveOnline(track, hasSavedCopy = true) }
+        return try {
+            withTimeoutOrNull(STREAM_WAIT_MS) {
+                val resolved = pending.await() ?: return@withTimeoutOrNull false
+                if (!isCurrentPlayback(track, generation)) return@withTimeoutOrNull false
+                silentPositionMs = startAtMs
+                streamHeard = false
+                beginPlayback(activePlayer, track, resolved, startAtMs)
+                internalState.first { it.status == PlaybackStatus.PAUSED || streamHeard }
+                true
+            } ?: false
+        } finally {
+            pending.cancel()
+        }
+    }
+
+    private fun restartAfterStreamFailure(track: Track) {
+        failedStreamTrackId = track.id
+        if (!track.isLocalFile) resolver.invalidate(track)
+        startCurrent(internalState.value.positionMs, recovering = true)
     }
 
     private fun beginLocalPlayback(
@@ -801,20 +846,21 @@ class PlaybackController(
         persistSession()
     }
 
-    private suspend fun resolvePlayable(track: Track): Track? {
+    private suspend fun resolvePlayable(track: Track, hasSavedCopy: Boolean): Track? {
         if (track.offlinePath.isNotBlank() || track.videoUrl.isNotBlank()) return track
         val located = try {
             catalog.findPlayable(track)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (isRateLimited(error)) {
+            if (isRateLimited(error) && !hasSavedCopy) {
                 reportRateLimit(error)
                 return null
             }
             null
         }
         if (located == null) {
+            if (hasSavedCopy) return null
             internalState.update { state -> state.copy(preparingTrackId = "") }
             messageFlow.tryEmit("Nessuna versione riproducibile trovata per ${track.title}")
             skipAfterFailure(track)
@@ -828,13 +874,17 @@ class PlaybackController(
         return merged
     }
 
-    private suspend fun resolveStream(playable: Track, track: Track): ResolvedAudio? {
+    private suspend fun resolveStream(playable: Track, track: Track, hasSavedCopy: Boolean): ResolvedAudio? {
         val settings = settingsStore.current
         return try {
             resolver.resolve(playable, settings.audioQuality, settings.preferredCodec)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (hasSavedCopy) {
+                DesktopDiagnostics.background("stream of ${track.title}", error)
+                return null
+            }
             if (isRateLimited(error)) {
                 reportRateLimit(error)
                 return null
@@ -1160,7 +1210,7 @@ class PlaybackController(
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
-        if (!next.isOffline && !next.live) {
+        if (!settings.preferOnlineAudio && !next.isOffline && !next.live) {
             findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
         }
         val playable = resolveHandoffTrack(next) ?: return null
@@ -1453,7 +1503,7 @@ class PlaybackController(
     private suspend fun prewarm(track: Track) {
         val settings = settingsStore.current
         try {
-            if (!track.isOffline && !track.live && findLibraryFile(track) != null) return
+            if (!settings.preferOnlineAudio && !track.isOffline && !track.live && findLibraryFile(track) != null) return
             val playable = if (track.videoUrl.isNotBlank()) {
                 track
             } else {
@@ -1628,6 +1678,7 @@ class PlaybackController(
 
     private fun handleTimeChanged(positionMs: Long) {
         pendingResumeMs = positionMs
+        if (positionMs > silentPositionMs) streamHeard = true
         if (internalState.value.status == PlaybackStatus.PLAYING) listenTracker.tick()
         internalState.update { state -> state.copy(positionMs = positionMs) }
         maybeSkipSponsorSegment(positionMs)
@@ -1656,10 +1707,7 @@ class PlaybackController(
         }
         if (retriedTrackId != track.id) {
             retriedTrackId = track.id
-            if (!track.isLocalFile) {
-                resolver.invalidate(track)
-            }
-            startCurrent(internalState.value.positionMs, recovering = true)
+            restartAfterStreamFailure(track)
             return
         }
         messageFlow.tryEmit(reason)
@@ -1767,7 +1815,16 @@ class PlaybackController(
         const val DEFAULT_VOLUME = 60
         const val REMOTE_UNMUTE_VOLUME = 50
         const val WHOLE_QUEUE_WAIT_MS = 5_000L
+        const val STREAM_WAIT_MS = 12_000L
         const val REMOTE_QUEUE_CONFIRM_MS = 5_000L
         const val REMOTE_QUEUE_ATTEMPTS = 5
     }
+}
+
+internal fun resolveLocalSource(track: Track): LocalMediaSource? {
+    val file = resolveLocalFile(track.offlinePath) ?: return null
+    return LocalMediaSource(
+        url = file.toUri().toASCIIString(),
+        label = track.offlineMediaLabel.ifBlank { "Local" }
+    )
 }

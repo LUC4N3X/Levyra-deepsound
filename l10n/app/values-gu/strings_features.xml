@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">સ્થાનિક નકલોનો ઉપયોગ કરવા માટે ઑડિઓ ફાઇલોને ઍક્સેસ કરવાની મંજૂરી આપો</string>
     <string name="prefer_local_audio_subtitle">તેને સ્ટ્રીમ કરતા પહેલા આ ઉપકરણમાંથી મેળ ખાતું ગીત વગાડે છે. જો અચોક્કસ હોય, તો Levyra સ્ટ્રીમ્સ.</string>
     <string name="prefer_local_audio_title">સ્થાનિક ઑડિયો પસંદ કરો</string>
+    <string name="prefer_online_audio_subtitle">કનેક્શન હોય ત્યારે તમે પસંદ કરેલી ગુણવત્તામાં સ્ટ્રીમ કરે છે. ઑફલાઇન હોય અથવા સ્ટ્રીમિંગ નિષ્ફળ જાય ત્યારે સાચવેલી નકલો વાગે છે.</string>
+    <string name="prefer_online_audio_title">ઑનલાઇન ઑડિયો પસંદ કરો</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">બિટ-પરફેક્ટ મિક્સર</string>
     <string name="pure_direct_native_bit_perfect_applied">લાગુ</string>

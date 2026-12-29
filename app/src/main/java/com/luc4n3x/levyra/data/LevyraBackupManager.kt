@@ -1165,6 +1165,7 @@ class LevyraBackupManager(private val context: Context) {
             .put("skipSilence", snapshot.skipSilence)
             .put("preferLocalAudio", snapshot.preferLocalAudio)
             .put("floatingPlayerEnabled", snapshot.floatingPlayerEnabled)
+            .put("preferOnlineAudio", snapshot.preferOnlineAudio)
             .put("localModeEnabled", snapshot.localModeEnabled)
             .put("audioQuality", snapshot.audioQuality)
             .put("highQualityAudioMode", snapshot.highQualityAudioMode.storageValue)
@@ -1221,6 +1222,7 @@ class LevyraBackupManager(private val context: Context) {
             skipSilence = json.optBoolean("skipSilence", false),
             preferLocalAudio = json.optBoolean("preferLocalAudio", false),
             floatingPlayerEnabled = json.optBoolean("floatingPlayerEnabled", false),
+            preferOnlineAudio = json.optBoolean("preferOnlineAudio", false),
             localModeEnabled = json.optBoolean("localModeEnabled", false),
             audioQuality = backupAudioQualityFromJson(json),
             highQualityAudioMode = HighQualityAudioMode.fromStorage(

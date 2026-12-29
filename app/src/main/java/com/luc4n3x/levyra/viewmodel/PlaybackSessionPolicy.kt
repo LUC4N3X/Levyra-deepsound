@@ -7,7 +7,8 @@ import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 
 internal data class PlaybackResolveRequest(
     val id: Long,
-    val startPaused: Boolean = false
+    val startPaused: Boolean = false,
+    val continuesListen: Boolean = false
 )
 
 internal fun shouldStartPlaybackPaused(

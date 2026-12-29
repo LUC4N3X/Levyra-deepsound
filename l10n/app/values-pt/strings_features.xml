@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">Permita o acesso aos ficheiros de áudio para usar cópias locais</string>
     <string name="prefer_local_audio_subtitle">Reproduz a música correspondente a partir do dispositivo antes do streaming. Em caso de dúvida, o Levyra usa streaming.</string>
     <string name="prefer_local_audio_title">Preferir áudio local</string>
+    <string name="prefer_online_audio_subtitle">Usa streaming na qualidade escolhida quando há ligação. As cópias guardadas são reproduzidas offline ou se o streaming falhar.</string>
+    <string name="prefer_online_audio_title">Preferir áudio online</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Misturador bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Aplicado</string>

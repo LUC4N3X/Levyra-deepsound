@@ -776,6 +776,8 @@
     <string name="prefer_local_audio_permission_needed">Allow access to audio files to use local copies</string>
     <string name="prefer_local_audio_subtitle">Plays the matching song from this device before streaming it. If unsure, Levyra streams.</string>
     <string name="prefer_local_audio_title">Prefer local audio</string>
+    <string name="prefer_online_audio_subtitle">Streams at your chosen quality when connected. Saved copies play offline or if streaming fails.</string>
+    <string name="prefer_online_audio_title">Prefer online audio</string>
 
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixer</string>

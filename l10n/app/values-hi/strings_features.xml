@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">स्थानीय कॉपी इस्तेमाल करने के लिए ऑडियो फ़ाइलों की अनुमति दें</string>
     <string name="prefer_local_audio_subtitle">स्ट्रीमिंग से पहले डिवाइस पर मेल खाता गाना चलाता है। संदेह होने पर Levyra स्ट्रीम करता है।</string>
     <string name="prefer_local_audio_title">स्थानीय ऑडियो को प्राथमिकता दें</string>
+    <string name="prefer_online_audio_subtitle">कनेक्शन होने पर आपकी चुनी हुई क्वालिटी में स्ट्रीम करता है। ऑफ़लाइन होने पर या स्ट्रीमिंग विफल होने पर सेव की गई कॉपी चलती है।</string>
+    <string name="prefer_online_audio_title">ऑनलाइन ऑडियो को प्राथमिकता दें</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">बिट-परफ़ेक्ट मिक्सर</string>
     <string name="pure_direct_native_bit_perfect_applied">लागू</string>

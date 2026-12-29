@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">Gi tilgang til lydfiler for å bruke lokale kopier</string>
     <string name="prefer_local_audio_subtitle">Spiller av den samsvarende sangen fra enheten før strømming. Ved tvil strømmer Levyra.</string>
     <string name="prefer_local_audio_title">Foretrekk lokal lyd</string>
+    <string name="prefer_online_audio_subtitle">Strømmer med valgt kvalitet når du er tilkoblet. Lagrede kopier spilles av uten nett eller hvis strømmingen mislykkes.</string>
+    <string name="prefer_online_audio_title">Foretrekk lyd på nett</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Brukt</string>

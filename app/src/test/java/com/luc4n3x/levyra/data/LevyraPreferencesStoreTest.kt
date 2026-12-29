@@ -244,6 +244,8 @@ class LevyraPreferencesStoreTest {
         preferences.setLanguageCode("it")
         preferences.setDynamicColor(false)
         preferences.setSkipSilence(true)
+        assertFalse(preferences.preferOnlineAudio())
+        preferences.setPreferOnlineAudio(true)
         preferences.setInterfaceSettings(LevyraInterfaceSettings(keepScreenOnWhilePlaying = true))
         preferences.setJamDisplayName("  DJ Luca  ")
         assertEquals("Luca", preferences.userName())
@@ -259,6 +261,8 @@ class LevyraPreferencesStoreTest {
         assertEquals("it", reopened.languageCode())
         assertFalse(reopened.dynamicColor())
         assertTrue(reopened.skipSilence())
+        assertTrue(reopened.preferOnlineAudio())
+        assertTrue(reopened.snapshot().preferOnlineAudio)
         assertTrue(reopened.interfaceSettings().keepScreenOnWhilePlaying)
         assertEquals("DJ Luca", reopened.jamDisplayName())
     }

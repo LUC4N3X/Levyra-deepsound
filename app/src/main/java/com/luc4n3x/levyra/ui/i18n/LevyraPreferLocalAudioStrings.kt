@@ -3,7 +3,9 @@ package com.luc4n3x.levyra.ui.i18n
 internal data class PreferLocalAudioCopy(
     val title: String,
     val subtitle: String,
-    val permissionNeeded: String
+    val permissionNeeded: String,
+    val onlineTitle: String,
+    val onlineSubtitle: String
 )
 
 internal fun preferLocalAudioCopy(code: String): PreferLocalAudioCopy =
@@ -11,7 +13,9 @@ internal fun preferLocalAudioCopy(code: String): PreferLocalAudioCopy =
         PreferLocalAudioCopy(
             title = p["prefer_local_audio_title"],
             subtitle = p["prefer_local_audio_subtitle"],
-            permissionNeeded = p["prefer_local_audio_permission_needed"]
+            permissionNeeded = p["prefer_local_audio_permission_needed"],
+            onlineTitle = p["prefer_online_audio_title"],
+            onlineSubtitle = p["prefer_online_audio_subtitle"]
         )
     }
 

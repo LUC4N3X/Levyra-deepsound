@@ -54,6 +54,24 @@ class OfflineDownloadRetryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun onlinePreferenceQueuesTheStreamAndKeepsAnExplicitDownload() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val track = Track("one", "Song", "Artist", videoUrl = Track.watchUrlOf("one"))
+        val file = Files.write(paths.downloadsDirectory.resolve("song.m4a"), byteArrayOf(1))
+        val store = DownloadStore.create(paths)
+        store.upsert(DownloadRecord(track.id, track, DownloadStatus.COMPLETED, filePath = file.toString()))
+        val settings = SettingsStore.create(paths)
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            settings, store, { _, _ -> error("Unexpected transcoding") })
+        try {
+            val download = store.record(track.id)!!.playableTrack()
+            assertEquals(download, controller.playbackTrack(track))
+            settings.update { it.copy(preferOnlineAudio = true) }
+            assertEquals(track, controller.playbackTrack(track))
+            assertEquals(download, controller.playbackTrack(download))
+        } finally { controller.shutdown() }
+    }
+
     @Test fun cancellingEveryDownloadStopsTheWholeQueueAndKeepsFinishedSongs() = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val finished = Track("done", "Done", "Artist", videoUrl = Track.watchUrlOf("done"))

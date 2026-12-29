@@ -11,6 +11,7 @@ import com.luc4n3x.levyra.desktop.core.storage.DownloadData
 import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStatus
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStore
+import com.luc4n3x.levyra.desktop.core.storage.downloadId
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.desktop.core.stream.ResolvedAudio
 import com.luc4n3x.levyra.desktop.core.stream.StreamResolver
@@ -91,11 +92,10 @@ class OfflineDownloadController(
 
     fun recordFor(track: Track): DownloadRecord? = store.record(downloadId(track))
 
-    fun completedTrack(track: Track): Track? {
-        if (track.isOffline) return null
-        val record = recordFor(track) ?: return null
-        return record.takeIf { it.isPlayable && Files.isRegularFile(Path.of(it.filePath)) }?.playableTrack()
-    }
+    fun completedTrack(track: Track): Track? = store.completedTrack(track)
+
+    fun playbackTrack(track: Track): Track =
+        if (settingsStore.current.preferOnlineAudio) track else completedTrack(track) ?: track
 
     @Synchronized
     fun enqueue(track: Track) {
@@ -605,10 +605,6 @@ class OfflineDownloadController(
             "aac" in normalized || "m4a" in normalized || "mp4" in normalized -> "m4a"
             else -> "m4a"
         }
-    }
-
-    private fun downloadId(track: Track): String = track.id.ifBlank {
-        "${track.title.trim().lowercase()}|${track.artist.trim().lowercase()}"
     }
 
     companion object {

@@ -1670,7 +1670,7 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     suspend fun prefetch(requestedTrack: Track, isVideoMode: Boolean = false): Track? {
         RuntimeHooks.cache(RuntimeSignal.CACHE_PREFETCH)
-        val track = requestedTrack.withoutPreferredLocalStream()
+        val track = preferredLocalAudio.streamedIdentity(requestedTrack.withoutPreferredLocalStream())
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return localModeLibraryStream(track)
         if (track.isPersonalCollectionTrack()) {
             return runCatchingPreservingCancellation { personalCollections.resolveForPlayback(track) }.getOrNull()
@@ -2194,7 +2194,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val playability = playerResponse.optJSONObject("playabilityStatus")
         val status = playability?.optString("status").orEmpty()
         if (status.isNotBlank() && status != "OK") {
-            val reason = playability?.optString("reason").orEmpty()
+            val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
             throw YoutubePlayerRequestException(
                 null,
                 reason.ifBlank { status },
@@ -2311,7 +2311,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val playability = playerResponse.optJSONObject("playabilityStatus")
         val status = playability?.optString("status").orEmpty()
         if (status.isNotBlank() && status != "OK") {
-            val reason = playability?.optString("reason").orEmpty()
+            val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
             throw YoutubePlayerRequestException(
                 null,
                 reason.ifBlank { status },
@@ -3842,7 +3842,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             val playability = root.optJSONObject("playabilityStatus")
             val status = playability?.optString("status").orEmpty()
             if (status.isNotBlank() && status != "OK") {
-                val reason = playability?.optString("reason").orEmpty()
+                val reason = YoutubeClientFailureAttribution.playabilityReason(playability)
                 val subreason = playability?.optJSONObject("errorScreen")?.toString().orEmpty()
                 throw YoutubePlayerRequestException(
                     null,

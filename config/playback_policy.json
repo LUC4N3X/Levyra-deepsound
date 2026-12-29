@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "revision": 2026091901,
+  "revision": 2026122801,
   "audioStrategy": [
-    "REEL_AUDIO",
-    "REEL_MUXED",
     "PERSISTED",
     "DIRECT",
+    "REEL_MUXED",
+    "REEL_AUDIO",
     "SEARCH"
   ],
   "videoStrategy": [
@@ -19,6 +19,11 @@
       "enabled": false
     },
     "ANDROID": {
+      "capabilities": {
+        "player": false
+      }
+    },
+    "ANDROID_MUSIC": {
       "capabilities": {
         "player": false
       }

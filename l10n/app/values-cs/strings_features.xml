@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">Povolte přístup ke zvukovým souborům pro použití místních kopií</string>
     <string name="prefer_local_audio_subtitle">Přehraje odpovídající skladbu ze zařízení před streamováním. V případě pochybností Levyra streamuje.</string>
     <string name="prefer_local_audio_title">Upřednostnit místní zvuk</string>
+    <string name="prefer_online_audio_subtitle">Při připojení streamuje ve zvolené kvalitě. Uložené kopie se přehrají offline nebo když streamování selže.</string>
+    <string name="prefer_online_audio_title">Upřednostnit online zvuk</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixér</string>
     <string name="pure_direct_native_bit_perfect_applied">Použito</string>

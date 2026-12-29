@@ -48,6 +48,7 @@ internal class AudioOffloadController(
         private set
 
     private var lastActiveOutput = AudioOffloadOutput.NONE
+    private var openAudioTracks = 0
 
     fun update(player: ExoPlayer, inputs: AudioOffloadInputs) {
         val decision = AudioOffloadPolicy.decide(inputs)
@@ -64,6 +65,7 @@ internal class AudioOffloadController(
         eventTime: AnalyticsListener.EventTime,
         audioTrackConfig: AudioSink.AudioTrackConfig
     ) {
+        openAudioTracks++
         val output = audioOffloadOutputOf(audioTrackConfig.offload, audioTrackConfig.encoding)
         if (output == AudioOffloadOutput.OFFLOADED) VisualizerAudioProcessor.clearWaveform()
         if (output != lastActiveOutput) {
@@ -77,6 +79,7 @@ internal class AudioOffloadController(
         eventTime: AnalyticsListener.EventTime,
         audioTrackConfig: AudioSink.AudioTrackConfig
     ) {
-        state = state.copy(output = AudioOffloadOutput.NONE)
+        openAudioTracks--
+        if (openAudioTracks == 0) state = state.copy(output = AudioOffloadOutput.NONE)
     }
 }

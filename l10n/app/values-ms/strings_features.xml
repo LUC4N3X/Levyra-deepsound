@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">Benarkan akses kepada fail audio untuk menggunakan salinan setempat</string>
     <string name="prefer_local_audio_subtitle">Memainkan lagu yang sepadan daripada peranti sebelum penstriman. Jika ragu, Levyra menstrim.</string>
     <string name="prefer_local_audio_title">Utamakan audio setempat</string>
+    <string name="prefer_online_audio_subtitle">Menstrim pada kualiti pilihan anda apabila bersambung. Salinan tersimpan dimainkan di luar talian atau jika penstriman gagal.</string>
+    <string name="prefer_online_audio_title">Utamakan audio dalam talian</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Pengadun bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Digunakan</string>

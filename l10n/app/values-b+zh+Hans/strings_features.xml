@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">允许访问音频文件以使用本地副本</string>
     <string name="prefer_local_audio_subtitle">在流式播放前先播放设备上匹配的歌曲。无法确定时，Levyra 会使用流式播放。</string>
     <string name="prefer_local_audio_title">优先使用本地音频</string>
+    <string name="prefer_online_audio_subtitle">联网时按你选择的音质流式播放。离线或流式播放失败时播放已保存的副本。</string>
+    <string name="prefer_online_audio_title">优先使用在线音频</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">比特完美混音器</string>
     <string name="pure_direct_native_bit_perfect_applied">已应用</string>

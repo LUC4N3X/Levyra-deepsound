@@ -721,6 +721,8 @@
     <string name="prefer_local_audio_permission_needed">লোকাল কপি ব্যবহার করতে অডিও ফাইলে অ্যাক্সেস দিন</string>
     <string name="prefer_local_audio_subtitle">স্ট্রিমিংয়ের আগে ডিভাইসে থাকা মিল থাকা গানটি চালায়। সন্দেহ হলে Levyra স্ট্রিম করে।</string>
     <string name="prefer_local_audio_title">লোকাল অডিওকে অগ্রাধিকার দিন</string>
+    <string name="prefer_online_audio_subtitle">সংযোগ থাকলে আপনার বেছে নেওয়া মানে স্ট্রিম করে। অফলাইনে বা স্ট্রিমিং ব্যর্থ হলে সংরক্ষিত কপি চলে।</string>
+    <string name="prefer_online_audio_title">অনলাইন অডিওকে অগ্রাধিকার দিন</string>
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">বিট-পারফেক্ট মিক্সার</string>
     <string name="pure_direct_native_bit_perfect_applied">প্রয়োগ করা হয়েছে</string>

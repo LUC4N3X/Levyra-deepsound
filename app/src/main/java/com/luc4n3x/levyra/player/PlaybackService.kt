@@ -1587,10 +1587,7 @@ class PlaybackService : MediaLibraryService() {
                     !isPlaybackCacheOnlyUri(player.currentMediaItem?.localConfiguration?.uri?.toString()) ||
                     rejectedLocalStream
                 ) {
-                    serviceRecoveryExhausted = true
-                    markPlaybackExpected(false, force = true)
-                    releasePlaybackWakeLock()
-                    skipUnrecoverableTrack()
+                    replaceUnplayableStream(error)
                 } else {
                     scheduleServiceRecovery(error)
                 }
@@ -2986,7 +2983,8 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private suspend fun resolveQueueTrack(queueTrack: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track {
-        val track = queueTrack.withoutPreferredLocalStream()
+        val localAudio = PreferredLocalAudio.get(this)
+        val track = localAudio.streamedIdentity(queueTrack.withoutPreferredLocalStream())
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             if (isLocalPlaybackTrack(track)) {
                 if (isLocalPlaybackUri(track.streamUrl)) return track.copy(videoStreamUrl = "")
@@ -2997,7 +2995,7 @@ class PlaybackService : MediaLibraryService() {
                     ?: throw IOException("Local Mode: offline file unavailable")
             }
             downloadedQueueTrack(track)?.let { return it.withPreferredLocalStream(it.streamUrl) }
-            PreferredLocalAudio.get(this).playableMatch(track)?.let { return it }
+            localAudio.playableMatch(track)?.let { return it }
             throw IOException("Local Mode: track is not available on this device")
         }
         if (track.id.startsWith(SPOTIFY_CLIP_ID_PREFIX) && track.source == "Spotify Samples") {
@@ -3019,7 +3017,11 @@ class PlaybackService : MediaLibraryService() {
             }
             return track.copy(videoStreamUrl = "")
         }
-        PreferredLocalAudio.get(this).playableMatch(track)?.let { return it }
+        localAudio.playableMatch(track)?.let { return it }
+        return localAudio.streamOrCopy(track) { resolveOnlineQueueTrack(track) }
+    }
+
+    private suspend fun resolveOnlineQueueTrack(track: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track {
         val hasYoutubeIdentity = track.videoUrl.contains("youtube.com", true) ||
             track.videoUrl.contains("youtu.be", true) ||
             Regex("^[A-Za-z0-9_-]{11}$").matches(track.id)
@@ -4120,6 +4122,32 @@ class PlaybackService : MediaLibraryService() {
         runCatching { player.pause() }.onFailure { Timber.w(it, "Mute pause failed") }
     }
 
+    private fun replaceUnplayableStream(error: PlaybackException) {
+        if (streamedAudioTrack() == null) return abandonUnrecoverableTrack()
+        val request = captureRecoveryRequest()
+        serviceScope.launch {
+            val replaceable = streamFallsBackToCopy()
+            if (!isRecoveryRequestCurrent(request)) return@launch
+            if (replaceable) scheduleServiceRecovery(error) else abandonUnrecoverableTrack()
+        }
+    }
+
+    private suspend fun streamFallsBackToCopy(): Boolean =
+        streamedAudioTrack()?.let { PreferredLocalAudio.get(this).fallsBackToCopy(it) } == true
+
+    private fun streamedAudioTrack(): Track? {
+        if (!PreferredLocalAudio.get(this).prefersOnline() || isCurrentPlaybackLocal()) return null
+        if (mediaSession?.player?.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) return null
+        return queueEngine.state.value.currentTrack
+    }
+
+    private fun abandonUnrecoverableTrack() {
+        serviceRecoveryExhausted = true
+        markPlaybackExpected(false, force = true)
+        releasePlaybackWakeLock()
+        skipUnrecoverableTrack()
+    }
+
     private fun skipUnrecoverableTrack() {
         val player = mediaSession?.player ?: return
         if (isLiveRadioMediaItem(player.currentMediaItem)) return
@@ -5094,11 +5122,13 @@ class PlaybackService : MediaLibraryService() {
 
     private suspend fun runServiceRecovery(error: PlaybackException, plan: ServiceRecoveryPlan) {
         if (awaitUiRecovery(plan.localPlayback)) return
+        if (!isRecoveryRequestCurrent(plan.request)) return
+        val copyReady = streamFallsBackToCopy()
         var awaitedConnectivity = false
         while (isPlaybackRecoveryExpected()) {
             if (!isRecoveryRequestCurrent(plan.request)) return
             if (finishHealthyServiceRecovery()) return
-            if (awaitRecoveryConnectivity(plan.localPlayback)) {
+            if (awaitRecoveryConnectivity(plan.localPlayback || copyReady)) {
                 awaitedConnectivity = true
                 continue
             }
@@ -5106,7 +5136,7 @@ class PlaybackService : MediaLibraryService() {
                 awaitedConnectivity = false
             }
             if (finishExhaustedServiceRecovery(error, plan.delaysMs)) return
-            if (attemptServiceRecovery(error, plan)) return
+            if (attemptServiceRecovery(error, plan, copyReady)) return
         }
         releasePlaybackWakeLock()
     }
@@ -5161,7 +5191,8 @@ class PlaybackService : MediaLibraryService() {
 
     private suspend fun attemptServiceRecovery(
         error: PlaybackException,
-        plan: ServiceRecoveryPlan
+        plan: ServiceRecoveryPlan,
+        copyReady: Boolean
     ): Boolean {
         val attempt = serviceRecoveryAttempts++
         acquirePlaybackWakeLock()
@@ -5170,9 +5201,10 @@ class PlaybackService : MediaLibraryService() {
         if (stopServiceRecoveryPausedByUser()) return true
         val restored = restoreCurrentPlayback(
             positionMs = plan.positionMs,
-            preferFreshResolution = !plan.localPlayback && hasInternetCapableNetwork(),
+            preferFreshResolution = !plan.localPlayback && (copyReady || hasInternetCapableNetwork()),
             activeRecovery = true,
-            request = plan.request
+            request = plan.request,
+            copyReady = copyReady
         )
         if (!restored && stopServiceRecoveryPausedByUser()) return true
         if (restored) {
@@ -5306,7 +5338,8 @@ class PlaybackService : MediaLibraryService() {
         positionMs: Long,
         preferFreshResolution: Boolean,
         activeRecovery: Boolean,
-        request: PlaybackRecoveryRequest
+        request: PlaybackRecoveryRequest,
+        copyReady: Boolean = false
     ): Boolean {
         val player = mediaSession?.player ?: return false
         if (!isRecoveryRequestCurrent(request)) return false
@@ -5326,7 +5359,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             }
             isLocalMediaItem(currentItem) -> currentItem
-            preferFreshResolution && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
+            preferFreshResolution && !copyReady && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
                 Timber.d("Background recovery replayed a complete cache entry")
                 LevyraMediaItemFactory.build(queueTrack, videoMode)
             }
@@ -5468,19 +5501,21 @@ class PlaybackService : MediaLibraryService() {
             Timber.d("Playback watchdog recovery deferred to load retries at %d ms", positionMs)
             return
         }
-        if (shouldDeferWatchdogForConnectivity(isCurrentPlaybackLocal(), hasInternetCapableNetwork())) {
-            Timber.d("Playback watchdog waiting for network at %d ms", positionMs)
-            return
-        }
-        Timber.w("Playback watchdog detected a stalled player at %d ms", positionMs)
         val request = captureRecoveryRequest()
         serviceRecoveryRequest = request
         serviceRecoveryJob = serviceScope.launch {
+            val copyReady = streamFallsBackToCopy()
+            if (!copyReady && shouldDeferWatchdogForConnectivity(isCurrentPlaybackLocal(), hasInternetCapableNetwork())) {
+                Timber.d("Playback watchdog waiting for network at %d ms", positionMs)
+                return@launch
+            }
+            Timber.w("Playback watchdog detected a stalled player at %d ms", positionMs)
             val restored = restoreCurrentPlayback(
                 positionMs,
-                preferFreshResolution = !isCurrentPlaybackLocal() && hasInternetCapableNetwork(),
+                preferFreshResolution = !isCurrentPlaybackLocal() && (copyReady || hasInternetCapableNetwork()),
                 activeRecovery = true,
-                request = request
+                request = request,
+                copyReady = copyReady
             )
             if (restored) watchdogRecoveryAllowance.consume() else Timber.w("Playback watchdog recovery failed")
         }
