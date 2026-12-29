@@ -848,16 +848,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c235ae094c8f54c91f24e1f68c13ed83e0992bab"
   },
   {
-   "id": "levyra-932f3bbf987a271def9f",
-   "genre": "dance-party",
-   "title": "Loco Loco",
-   "artist": "Gordo, Reinier Zonneveld",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
-   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
-  },
-  {
    "id": "levyra-9828b5bdff66418cf9a6",
    "genre": "dance-party",
    "title": "Talk To You (ft. 54 Ultra)",
@@ -868,14 +858,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b55c8fa4e31192a3e35ad53d3e889733f9cd9da1"
   },
   {
-   "id": "levyra-f7576d5b255e0312ee0d",
+   "id": "levyra-932f3bbf987a271def9f",
    "genre": "dance-party",
-   "title": "Baianá",
-   "artist": "Bakermat",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fc7ce3acfa2e8c2479bcf621",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3MyFDtqB80WZvbtCZRsekM/video/55130caeeb6b499b94d8851c0f67a73c.cnvs.mp4",
-   "spotifyTrackId": "780be5fB7823aHG06mwTat",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c177d7d3bf35f5a906d0c8916fb5dddda6b5f8a0"
+   "title": "Loco Loco",
+   "artist": "Gordo, Reinier Zonneveld",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dfb479c38656c105a1580655",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
+   "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
   },
   {
    "id": "levyra-8fd31c8881546d288f6a",
@@ -886,6 +876,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/4KFyoGtEAQX4JJ5ZnYBnBH/video/e91a023216b7480084c92611f0f1d78f.cnvs.mp4",
    "spotifyTrackId": "3GiORO0zRwRT3g9CCklzkQ",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/791d1ff94d9b84e471e144f53fca4a23244fede9"
+  },
+  {
+   "id": "levyra-f7576d5b255e0312ee0d",
+   "genre": "dance-party",
+   "title": "Baianá",
+   "artist": "Bakermat",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fc7ce3acfa2e8c2479bcf621",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3MyFDtqB80WZvbtCZRsekM/video/55130caeeb6b499b94d8851c0f67a73c.cnvs.mp4",
+   "spotifyTrackId": "780be5fB7823aHG06mwTat",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c177d7d3bf35f5a906d0c8916fb5dddda6b5f8a0"
   },
   {
    "id": "levyra-83d9c7b3b7fd0dade82a",
@@ -998,16 +998,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
   },
   {
-   "id": "levyra-032fa13818ecee393548",
-   "genre": "dance-party",
-   "title": "World Hold On - FISHER Rework",
-   "artist": "Bob Sinclar, FISHER, Steve Edwards",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
-   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
-  },
-  {
    "id": "levyra-abcefdcdd14811510835",
    "genre": "dance-party",
    "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
@@ -1018,6 +1008,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
+   "id": "levyra-032fa13818ecee393548",
+   "genre": "dance-party",
+   "title": "World Hold On - FISHER Rework",
+   "artist": "Bob Sinclar, FISHER, Steve Edwards",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
+   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
+  },
+  {
    "id": "levyra-7889f970e52cfa44e03a",
    "genre": "dance-party",
    "title": "WHERE IS MY HUSBAND! - Remix",
@@ -1026,16 +1026,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/c70e8f241f3d441d98d13de41ee0ccdd.cnvs.mp4",
    "spotifyTrackId": "0vYSTV1Lye2Z2zktF6P39C",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e10dac73398cf6dcf6d3f90925bb35fe7330190b"
-  },
-  {
-   "id": "levyra-e38ca6ceb21d47433340",
-   "genre": "dance-party",
-   "title": "Smack Yo'",
-   "artist": "Beltran",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736dcfcf7e021ccc5791eb2a29",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2Y9QpVq23PTBtMZwyCwosk/video/00cb73609d1848168b7d713713104917.cnvs.mp4",
-   "spotifyTrackId": "2UdCQIDwFvGhslUYZH5tRR",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9029ddfed3e4a7c48767ab7c08f0e60631461cbb"
   },
   {
    "id": "levyra-8739c72808e270fed5b2",
@@ -1058,16 +1048,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
-   "id": "levyra-52cda0d73d7036f03647",
-   "genre": "dance-party",
-   "title": "WORLDWIDE",
-   "artist": "PAWSA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273685112cb866f43208ac7e722",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/4d1488b120a849aa92c7c7a7aa613e3a.cnvs.mp4",
-   "spotifyTrackId": "1KM2SquQT02mMqDKNwVieX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a08c9cc2067783637d060abdaded62fb362107"
-  },
-  {
    "id": "levyra-ad26c0f6bb1b7877353e",
    "genre": "dance-party",
    "title": "H.O.U.S.E",
@@ -1076,6 +1056,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5PlfkPxwCpRRWQJBxCa0By/video/5ddc81f7a2a5492f893f198af7671a92.cnvs.mp4",
    "spotifyTrackId": "1BTZKp1hBSeApqQh1ngqpZ",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f892a3ffcb14a1d2557e105f7d5b4bdf94006794"
+  },
+  {
+   "id": "levyra-e38ca6ceb21d47433340",
+   "genre": "dance-party",
+   "title": "Smack Yo'",
+   "artist": "Beltran",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736dcfcf7e021ccc5791eb2a29",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2Y9QpVq23PTBtMZwyCwosk/video/00cb73609d1848168b7d713713104917.cnvs.mp4",
+   "spotifyTrackId": "2UdCQIDwFvGhslUYZH5tRR",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9029ddfed3e4a7c48767ab7c08f0e60631461cbb"
   },
   {
    "id": "levyra-57f1b340ffd0e38583ea",
@@ -1096,6 +1086,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/bcb5bcd55e5549759ae03392df3a8b12.cnvs.mp4",
    "spotifyTrackId": "59NraMJsLaMCVtwXTSia8i",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/07ca5d41f53802807fd40d2778e66f633a2f3b8b"
+  },
+  {
+   "id": "levyra-47f21a892e1336eee207",
+   "genre": "dance-party",
+   "title": "No Broke Boys",
+   "artist": "Disco Lines, Tinashe",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273699b0363dda94e1f1e32eef5",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5Kmr0b3ip8g9P2i0dLTC3Z/video/30c98b7be77748d9b69f8cafb5a8dc99.cnvs.mp4",
+   "spotifyTrackId": "3cZajhyr8LmtPfHZ9296tj",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adb1ea6ef8ac4d8111d8222ed3355794689a8d76"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1126,6 +1126,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/09OK5GXLbMSjg8lOb4wRVT/video/cd38444020d643048443ff4dfb3a06f4.cnvs.mp4",
    "spotifyTrackId": "15H4AkVcMFNG5CFTjxwIB2",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a869696986f89d9c6315aae9cdec2847caffab5"
+  },
+  {
+   "id": "levyra-52cda0d73d7036f03647",
+   "genre": "house",
+   "title": "WORLDWIDE",
+   "artist": "PAWSA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273685112cb866f43208ac7e722",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/4d1488b120a849aa92c7c7a7aa613e3a.cnvs.mp4",
+   "spotifyTrackId": "1KM2SquQT02mMqDKNwVieX",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a08c9cc2067783637d060abdaded62fb362107"
   },
   {
    "id": "levyra-31f7331c61b3c2818099",
@@ -1964,8 +1974,7 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a05fb0f5a67090d2d08e7e98",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/0e8e065f79d04f46a445911902d5d36c.cnvs.mp4",
-   "spotifyTrackId": "5PU6gIDtiehjkK1iKWU4KR",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9b07716e7013bc6e07e8d6ee2d0d8961f36e9c4b"
+   "spotifyTrackId": "5PU6gIDtiehjkK1iKWU4KR"
   },
   {
    "id": "levyra-81df778c146ee95d2248",
@@ -1974,8 +1983,7 @@
    "artist": "BNXN",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c304f82b70048ac2b0d1b936",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/8d41e01a3e5d44b29da4765e1dc11375.cnvs.mp4",
-   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5d446d841f38ace30d7277e8635564868d3d009d"
+   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06"
   },
   {
    "id": "levyra-aacc863a3e76873ec6cf",
