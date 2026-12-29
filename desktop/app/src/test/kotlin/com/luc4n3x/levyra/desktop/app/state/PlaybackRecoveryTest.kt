@@ -370,9 +370,24 @@ class PlaybackRecoveryTest {
             runCurrent()
             player.events.emit(PlayerEvent.Failed("File changed"))
             runCurrent()
+            assertEquals(download.url, player.playingUrl)
             player.events.emit(PlayerEvent.Failed("File changed"))
             runCurrent()
+            assertNull(player.playingUrl)
             assertEquals(listOf(savedCopy.url to 0L, download.url to 0L), player.starts)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun highestQualityMeasuresALibraryFileWithItsOwnDuration() = runTest {
+        val player = FakePlayer()
+        val libraryFile = LocalMediaSource("file:///music/one.m4a", "AAC · 44.1kHz", 8_000_000L, 200_000L)
+        val controller = controller(backgroundScope, player, FakeResolver(),
+            findDownload = { LocalMediaSource("file:///downloads/one.m4a", "AAC · 128 kbps") },
+            findLibraryFile = { libraryFile }, highestQuality = HighQualityAudioMode.PREFER_320)
+        try {
+            controller.playTrack(track("one").copy(durationMs = 0L))
+            runCurrent()
+            assertEquals(listOf(libraryFile.url to 0L), player.starts)
         } finally { controller.shutdown() }
     }
 

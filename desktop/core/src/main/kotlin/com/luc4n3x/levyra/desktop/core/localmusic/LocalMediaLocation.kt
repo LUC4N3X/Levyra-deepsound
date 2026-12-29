@@ -10,7 +10,8 @@ import java.nio.file.Path
 data class LocalMediaSource(
     val url: String,
     val label: String,
-    val sizeBytes: Long = 0L
+    val sizeBytes: Long = 0L,
+    val durationMs: Long = 0L
 )
 
 internal fun youtubeVideoIdFromUrl(location: String): String {

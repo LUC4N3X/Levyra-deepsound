@@ -826,7 +826,7 @@ class PlaybackController(
     }
 
     private fun copyTier(copy: LocalMediaSource, durationMs: Long): AudioQualityTier =
-        savedCopyTier(copy.label, copy.sizeBytes, durationMs)
+        savedCopyTier(copy.label, copy.sizeBytes, copy.durationMs.takeIf { it > 0L } ?: durationMs)
 
     private fun playSavedCopy(
         activePlayer: AudioPlayer,
@@ -1892,6 +1892,7 @@ internal fun resolveLocalSource(track: Track): LocalMediaSource? {
     return LocalMediaSource(
         url = file.toUri().toASCIIString(),
         label = track.offlineMediaLabel.ifBlank { "Local" },
-        sizeBytes = runCatching { java.nio.file.Files.size(file) }.getOrDefault(0L)
+        sizeBytes = runCatching { java.nio.file.Files.size(file) }.getOrDefault(0L),
+        durationMs = track.durationMs
     )
 }
