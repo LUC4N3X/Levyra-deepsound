@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.desktop.core.localmusic.LocalMediaSource
 import com.luc4n3x.levyra.desktop.core.localmusic.LocalTrack
 import com.luc4n3x.levyra.desktop.core.model.*
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import com.luc4n3x.levyra.desktop.core.storage.*
 import com.luc4n3x.levyra.desktop.core.stream.*
 import com.luc4n3x.levyra.desktop.player.*
@@ -403,6 +404,37 @@ class PlaybackRecoveryTest {
                 }
                 assertEquals("two", controller.state.value.current?.id)
                 assertEquals(download.url, (if (handoffStarts) companion else player).playingUrl)
+            } finally { controller.shutdown() }
+        }
+    }
+
+    @Test fun aWinningDownloadSkipsItsSavedSegmentsAndALibraryFileDoesNot() = runTest {
+        val download = LocalMediaSource("file:///downloads/one.m4a", "Provider · 320 kbps",
+            sponsorSegments = listOf(SponsorSegment(4_000, 10_000, "sponsor")))
+        for ((copy, heardAt) in listOf(download to 10_000L, savedCopy to 5_000L)) {
+            val companion = FakePlayer()
+            val player = FakePlayer(companion)
+            val controller = controller(backgroundScope, player, FakeResolver(), findDownload = { copy.takeIf { it === download } },
+                findLibraryFile = { copy.takeIf { it === savedCopy } }, preload = true,
+                highestQuality = HighQualityAudioMode.PREFER_320, sponsorBlock = true)
+            try {
+                controller.playTracks(listOf(track("one"), track("two")))
+                runCurrent()
+                player.events.emit(PlayerEvent.Playing)
+                player.events.emit(PlayerEvent.TimeChanged(5_000))
+                runCurrent()
+                assertEquals(copy.url, player.playingUrl)
+                assertEquals(heardAt, controller.state.value.positionMs)
+
+                player.events.emit(PlayerEvent.TimeChanged(198_000))
+                runCurrent()
+                player.events.emit(PlayerEvent.Finished)
+                runCurrent()
+                companion.events.emit(PlayerEvent.TimeChanged(5_000))
+                runCurrent()
+                assertEquals("two", controller.state.value.current?.id)
+                assertEquals(copy.url, companion.playingUrl)
+                assertEquals(heardAt, controller.state.value.positionMs)
             } finally { controller.shutdown() }
         }
     }
@@ -1166,11 +1198,12 @@ class PlaybackRecoveryTest {
         findDownload: suspend (Track) -> LocalMediaSource? = { null },
         preferOnline: Boolean = false,
         highestQuality: HighQualityAudioMode? = null,
+        sponsorBlock: Boolean = false,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
-            update { it.copy(sponsorBlock = false, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
+            update { it.copy(sponsorBlock = sponsorBlock, preloadNextTrack = preload, autoplayRadio = false, crossfadeMs = crossfadeMs, preferOnlineAudio = preferOnline) }
             highestQuality?.let { mode -> update { it.copy(highestQualityAudio = true, highQualityAudioMode = mode.storageValue) } }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),

@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.localmusic
 
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import java.net.URI
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
@@ -11,7 +12,8 @@ data class LocalMediaSource(
     val url: String,
     val label: String,
     val sizeBytes: Long = 0L,
-    val durationMs: Long = 0L
+    val durationMs: Long = 0L,
+    val sponsorSegments: List<SponsorSegment>? = null
 )
 
 internal fun youtubeVideoIdFromUrl(location: String): String {

@@ -141,9 +141,9 @@ class PlaybackController(
     private var preparedTrackId: String = ""
     private var preparedTransitionMs: Long = 0L
     private var preparedStreamLabel: String = ""
-    private var preparedCopyUrl = ""
+    private var preparedCopy: LocalMediaSource? = null
     @Volatile private var playingLibraryTrackId = ""
-    @Volatile private var playingCopyUrl = ""
+    @Volatile private var playingCopy: LocalMediaSource? = null
     @Volatile private var rejectedLibraryTrackId = ""
     @Volatile private var rejectedCopyUrl = ""
     @Volatile private var failedStreamTrackId = ""
@@ -837,7 +837,7 @@ class PlaybackController(
         generation: Long
     ) {
         playingLibraryTrackId = track.id
-        playingCopyUrl = copy.url
+        playingCopy = copy
         beginLocalPlayback(activePlayer, track, copy, startAtMs, generation)
     }
 
@@ -885,7 +885,7 @@ class PlaybackController(
         generation: Long
     ) {
         if (playbackGeneration.get() != generation) return
-        clearSponsorBlockWatch()
+        startSponsorBlockWatch(track)
         internalState.update { state ->
             if (playbackGeneration.get() != generation) return@update state
             state.copy(
@@ -1130,10 +1130,15 @@ class PlaybackController(
 
     private fun startSponsorBlockWatch(track: Track) {
         clearSponsorBlockWatch()
-        if (!settingsStore.current.sponsorBlock || track.isLocalFile || playingLibraryTrackId == track.id) return
-        if (track.isOffline && track.offlineSponsorSegments.isNotEmpty()) {
+        if (!settingsStore.current.sponsorBlock || track.isLocalFile) return
+        val savedSegments = if (playingLibraryTrackId == track.id) {
+            playingCopy?.sponsorSegments ?: return
+        } else {
+            track.offlineSponsorSegments
+        }
+        if (savedSegments.isNotEmpty()) {
             sponsorSkipTracker.bind(track.id)
-            sponsorSegments.set(track.offlineSponsorSegments)
+            sponsorSegments.set(savedSegments)
             return
         }
         val videoId = Track.videoIdOf(track.videoUrl)
@@ -1218,7 +1223,7 @@ class PlaybackController(
             val source = resolveCompanionSource(next, settings) ?: return
             currentCoroutineContext().ensureActive()
             if (!companion.prepare(source.url, 0L)) {
-                if (source.fromLocalLibrary) synchronized(transitionLock) {
+                if (source.savedCopy != null) synchronized(transitionLock) {
                     if (prepareJob === ownerJob) {
                         rejectedHandoffTrackId = next.id
                         rejectedHandoffCopyUrl = source.url
@@ -1244,7 +1249,7 @@ class PlaybackController(
                     preparedTrackId = nextKey
                     preparedTransitionMs = transitionMs
                     preparedStreamLabel = source.label
-                    preparedCopyUrl = if (source.fromLocalLibrary) source.url else ""
+                    preparedCopy = source.savedCopy
                     true
                 }
             }
@@ -1269,12 +1274,12 @@ class PlaybackController(
         val url: String,
         val label: String,
         val track: Track,
-        val fromLocalLibrary: Boolean = false
+        val savedCopy: LocalMediaSource? = null
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
         val savedCopy = findSavedCopy(next, settings)
-        val savedSource = savedCopy?.let { CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
+        val savedSource = savedCopy?.let { CompanionSource(it.url, it.label, next, savedCopy = it) }
         if (savedCopy != null && copyPlaysFirst(next, savedCopy, settings)) return savedSource
         val playable = resolveHandoffTrack(next) ?: return null
         if (playable.isLocalFile) {
@@ -1419,15 +1424,15 @@ class PlaybackController(
         val companion: AudioPlayer?
         val shouldAdvance = synchronized(transitionLock) {
             if (transitionJob !== ownerJob) return
-            if (preparedCopyUrl.isNotEmpty()) {
+            preparedCopy?.let { copy ->
                 rejectedHandoffTrackId = preparedTrackId
-                rejectedHandoffCopyUrl = preparedCopyUrl
+                rejectedHandoffCopyUrl = copy.url
             }
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedCopyUrl = ""
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }
@@ -1456,7 +1461,7 @@ class PlaybackController(
                 preparedTrackId = ""
                 preparedTransitionMs = 0L
                 preparedStreamLabel = ""
-                preparedCopyUrl = ""
+                preparedCopy = null
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
@@ -1469,14 +1474,14 @@ class PlaybackController(
             advanced = candidate
             outgoing = player
             streamLabel = preparedStreamLabel
-            playingLibraryTrackId = if (preparedCopyUrl.isNotEmpty()) candidate.current?.id.orEmpty() else ""
-            playingCopyUrl = preparedCopyUrl
+            playingLibraryTrackId = if (preparedCopy != null) candidate.current?.id.orEmpty() else ""
+            playingCopy = preparedCopy
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedCopyUrl = ""
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             transitionActive = false
         }
@@ -1529,7 +1534,7 @@ class PlaybackController(
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
-            preparedCopyUrl = ""
+            preparedCopy = null
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             pendingPrepare = prepareJob
@@ -1766,7 +1771,7 @@ class PlaybackController(
         val track = internalState.value.queue.current ?: return
         val libraryFileFailed = playingLibraryTrackId == track.id
         if (libraryFileFailed) {
-            rejectedCopyUrl = if (rejectedLibraryTrackId == track.id) "" else playingCopyUrl
+            rejectedCopyUrl = if (rejectedLibraryTrackId == track.id) "" else playingCopy?.url.orEmpty()
             rejectedLibraryTrackId = track.id
         }
         if (internalState.value.status == PlaybackStatus.PAUSED) {
@@ -1900,6 +1905,7 @@ internal fun resolveLocalSource(track: Track): LocalMediaSource? {
         url = file.toUri().toASCIIString(),
         label = track.offlineMediaLabel.ifBlank { "Local" },
         sizeBytes = runCatching { java.nio.file.Files.size(file) }.getOrDefault(0L),
-        durationMs = track.durationMs
+        durationMs = track.durationMs,
+        sponsorSegments = track.offlineSponsorSegments
     )
 }
