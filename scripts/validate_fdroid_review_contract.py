@@ -18,6 +18,7 @@ FDROID_RUNTIME_DEPENDENCIES = {
     "zxing.embedded": "com.journeyapps:zxing-android-embedded",
     "androidx.core.ktx": "androidx.core:core-ktx",
     "androidx.activity.compose": "androidx.activity:activity-compose",
+    "androidx.lifecycle.process": "androidx.lifecycle:lifecycle-process",
     "androidx.lifecycle.runtime.ktx": "androidx.lifecycle:lifecycle-runtime-ktx",
     "androidx.lifecycle.runtime.compose": "androidx.lifecycle:lifecycle-runtime-compose",
     "androidx.lifecycle.viewmodel.compose": "androidx.lifecycle:lifecycle-viewmodel-compose",

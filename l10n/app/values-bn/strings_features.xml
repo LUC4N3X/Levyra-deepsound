@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">এটি ব্যবহার করতে Levyra-কে অন্য অ্যাপের উপরে দেখানোর অনুমতি দিন।</string>
+    <string name="floating_player_restricted_hint">Android সুইচটি আটকে দিলে Levyra-র অ্যাপের তথ্য খুলুন, তিন ডট মেনুতে ট্যাপ করুন এবং সীমাবদ্ধ সেটিংসের অনুমতি দিন।</string>
+    <string name="floating_player_subtitle">Levyra থেকে বেরিয়ে গেলে ছোট প্লেব্যাক কন্ট্রোল অন্য অ্যাপের উপরে রাখে।</string>
+    <string name="floating_player_title">ভাসমান প্লেয়ার</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">সবসময়</string>
     <string name="fresh_discovery_allow_favorites_description">আগে শুনে থাকলেও প্রিয় গানগুলো দেখা যেতে পারে</string>

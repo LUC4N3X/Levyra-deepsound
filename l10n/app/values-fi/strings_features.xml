@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Liitä linkki tai varmuuskopion sisältö…</string>
     <string name="playlist_import_copy_subtitle">Tuetuista musiikkipalveluista ja yhteensopivista varmuuskopioista</string>
     <string name="playlist_import_copy_title">Tuo soittolista</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Salli Levyran näkyä muiden sovellusten päällä, jotta voit käyttää sitä.</string>
+    <string name="floating_player_restricted_hint">Jos Android estää kytkimen, avaa Levyran sovellustiedot, napauta kolmen pisteen valikkoa ja salli rajoitetut asetukset.</string>
+    <string name="floating_player_subtitle">Pitää pienet toistopainikkeet muiden sovellusten päällä, kun poistut Levyrasta.</string>
+    <string name="floating_player_title">Kelluva soitin</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Koko historia</string>
     <string name="fresh_discovery_allow_favorites_description">Suosikkikappaleita voi näkyä, vaikka olisit jo kuunnellut ne</string>

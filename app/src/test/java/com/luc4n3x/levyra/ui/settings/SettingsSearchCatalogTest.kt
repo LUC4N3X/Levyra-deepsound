@@ -90,13 +90,15 @@ class SettingsSearchCatalogTest {
 
     @Test
     fun `optional rows follow build and device availability`() {
-        val without = settingsSearchEntries(english, Locale.ENGLISH, updatesAvailable = false, aaudioOutputAvailable = false).map { it.id }
-        val with = settingsSearchEntries(english, Locale.ENGLISH, updatesAvailable = true, aaudioOutputAvailable = true).map { it.id }
+        val without = settingsSearchEntries(english, Locale.ENGLISH, updatesAvailable = false, aaudioOutputAvailable = false, floatingPlayerAvailable = false).map { it.id }
+        val with = settingsSearchEntries(english, Locale.ENGLISH, updatesAvailable = true, aaudioOutputAvailable = true, floatingPlayerAvailable = true).map { it.id }
 
         assertFalse("app.updates" in without)
         assertFalse("audio.aaudio" in without)
+        assertFalse("player.floating_player" in without)
         assertTrue("app.updates" in with)
         assertTrue("audio.aaudio" in with)
+        assertTrue("player.floating_player" in with)
     }
 
     @Test
@@ -123,7 +125,7 @@ class SettingsSearchCatalogTest {
     }
 
     private fun entries(strings: LevyraStrings) =
-        settingsSearchEntries(strings, Locale.forLanguageTag(strings.code), updatesAvailable = true, aaudioOutputAvailable = true)
+        settingsSearchEntries(strings, Locale.forLanguageTag(strings.code), updatesAvailable = true, aaudioOutputAvailable = true, floatingPlayerAvailable = true)
 
     private fun ids(query: String) = index.search(query).map { it.id }
 

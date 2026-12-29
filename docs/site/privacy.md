@@ -51,6 +51,7 @@ Levyra requests only the permissions required for core audio functionality:
 | Notifications | `POST_NOTIFICATIONS`, `POST_PROMOTED_NOTIFICATIONS` | Displaying media controls in the Android notification shade and Android 16 Live Updates for playback and downloads |
 | Local files | `READ_MEDIA_AUDIO` (or storage access on older Android) | Reading and organizing local music files stored on device |
 | Song recognition | `RECORD_AUDIO`, microphone foreground service | Listening for audio snippets during music identification |
+| Floating player | `SYSTEM_ALERT_WINDOW` | Showing the optional floating player over other apps. Off by default and granted by hand in the Android settings |
 | Internal capture | MediaProjection foreground service | Capturing internal audio on supported Android releases |
 | Background tasks | Data-sync foreground service | Completing background downloads and offline sync |
 | Updates | `REQUEST_INSTALL_PACKAGES` | Installing APK updates directly for standalone builds |

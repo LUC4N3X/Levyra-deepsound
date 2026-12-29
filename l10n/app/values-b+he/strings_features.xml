@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">הדביקו קישור או תוכן גיבוי…</string>
     <string name="playlist_import_copy_subtitle">משירותי מוזיקה נתמכים ומגיבויים תואמים</string>
     <string name="playlist_import_copy_title">ייבוא פלייליסט</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">כדי להשתמש בו, יש לאפשר ל-Levyra להופיע מעל אפליקציות אחרות.</string>
+    <string name="floating_player_restricted_hint">אם Android חוסם את המתג, יש לפתוח את פרטי האפליקציה של Levyra, להקיש על תפריט שלוש הנקודות ולאשר הגדרות מוגבלות.</string>
+    <string name="floating_player_subtitle">משאיר פקדי ניגון קטנים מעל אפליקציות אחרות כשיוצאים מ-Levyra.</string>
+    <string name="floating_player_title">נגן צף</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">מאז ומעולם</string>
     <string name="fresh_discovery_allow_favorites_description">שירים מועדפים עדיין יכולים להופיע גם אם כבר שמעת אותם</string>

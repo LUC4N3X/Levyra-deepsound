@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">粘贴链接或备份内容…</string>
     <string name="playlist_import_copy_subtitle">支持的音乐服务与兼容备份均可导入</string>
     <string name="playlist_import_copy_title">导入播放列表</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">要使用此功能，请允许 Levyra 显示在其他应用上层。</string>
+    <string name="floating_player_restricted_hint">如果 Android 阻止该开关，请打开 Levyra 的应用信息，点按三点菜单，然后允许受限制的设置。</string>
+    <string name="floating_player_subtitle">离开 Levyra 后，在其他应用上方保留小巧的播放控件。</string>
+    <string name="floating_player_title">悬浮播放器</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">全部时间</string>
     <string name="fresh_discovery_allow_favorites_description">即使听过，收藏的歌曲仍可能出现</string>

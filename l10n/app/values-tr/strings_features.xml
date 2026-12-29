@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Bağlantıyı veya yedek içeriğini yapıştırın…</string>
     <string name="playlist_import_copy_subtitle">Desteklenen müzik servislerinden ve uyumlu yedeklerden</string>
     <string name="playlist_import_copy_title">Çalma listesi içe aktar</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Kullanmak için Levyra’nın diğer uygulamaların üzerinde gösterilmesine izin ver.</string>
+    <string name="floating_player_restricted_hint">Android anahtarı engellerse Levyra’nın uygulama bilgilerini aç, üç nokta menüsüne dokun ve kısıtlanmış ayarlara izin ver.</string>
+    <string name="floating_player_subtitle">Levyra’dan çıktığında küçük oynatma kontrollerini diğer uygulamaların üzerinde tutar.</string>
+    <string name="floating_player_title">Yüzen oynatıcı</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Tüm zamanlar</string>
     <string name="fresh_discovery_allow_favorites_description">Favori şarkılar daha önce dinlemiş olsan bile görünebilir</string>

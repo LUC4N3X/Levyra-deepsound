@@ -800,6 +800,7 @@ import com.luc4n3x.levyra.domain.YoutubeComment
 import com.luc4n3x.levyra.domain.YoutubeCommentsState
 import com.luc4n3x.levyra.domain.YoutubeEngagementState
 import com.luc4n3x.levyra.LevyraLaunchActions
+import com.luc4n3x.levyra.isTelevision
 import com.luc4n3x.levyra.domain.LevyraNetworkSettings
 import com.luc4n3x.levyra.domain.LevyraNetworkSettingsError
 import com.luc4n3x.levyra.domain.LevyraNetworkTestOutcome
@@ -815,6 +816,7 @@ import com.luc4n3x.levyra.ui.settings.NetworkSettingsPanel
 import com.luc4n3x.levyra.data.storypost.isStoryPost
 import com.luc4n3x.levyra.ui.storypost.StoryPostPlayer
 import com.luc4n3x.levyra.ui.settings.DeviceIntegrationSettingsPanel
+import com.luc4n3x.levyra.ui.settings.FloatingPlayerSettingsPanel
 import com.luc4n3x.levyra.ui.settings.PreferLocalAudioSettingsPanel
 import com.luc4n3x.levyra.ui.settings.DOWNLOADS_ADVANCED_SEARCH_IDS
 import com.luc4n3x.levyra.ui.settings.SETTINGS_CATEGORY_AUDIO
@@ -18764,7 +18766,8 @@ private fun SettingsOverlay(
                 strings = strings,
                 locale = categoryLocale,
                 updatesAvailable = BuildConfig.UPSTREAM_UPDATES_ENABLED,
-                aaudioOutputAvailable = NativeAudioIntegration.isAaudioOutputSupported()
+                aaudioOutputAvailable = NativeAudioIntegration.isAaudioOutputSupported(),
+                floatingPlayerAvailable = !batteryContext.isTelevision()
             ),
             locale = categoryLocale
         )
@@ -19432,6 +19435,7 @@ private fun SettingsOverlay(
                                     }
                                 )
                             }
+                            item { FloatingPlayerSettingsPanel() }
                             immersiveModeSettingsItems(interfaceSettings, strings, onInterfaceSettings)
                             standaloneItem { SettingsSectionLabel(strings.settingsHubCopy[SettingsHubText.Gestures]) }
                             item {

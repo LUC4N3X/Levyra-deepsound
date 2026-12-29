@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">ایک لنک یا بیک اپ مواد چسپاں کریں…</string>
     <string name="playlist_import_copy_subtitle">تعاون یافتہ میوزک سروسز اور ہم آہنگ بیک اپس سے</string>
     <string name="playlist_import_copy_title">پلے لسٹ درآمد کریں۔</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">اسے استعمال کرنے کے لیے Levyra کو دوسری ایپس کے اوپر دکھائی دینے کی اجازت دیں۔</string>
+    <string name="floating_player_restricted_hint">اگر Android سوئچ کو روک دے تو Levyra کی ایپ کی معلومات کھولیں، تین نقطوں والے مینو پر ٹیپ کریں اور محدود ترتیبات کی اجازت دیں۔</string>
+    <string name="floating_player_subtitle">جب آپ Levyra سے نکلیں تو پلے بیک کے چھوٹے کنٹرولز دوسری ایپس کے اوپر رکھتا ہے۔</string>
+    <string name="floating_player_title">تیرتا پلیئر</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">ہر وقت</string>
     <string name="fresh_discovery_allow_favorites_description">پسندیدہ گانے اب بھی ظاہر ہو سکتے ہیں چاہے آپ نے انہیں سنا ہو۔</string>

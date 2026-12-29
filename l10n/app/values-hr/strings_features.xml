@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Za korištenje dopusti Levyri prikaz iznad drugih aplikacija.</string>
+    <string name="floating_player_restricted_hint">Ako Android blokira prekidač, otvori informacije o aplikaciji Levyra, dodirni izbornik s tri točke i dopusti ograničene postavke.</string>
+    <string name="floating_player_subtitle">Zadržava male kontrole reprodukcije iznad drugih aplikacija kad izađeš iz Levyre.</string>
+    <string name="floating_player_title">Plutajući player</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Oduvijek</string>
     <string name="fresh_discovery_allow_favorites_description">Omiljene pjesme mogu se pojaviti iako ste ih već slušali</string>

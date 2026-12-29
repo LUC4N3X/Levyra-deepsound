@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Вставте посилання або вміст резервної копії…</string>
     <string name="playlist_import_copy_subtitle">З підтримуваних музичних сервісів і сумісних резервних копій</string>
     <string name="playlist_import_copy_title">Імпортувати плейлист</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Щоб користуватися ним, дозвольте Levyra показуватися поверх інших додатків.</string>
+    <string name="floating_player_restricted_hint">Якщо Android блокує перемикач, відкрийте відомості про додаток Levyra, торкніться меню з трьома крапками й дозвольте обмежені налаштування.</string>
+    <string name="floating_player_subtitle">Залишає невеликі кнопки керування поверх інших додатків, коли ви виходите з Levyra.</string>
+    <string name="floating_player_title">Плаваючий плеєр</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">За весь час</string>
     <string name="fresh_discovery_allow_favorites_description">Улюблені треки можуть з’являтися, навіть якщо ви їх уже слухали</string>

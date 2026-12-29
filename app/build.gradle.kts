@@ -355,6 +355,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     constraints { implementation(libs.androidx.navigationevent) }
     if (!isFdroidBuild) implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

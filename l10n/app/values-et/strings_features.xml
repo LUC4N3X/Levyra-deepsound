@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Kleebi link või varukoopia sisu…</string>
     <string name="playlist_import_copy_subtitle">Toetatud muusikateenustest ja ühilduvatest varukoopiatest</string>
     <string name="playlist_import_copy_title">Impordi esitusloend</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Kasutamiseks luba Levyral end teiste rakenduste peal kuvada.</string>
+    <string name="floating_player_restricted_hint">Kui Android lüliti blokeerib, ava Levyra rakenduse teave, puuduta kolme punktiga menüüd ja luba piiratud seaded.</string>
+    <string name="floating_player_subtitle">Hoiab väikesed esitusnupud teiste rakenduste peal, kui Levyrast lahkud.</string>
+    <string name="floating_player_title">Hõljuv pleier</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Kogu aeg</string>
     <string name="fresh_discovery_allow_favorites_description">Lemmiklood võivad ilmuda ka siis, kui oled neid juba kuulanud</string>

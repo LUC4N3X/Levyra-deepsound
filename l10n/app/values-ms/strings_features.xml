@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Untuk menggunakannya, benarkan Levyra dipaparkan di atas apl lain.</string>
+    <string name="floating_player_restricted_hint">Jika Android menyekat suis itu, buka maklumat apl Levyra, ketik menu tiga titik dan benarkan tetapan terhad.</string>
+    <string name="floating_player_subtitle">Mengekalkan kawalan main balik kecil di atas apl lain apabila anda keluar dari Levyra.</string>
+    <string name="floating_player_title">Pemain terapung</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Sepanjang masa</string>
     <string name="fresh_discovery_allow_favorites_description">Lagu kegemaran masih boleh muncul walaupun anda pernah mendengarnya</string>

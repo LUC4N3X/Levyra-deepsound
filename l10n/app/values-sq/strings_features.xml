@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">Për ta përdorur, lejo që Levyra të shfaqet mbi aplikacionet e tjera.</string>
+    <string name="floating_player_restricted_hint">Nëse Android e bllokon çelësin, hap informacionin e aplikacionit Levyra, prek menynë me tri pika dhe lejo cilësimet e kufizuara.</string>
+    <string name="floating_player_subtitle">Mban komanda të vogla riprodhimi mbi aplikacionet e tjera kur del nga Levyra.</string>
+    <string name="floating_player_title">Lexuesi lundrues</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Gjithmonë</string>
     <string name="fresh_discovery_allow_favorites_description">Këngët e preferuara mund të shfaqen edhe nëse i keni dëgjuar</string>

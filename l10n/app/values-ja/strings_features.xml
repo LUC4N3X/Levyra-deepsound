@@ -252,6 +252,12 @@
     <string name="playlist_import_copy_placeholder">リンクまたはバックアップ内容を貼り付け…</string>
     <string name="playlist_import_copy_subtitle">対応する音楽サービスと互換バックアップから取り込み</string>
     <string name="playlist_import_copy_title">プレイリストをインポート</string>
+    <!-- FloatingPlayer -->
+    <string name="floating_player_permission_needed">使用するには、Levyra に他のアプリの上への表示を許可してください。</string>
+    <string name="floating_player_restricted_hint">Android にスイッチをブロックされた場合は、Levyra のアプリ情報を開き、3 点メニューをタップして、制限付き設定を許可してください。</string>
+    <string name="floating_player_subtitle">Levyra を離れても、小さな再生コントロールを他のアプリの上に表示します。</string>
+    <string name="floating_player_title">フローティングプレーヤー</string>
+
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">全期間</string>
     <string name="fresh_discovery_allow_favorites_description">聴いたことがあっても、お気に入りの曲は表示される場合があります</string>
