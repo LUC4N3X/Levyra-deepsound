@@ -27,7 +27,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -286,14 +285,20 @@ private fun MiniPlayerContent(
 }
 
 @Composable
-internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) = key(state.current?.id) {
+internal fun MiniPlayerSeekBar(state: PlaybackUiState, description: String, onSeek: (Long) -> Unit) {
+    val trackId = state.current?.id
+    var draggedTrackId by remember { mutableStateOf<String?>(null) }
     var dragFraction by remember { mutableStateOf<Float?>(null) }
     val duration = state.durationMs
     LevyraSlider(
-        fraction = dragFraction ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,
-        onFractionChange = { dragFraction = it },
+        fraction = dragFraction?.takeIf { draggedTrackId == trackId } ?: if (duration > 0L) state.positionMs.toFloat() / duration else 0f,
+        onFractionChange = {
+            if (draggedTrackId == null) draggedTrackId = trackId
+            dragFraction = it
+        },
         onChangeFinished = {
-            dragFraction?.let { onSeek((it * duration).toLong()) }
+            dragFraction?.takeIf { draggedTrackId == trackId }?.let { onSeek((it * duration).toLong()) }
+            draggedTrackId = null
             dragFraction = null
         },
         enabled = state.current != null && duration > 0L,

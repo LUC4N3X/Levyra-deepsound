@@ -150,7 +150,9 @@ private fun FloatingPlayerSeek(
     val strings = LocalLevyraStrings.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var positionMs by remember(state) { mutableLongStateOf(state.positionMs) }
-    var dragFraction by remember(state.mediaId) { mutableStateOf<Float?>(null) }
+    var draggedMediaId by remember { mutableStateOf<String?>(null) }
+    var dragFraction by remember { mutableStateOf<Float?>(null) }
+    val shownDrag = dragFraction?.takeIf { draggedMediaId == state.mediaId }
     LaunchedEffect(state, lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             positionMs = actions.positionMs()
@@ -163,16 +165,20 @@ private fun FloatingPlayerSeek(
     DisposableEffect(Unit) {
         onDispose { onSeekArea(Rect()) }
     }
-    val fraction = dragFraction ?: (positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
-    val time = formatSeekbarMillis(dragFraction?.let { (it * state.durationMs).toLong() } ?: positionMs)
+    val fraction = shownDrag ?: (positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
+    val time = formatSeekbarMillis(shownDrag?.let { (it * state.durationMs).toLong() } ?: positionMs)
     LevyraSlider(
         value = fraction,
-        onValueChange = { dragFraction = it },
+        onValueChange = {
+            if (draggedMediaId == null) draggedMediaId = state.mediaId
+            dragFraction = it
+        },
         onValueChangeFinished = {
-            dragFraction?.let { target ->
+            dragFraction?.takeIf { draggedMediaId == state.mediaId }?.let { target ->
                 positionMs = (target * state.durationMs).toLong()
                 actions.seekTo(positionMs)
             }
+            draggedMediaId = null
             dragFraction = null
         },
         modifier = modifier
