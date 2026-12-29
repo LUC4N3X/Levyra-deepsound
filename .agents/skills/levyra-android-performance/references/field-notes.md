@@ -178,3 +178,13 @@ caused real regressions.
   setting is read only at boot. Count `LevyraViewModel` and `Track` in the
   heap dump, because one extra copy right after reopening can be ranking
   still in progress; dump again at rest.
+- Stacked `MainActivity` OOM (#1741): the media notification opens a plain
+  `MainActivity` intent, while the task root is a launcher alias. With the
+  default launch mode Android treats that as a different intent and adds one
+  more activity, each with its own `LevyraViewModel` and library. Release
+  3.2.12 on an API 37 AVD: five live activities after four taps, the same
+  count as the report. `MainActivity` is `singleTask`, and every entry point
+  must work through `onNewIntent`. A restart needs `FLAG_ACTIVITY_CLEAR_TASK`:
+  with `CLEAR_TOP` the intent reaches the old screen, which then finishes.
+  Read `main activity N live` in the report first: more than one means
+  stacking, not a leak.
