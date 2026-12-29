@@ -4732,14 +4732,6 @@ private fun formatVaultBytes(bytes: Long): String {
     return "%.1f MB".format(Locale.US, megabytes)
 }
 
-private fun restartLevyra(activity: Activity?) {
-    if (activity == null) return
-    val intent = activity.packageManager.getLaunchIntentForPackage(activity.packageName) ?: activity.intent
-    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-    activity.startActivity(intent)
-    activity.finish()
-}
-
 @Composable
 private fun SleepTimerDialog(
     state: LevyraUiState,
