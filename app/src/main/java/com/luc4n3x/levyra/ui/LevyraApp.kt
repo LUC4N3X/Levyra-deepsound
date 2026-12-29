@@ -14286,7 +14286,10 @@ private fun SearchScreen(
                 recognitionBusy = recognitionBusy,
                 onRecognize = viewModel::startMusicRecognition,
                 onCancelRecognition = viewModel::cancelMusicRecognition,
-                onQuery = viewModel::setQuery,
+                onQuery = { query ->
+                    searchListState.requestScrollToItem(0)
+                    viewModel.setQuery(query)
+                },
                 onSearch = { query ->
                     focusManager.clearFocus()
                     keyboardController?.hide()
@@ -14547,9 +14550,9 @@ private fun SearchScreen(
                     )
                 }
             } else {
-                if (querySuggestions.isNotEmpty() && !((LevyraIsYouTubeMusic || appleCatalog != null) && !data.isEmpty)) {
+                if (!((LevyraIsYouTubeMusic || appleCatalog != null) && !data.isEmpty)) {
                     item(key = "search-query-suggestions", contentType = "search-query-suggestions") {
-                        SearchQueryChips(
+                        if (querySuggestions.isEmpty()) Spacer(Modifier.height(1.dp)) else SearchQueryChips(
                             query = state.query,
                             suggestions = querySuggestions,
                             onClick = { suggestion ->
