@@ -557,10 +557,11 @@ private class YoutubeWebPoTokenGenerator(
 
     @Synchronized
     fun switchChallenge(refused: YoutubePoTokens): Boolean {
-        if (refused.runtimeGeneration != invalidationVersion.get()) return true
-        if (!challengeOrder.switchAwayFrom(refused.challengeSource)) return false
-        invalidate()
-        return true
+        if (challengeOrder.switchAwayFrom(refused.challengeSource)) {
+            invalidate()
+            return true
+        }
+        return refused.runtimeGeneration != invalidationVersion.get()
     }
 
     fun invalidate() {

@@ -126,7 +126,7 @@ Verified lessons from resolver, catalog and provider work.
 - To repeat it, use a debug app installed only for the test, because deleting
   `levyra.db` also erases its playlists, favorites and history. With the app stopped,
   write a gated visitor into `direct_visitor_data` with `run-as`, delete `levyra.db`
-  and tap a song about 3 s after launch. A gated visitor answers 206 for the first bytes of a stream and 403 for the last.
+  and the `levyra_stream_cache` preferences, and tap a song about 3 s after launch. A gated visitor answers 206 for the first bytes of a stream and 403 for the last.
 - `GenerateIT` can answer 200 with `null` in place of the integrity token. Treat it as
   a failed challenge.
 - The cut is not a fixed 1 MB. One gated visitor got 206 at 1 MiB and 403 at
