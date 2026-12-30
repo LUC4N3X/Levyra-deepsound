@@ -19,7 +19,7 @@ class OriginalSongOrderTest {
 
     @Test fun artistNamesMatchWithoutArticleGuestsOrChannelSuffix() {
         val cover = "Silent Road" to "Someone"
-        listOf("The Lanterns", "Guest & The Lanterns", "LanternsVEVO", "Lanterns - Topic").forEach { artist ->
+        listOf("The Lanterns", "Guest & The Lanterns", "LanternsVEVO", "Lanterns VEVO", "Lanterns - Topic").forEach { artist ->
             val original = "Silent Road" to artist
             assertEquals(artist, listOf(original, cover), order("silent road lanterns", cover, original))
         }
@@ -35,6 +35,18 @@ class OriginalSongOrderTest {
         assertEquals(
             listOf(first, second, labeled, karaoke, credited),
             order("silent road", labeled, karaoke, first, credited, second)
+        )
+    }
+
+    @Test fun aTrailingCoverLabelCountsOnlyWhenTheCoveredSongIsListed() {
+        val cover = "Silent Road cover" to "Someone"
+        val credited = "Silent Road Lanterns Cover" to "Channel"
+        val original = "Silent Road" to "The Lanterns"
+        val ownTitle = "Blow My Cover" to "The Lanterns"
+
+        assertEquals(
+            listOf(ownTitle, original, cover, credited),
+            order("silent road", cover, ownTitle, credited, original)
         )
     }
 

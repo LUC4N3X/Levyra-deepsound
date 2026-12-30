@@ -387,13 +387,10 @@ internal fun SearchSessionSnapshot.withOriginalsFirst(): SearchSessionSnapshot {
     if (carriedOver) return this
     val songs = originalSongsFirst(query, results.songs, Track::title, Track::artist)
     val videos = originalSongsFirst(query, results.videos, Track::title, Track::artist)
-    val top = results.topTrack
-    val orderedTop = if (top == null || topLocked) {
-        top
-    } else {
-        originalSongsFirst(query, listOf(top) + songs.ifEmpty { videos }, Track::title, Track::artist).first()
+    val top = results.topTrack?.let { current ->
+        originalSongsFirst(query, listOf(current) + songs.ifEmpty { videos }, Track::title, Track::artist).first()
     }
-    return copy(results = results.copy(topTrack = orderedTop, songs = songs, videos = videos))
+    return copy(results = results.copy(topTrack = top, songs = songs, videos = videos))
 }
 
 private const val ENTITY_KEY_SONG_LIMIT = 8
