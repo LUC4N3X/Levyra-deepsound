@@ -123,7 +123,7 @@ class CatalogController(
         )
         searchJob = scope.launch {
             try {
-                val page = catalog.search(trimmed, filter)
+                val page = catalog.search(trimmed, filter).originalsFirst(trimmed)
                 searchState.value = searchState.value.copy(page = page, loading = false, error = "")
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -153,7 +153,7 @@ class CatalogController(
             try {
                 val page = catalog.searchMore(current.submittedQuery, current.filter, cursor)
                 searchState.value = searchState.value.copy(
-                    page = searchState.value.page.mergedWith(page),
+                    page = searchState.value.page.mergedWith(page).originalsFirst(current.submittedQuery),
                     loadingMore = false
                 )
             } catch (cancellation: CancellationException) {

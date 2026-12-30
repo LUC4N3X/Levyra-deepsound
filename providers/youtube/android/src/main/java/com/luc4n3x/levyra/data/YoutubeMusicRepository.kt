@@ -36,11 +36,15 @@ import com.luc4n3x.levyra.domain.artistIdentityKey
 import com.luc4n3x.levyra.domain.isArtistShelfNameEligible
 import com.luc4n3x.levyra.domain.primaryArtistSegment
 import com.luc4n3x.levyra.domain.parseCompactViewCount
+import com.luc4n3x.levyra.nexus.identity.originalSongsFirst
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -55,6 +59,7 @@ import java.text.Normalizer
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.absoluteValue
 
 data class YoutubeMusicMoodPlaylist(
@@ -979,53 +984,62 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
 
     suspend fun searchForAndroidAuto(query: String, languageCode: String): SearchResults =
         withContext(Dispatchers.IO) {
-            runCatchingPreservingCancellation {
-                kotlinx.coroutines.runInterruptible {
-                    val clean = query.trim()
-                    if (clean.length < 2) return@runInterruptible SearchResults()
-                    val root = searchInnerTubeRaw(clean, languageCode)
-                    if (Thread.currentThread().isInterrupted) throw InterruptedException("Android Auto search cancelled")
-                    if (root == null) {
-                        val songs = try {
-                            searchYoutubeExtractor(clean, 30)
-                        } catch (error: org.schabi.newpipe.extractor.exceptions.ParsingException) {
-                            if (Thread.currentThread().isInterrupted) throw InterruptedException("Android Auto search cancelled")
-                            searchYoutubeExtractor(clean, 30, musicOnly = false)
-                        }
-                        rememberSearchTracks(songs)
-                        return@runInterruptible SearchResults(songs = songs)
-                    }
-                    val parsed = parseSearchOverview(root, clean)
-                    val songs = parsed.songs.ifEmpty { parseLegacyVideoRenderers(root, clean) }
-                    rememberSearchTracks(songs)
-                    rememberSearchTracks(parsed.videos)
-                    parsed.copy(songs = songs.take(30), videos = parsed.videos.take(10))
-                }
-            }.getOrThrow()
+            val clean = query.trim()
+            if (clean.length < 2) return@withContext SearchResults()
+            val caller = currentCoroutineContext()
+            val found = runInterruptible { searchOverview(clean, languageCode, caller) }
+            val results = found.copy(songs = found.songs.take(30), videos = found.videos.take(10))
+            rememberSearchTracks(results.songs)
+            rememberSearchTracks(results.videos)
+            results
         }
 
     suspend fun searchEverything(query: String, languageCode: String = LevyraLanguageCatalog.deviceDefault()): SearchResults = withContext(Dispatchers.IO) {
         val cleanQuery = query.trim()
         if (cleanQuery.length < 2) return@withContext SearchResults()
-        val root = runCatching { searchInnerTubeRaw(cleanQuery, languageCode) }.getOrNull() ?: return@withContext fallbackResults(cleanQuery, languageCode)
-        val overview = parseSearchOverview(root, cleanQuery)
-        val withLegacyFallback = if (overview.songs.isEmpty() && overview.videos.isEmpty()) {
-            overview.copy(songs = parseLegacyVideoRenderers(root, cleanQuery))
-        } else {
-            overview
-        }
-        val results = withLegacyFallback.let { parsed ->
-            parsed.copy(
-                topTrack = parsed.songs.firstOrNull() ?: parsed.videos.firstOrNull(),
-                songs = parsed.songs.take(SEARCH_OVERVIEW_SONG_LIMIT),
-                videos = parsed.videos.take(SEARCH_OVERVIEW_VIDEO_LIMIT),
-                artists = parsed.artists.take(SEARCH_OVERVIEW_ARTIST_LIMIT),
-                albums = parsed.albums.take(SEARCH_OVERVIEW_ALBUM_LIMIT)
-            )
-        }
+        val found = searchOverview(cleanQuery, languageCode, currentCoroutineContext())
+        val results = found.copy(
+            topTrack = found.songs.firstOrNull() ?: found.videos.firstOrNull(),
+            songs = found.songs.take(SEARCH_OVERVIEW_SONG_LIMIT),
+            videos = found.videos.take(SEARCH_OVERVIEW_VIDEO_LIMIT),
+            artists = found.artists.take(SEARCH_OVERVIEW_ARTIST_LIMIT),
+            albums = found.albums.take(SEARCH_OVERVIEW_ALBUM_LIMIT)
+        )
         rememberSearchTracks(results.songs)
         rememberSearchTracks(results.videos)
-        if (results.isEmpty) fallbackResults(cleanQuery, languageCode) else results
+        results
+    }
+
+    private fun searchOverview(query: String, languageCode: String, context: CoroutineContext): SearchResults {
+        val root = searchSectionRoot(query, languageCode, params = "", continuation = "")
+        context.ensureActive()
+        val overview = root?.let { parseSearchOverview(it, query) } ?: SearchResults()
+        val found = if (overview.isEmpty) extractorOverview(query, context) else overview
+        return found.copy(
+            songs = originalSongsFirst(query, found.songs, Track::title, Track::artist),
+            videos = originalSongsFirst(query, found.videos, Track::title, Track::artist)
+        )
+    }
+
+    private fun extractorOverview(query: String, context: CoroutineContext): SearchResults {
+        var failure: Exception? = null
+        fun extract(musicOnly: Boolean): List<Track> = try {
+            searchYoutubeExtractor(query, SEARCH_OVERVIEW_SONG_LIMIT, musicOnly)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            context.ensureActive()
+            failure = error
+            emptyList()
+        }
+        val songs = extract(musicOnly = true)
+        context.ensureActive()
+        val videos = if (songs.isEmpty()) extract(musicOnly = false) else emptyList()
+        val error = failure
+        if (songs.isEmpty() && videos.isEmpty() && error != null) {
+            throw java.io.IOException("YouTube search unavailable", error)
+        }
+        return SearchResults(songs = songs, videos = videos)
     }
 
     open suspend fun searchSongsPage(
@@ -1048,9 +1062,10 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         val root = searchSectionRoot(query, languageCode, YOUTUBE_MUSIC_ALBUM_SEARCH_PARAMS, continuation)
         val albums = root?.let { parseSearchOverview(it, query.trim()).albums }.orEmpty()
         if (albums.isNotEmpty() || continuation.isNotBlank()) {
-            return@withContext SearchPage(albums, root?.let(::findSearchContinuation).orEmpty())
+            return@withContext SearchPage(albums, root?.let(::findSearchContinuation).orEmpty(), failed = root == null)
         }
-        val songs = searchSectionRoot(query, languageCode, YOUTUBE_MUSIC_SONG_SEARCH_PARAMS, "") ?: return@withContext SearchPage()
+        val songs = searchSectionRoot(query, languageCode, YOUTUBE_MUSIC_SONG_SEARCH_PARAMS, "")
+            ?: return@withContext SearchPage(failed = root == null)
         SearchPage(parseSongRowAlbumHits(songs, SEARCH_ALBUM_FALLBACK_LIMIT), "")
     }
 
@@ -1060,7 +1075,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         continuation: String = ""
     ): SearchPage<ArtistHit> = withContext(Dispatchers.IO) {
         val root = searchSectionRoot(query, languageCode, YOUTUBE_MUSIC_ARTIST_SEARCH_PARAMS, continuation)
-            ?: return@withContext SearchPage()
+            ?: return@withContext SearchPage(failed = true)
         SearchPage(parseSearchOverview(root, query.trim()).artists, findSearchContinuation(root))
     }
 
@@ -1070,7 +1085,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         continuation: String = ""
     ): SearchPage<PlaylistHit> = withContext(Dispatchers.IO) {
         val root = searchSectionRoot(query, languageCode, YOUTUBE_MUSIC_PLAYLIST_SEARCH_PARAMS, continuation)
-            ?: return@withContext SearchPage()
+            ?: return@withContext SearchPage(failed = true)
         SearchPage(parseSearchOverview(root, query.trim()).playlists, findSearchContinuation(root))
     }
 
@@ -1101,7 +1116,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         val cleanQuery = query.trim()
         if (cleanQuery.length < 2) return null
         return try {
-            searchInnerTubeRaw(cleanQuery, languageCode, params, continuation.trim())
+            resilienceClient.search(cleanQuery, languageCode, params, continuation.trim(), catalogOnly = true)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Throwable) {
@@ -1346,11 +1361,6 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         return commands.firstNotNullOfOrNull { it.optString("token").takeIf(String::isNotBlank) }.orEmpty()
     }
 
-    private suspend fun fallbackResults(query: String, languageCode: String): SearchResults {
-        val songs = search(query, 20, languageCode)
-        return SearchResults(topTrack = songs.firstOrNull(), songs = songs)
-    }
-
     private fun clientPayload(languageCode: String): JSONObject {
         val locale = YoutubeRegionProfile.effectiveLocale(languageCode)
         return JSONObject()
@@ -1361,14 +1371,8 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
             .put("platform", "DESKTOP")
     }
 
-    private fun searchInnerTubeRaw(
-        query: String,
-        languageCode: String,
-        params: String = "",
-        continuation: String = ""
-    ): JSONObject? {
-        return resilienceClient.search(query, languageCode, params, continuation)
-    }
+    private fun searchInnerTubeRaw(query: String, languageCode: String, params: String = ""): JSONObject? =
+        resilienceClient.search(query, languageCode, params)
 
     suspend fun home(
         queries: List<String> = LevyraContentLocales.forLanguage(LevyraLanguageCatalog.deviceDefault()).homeQueries,
@@ -3524,7 +3528,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
     return tracks.values.take(limit)
 }
 
-    private fun searchYoutubeExtractor(query: String, limit: Int, musicOnly: Boolean = true): List<Track> {
+    internal open fun searchYoutubeExtractor(query: String, limit: Int, musicOnly: Boolean = true): List<Track> {
         NewPipeRuntime.ensure()
         val service = org.schabi.newpipe.extractor.ServiceList.YouTube
         val handler = extractorSearchHandler(query, musicOnly)

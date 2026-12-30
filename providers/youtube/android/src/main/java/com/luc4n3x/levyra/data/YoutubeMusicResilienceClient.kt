@@ -110,7 +110,8 @@ internal class YoutubeMusicResilienceClient(
         query: String,
         languageCode: String,
         params: String = "",
-        continuation: String = ""
+        continuation: String = "",
+        catalogOnly: Boolean = params.isNotBlank()
     ): JSONObject? {
         val clean = query.trim()
         val cleanContinuation = continuation.trim()
@@ -122,7 +123,8 @@ internal class YoutubeMusicResilienceClient(
             browseId = "",
             params = params.trim(),
             continuation = cleanContinuation,
-            query = clean
+            query = clean,
+            catalogOnly = catalogOnly
         )
     }
 
@@ -172,9 +174,10 @@ internal class YoutubeMusicResilienceClient(
         browseId: String,
         params: String,
         continuation: String,
-        query: String
+        query: String,
+        catalogOnly: Boolean = false
     ): JSONObject? {
-        val requestKey = listOf(kind.name, YoutubeRegionProfile.cacheScope(languageCode), browseId, params, continuation, query)
+        val requestKey = listOf(kind.name, YoutubeRegionProfile.cacheScope(languageCode), browseId, params, continuation, query, catalogOnly)
             .joinToString("\u001f")
         cached(requestKey)?.let { return it }
 
@@ -192,12 +195,14 @@ internal class YoutubeMusicResilienceClient(
             if (leader.get()) {
                 return try {
                     val response = cachedResponse(requestKey)
-                        ?: performRequest(kind, languageCode, browseId, params, continuation, query)?.also {
-                            cache(
-                                requestKey,
-                                it.payload,
-                                if (continuation.isBlank()) DEFAULT_CACHE_TTL_MS else CONTINUATION_CACHE_TTL_MS
-                            )
+                        ?: performRequest(kind, languageCode, browseId, params, continuation, query, catalogOnly)?.also {
+                            if (!it.conclusivelyEmpty) {
+                                cache(
+                                    requestKey,
+                                    it.payload,
+                                    if (continuation.isBlank()) DEFAULT_CACHE_TTL_MS else CONTINUATION_CACHE_TTL_MS
+                                )
+                            }
                         }
                     shared.complete(response?.payload)
                     response?.root
@@ -224,19 +229,21 @@ internal class YoutubeMusicResilienceClient(
         browseId: String,
         params: String,
         continuation: String,
-        query: String
+        query: String,
+        catalogOnly: Boolean
     ): YoutubeMusicParsedResponse? {
         val deadline = monotonicClock() + TOTAL_REQUEST_BUDGET_MS
         val affectsProfileHealth = kind != YoutubeMusicRequestKind.SEARCH_SUGGESTIONS
-        val orderedProfiles = orderedProfiles(clock()).let { candidates ->
+        val orderedProfiles = orderedProfiles(
             when {
-                kind == YoutubeMusicRequestKind.SEARCH_SUGGESTIONS -> candidates.filter { it.id == "web-remix" }
-                kind == YoutubeMusicRequestKind.SEARCH && params.isNotBlank() ->
-                    candidates.filter { it.clientName in MUSIC_CATALOG_CLIENTS }
-                else -> candidates
-            }
-        }
+                kind == YoutubeMusicRequestKind.SEARCH_SUGGESTIONS -> profiles.filter { it.id == "web-remix" }
+                catalogOnly -> profiles.filter { it.clientName in MUSIC_CATALOG_CLIENTS }
+                else -> profiles
+            },
+            clock()
+        )
         val deferredDenials = mutableListOf<YoutubeMusicDeferredFailure>()
+        var emptySearch: YoutubeMusicParsedResponse? = null
         var lastFailure: Throwable? = null
 
         for (profile in orderedProfiles) {
@@ -321,6 +328,7 @@ internal class YoutubeMusicResilienceClient(
                         )
                     } else if (kind == YoutubeMusicRequestKind.SEARCH && isConclusiveEmptySearch(root)) {
                         recordSuccess(profile, response.latencyMs, clock())
+                        emptySearch = YoutubeMusicParsedResponse(root, response.body, conclusivelyEmpty = true)
                     } else {
                         recordFailure(profile, response.code, "empty response", response.latencyMs, clock())
                     }
@@ -347,7 +355,7 @@ internal class YoutubeMusicResilienceClient(
             deferredDenials.forEach { recordRequestScopedDenial(it, recoveredByFallback = false) }
         }
         lastFailure?.let { Timber.d(it, "YouTube Music fallback chain exhausted") }
-        return null
+        return emptySearch
     }
 
     private fun payload(
@@ -390,17 +398,16 @@ internal class YoutubeMusicResilienceClient(
         return root
     }
 
-    private fun orderedProfiles(now: Long): List<YoutubeMusicClientProfile> {
-        val permitted = profiles.filter {
-            PlaybackClientCapabilities.isEnabled(it.clientName, PlaybackClientCapability.BROWSE)
-        }
-        val available = permitted.filter { (health[it.id]?.blockedUntilMs ?: 0L) <= now }
-        if (available.isEmpty()) return emptyList()
-        return available.sortedWith(
+    private fun orderedProfiles(candidates: List<YoutubeMusicClientProfile>, now: Long): List<YoutubeMusicClientProfile> {
+        val ranked = candidates.filter {
+            PlaybackClientCapabilities.isEnabled(it.clientName, PlaybackClientCapability.BROWSE) &&
+                (health[it.id]?.rateLimitedUntilMs ?: 0L) <= now
+        }.sortedWith(
             compareByDescending<YoutubeMusicClientProfile> {
                 health[it.id]?.score ?: DEFAULT_PROFILE_SCORE
             }.thenBy { it.priority }
         )
+        return ranked.filter { (health[it.id]?.blockedUntilMs ?: 0L) <= now }.ifEmpty { ranked.take(1) }
     }
 
     private fun recordSuccess(profile: YoutubeMusicClientProfile, latencyMs: Long, now: Long) {
@@ -418,6 +425,7 @@ internal class YoutubeMusicResilienceClient(
                 consecutiveDenials = 0,
                 averageLatencyMs = average,
                 blockedUntilMs = 0L,
+                rateLimitedUntilMs = 0L,
                 updatedAtMs = now
             )
         }
@@ -445,6 +453,7 @@ internal class YoutubeMusicResilienceClient(
                 consecutiveFailures = consecutive,
                 averageLatencyMs = updatedAverage(previous.averageLatencyMs, latencyMs),
                 blockedUntilMs = max(previous.blockedUntilMs, now + blockMs),
+                rateLimitedUntilMs = if (statusCode == 429) now + HARD_BLOCK_MS else previous.rateLimitedUntilMs,
                 updatedAtMs = now
             )
         }
@@ -659,6 +668,7 @@ internal data class YoutubeMusicClientHealth(
     val consecutiveDenials: Int = 0,
     val averageLatencyMs: Long = Long.MAX_VALUE,
     val blockedUntilMs: Long = 0L,
+    val rateLimitedUntilMs: Long = 0L,
     val updatedAtMs: Long = 0L
 ) {
     val score: Double
@@ -690,7 +700,11 @@ private data class YoutubeMusicDeferredFailure(
     val now: Long
 )
 
-private class YoutubeMusicParsedResponse(val root: JSONObject, val payload: String)
+private class YoutubeMusicParsedResponse(
+    val root: JSONObject,
+    val payload: String,
+    val conclusivelyEmpty: Boolean = false
+)
 
 private class YoutubeMusicInFlightRequest {
     private val references = AtomicInteger(1)

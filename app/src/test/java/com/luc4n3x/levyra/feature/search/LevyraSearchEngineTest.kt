@@ -497,6 +497,34 @@ class LevyraSearchEngineTest {
     }
 
     @Test
+    fun `a failed next page keeps the results and can be requested again`() = runBlocking {
+        var online = false
+        backend.section = { _, _, continuation ->
+            when {
+                continuation.isEmpty() -> SearchSectionPage(songs = listOf(searchTestTrack("a2", "Skyfall", "Adele")), continuation = "tok1")
+                online -> SearchSectionPage(songs = listOf(searchTestTrack("a3", "Rolling In The Deep", "Adele")))
+                else -> throw IOException("page down")
+            }
+        }
+        backend.overview("adele").complete(SearchResults(songs = listOf(searchTestTrack("a1", "Hello", "Adele"))))
+        val engine = engine()
+        engine.submit("adele", "it")
+        engine.awaitState { it.queryKey.isNotEmpty() && it.settled }
+        engine.selectFilter(SearchFilter.Songs)
+        engine.awaitState { it.sectionContinuations[SearchFilter.Songs] == "tok1" && it.sectionLoading.isEmpty() }
+
+        engine.loadMore(SearchFilter.Songs)
+        val failed = engine.awaitState { SearchFilter.Songs in it.results.failedSections && it.sectionLoading.isEmpty() }
+        assertEquals(listOf("a1", "a2"), failed.results.songs.map { it.id })
+        assertEquals("tok1", failed.sectionContinuations[SearchFilter.Songs])
+
+        online = true
+        engine.loadMore(SearchFilter.Songs)
+        val paged = engine.awaitState { snapshot -> snapshot.results.songs.any { it.id == "a3" } }
+        assertTrue(paged.results.failedSections.isEmpty())
+    }
+
+    @Test
     fun `prefetch runs after first paint and is cancelled by a new query`() = runBlocking {
         backend.overview("adele").complete(SearchResults(songs = listOf(searchTestTrack("a1", "Hello", "Adele"))))
         val engine = engine(SearchTiming(typingDebounceMs = 0L, suggestionWaitCapMs = 5_000L, prefetchDelayMs = 300L))
@@ -578,6 +606,45 @@ class LevyraSearchEngineTest {
 
         engine.awaitState { it.queryKey == "adele" && it.suggestions == listOf("adele live") }
         assertEquals(1, backend.suggestionCalls.count { it == "adele" })
+    }
+
+    @Test
+    fun `the original by the searched artist stays above covers on every page`() = runBlocking {
+        val query = "silent road - the lanterns"
+        val cover = searchTestTrack("c1", "Silent Road", "Someone")
+        val original = searchTestTrack("o1", "Silent Road", "The Lanterns")
+        backend.overview(query).complete(
+            SearchResults(topTrack = cover, songs = listOf(cover), videos = listOf(cover, original))
+        )
+        backend.section = { filter, _, _ ->
+            if (filter == SearchFilter.Songs) SearchSectionPage(songs = listOf(original)) else SearchSectionPage()
+        }
+        val engine = engine()
+        engine.submit(query, "it")
+        engine.awaitState { it.queryKey == searchQueryKey(query) && it.settled }
+
+        engine.selectFilter(SearchFilter.Songs)
+        val results = engine.awaitState { SearchFilter.Songs in it.sectionContinuations }.results
+
+        assertEquals(listOf("o1", "c1"), results.songs.map { it.id })
+        assertEquals(listOf("o1", "c1"), results.videos.map { it.id })
+        assertEquals("o1", results.topTrack?.id)
+    }
+
+    @Test
+    fun `a karaoke track from history does not stay the top result over the original`() = runBlocking {
+        val karaoke = searchTestTrack("k1", "Silent Road", "Karaoke Stars")
+        val original = searchTestTrack("o1", "Silent Road", "The Lanterns")
+        backend.local = listOf(LocalSearchCandidate(karaoke, LocalSearchAffinity.RECENT))
+        val engine = engine()
+
+        engine.submit("silent road", "it")
+        engine.awaitState { it.results.topTrack?.id == "k1" }
+        backend.overview("silent road").complete(SearchResults(topTrack = original, songs = listOf(original)))
+        val results = engine.awaitState { it.queryKey == "silent road" && it.settled }.results
+
+        assertEquals("o1", results.topTrack?.id)
+        assertEquals(listOf("o1", "k1"), results.songs.map { it.id })
     }
 
     @Test

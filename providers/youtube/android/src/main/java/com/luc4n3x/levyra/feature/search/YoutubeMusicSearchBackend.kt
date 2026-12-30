@@ -6,10 +6,12 @@ import com.luc4n3x.levyra.data.spotify.SpotifySearchClient
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.SearchArtistDiscography
 import com.luc4n3x.levyra.domain.SearchFilter
+import com.luc4n3x.levyra.domain.SearchPage
 import com.luc4n3x.levyra.domain.SearchResults
 import com.luc4n3x.levyra.domain.SearchSuggestionBundle
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.providers.LevyraProviderRouter
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,17 +53,21 @@ internal class YoutubeMusicSearchBackend(
         languageCode: String,
         continuation: String
     ): SearchSectionPage = when (filter) {
-        SearchFilter.Songs -> repository.searchSongsPage(query, languageCode, continuation)
+        SearchFilter.Songs -> repository.searchSongsPage(query, languageCode, continuation).orThrow()
             .let { page -> SearchSectionPage(songs = page.items, continuation = page.continuation) }
-        SearchFilter.Videos -> repository.searchVideosPage(query, languageCode, continuation)
+        SearchFilter.Videos -> repository.searchVideosPage(query, languageCode, continuation).orThrow()
             .let { page -> SearchSectionPage(videos = page.items, continuation = page.continuation) }
-        SearchFilter.Albums -> repository.searchAlbumsPage(query, languageCode, continuation)
+        SearchFilter.Albums -> repository.searchAlbumsPage(query, languageCode, continuation).orThrow()
             .let { page -> SearchSectionPage(albums = page.items, continuation = page.continuation) }
-        SearchFilter.Artists -> repository.searchArtistsPage(query, languageCode, continuation)
+        SearchFilter.Artists -> repository.searchArtistsPage(query, languageCode, continuation).orThrow()
             .let { page -> SearchSectionPage(artists = page.items, continuation = page.continuation) }
-        SearchFilter.Playlists -> repository.searchPlaylistsPage(query, languageCode, continuation)
+        SearchFilter.Playlists -> repository.searchPlaylistsPage(query, languageCode, continuation).orThrow()
             .let { page -> SearchSectionPage(playlists = page.items, continuation = page.continuation) }
         SearchFilter.All -> SearchSectionPage()
+    }
+
+    private fun <T> SearchPage<T>.orThrow(): SearchPage<T> = also {
+        if (failed) throw IOException("YouTube Music search section unavailable")
     }
 
     override suspend fun exactArtist(query: String): ArtistHit? = artistRepository.artistHitFor(query)

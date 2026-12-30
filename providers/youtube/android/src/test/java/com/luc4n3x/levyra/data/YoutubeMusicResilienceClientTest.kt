@@ -73,6 +73,53 @@ class YoutubeMusicResilienceClientTest {
     }
 
     @Test
+    fun catalogSearchDoesNotReuseAnAnswerFromAGenericYoutubeClient() {
+        val calls = mutableListOf<String>()
+        val client = client { request ->
+            calls += request.profile.id
+            if (request.profile.id == "web-remix" || request.profile.id == "android-music") {
+                YoutubeMusicTransportResponse(403, "blocked", 20L)
+            } else {
+                YoutubeMusicTransportResponse(200, validSearch(), 30L)
+            }
+        }
+        assertNotNull(client.search("dana winner", "en"))
+        calls.clear()
+
+        assertNull(client.search("dana winner", "en", catalogOnly = true))
+        assertEquals(setOf("web-remix", "android-music"), calls.toSet())
+    }
+
+    @Test
+    fun searchWorksAgainAsSoonAsTheNetworkIsBack() {
+        var online = false
+        val client = client { _ ->
+            if (!online) throw IOException("offline")
+            YoutubeMusicTransportResponse(200, validSearch(), 10L)
+        }
+        repeat(5) { assertNull(client.search("offline $it", "en", catalogOnly = true)) }
+
+        online = true
+
+        assertNotNull(client.search("dana winner", "en", catalogOnly = true))
+    }
+
+    @Test
+    fun onlyOneClientIsProbedWhileAllOfThemAreCoolingDown() {
+        val calls = AtomicInteger()
+        val client = client { _ ->
+            calls.incrementAndGet()
+            YoutubeMusicTransportResponse(500, "server error", 10L)
+        }
+        repeat(2) { assertNull(client.search("failing $it", "en")) }
+        calls.set(0)
+
+        assertNull(client.search("failing again", "en"))
+
+        assertEquals(1, calls.get())
+    }
+
+    @Test
     fun rateLimitTemporarilyRemovesPrimaryFromTheChain() {
         var now = 1_700_000_000_000L
         val calls = mutableListOf<String>()
@@ -209,8 +256,9 @@ class YoutubeMusicResilienceClientTest {
             }
         }
 
-        assertNull(client.search("missing one", "ru", params = "EgWKAQIYAWoMEA4QChADEAQQCRAF"))
-        assertNull(client.search("missing two", "ru", params = "EgWKAQIYAWoMEA4QChADEAQQCRAF"))
+        assertNotNull(client.search("missing one", "ru", params = "EgWKAQIYAWoMEA4QChADEAQQCRAF"))
+        assertNotNull(client.search("missing two", "ru", params = "EgWKAQIYAWoMEA4QChADEAQQCRAF"))
+        assertEquals(0, client.cacheDiagnostics().entries)
         val webRemix = client.diagnostics().getValue("web-remix")
         assertEquals(0, webRemix.consecutiveFailures)
         assertEquals(0L, webRemix.blockedUntilMs)

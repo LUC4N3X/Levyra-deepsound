@@ -222,7 +222,6 @@ import com.luc4n3x.levyra.feature.motion.MotionArtworkIdentityKey
 import com.luc4n3x.levyra.feature.providers.CachedPlaybackProvider
 import com.luc4n3x.levyra.feature.providers.LevyraNativePlaybackProvider
 import com.luc4n3x.levyra.feature.providers.LevyraProviderRouter
-import com.luc4n3x.levyra.feature.providers.MemoryCatalogProvider
 import com.luc4n3x.levyra.feature.providers.YoutubeMusicCatalogProvider
 import com.luc4n3x.levyra.feature.search.SearchFailure
 import com.luc4n3x.levyra.feature.search.SearchSessionSnapshot
@@ -443,10 +442,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val resolver = PlaybackResolver.getInstance(application.applicationContext)
     private val generatedMixes = com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicMixes(application.applicationContext, repository)
     private val providerRouter = LevyraProviderRouter(
-        catalogProviders = listOf(
-            YoutubeMusicCatalogProvider(repository, generatedMixes::playlist),
-            MemoryCatalogProvider(repository)
-        ),
+        catalogProviders = listOf(YoutubeMusicCatalogProvider(repository, generatedMixes::playlist)),
         playbackProviders = listOf(
             CachedPlaybackProvider(resolver),
             LevyraNativePlaybackProvider(resolver)

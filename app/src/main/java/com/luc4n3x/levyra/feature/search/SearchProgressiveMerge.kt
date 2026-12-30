@@ -19,6 +19,7 @@ import com.luc4n3x.levyra.domain.SearchResults
 import com.luc4n3x.levyra.domain.SearchSuggestionBundle
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.artistIdentityKey
+import com.luc4n3x.levyra.nexus.identity.originalSongsFirst
 import com.luc4n3x.levyra.viewmodel.enrichSearchTracksWithExactArtist
 import com.luc4n3x.levyra.viewmodel.mergeReliableArtistSearchResults
 import kotlinx.coroutines.currentCoroutineContext
@@ -380,6 +381,16 @@ internal fun officialSearchDiscography(profile: ArtistProfile?, artist: ArtistHi
         playlists = profile.featuredPlaylists,
         topSongs = profile.topSongs
     ).takeUnless(SearchArtistDiscography::isEmpty)
+}
+
+internal fun SearchSessionSnapshot.withOriginalsFirst(): SearchSessionSnapshot {
+    if (carriedOver) return this
+    val songs = originalSongsFirst(query, results.songs, Track::title, Track::artist)
+    val videos = originalSongsFirst(query, results.videos, Track::title, Track::artist)
+    val top = results.topTrack?.let { current ->
+        originalSongsFirst(query, listOf(current) + songs.ifEmpty { videos }, Track::title, Track::artist).first()
+    }
+    return copy(results = results.copy(topTrack = top, songs = songs, videos = videos))
 }
 
 private const val ENTITY_KEY_SONG_LIMIT = 8
