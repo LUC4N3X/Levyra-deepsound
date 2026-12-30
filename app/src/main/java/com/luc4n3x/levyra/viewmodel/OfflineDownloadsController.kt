@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.MediaStore
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.SmartOfflineOwnershipGate
 import com.luc4n3x.levyra.data.TrackPayloadCodec
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
@@ -18,6 +19,7 @@ import com.luc4n3x.levyra.domain.BatchDownloadKind
 import com.luc4n3x.levyra.domain.DownloadOwnership
 import com.luc4n3x.levyra.domain.DownloadQualityChoice
 import com.luc4n3x.levyra.domain.DownloadedTrack
+import com.luc4n3x.levyra.domain.ListenIdentity
 import com.luc4n3x.levyra.domain.OfflineDownloadTask
 import com.luc4n3x.levyra.domain.OfflineLaneProgress
 import com.luc4n3x.levyra.domain.OfflineTransferState
@@ -653,6 +655,7 @@ internal class OfflineDownloadsController(
         if (uniqueDownloads.isEmpty()) return
         scope.launch {
             val result = withContext(Dispatchers.IO) {
+                val deletedKeys = linkedSetOf<String>()
                 var deleted = 0
                 val failed = mutableListOf<String>()
                 uniqueDownloads.forEach { download ->
@@ -660,6 +663,7 @@ internal class OfflineDownloadsController(
                         runCatching { downloadedTracksDao.deleteById(download.id) }
                             .onSuccess {
                                 downloadedMediaSizeCache.remove(download.uri)
+                                deletedKeys += ListenIdentity.trackKey(download.trackId, download.title, download.artist)
                                 deleted++
                             }
                             .onFailure { failed += download.title }
@@ -667,6 +671,7 @@ internal class OfflineDownloadsController(
                         failed += download.title
                     }
                 }
+                if (deletedKeys.isNotEmpty()) LevyraPreferences(context).addSmartOfflineRemovedTracks(deletedKeys)
                 deleted to failed
             }
             val (deleted, failed) = result

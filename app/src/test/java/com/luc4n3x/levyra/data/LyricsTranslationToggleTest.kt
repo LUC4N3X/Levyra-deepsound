@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.data.local.DownloadedSong
 import com.luc4n3x.levyra.data.local.LyricsCacheDao
 import com.luc4n3x.levyra.data.local.LyricsCacheEntity
+import com.luc4n3x.levyra.data.local.LyricsCacheRow
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
 import com.luc4n3x.levyra.data.local.findFirst
@@ -11,6 +13,7 @@ import com.luc4n3x.levyra.domain.LyricsTranslationState
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -163,6 +166,97 @@ class LyricsTranslationToggleTest {
         assertTrue(cachedEmissions.single().cached)
         assertEquals(0, networkCalls.get())
         assertEquals(0, translationCalls.get())
+    }
+
+    @Test
+    fun lyricsSavedByADownloadAreFoundInEveryAppLanguage() = runBlocking {
+        val cacheDao = FakeCacheDao()
+        val repository = LyricsRepository.forTests(cacheDao = cacheDao)
+        val now = System.currentTimeMillis()
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(synced = true, lines = listOf(line), provider = "LRCLIB", confidence = 90, cached = false)
+        )
+        cacheDao.upsert(
+            LyricsCacheEntity(
+                cacheKey = "download",
+                titleKey = LyricsMatcher.normalize("Song"),
+                artistKey = LyricsMatcher.normalize("Artist"),
+                durationBucket = 180L / 5L,
+                videoId = "dQw4w9WgXcQ",
+                languageCode = LyricsRepository.DOWNLOAD_LYRICS_LANGUAGE,
+                translate = false,
+                synced = true,
+                provider = "LRCLIB",
+                confidence = 90,
+                payload = payload,
+                negative = false,
+                createdAt = now,
+                updatedAt = now,
+                lastAccessedAt = now,
+                expiresAt = now + 60_000L
+            )
+        )
+
+        val restored = repository.observe("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "pt").first()
+
+        assertEquals("Buenos dias", restored.lines.single().text)
+        assertTrue(restored.synced)
+        assertTrue(restored.cached)
+        assertEquals(listOf(restored), repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList())
+
+        val seenInEnglish = repository.serializeResult(
+            LyricsRepository.LyricsResult(
+                synced = true, lines = listOf(line.copy(translated = "Good morning")), provider = "LRCLIB", confidence = 90, cached = false
+            )
+        )
+        cacheDao.upsert(checkNotNull(cacheDao.get("download")).copy(languageCode = "en", payload = seenInEnglish))
+        assertEquals("", repository.observe("Song", "Artist", 180L, languageCode = "fr").first().lines.single().translated)
+
+        cacheDao.notFound = checkNotNull(cacheDao.get("download")).copy(cacheKey = "not-found", languageCode = "es", payload = "", negative = true)
+        assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "es").toList().single().lines.single().text)
+    }
+
+    @Test
+    fun fullCacheKeepsTheLyricsOfDownloadedSongs() = runBlocking {
+        val cacheDao = FakeCacheDao()
+        val repository = LyricsRepository.forTests(cacheDao = cacheDao)
+        val now = System.currentTimeMillis()
+        val yearAgo = now - 365L * 24L * 60L * 60L * 1_000L
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(synced = true, lines = listOf(line), provider = "LRCLIB", confidence = 90, cached = false)
+        )
+        val downloaded = LyricsCacheEntity(
+            cacheKey = "download",
+            titleKey = LyricsMatcher.normalize("Song"),
+            artistKey = LyricsMatcher.normalize("Artist"),
+            durationBucket = 180L / 5L,
+            videoId = "",
+            languageCode = "en",
+            translate = false,
+            synced = true,
+            provider = "LRCLIB",
+            confidence = 90,
+            payload = payload,
+            negative = false,
+            createdAt = yearAgo,
+            updatedAt = yearAgo,
+            lastAccessedAt = yearAgo,
+            expiresAt = yearAgo
+        )
+        cacheDao.downloads += DownloadedSong("Song", "Artist")
+        cacheDao.upsert(downloaded)
+        cacheDao.upsert(downloaded.copy(cacheKey = "expired", titleKey = "streamed"))
+        repeat(LyricsRepository.MAX_ROOM_CACHE_ENTRIES + 1) {
+            cacheDao.upsert(downloaded.copy(cacheKey = "streamed-$it", titleKey = "streamed", lastAccessedAt = now + it, expiresAt = now + 60_000L))
+        }
+
+        repository.pruneRoomCache(cacheDao, now)
+
+        assertEquals(LyricsRepository.MAX_ROOM_CACHE_ENTRIES + 1, cacheDao.evictionOrder().size)
+        assertEquals(null, cacheDao.get("expired"))
+        assertEquals(null, cacheDao.get("streamed-0"))
+        cacheDao.upsert(downloaded.copy(cacheKey = "unreadable", confidence = 99, payload = "{}"))
+        assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "it").first().lines.single().text)
     }
 
     @Test
@@ -334,7 +428,8 @@ class LyricsTranslationToggleTest {
 
     private class FakeCacheDao : LyricsCacheDao {
         private val rows = ConcurrentHashMap<String, LyricsCacheEntity>()
-        override suspend fun get(cacheKey: String) = rows[cacheKey]
+        var notFound: LyricsCacheEntity? = null
+        override suspend fun get(cacheKey: String) = rows[cacheKey] ?: notFound
         override suspend fun upsert(entity: LyricsCacheEntity) {
             rows[entity.cacheKey] = entity
         }
@@ -350,17 +445,20 @@ class LyricsTranslationToggleTest {
             maximumDurationBucket: Long,
             languageCode: String,
             translate: Boolean
-        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate }
-        override suspend fun findBestPositiveForOffline(
+        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate && it.languageCode == languageCode }
+        override suspend fun findPositivesForOffline(
             titleKey: String,
             artistKey: String,
             durationBucket: Long,
             minimumDurationBucket: Long,
             maximumDurationBucket: Long
-        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }
-        override suspend fun deleteExpired(now: Long, positiveCutoff: Long) = Unit
-        override suspend fun count() = rows.size
-        override suspend fun deleteOldest(count: Int) = Unit
+        ) = rows.values.filter { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }.sortedByDescending { it.confidence }
+        val downloads = mutableListOf<DownloadedSong>()
+        override suspend fun evictionOrder() = rows.values
+            .sortedWith(compareByDescending<LyricsCacheEntity> { it.negative }.thenBy { it.lastAccessedAt })
+            .map { LyricsCacheRow(it.cacheKey, it.titleKey, it.artistKey, it.negative, it.expiresAt) }
+        override suspend fun downloadedSongs(): List<DownloadedSong> = downloads
+        override suspend fun deleteAll(cacheKeys: List<String>) = cacheKeys.forEach { rows.remove(it) }
     }
 
     private class FakeSelectionDao : LyricsSelectionDao {

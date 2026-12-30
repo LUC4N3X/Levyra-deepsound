@@ -18,6 +18,7 @@ import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.ListenEventEntity
 import com.luc4n3x.levyra.data.local.ListenLifetimeTrackEntity
 import com.luc4n3x.levyra.data.local.toTrack
+import com.luc4n3x.levyra.domain.ContentFilterRules
 import com.luc4n3x.levyra.domain.DownloadOwnership
 import com.luc4n3x.levyra.domain.LevyraSmartOfflineSettings
 import com.luc4n3x.levyra.domain.ListenIdentity
@@ -29,6 +30,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.buildSmartOfflinePlan
 import com.luc4n3x.levyra.domain.normalizedSmartOfflineName
 import com.luc4n3x.levyra.domain.rankSmartOfflineCandidates
+import com.luc4n3x.levyra.domain.reasonFor
 import com.luc4n3x.levyra.domain.smartOfflineConstraintSpec
 import com.luc4n3x.levyra.domain.shouldRunSmartOffline
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
@@ -57,7 +59,7 @@ class SmartOfflineWorker(
         if (manualDownloadActive) return@withLock Result.success()
 
         val now = System.currentTimeMillis()
-        val ranked = loadRankedCandidates(database, settings, now)
+        val ranked = loadRankedCandidates(database, settings, now, currentExclusion(database, preferences))
             .filterNot { it.candidate.track.isPersonalCollectionTrack() }
         if (!shouldRunSmartOffline(settings, ranked.size, manualDownloadActive)) {
             return@withLock Result.success()
@@ -89,7 +91,7 @@ class SmartOfflineWorker(
             if (!preferences.smartOfflineSettings().enabled || hasActiveManualDownload(database)) {
                 return@forEach
             }
-            download(candidate)
+            if (!currentExclusion(database, preferences)(candidate.candidate)) download(candidate)
         }
         enforceStorageLimit(database, ranked, settings.storageLimitBytes, currentMediaId, activeTrackKeys)
         preferences.setSmartOfflineSettings(
@@ -101,7 +103,8 @@ class SmartOfflineWorker(
     private suspend fun loadRankedCandidates(
         database: LevyraDatabase,
         settings: LevyraSmartOfflineSettings,
-        now: Long
+        now: Long,
+        isExcluded: (SmartOfflineCandidate) -> Boolean
     ): List<RankedSmartOfflineCandidate> {
         val events = database.listenEventsDao().latest(CANDIDATE_LIMIT)
         val lifetime = database.listenLifetimeDao().topTracks(CANDIDATE_LIMIT)
@@ -178,7 +181,18 @@ class SmartOfflineWorker(
                 estimatedSizeBytes = estimateTrackBytes(track.durationMs)
             )
         }
-        return rankSmartOfflineCandidates(candidates, settings, now)
+        return rankSmartOfflineCandidates(candidates, settings, now, isExcluded)
+    }
+
+    private suspend fun currentExclusion(
+        database: LevyraDatabase,
+        preferences: LevyraPreferences
+    ): (SmartOfflineCandidate) -> Boolean {
+        val removed = preferences.smartOfflineRemovedTracks()
+        val blockedKeys = database.blockedTracksDao().all().map { it.trackKey }
+        val blockedIds = blockedKeys.mapTo(hashSetOf()) { it.substringAfter(':') }
+        val blocked = ContentFilterRules(blockedTrackKeys = blockedKeys)
+        return { it.key in removed || it.track.id in blockedIds || blocked.reasonFor(it.track) != null }
     }
 
     private suspend fun download(candidate: RankedSmartOfflineCandidate) {

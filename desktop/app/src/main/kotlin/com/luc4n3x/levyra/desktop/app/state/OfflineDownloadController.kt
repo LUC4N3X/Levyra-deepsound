@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.app.state
 import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.core.catalog.CatalogRepository
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
+import com.luc4n3x.levyra.desktop.core.lyrics.savedLyricsPath
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
@@ -68,7 +69,8 @@ class OfflineDownloadController(
     private val store: DownloadStore,
     private val transcodeToMp3: suspend (source: Path, target: Path) -> Unit,
     baseClient: OkHttpClient = ExtractorHttp.client,
-    private val sponsorBlock: SponsorBlockRepository = SponsorBlockRepository()
+    private val sponsorBlock: SponsorBlockRepository = SponsorBlockRepository(),
+    private val saveLyrics: suspend (Track) -> Unit = {}
 ) {
     private val client = baseClient.newBuilder()
         .dns(PublicAddressDns(baseClient.dns))
@@ -197,7 +199,10 @@ class OfflineDownloadController(
     }
 
     private fun deleteFiles(record: DownloadRecord) {
-        runCatching { record.filePath.takeIf { it.isNotBlank() }?.let { Files.deleteIfExists(Path.of(it)) } }
+        record.filePath.takeIf { it.isNotBlank() }?.let(Path::of)?.let { audio ->
+            runCatching { Files.deleteIfExists(audio) }
+            runCatching { Files.deleteIfExists(savedLyricsPath(audio)) }
+        }
         record.temporaryPath.takeIf { it.isNotBlank() }?.let { rawPath ->
             val temporary = Path.of(rawPath)
             runCatching { Files.deleteIfExists(temporary) }
@@ -233,6 +238,7 @@ class OfflineDownloadController(
             permits.withPermit {
                 download(id)
             }
+            store.record(id)?.takeIf { it.isPlayable }?.let { scope.launch { saveLyrics(it.playableTrack()) } }
         }.also { job ->
             job.invokeOnCompletion { jobs.remove(id, job) }
         }

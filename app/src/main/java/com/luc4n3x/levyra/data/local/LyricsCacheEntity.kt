@@ -35,6 +35,16 @@ data class LyricsCacheEntity(
     val expiresAt: Long
 )
 
+data class LyricsCacheRow(
+    val cacheKey: String,
+    val titleKey: String,
+    val artistKey: String,
+    val negative: Boolean,
+    val expiresAt: Long
+)
+
+data class DownloadedSong(val title: String, val artist: String)
+
 @Dao
 interface LyricsCacheDao {
     @Query("SELECT * FROM lyrics_cache WHERE cacheKey = :cacheKey LIMIT 1")
@@ -60,21 +70,21 @@ interface LyricsCacheDao {
         translate: Boolean
     ): LyricsCacheEntity?
 
-    @Query("SELECT * FROM lyrics_cache WHERE negative = 0 AND titleKey = :titleKey AND artistKey = :artistKey AND durationBucket BETWEEN :minimumDurationBucket AND :maximumDurationBucket ORDER BY translate ASC, ABS(durationBucket - :durationBucket) ASC, synced DESC, confidence DESC, updatedAt DESC LIMIT 1")
-    suspend fun findBestPositiveForOffline(
+    @Query("SELECT * FROM lyrics_cache WHERE negative = 0 AND titleKey = :titleKey AND artistKey = :artistKey AND durationBucket BETWEEN :minimumDurationBucket AND :maximumDurationBucket ORDER BY translate ASC, ABS(durationBucket - :durationBucket) ASC, synced DESC, confidence DESC, updatedAt DESC")
+    suspend fun findPositivesForOffline(
         titleKey: String,
         artistKey: String,
         durationBucket: Long,
         minimumDurationBucket: Long,
         maximumDurationBucket: Long
-    ): LyricsCacheEntity?
+    ): List<LyricsCacheEntity>
 
-    @Query("DELETE FROM lyrics_cache WHERE (negative = 1 AND expiresAt < :now) OR (negative = 0 AND expiresAt < :positiveCutoff)")
-    suspend fun deleteExpired(now: Long, positiveCutoff: Long)
+    @Query("SELECT cacheKey, titleKey, artistKey, negative, expiresAt FROM lyrics_cache ORDER BY negative DESC, lastAccessedAt ASC")
+    suspend fun evictionOrder(): List<LyricsCacheRow>
 
-    @Query("SELECT COUNT(*) FROM lyrics_cache")
-    suspend fun count(): Int
+    @Query("SELECT DISTINCT title, artist FROM downloaded_tracks")
+    suspend fun downloadedSongs(): List<DownloadedSong>
 
-    @Query("DELETE FROM lyrics_cache WHERE cacheKey IN (SELECT cacheKey FROM lyrics_cache ORDER BY negative DESC, lastAccessedAt ASC LIMIT :count)")
-    suspend fun deleteOldest(count: Int)
+    @Query("DELETE FROM lyrics_cache WHERE cacheKey IN (:cacheKeys)")
+    suspend fun deleteAll(cacheKeys: List<String>)
 }

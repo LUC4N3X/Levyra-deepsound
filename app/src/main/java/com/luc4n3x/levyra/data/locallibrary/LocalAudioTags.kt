@@ -126,7 +126,12 @@ internal object LocalDeepTagReader {
                 }.getOrNull()?.let { return it }
             }
         }
-        val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull() ?: return ""
+        return readEmbeddedLyrics(context, row.contentUri)
+    }
+
+    fun readEmbeddedLyrics(context: Context, rawUri: String): String {
+        val uri = runCatching { Uri.parse(rawUri) }.getOrNull() ?: return ""
+        if (uri.scheme.equals("file", ignoreCase = true)) return readEmbeddedLyrics(File(uri.path.orEmpty()))
         if (!uri.scheme.equals("content", ignoreCase = true)) return ""
         return runCatching {
             val descriptor = context.contentResolver.openFileDescriptor(uri, "r") ?: return@runCatching ""

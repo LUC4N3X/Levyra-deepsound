@@ -68,6 +68,7 @@ class LyricsRepository private constructor(
     private val database: LevyraDatabase? = appContext?.let { LevyraDatabase.get(it) }
     private val lyricsCacheDao: LyricsCacheDao? = cacheDaoOverride ?: database?.lyricsCacheDao()
     private val lyricsSelectionDao: LyricsSelectionDao? = selectionDaoOverride ?: database?.lyricsSelectionDao()
+    @Volatile private var lastPrunedAt = 0L
     private val legacyCacheDir = appContext?.cacheDir?.let { File(it, "lyrics_pro") }
     private val youtubeTranscript = appContext?.let(::YoutubeTranscriptLyricsProvider)
     private val youtubeMusic = YoutubeMusicWatchRepository(appContext)
@@ -1304,6 +1305,13 @@ class LyricsRepository private constructor(
     }
 
     private suspend fun readCached(query: QuerySpec): CacheLookup {
+        val lookup = readCachedInAppLanguage(query)
+        if (lookup.result != null) return lookup
+        val downloaded = lyricsCacheDao?.let { restoreDownloadedLyrics(it, query) } ?: return lookup
+        return CacheLookup(result = downloaded, refreshRequired = lookup.refreshRequired)
+    }
+
+    private suspend fun readCachedInAppLanguage(query: QuerySpec): CacheLookup {
         val now = System.currentTimeMillis()
         memoryGet(query.key)?.let { entry ->
             if (entry.expiresAt >= now - STALE_CACHE_TTL_MS) {
@@ -1325,28 +1333,8 @@ class LyricsRepository private constructor(
         val dao = lyricsCacheDao
         if (dao != null) {
             suspend fun restore(entity: LyricsCacheEntity): CacheLookup? {
-                if (entity.expiresAt < now - STALE_CACHE_TTL_MS) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
-                if (!matchesParserRevision(entity.payload)) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
-                val result = deserializeResult(entity.payload)?.copy(
-                    synced = entity.synced,
-                    provider = entity.provider,
-                    confidence = entity.confidence,
-                    cached = true
-                )
-                if (result == null || result.lines.isEmpty()) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
+                val result = readCacheRow(dao, entity, now) ?: return null
                 memoryPut(query.key, result, entity.updatedAt, entity.expiresAt)
-                if (now - entity.lastAccessedAt >= ACCESS_TOUCH_INTERVAL_MS) {
-                    runCatching { dao.touch(entity.cacheKey, now) }
-                }
                 return CacheLookup(
                     result = result,
                     refreshRequired = shouldRefresh(
@@ -1370,22 +1358,9 @@ class LyricsRepository private constructor(
                 restore(exact)?.let { return it }
             }
 
-            val titleKey = LyricsMatcher.normalize(query.requestedTitle)
-            val artistKey = LyricsMatcher.normalize(query.requestedArtist)
-            val durationBucket = query.durationSec.coerceAtLeast(0L) / 5L
             val allowAliasFallback = preferences?.lyricsProviderOrdering()?.isDefault != false
-            if (allowAliasFallback && titleKey.isNotBlank() && artistKey.isNotBlank()) {
-                val alias = runCatching {
-                    dao.findBestPositive(
-                        titleKey = titleKey,
-                        artistKey = artistKey,
-                        durationBucket = durationBucket,
-                        minimumDurationBucket = (durationBucket - 1L).coerceAtLeast(0L),
-                        maximumDurationBucket = durationBucket + 1L,
-                        languageCode = query.languageCode.lowercase(Locale.ROOT),
-                        translate = query.translate
-                    )
-                }.getOrNull()
+            if (allowAliasFallback) {
+                val alias = findCacheAliases(dao, query, anyLanguage = false).firstOrNull()
                 if (alias != null && alias.cacheKey != query.key) {
                     restore(alias)?.let { return it }
                 }
@@ -1403,6 +1378,71 @@ class LyricsRepository private constructor(
             }
         }
         return CacheLookup()
+    }
+
+    private suspend fun readCacheRow(dao: LyricsCacheDao, entity: LyricsCacheEntity, now: Long): LyricsResult? {
+        val result = if (matchesParserRevision(entity.payload)) {
+            deserializeResult(entity.payload)?.takeIf { it.lines.isNotEmpty() }
+        } else {
+            null
+        }
+        if (result == null) {
+            runCatching { dao.delete(entity.cacheKey) }
+            return null
+        }
+        if (now - entity.lastAccessedAt >= ACCESS_TOUCH_INTERVAL_MS) {
+            runCatching { dao.touch(entity.cacheKey, now) }
+        }
+        return result.copy(
+            synced = entity.synced,
+            provider = entity.provider,
+            confidence = entity.confidence,
+            cached = true
+        )
+    }
+
+    private suspend fun findCacheAliases(
+        dao: LyricsCacheDao,
+        query: QuerySpec,
+        anyLanguage: Boolean
+    ): List<LyricsCacheEntity> {
+        val titleKey = LyricsMatcher.normalize(query.requestedTitle)
+        val artistKey = LyricsMatcher.normalize(query.requestedArtist)
+        if (titleKey.isBlank() || artistKey.isBlank()) return emptyList()
+        val durationBucket = query.durationSec.coerceAtLeast(0L) / 5L
+        val shortest = (durationBucket - 1L).coerceAtLeast(0L)
+        val longest = durationBucket + 1L
+        return runCatching {
+            if (anyLanguage) {
+                dao.findPositivesForOffline(titleKey, artistKey, durationBucket, shortest, longest)
+            } else {
+                listOfNotNull(
+                    dao.findBestPositive(
+                        titleKey = titleKey,
+                        artistKey = artistKey,
+                        durationBucket = durationBucket,
+                        minimumDurationBucket = shortest,
+                        maximumDurationBucket = longest,
+                        languageCode = query.languageCode.lowercase(Locale.ROOT),
+                        translate = query.translate
+                    )
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    private suspend fun restoreDownloadedLyrics(dao: LyricsCacheDao, query: QuerySpec): LyricsResult? {
+        val ordering = preferences?.lyricsProviderOrdering() ?: LyricsProviderOrdering()
+        val stored = findCacheAliases(dao, query, anyLanguage = true)
+            .filter { ordering.providerScoreFor(it.provider) >= 0 }
+            .firstNotNullOfOrNull { readCacheRow(dao, it, System.currentTimeMillis()) }
+            ?: return null
+        val original = stored.copy(
+            lines = stored.lines.map { it.copy(translated = "") },
+            confidence = if (ordering.isDefault) stored.confidence else 0,
+            translationState = LyricsTranslationState.DISABLED
+        )
+        return cleanAndEnrich(original, query.languageCode).takeIf { it.lines.isNotEmpty() }
     }
 
     private fun shouldRefresh(
@@ -1519,10 +1559,19 @@ class LyricsRepository private constructor(
         }.onFailure { Timber.w(it, "Lyrics negative cache save failed") }
     }
 
-    private suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
-        dao.deleteExpired(now, now - STALE_CACHE_TTL_MS)
-        val count = dao.count()
-        if (count > MAX_ROOM_CACHE_ENTRIES) dao.deleteOldest(count - MAX_ROOM_CACHE_ENTRIES)
+    internal suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
+        if (now - lastPrunedAt < PRUNE_INTERVAL_MS) return
+        inTransaction {
+            val downloaded = dao.downloadedSongs().mapTo(HashSet()) {
+                LyricsMatcher.normalize(it.title) to LyricsMatcher.normalize(it.artist)
+            }
+            val (expired, live) = dao.evictionOrder()
+                .filterNot { !it.negative && downloaded.contains(it.titleKey to it.artistKey) }
+                .partition { it.expiresAt < if (it.negative) now else now - STALE_CACHE_TTL_MS }
+            val evicted = expired + live.take((live.size - MAX_ROOM_CACHE_ENTRIES).coerceAtLeast(0))
+            evicted.map { it.cacheKey }.chunked(MAX_KEYS_PER_DELETE).forEach { dao.deleteAll(it) }
+        }
+        lastPrunedAt = now
     }
 
     internal fun serializeResult(result: LyricsResult): String {
@@ -1881,6 +1930,7 @@ class LyricsRepository private constructor(
         )
 
         internal const val CACHE_VERSION = 9
+        internal const val DOWNLOAD_LYRICS_LANGUAGE = ""
         private const val JAPANESE_READINGS_TIMEOUT_MS = 12_000L
         private const val NETEASE_API = "https://music.163.com/api"
         private const val NETEASE_SEARCH_LIMIT = 6
@@ -1898,7 +1948,9 @@ class LyricsRepository private constructor(
         private const val NEGATIVE_CACHE_TTL_MS = 15L * 60L * 1_000L
         private const val MEMORY_CACHE_SIZE = 64
         private const val NEGATIVE_CACHE_SIZE = 96
-        private const val MAX_ROOM_CACHE_ENTRIES = 420
+        internal const val MAX_ROOM_CACHE_ENTRIES = 420
+        private const val MAX_KEYS_PER_DELETE = 500
+        private const val PRUNE_INTERVAL_MS = 60L * 60L * 1_000L
         private const val MAX_LYRICS_SELECTIONS = 256
         internal const val MAX_CACHE_LINES = 700
         private const val MAX_CACHE_WORDS_PER_LINE = 120

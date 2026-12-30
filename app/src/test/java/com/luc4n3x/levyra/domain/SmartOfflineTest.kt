@@ -67,6 +67,30 @@ class SmartOfflineTest {
     }
 
     @Test
+    fun `songs the user deleted or blocked are not downloaded again`() {
+        val videoId = "dQw4w9WgXcQ"
+        val blocked = ContentFilterRules(blockedTrackKeys = contentTrackKeys(track(videoId)))
+        val ranked = rankSmartOfflineCandidates(
+            candidates = listOf(candidate("deleted", favorite = true), candidate(videoId, favorite = true), candidate("kept")),
+            settings = enabled,
+            nowMs = now
+        ) { it.key == "deleted" || blocked.reasonFor(it.track) != null }
+
+        assertEquals(listOf("kept"), ranked.map { it.candidate.key })
+    }
+
+    @Test
+    fun `remembered removals keep the most recent ones`() {
+        val full = (1..SMART_OFFLINE_REMOVALS_LIMIT).map { "song$it" }.toSet()
+
+        val updated = rememberSmartOfflineRemovals(full, setOf("song1", "new"))
+
+        assertEquals(SMART_OFFLINE_REMOVALS_LIMIT, updated.size)
+        assertTrue(updated.containsAll(listOf("song1", "new", "song3")))
+        assertFalse("song2" in updated)
+    }
+
+    @Test
     fun `storage projection never exceeds configured limit`() {
         val plan = buildSmartOfflinePlan(
             ranked = listOf(ranked("one", 300, 60), ranked("two", 200, 60)),

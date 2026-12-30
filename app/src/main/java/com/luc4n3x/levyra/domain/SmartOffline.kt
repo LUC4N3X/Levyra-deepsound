@@ -98,14 +98,16 @@ fun shouldRunSmartOffline(
 fun rankSmartOfflineCandidates(
     candidates: List<SmartOfflineCandidate>,
     settings: LevyraSmartOfflineSettings,
-    nowMs: Long
+    nowMs: Long,
+    isExcluded: (SmartOfflineCandidate) -> Boolean = { false }
 ): List<RankedSmartOfflineCandidate> {
     val excludedArtists = settings.excludedArtists.normalizeExclusions()
     return candidates.asSequence()
         .filter { candidate ->
             candidate.key.isNotBlank() &&
                 candidate.track.id.isNotBlank() &&
-                candidate.track.artist.normalizedSmartOfflineName() !in excludedArtists
+                candidate.track.artist.normalizedSmartOfflineName() !in excludedArtists &&
+                !isExcluded(candidate)
         }
         .distinctBy(SmartOfflineCandidate::key)
         .map { candidate -> RankedSmartOfflineCandidate(candidate, candidate.smartOfflineScore(settings, nowMs)) }
@@ -217,6 +219,9 @@ private fun Collection<SmartOfflineStoredItem>.smartBytes(): Long = asSequence()
     .filter { it.ownership == DownloadOwnership.SMART_OFFLINE }
     .sumOf { it.sizeBytes.coerceAtLeast(0L) }
 
+internal fun rememberSmartOfflineRemovals(remembered: Set<String>, removed: Set<String>): Set<String> =
+    (remembered - removed + removed).toList().takeLast(SMART_OFFLINE_REMOVALS_LIMIT).toSet()
+
 private fun Set<String>.normalizeExclusions(): Set<String> = asSequence()
     .map(String::normalizedSmartOfflineName)
     .filter(String::isNotBlank)
@@ -225,6 +230,7 @@ private fun Set<String>.normalizeExclusions(): Set<String> = asSequence()
 fun String.normalizedSmartOfflineName(): String = trim().lowercase(Locale.ROOT)
 
 internal val SMART_OFFLINE_ACTIVE_STATES = setOf("QUEUED", "RUNNING", "PAUSED", "RETRYING")
+internal const val SMART_OFFLINE_REMOVALS_LIMIT = 2_000
 private const val MIN_ESTIMATED_TRACK_BYTES = 2L * 1024L * 1024L
 private const val ONE_DAY_MS = 24L * 60L * 60L * 1000L
 private const val SEVEN_DAYS_MS = 7L * ONE_DAY_MS

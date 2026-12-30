@@ -39,6 +39,7 @@ import com.luc4n3x.levyra.domain.LevyraDownloadFolderMode
 import com.luc4n3x.levyra.domain.LevyraDownloadPreset
 import com.luc4n3x.levyra.domain.LevyraDownloadSettings
 import com.luc4n3x.levyra.domain.LevyraSmartOfflineSettings
+import com.luc4n3x.levyra.domain.rememberSmartOfflineRemovals
 import com.luc4n3x.levyra.domain.LevyraAmbientMode
 import com.luc4n3x.levyra.domain.LevyraAmbientSettings
 import com.luc4n3x.levyra.domain.DockScrollEffect
@@ -732,6 +733,15 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         }
     }
 
+    fun smartOfflineRemovedTracks(): Set<String> = read { it[KEY_SMART_OFFLINE_REMOVED_TRACKS].orEmpty() }
+
+    fun addSmartOfflineRemovedTracks(trackKeys: Set<String>) = write {
+        if (it[KEY_SMART_OFFLINE_ENABLED] == true) {
+            it[KEY_SMART_OFFLINE_REMOVED_TRACKS] =
+                rememberSmartOfflineRemovals(it[KEY_SMART_OFFLINE_REMOVED_TRACKS].orEmpty(), trackKeys)
+        }
+    }
+
     fun backupSettings(): LevyraBackupSettings = read { backupSettingsFrom(it) }
 
     fun setBackupSettings(value: LevyraBackupSettings) {
@@ -1310,6 +1320,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         value: LevyraSmartOfflineSettings
     ) {
         mutable[KEY_SMART_OFFLINE_ENABLED] = value.enabled
+        if (!value.enabled) mutable.remove(KEY_SMART_OFFLINE_REMOVED_TRACKS)
         mutable[KEY_SMART_OFFLINE_STORAGE_LIMIT] = value.storageLimitBytes
         mutable[KEY_SMART_OFFLINE_WIFI_ONLY] = value.wifiOnly
         mutable[KEY_SMART_OFFLINE_CHARGING_ONLY] = value.chargingOnly
@@ -2094,6 +2105,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_SMART_OFFLINE_EXCLUDED_ARTISTS = stringSetPreferencesKey("smart_offline_excluded_artists")
         val KEY_SMART_OFFLINE_EXCLUDED_PLAYLISTS = stringSetPreferencesKey("smart_offline_excluded_playlists")
         val KEY_SMART_OFFLINE_LAST_REFRESH_AT = longPreferencesKey("smart_offline_last_refresh_at")
+        val KEY_SMART_OFFLINE_REMOVED_TRACKS = stringSetPreferencesKey("smart_offline_removed_tracks")
         val KEY_BACKUP_ENABLED = booleanPreferencesKey("automatic_backup_enabled")
         val KEY_BACKUP_FREQUENCY = stringPreferencesKey("automatic_backup_frequency")
         val KEY_BACKUP_RETENTION = intPreferencesKey("automatic_backup_retention")

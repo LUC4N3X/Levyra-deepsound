@@ -419,6 +419,7 @@ internal class LyricsController(
         }
         lyricsJob = scope.launch {
             var received = false
+            var embeddedShown = false
             val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
             try {
                 lyricsRepository.observe(
@@ -465,10 +466,11 @@ internal class LyricsController(
                 }
             } finally {
                 val currentIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
-                if (!received && localMode && playbackGeneration.isCurrent(ticket) && isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
-                    val embedded = loadEmbeddedLocalLyrics(track)
+                val wantsEmbedded = isActive && (!received || uiState.value.run { !lyricsSynced && !lyricsManualSelection })
+                if (wantsEmbedded && playbackGeneration.isCurrent(ticket) && isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
+                    val embedded = loadEmbeddedLyrics(track)?.takeIf { !received || it.synced }
                     if (embedded != null && playbackGeneration.isCurrent(ticket) && isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, uiState.value.currentTrack?.let(::playbackIdentity))) {
-                        received = true
+                        embeddedShown = true
                         lyricsTrackId = trackIdentity
                         uiState.update {
                             it.copy(
@@ -498,8 +500,9 @@ internal class LyricsController(
                         val unresolved = if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
                         uiState.update { it.copy(lyricsTranslationState = unresolved) }
                     }
-                    if (!received && uiState.value.lyrics.isEmpty()) {
-                        val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, emptyList()) }
+                    val shownLines = uiState.value.lyrics
+                    if (embeddedShown || (!received && shownLines.isEmpty())) {
+                        val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, shownLines) }
                         val latestIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
                         if (isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, latestIdentity)) {
                             uiState.update { it.copy(intelligenceSummary = intelligence) }
@@ -510,13 +513,21 @@ internal class LyricsController(
         }
     }
 
-    private suspend fun loadEmbeddedLocalLyrics(track: Track): LyricsRepository.LyricsResult? = withContext(Dispatchers.IO) {
+    private suspend fun loadEmbeddedLyrics(track: Track): LyricsRepository.LyricsResult? = withContext(Dispatchers.IO) {
+        val state = uiState.value
         val identityKey = com.luc4n3x.levyra.data.locallibrary.localMediaIdentityKey(track)
-            ?: uiState.value.localLibrary.catalog.mediaByUri[track.streamUrl]?.identityKey
-            ?: return@withContext null
-        val raw = runCatching {
-            com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository.get(context).embeddedLyrics(identityKey)
-        }.getOrNull()?.trim().orEmpty()
+            ?: state.localLibrary.catalog.mediaByUri[track.streamUrl]?.identityKey
+        val libraryLyrics = identityKey?.let {
+            com.luc4n3x.levyra.data.runCatchingPreservingCancellation {
+                com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository.get(context).embeddedLyrics(it)
+            }.getOrNull()
+        }.orEmpty()
+        val raw = libraryLyrics.ifBlank {
+            val saved = state.downloads.filter { it.uri.isNotBlank() }
+            (saved.firstOrNull { it.uri == track.streamUrl } ?: saved.firstOrNull { it.trackId == track.id })
+                ?.let { com.luc4n3x.levyra.data.locallibrary.LocalDeepTagReader.readEmbeddedLyrics(context, it.uri) }
+                .orEmpty()
+        }.trim()
         if (raw.isBlank()) return@withContext null
         val format = com.luc4n3x.levyra.data.UnifiedLyricsParser.detect(raw)
         val synced = format != com.luc4n3x.levyra.data.LyricsFormat.PLAIN
