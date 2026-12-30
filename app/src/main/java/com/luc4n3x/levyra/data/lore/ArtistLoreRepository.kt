@@ -311,7 +311,7 @@ class ArtistLoreRepository(
             candidate.copy(finalScore = candidate.baseScore + entityBonus(entitySignals, request.browseId))
         }.sortedByDescending { it.finalScore }
         var completed = true
-        var fetched: List<LoreEntityRecord>? = null
+        var ranking: LoreEntityRanking? = null
         for (candidate in ranked.filter { it.finalScore >= ACCEPTED_SCORE }) {
             val summary = when (val article = fetchRichArticle(candidate.pageTitle, languageCode)) {
                 is RichArticleResult.Success -> article.summary
@@ -327,10 +327,9 @@ class ArtistLoreRepository(
                 article = summary?.fullText ?: candidate.extract,
                 languageCode = languageCode
             ) {
-                fetched ?: rankEntities(request, languageCode)
+                (ranking ?: rankEntities(request, languageCode).also { ranking = it })
                     .takeIf { it.completedWithoutTransientFailure }
                     ?.fetched
-                    ?.also { fetched = it }
             }
             if (accepted == null) completed = false
             if (accepted != true) continue
@@ -963,11 +962,19 @@ class ArtistLoreRepository(
                 .mapTo(HashSet()) { normalize(it.substringBefore(" (").substringBefore(" [")) }
                 .filter { it != artist && (it.length >= MIN_RELEASE_TITLE_LENGTH || it.length >= 2 && it.all(::usesCompactWordBoundaries)) }
             if (titles.size < MIN_MENTIONED_RELEASES) return false
-            val text = " ${normalize(article)} "
+            val text = " ${foldText(article)} "
+            val lowercaseText = text.lowercase(Locale.ROOT)
             return titles.asSequence()
-                .filter { title -> text.contains(if (title.any(::usesCompactWordBoundaries)) title else " $title ") }
+                .filter { title -> namesTitle(text, lowercaseText, title) }
                 .take(MIN_MENTIONED_RELEASES)
                 .count() == MIN_MENTIONED_RELEASES
+        }
+
+        private fun namesTitle(text: String, lowercaseText: String, title: String): Boolean {
+            if (title.any(::usesCompactWordBoundaries)) return lowercaseText.contains(title)
+            return generateSequence(lowercaseText.indexOf(" $title ")) { lowercaseText.indexOf(" $title ", it + 1) }
+                .takeWhile { it >= 0 }
+                .any { text.getOrNull(it + 1)?.isLowerCase() == false }
         }
 
         private fun namesakes(artistName: String, records: List<LoreEntityRecord>): List<LoreEntityRecord> {
@@ -1254,11 +1261,14 @@ class ArtistLoreRepository(
         }
 
         private fun normalize(value: String): String {
-            return Normalizer.normalize(value.lowercase(Locale.ROOT), Normalizer.Form.NFD)
+            return foldText(value.lowercase(Locale.ROOT)).trim()
+        }
+
+        private fun foldText(value: String): String {
+            return Normalizer.normalize(value, Normalizer.Form.NFD)
                 .replace(COMBINING_MARKS, "")
                 .replace('&', ' ')
                 .replace(NON_WORD_CHARACTERS, " ")
-                .trim()
         }
 
         private fun containsTerm(value: String, term: String): Boolean {

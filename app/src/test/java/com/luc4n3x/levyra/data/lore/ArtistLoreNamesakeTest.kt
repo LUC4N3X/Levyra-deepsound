@@ -33,6 +33,14 @@ class ArtistLoreNamesakeTest {
     }
 
     @Test
+    fun ordinaryWordsAreNotMistakenForReleaseTitles() {
+        val prose = "After years away from home the members found new love for the stage."
+
+        assertFalse(ArtistLoreRepository.mentionsReleases("Synthetic", prose, listOf("Home", "Love")))
+        assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "$prose They released Home and Love.", listOf("Home", "Love")))
+    }
+
+    @Test
     fun aNamesakeNeverReceivesTheBiographyOfTheOtherArtist() {
         val namesakes = listOf("Q1", "Q2")
 
