@@ -16,10 +16,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val SPARSE = "Q3"
+private const val QUIET_TITLE = "Synthetic (duo)"
 
 class ArtistLoreNamesakeTest {
     private val article = "Synthetic is a rock band formed in 1999. " +
         "The band released Loud Nights and Live in the City, two albums that brought the musicians a wide audience at home."
+    private val quiet = "Synthetic is a duo formed in 2004. " +
+        "The duo released Slow Rivers and Northern Light, two records that critics praised for their calm and patient sound."
 
     @Test
     fun anArticleIsAcceptedOnlyForTheArtistWhoseReleasesItMentions() {
@@ -46,6 +49,24 @@ class ArtistLoreNamesakeTest {
     }
 
     @Test
+    fun theLessKnownNamesakeReceivesItsOwnBiography() {
+        listOf(listOf("Q1", "Q2"), listOf("Q2", "Q1")).forEach { order ->
+            assertEquals("Q2", biography(order, listOf("Slow Rivers", "Northern Light"), quietArticle = quiet)?.entityId)
+        }
+    }
+
+    @Test
+    fun anArticleOfAnotherEntityNeedsEvidence() {
+        assertNull(biography(listOf("Q2"), listOf("Slow Rivers", "Northern Light")))
+    }
+
+    @Test
+    fun aSearchWithoutTheDescribedArtistDoesNotProveAUniqueName() {
+        assertNull(biography(emptyList(), listOf("Slow Rivers", "Northern Light")))
+        assertNull(biography(listOf("Q1"), listOf("Slow Rivers", "Northern Light"), searchError = true))
+    }
+
+    @Test
     fun anotherTranslationIsReadWhenTheFirstOneNamesNoRelease() {
         val articles = mapOf(
             "it" to "Synthetic is a rock band formed in 1999 by two friends, known for long tours and for a very loyal audience.",
@@ -58,7 +79,9 @@ class ArtistLoreNamesakeTest {
     private fun biography(
         entityIds: List<String>,
         releases: List<String>,
-        articles: Map<String, String> = mapOf("en" to article)
+        articles: Map<String, String> = mapOf("en" to article),
+        quietArticle: String? = null,
+        searchError: Boolean = false
     ): ArtistBiography? = runBlocking {
         val client = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
             Response.Builder()
@@ -66,13 +89,22 @@ class ArtistLoreNamesakeTest {
                 .protocol(Protocol.HTTP_1_1)
                 .code(200)
                 .message("OK")
-                .body(respond(chain.request().url, entityIds, articles).toResponseBody())
+                .body((if (searchError && "wikidata" in chain.request().url.host) """{"error":{"code":"ratelimited"}}"""
+                    else respond(chain.request().url, entityIds, articles, quietArticle)).toResponseBody())
                 .build()
         }).build()
         ArtistLoreRepository(null, client, "test").observe("Synthetic", "UCsynthetic", "en") { releases }.firstOrNull()
     }
 
-    private fun respond(url: HttpUrl, entityIds: List<String>, articles: Map<String, String>): String = when {
+    private fun respond(
+        url: HttpUrl,
+        entityIds: List<String>,
+        articles: Map<String, String>,
+        quietArticle: String?
+    ): String = when {
+        url.queryParameter("titles") == QUIET_TITLE ->
+            """{"query":{"pages":[{"pageid":2,"title":"$QUIET_TITLE","description":"rock band","extract":"$quietArticle",
+                "pageprops":{"wikibase_item":"Q2"}}]}}"""
         url.host.endsWith("wikipedia.org") -> articles[url.host.substringBefore('.')]?.let {
             """{"query":{"pages":[{"pageid":1,"title":"Synthetic (band)","description":"rock band","extract":"$it",
                 "pageprops":{"wikibase_item":"Q1"}}]}}"""
@@ -81,8 +113,11 @@ class ArtistLoreNamesakeTest {
             entityIds.joinToString(",", """{"search":[""", "]}") { """{"id":"$it","label":"Synthetic","description":"${if (it == SPARSE) "singer" else "rock band"}"}""" }
         else ->
             entityIds.joinToString(",", """{"entities":{""", "}}") { id ->
-                val sitelinks = if (id != "Q1") "{}" else
-                    articles.keys.joinToString(",", "{", "}") { """"${it}wiki":{"title":"Synthetic (band)"}""" }
+                val sitelinks = when {
+                    id == "Q1" -> articles.keys.joinToString(",", "{", "}") { """"${it}wiki":{"title":"Synthetic (band)"}""" }
+                    id == "Q2" && quietArticle != null -> """{"enwiki":{"title":"$QUIET_TITLE"}}"""
+                    else -> "{}"
+                }
                 """"$id":{"labels":{"en":{"value":"Synthetic"}},"descriptions":{"en":{"value":"${if (id == SPARSE) "singer" else "rock band"}"}},"sitelinks":$sitelinks,
                     "claims":{"P31":[{"mainsnak":{"datavalue":{"value":{"id":"${if (id == SPARSE) "Q5" else "Q215380"}"}}}}]}}"""
             }

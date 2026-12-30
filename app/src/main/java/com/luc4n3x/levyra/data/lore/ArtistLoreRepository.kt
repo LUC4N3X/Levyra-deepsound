@@ -311,6 +311,7 @@ class ArtistLoreRepository(
             candidate.copy(finalScore = candidate.baseScore + entityBonus(entitySignals, request.browseId))
         }.sortedByDescending { it.finalScore }
         var completed = true
+        var fetched: List<LoreEntityRecord>? = null
         for (candidate in ranked.filter { it.finalScore >= ACCEPTED_SCORE }) {
             val summary = when (val article = fetchRichArticle(candidate.pageTitle, languageCode)) {
                 is RichArticleResult.Success -> article.summary
@@ -326,9 +327,10 @@ class ArtistLoreRepository(
                 article = summary?.fullText ?: candidate.extract,
                 languageCode = languageCode
             ) {
-                rankEntities(request, languageCode)
+                fetched ?: rankEntities(request, languageCode)
                     .takeIf { it.completedWithoutTransientFailure }
-                    ?.namesakes
+                    ?.fetched
+                    ?.also { fetched = it }
             }
             if (accepted == null) completed = false
             if (accepted != true) continue
@@ -345,18 +347,20 @@ class ArtistLoreRepository(
         youtubeChannelIds: Set<String>,
         article: String,
         languageCode: String,
-        findNamesakes: suspend () -> List<LoreEntityRecord>?
+        findEntities: suspend () -> List<LoreEntityRecord>?
     ): Boolean? {
         if (youtubeChannelIds.any { it.equals(request.browseId, ignoreCase = true) }) return true
         val releases = request.releases()
         if (mentionsReleases(request.artistName, article, releases)) return true
-        val namesakes = findNamesakes() ?: return null
-        if (namesakes.size < 2) return true
+        val entities = findEntities() ?: return null
+        val described = entities.firstOrNull { it.entityId == entityId } ?: return null
+        if (namesakes(request.artistName, entities).none { it.entityId != entityId }) return true
         if (releases.size < MIN_MENTIONED_RELEASES) return null
-        val englishTitle = namesakes.firstOrNull { it.entityId == entityId }?.sitelinks?.get(wikiSiteKey("en"))
+        val englishTitle = described.sitelinks[wikiSiteKey("en")]
         if (languageCode == "en" || englishTitle.isNullOrBlank()) return false
-        return when (val english = fetchRichArticle(englishTitle, "en")) {
+        return request.englishConfirmations[entityId] ?: when (val english = fetchRichArticle(englishTitle, "en")) {
             is RichArticleResult.Success -> mentionsReleases(request.artistName, english.summary?.fullText.orEmpty(), releases)
+                .also { request.englishConfirmations[entityId] = it }
             RichArticleResult.Failure -> null
         }
     }
@@ -388,7 +392,7 @@ class ArtistLoreRepository(
         }
         return LoreEntityRanking(
             records = rankEntityRecords(request.artistName, request.browseId, search.hits, records),
-            namesakes = namesakes(request.artistName, records),
+            fetched = records,
             completedWithoutTransientFailure = search.completedWithoutTransientFailure
         )
     }
@@ -436,7 +440,7 @@ class ArtistLoreRepository(
         var transientFailure = false
         val languages = articleLanguages.distinct()
         for ((record, score) in ranking.records) {
-            val resolution = resolveEntityRecordArticle(request, record, score, languages, ranking.namesakes)
+            val resolution = resolveEntityRecordArticle(request, record, score, languages, ranking.fetched)
             resolution.biography?.let { return resolution }
             transientFailure = transientFailure || resolution.transientFailure
         }
@@ -448,7 +452,7 @@ class ArtistLoreRepository(
         record: LoreEntityRecord,
         score: Int,
         articleLanguages: List<String>,
-        namesakes: List<LoreEntityRecord>
+        fetched: List<LoreEntityRecord>
     ): EntityArticleResolution {
         var transientFailure = false
         var unconfirmedArticles = 0
@@ -466,7 +470,7 @@ class ArtistLoreRepository(
                 youtubeChannelIds = record.signals.youtubeChannelIds,
                 article = resolved.articleText,
                 languageCode = articleLanguage
-            ) { namesakes }
+            ) { fetched }
             if (accepted == true) return resolved
             transientFailure = transientFailure || accepted == null
             if (++unconfirmedArticles == MAX_UNCONFIRMED_ARTICLES) break
@@ -686,7 +690,7 @@ class ArtistLoreRepository(
             .build()
         return when (val response = client.await(request)) {
             is HttpResult.Success -> runCatching { JSONObject(response.body) }
-                .fold(onSuccess = { JsonResult.Success(it) }, onFailure = { JsonResult.Failure })
+                .fold(onSuccess = { if (it.has("error")) JsonResult.Failure else JsonResult.Success(it) }, onFailure = { JsonResult.Failure })
             HttpResult.Failure -> JsonResult.Failure
         }
     }
@@ -959,8 +963,11 @@ class ArtistLoreRepository(
                 .mapTo(HashSet()) { normalize(it.substringBefore(" (").substringBefore(" [")) }
                 .filter { it != artist && (it.length >= MIN_RELEASE_TITLE_LENGTH || it.length >= 2 && it.all(::usesCompactWordBoundaries)) }
             if (titles.size < MIN_MENTIONED_RELEASES) return false
-            val text = normalize(article)
-            return titles.count { containsTerm(text, it) } >= MIN_MENTIONED_RELEASES
+            val text = " ${normalize(article)} "
+            return titles.asSequence()
+                .filter { title -> text.contains(if (title.any(::usesCompactWordBoundaries)) title else " $title ") }
+                .take(MIN_MENTIONED_RELEASES)
+                .count() == MIN_MENTIONED_RELEASES
         }
 
         private fun namesakes(artistName: String, records: List<LoreEntityRecord>): List<LoreEntityRecord> {
@@ -1391,7 +1398,8 @@ private data class LoreObservationRequest(
     val browseId: String,
     val languages: List<String>,
     val now: Long,
-    val releases: suspend () -> List<String>
+    val releases: suspend () -> List<String>,
+    val englishConfirmations: ConcurrentHashMap<String, Boolean> = ConcurrentHashMap()
 )
 
 private data class LoreCacheState(
@@ -1416,7 +1424,7 @@ private data class LoreEntitySearchCollection(
 
 private data class LoreEntityRanking(
     val records: List<Pair<LoreEntityRecord, Int>>,
-    val namesakes: List<LoreEntityRecord>,
+    val fetched: List<LoreEntityRecord>,
     val completedWithoutTransientFailure: Boolean
 )
 

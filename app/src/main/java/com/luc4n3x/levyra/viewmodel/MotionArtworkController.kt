@@ -319,13 +319,7 @@ internal class MotionArtworkController(
             isLocal = isLocalPlaybackTrack
         )
         val request = ArtistMotionRequest(artistMotionIdentity(profile), seeds.map(::playbackIdentity), profile.releaseTitles)
-        if (keepCurrent && request.identity == artistMotionRequest?.identity) {
-            val published = uiState.value.artistMotionArtwork != null && artistMotionPublished
-            val sameWorkInFlight = artistMotionJob?.isActive == true &&
-                request.releaseTitles == artistMotionRequest?.releaseTitles &&
-                (request == artistMotionRequest || artistMotionRequest?.seedIdentities?.isNotEmpty() == true)
-            if (published || sameWorkInFlight) return
-        }
+        if (keepCurrent && isArtistMotionCurrent(request)) return
         artistMotionJob?.cancel()
         artistMotionRequest = request
         artistMotionPublished = false
@@ -375,6 +369,14 @@ internal class MotionArtworkController(
                 uiState.update { it.copy(artistMotionArtwork = resolved) }
             }
         }
+    }
+
+    private fun isArtistMotionCurrent(request: ArtistMotionRequest): Boolean {
+        val current = artistMotionRequest?.takeIf { it.identity == request.identity } ?: return false
+        if (uiState.value.artistMotionArtwork != null && artistMotionPublished) return true
+        return artistMotionJob?.isActive == true &&
+            request.releaseTitles == current.releaseTitles &&
+            (request == current || current.seedIdentities.isNotEmpty())
     }
 
     private data class ArtistMotionRequest(

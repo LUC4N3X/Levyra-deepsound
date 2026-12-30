@@ -354,7 +354,9 @@ Verified lessons from resolver, catalog and provider work.
 - Check a Wikipedia article on its full text, because `cleanBiography` drops the
   discography. When it names no release, look for namesakes on Wikidata: a
   unique name keeps its article, otherwise try the English article of the same
-  entity before rejecting.
+  entity before rejecting. A Wikidata answer can be HTTP 200 and still hold an
+  `error` or no hits: a name is unique only when the search returned the entity
+  of the article itself.
 - Never store a result found by browse id under the artist name, and never merge
   two search artists that have different `UC` ids.
 
