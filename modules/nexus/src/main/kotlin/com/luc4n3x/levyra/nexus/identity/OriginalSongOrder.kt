@@ -7,6 +7,8 @@ private const val COVER_COPY = 2
 private val coverMarkers = setOf(TrackVersionMarker.COVER, TrackVersionMarker.KARAOKE)
 private val coverRequest = Regex("(?:^|\\s)(?:covers?|karaoke|tribute|кавер|караоке)(?:\\s|$)")
 private val coverCredit = Regex("(?:^|\\s)(?:cover(?:ed)? by|cover band|covers|karaoke|tribute|кавер|караоке)(?:\\s|$)")
+private val coverStyle = Regex("(?:(?:^|\\s)(?:acoustic|piano|guitar|violin|drum|bass|vocal|live|rock|metal))+$")
+private val packaging = Regex("(?:^|\\s)(?:(?:music )?video|official|lyrics?|lyrical|audio|visuali[sz]er|hd|hq|4k)(?=\\s|$)")
 private val titleTail = Regex("[(\\[|]|\\s[-–—]\\s")
 
 private class ListedSong<T>(val song: T, title: String, artist: String) {
@@ -19,10 +21,15 @@ private class ListedSong<T>(val song: T, title: String, artist: String) {
         coverCredit.containsMatchIn(identity.fullNormalized) ||
         coverCredit.containsMatchIn(MusicIdentityText.normalize(artist))
 
-    fun isCover(listedTitles: Set<String>): Boolean {
+    fun isCover(listed: List<ListedSong<T>>): Boolean {
         val coveredTitle = identity.fullNormalized.removeSuffix(" cover")
-        return labeledCover || coveredTitle != identity.fullNormalized &&
-            listedTitles.any { "$coveredTitle ".startsWith("$it ") }
+        return labeledCover || coveredTitle != identity.fullNormalized && listed.any { it.isNamedBy(coveredTitle, artists) }
+    }
+
+    private fun isNamedBy(coveredTitle: String, performers: List<String>): Boolean {
+        if (identity.core.isBlank() || !"$coveredTitle ".startsWith("${identity.core} ")) return false
+        val credit = MusicIdentityText.normalizeArtist(coveredTitle.removePrefix(identity.core).replace(coverStyle, ""))
+        return credit.isEmpty() || credit in artists || credit in performers
     }
 }
 
@@ -35,8 +42,7 @@ fun <T> originalSongsFirst(
     val queryKey = MusicIdentityText.normalize(query)
     if (songs.size < 2 || queryKey.isBlank()) return songs
     val listed = songs.map { ListedSong(it, title(it), artist(it)) }
-    val titles = listed.map { it.identity.core }.filterTo(HashSet(), String::isNotBlank)
-    val covers = listed.filterTo(HashSet()) { it.isCover(titles) }
+    val covers = listed.filterTo(HashSet()) { it.isCover(listed) }
     val asksForCover = coverRequest.containsMatchIn(queryKey) && listed.none { song ->
         val besidesTitle = " $queryKey ".replaceFirst(" ${song.identity.core} ", "  ")
         song !in covers && !coverRequest.containsMatchIn(besidesTitle)
@@ -66,9 +72,12 @@ private fun <T> requestedSongs(queryKey: String, listed: List<ListedSong<T>>): S
         }
 
 private fun matchedWords(requestedTitle: String, title: TitleIdentity): Int {
-    val words = requestedTitle.split(' ').filter(String::isNotEmpty)
+    val words = titleWords(requestedTitle)
     if (words.isNotEmpty() && title.fullNormalized.split(' ').containsAll(words)) return words.size
     return listOf(title.core, title.baseCore)
         .filter { it.isNotBlank() && " $it " in requestedTitle }
-        .maxOfOrNull { it.split(' ').size } ?: 0
+        .maxOfOrNull { titleWords(it).size } ?: 0
 }
+
+private fun titleWords(text: String): List<String> =
+    text.replace(packaging, "").ifBlank { text }.split(' ').filter(String::isNotEmpty)

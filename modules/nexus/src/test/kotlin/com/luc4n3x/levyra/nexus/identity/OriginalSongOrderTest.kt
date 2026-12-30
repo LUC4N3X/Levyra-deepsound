@@ -50,6 +50,48 @@ class OriginalSongOrderTest {
         )
     }
 
+    @Test fun aGenuineTitleEndingInCoverIsNotACopyOfAShorterSong() {
+        val shorter = "Blow" to "Second Band"
+        val ownTitle = "Blow My Cover" to "The Lanterns"
+
+        assertEquals(listOf(ownTitle, shorter), order("lanterns", ownTitle, shorter))
+    }
+
+    @Test fun aTrailingCoverLabelMayNameTheStyleOrThePerformer() {
+        val original = "Silent Metal" to "The Lanterns"
+        listOf(
+            "Silent Metal Cover",
+            "Silent Metal Acoustic Cover",
+            "Silent Metal The Lanterns Piano Cover",
+            "Silent Metal Someone Cover"
+        ).forEach { title ->
+            val cover = title to "Someone"
+            assertEquals(title, listOf(original, cover), order("silent metal", cover, original))
+        }
+    }
+
+    @Test fun packagingWordsDoNotOutweighTheNamedArtist() {
+        val original = "Silent Road" to "The Lanterns"
+        val requests = mapOf(
+            "lyrics" to listOf("Silent Road (Lyrics)", "Silent Road Lyrics"),
+            "official music video" to listOf("Silent Road (Official Music Video)")
+        )
+        requests.forEach { (packaging, titles) ->
+            titles.forEach { title ->
+                val cover = title to "Someone"
+                val query = "silent road lanterns $packaging"
+                assertEquals(title, listOf(original, cover), order(query, cover, original))
+            }
+        }
+    }
+
+    @Test fun aTitleMadeOfPackagingWordsStillMatches() {
+        val cover = "Video" to "Someone"
+        val original = "Video" to "The Lanterns"
+
+        assertEquals(listOf(original, cover), order("video lanterns", cover, original))
+    }
+
     @Test fun aSongTitleMadeOfCoverWordsIsNotACoverRequest() {
         val cover = "Cover Me (Cover)" to "Someone"
         val original = "Cover Me" to "The Lanterns"
