@@ -39,15 +39,17 @@ class YoutubeMusicSearchBackendTest {
     }
 
     @Test
-    fun aSearchThatNothingAnsweredIsAnErrorAndNotAnEmptyResult() {
-        assertThrows(IOException::class.java) {
-            overview(catalog = REFUSED) { throw IOException("offline") }
+    fun aFailedFallbackIsAnErrorAndNotAnEmptyResult() {
+        listOf(REFUSED, NO_RESULTS).forEach { catalog ->
+            assertThrows(IOException::class.java) {
+                overview(catalog) { throw IOException("offline") }
+            }
         }
     }
 
     @Test
-    fun aRealEmptyAnswerStaysEmptyWhenTheFallbackFails() {
-        assertTrue(overview(catalog = NO_RESULTS) { throw IOException("unparseable") }.isEmpty)
+    fun aSearchThatFindsNothingAnywhereIsEmpty() {
+        assertTrue(overview(NO_RESULTS) { emptyList() }.isEmpty)
     }
 
     @Test

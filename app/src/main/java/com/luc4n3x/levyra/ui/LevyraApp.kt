@@ -23868,7 +23868,7 @@ private fun SearchSectionFooter(
         ) {
             CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp, color = LevyraCyan)
         }
-        failed -> GlassMessage(strings.searchFailed, LevyraOrange)
+        failed && !canLoadMore -> GlassMessage(strings.searchFailed, LevyraOrange)
         canLoadMore -> Box(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             contentAlignment = Alignment.Center

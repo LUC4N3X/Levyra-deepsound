@@ -1011,7 +1011,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         if (cleanQuery.length < 2) return@withContext SearchResults()
         val root = searchSectionRoot(cleanQuery, languageCode, params = "", continuation = "")
         val overview = root?.let { parseSearchOverview(it, cleanQuery) } ?: SearchResults()
-        val found = if (overview.isEmpty) extractorOverview(cleanQuery, catalogAnswered = root != null) else overview
+        val found = if (overview.isEmpty) extractorOverview(cleanQuery) else overview
         val results = found.copy(
             topTrack = found.songs.firstOrNull() ?: found.videos.firstOrNull(),
             songs = found.songs.take(SEARCH_OVERVIEW_SONG_LIMIT),
@@ -1024,7 +1024,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         results
     }
 
-    private suspend fun extractorOverview(query: String, catalogAnswered: Boolean): SearchResults {
+    private suspend fun extractorOverview(query: String): SearchResults {
         var failure: Exception? = null
         fun extract(musicOnly: Boolean): List<Track> = try {
             searchYoutubeExtractor(query, SEARCH_OVERVIEW_SONG_LIMIT, musicOnly)
@@ -1038,7 +1038,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         currentCoroutineContext().ensureActive()
         val videos = if (songs.isEmpty()) extract(musicOnly = false) else emptyList()
         val error = failure
-        if (songs.isEmpty() && videos.isEmpty() && !catalogAnswered && error != null) {
+        if (songs.isEmpty() && videos.isEmpty() && error != null) {
             throw java.io.IOException("YouTube search unavailable", error)
         }
         return SearchResults(songs = songs, videos = videos)

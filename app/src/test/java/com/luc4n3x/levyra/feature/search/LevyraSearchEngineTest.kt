@@ -497,6 +497,34 @@ class LevyraSearchEngineTest {
     }
 
     @Test
+    fun `a failed next page keeps the results and can be requested again`() = runBlocking {
+        var online = false
+        backend.section = { _, _, continuation ->
+            when {
+                continuation.isEmpty() -> SearchSectionPage(songs = listOf(searchTestTrack("a2", "Skyfall", "Adele")), continuation = "tok1")
+                online -> SearchSectionPage(songs = listOf(searchTestTrack("a3", "Rolling In The Deep", "Adele")))
+                else -> throw IOException("page down")
+            }
+        }
+        backend.overview("adele").complete(SearchResults(songs = listOf(searchTestTrack("a1", "Hello", "Adele"))))
+        val engine = engine()
+        engine.submit("adele", "it")
+        engine.awaitState { it.queryKey.isNotEmpty() && it.settled }
+        engine.selectFilter(SearchFilter.Songs)
+        engine.awaitState { it.sectionContinuations[SearchFilter.Songs] == "tok1" && it.sectionLoading.isEmpty() }
+
+        engine.loadMore(SearchFilter.Songs)
+        val failed = engine.awaitState { SearchFilter.Songs in it.results.failedSections && it.sectionLoading.isEmpty() }
+        assertEquals(listOf("a1", "a2"), failed.results.songs.map { it.id })
+        assertEquals("tok1", failed.sectionContinuations[SearchFilter.Songs])
+
+        online = true
+        engine.loadMore(SearchFilter.Songs)
+        val paged = engine.awaitState { snapshot -> snapshot.results.songs.any { it.id == "a3" } }
+        assertTrue(paged.results.failedSections.isEmpty())
+    }
+
+    @Test
     fun `prefetch runs after first paint and is cancelled by a new query`() = runBlocking {
         backend.overview("adele").complete(SearchResults(songs = listOf(searchTestTrack("a1", "Hello", "Adele"))))
         val engine = engine(SearchTiming(typingDebounceMs = 0L, suggestionWaitCapMs = 5_000L, prefetchDelayMs = 300L))
