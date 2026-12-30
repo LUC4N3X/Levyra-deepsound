@@ -4,25 +4,28 @@ private const val ORIGINAL = 0
 private const val UNLABELED = 1
 private const val COVER_COPY = 2
 
-private val coverMarkers = setOf(TrackVersionMarker.COVER, TrackVersionMarker.KARAOKE)
 private val coverRequest = Regex("(?:^|\\s)(?:covers?|karaoke|tribute|кавер|караоке)(?:\\s|$)")
-private val coverCredit = Regex("(?:^|\\s)(?:cover(?:ed)? by|cover band|covers|karaoke|tribute|кавер|караоке)(?:\\s|$)")
+private val coverCredit = Regex("\\s(?:cover(?:ed)? by|in the style of|originally performed by|made famous by|tribute to)\\s")
+private val coverWord = Regex("(?:^|\\s)(?:cover band|covers|karaoke|tribute|кавер|караоке)(?:\\s|$)")
+private val trailingCoverLabel = Regex("\\s(?:cover|karaoke|tribute|кавер|караоке)(?: version)?$")
 private val coverStyle = Regex("(?:(?:^|\\s)(?:acoustic|piano|guitar|violin|drum|bass|vocal|live|rock|metal))+$")
 private val packaging = Regex("(?:^|\\s)(?:(?:music )?video|official|lyrics?|lyrical|audio|visuali[sz]er|hd|hq|4k)(?=\\s|$)")
 private val titleTail = Regex("[(\\[|]|\\s[-–—]\\s")
 
 private class ListedSong<T>(val song: T, title: String, artist: String) {
     val identity = MusicIdentityText.title(title)
-    val shortTitle = MusicIdentityText.normalize(titleTail.split(title, 2).first())
+    private val titleParts = titleTail.split(title, 2).map(MusicIdentityText::normalize)
+    val shortTitle = titleParts.first()
     val artists = MusicIdentityText.artistNames(artist)
         .map { it.removeSuffix("vevo").removeSuffix(" topic").trim() }
         .filter(String::isNotBlank)
-    private val labeledCover = identity.markers.any(coverMarkers::contains) ||
+    private val labeledCover = TrackVersionMarker.COVER in identity.markers ||
         coverCredit.containsMatchIn(identity.fullNormalized) ||
-        coverCredit.containsMatchIn(MusicIdentityText.normalize(artist))
+        titleParts.drop(1).any(coverWord::containsMatchIn) ||
+        coverWord.containsMatchIn(MusicIdentityText.normalize(artist))
 
     fun isCover(listed: List<ListedSong<T>>): Boolean {
-        val coveredTitle = identity.fullNormalized.removeSuffix(" cover")
+        val coveredTitle = identity.fullNormalized.replace(trailingCoverLabel, "")
         return labeledCover || coveredTitle != identity.fullNormalized && listed.any { it.isNamedBy(coveredTitle, artists) }
     }
 

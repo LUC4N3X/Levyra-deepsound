@@ -92,6 +92,31 @@ class OriginalSongOrderTest {
         assertEquals(listOf(original, cover), order("video lanterns", cover, original))
     }
 
+    @Test fun coverWordsInsideAnOrdinaryTitleAreNotLabels() {
+        val other = "Bright Sea" to "The Lanterns"
+        listOf("Tribute", "Karaoke", "Karaoke Night", "Tribute (Live)", "Covers", "Covered by Roses", "Cover Band").forEach { title ->
+            val song = title to "The Lanterns"
+            assertEquals(title, listOf(song, other), order("lanterns", song, other))
+        }
+    }
+
+    @Test fun karaokeAndTributeCopiesOfAListedSongGoLast() {
+        val original = "Silent Road" to "The Lanterns"
+        listOf(
+            "Silent Road Karaoke",
+            "Silent Road Karaoke Version",
+            "Silent Road | Karaoke",
+            "Silent Road (Karaoke Version)",
+            "Silent Road Tribute",
+            "Silent Road Tribute to The Lanterns",
+            "Silent Road (In the Style of The Lanterns)",
+            "Silent Road Originally Performed by The Lanterns"
+        ).forEach { title ->
+            val copy = title to "Someone"
+            assertEquals(title, listOf(original, copy), order("silent road", copy, original))
+        }
+    }
+
     @Test fun aSongTitleMadeOfCoverWordsIsNotACoverRequest() {
         val cover = "Cover Me (Cover)" to "Someone"
         val original = "Cover Me" to "The Lanterns"
