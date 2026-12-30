@@ -9,7 +9,9 @@ private val coverCredit = Regex("\\s(?:cover(?:ed)? by|in the style of|originall
 private val coverWord = Regex("(?:^|\\s)(?:cover band|covers|karaoke|tribute|кавер|караоке)(?:\\s|$)")
 private val trailingCoverLabel = Regex("\\s(?:cover|karaoke|tribute|кавер|караоке)(?: version)?$")
 private val coverStyle = Regex("(?:(?:^|\\s)(?:acoustic|piano|guitar|violin|drum|bass|vocal|live|rock|metal))+$")
-private val packaging = Regex("(?:^|\\s)(?:(?:music )?video|official|lyrics?|lyrical|audio|visuali[sz]er|hd|hq|4k)(?=\\s|$)")
+private val trailingPackaging = Regex(
+    "(?:\\s+(?:official(?: music)?(?: video| audio)?|(?:music|lyrics?) video|lyrics?|hd|hq|4k))+$"
+)
 private val titleTail = Regex("[(\\[|]|\\s[-–—]\\s")
 
 private class ListedSong<T>(val song: T, title: String, artist: String) {
@@ -75,12 +77,13 @@ private fun <T> requestedSongs(queryKey: String, listed: List<ListedSong<T>>): S
         }
 
 private fun matchedWords(requestedTitle: String, title: TitleIdentity): Int {
-    val words = titleWords(requestedTitle)
-    if (words.isNotEmpty() && title.fullNormalized.split(' ').containsAll(words)) return words.size
+    val requested = titleWords(requestedTitle)
+    val unmatched = titleWords(if (title.versionSignature.isEmpty()) title.core else title.fullNormalized).toMutableList()
+    if (requested.isNotEmpty() && requested.all(unmatched::remove)) return requested.size
     return listOf(title.core, title.baseCore)
         .filter { it.isNotBlank() && " $it " in requestedTitle }
         .maxOfOrNull { titleWords(it).size } ?: 0
 }
 
 private fun titleWords(text: String): List<String> =
-    text.replace(packaging, "").ifBlank { text }.split(' ').filter(String::isNotEmpty)
+    text.trim().replace(trailingPackaging, "").split(' ').filter(String::isNotEmpty)

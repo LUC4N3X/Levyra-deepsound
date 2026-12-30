@@ -74,7 +74,9 @@ class OriginalSongOrderTest {
         val original = "Silent Road" to "The Lanterns"
         val requests = mapOf(
             "lyrics" to listOf("Silent Road (Lyrics)", "Silent Road Lyrics"),
-            "official music video" to listOf("Silent Road (Official Music Video)")
+            "official music video" to listOf("Silent Road (Official Music Video)", "Silent Road Official Music Video HD"),
+            "video" to listOf("Silent Road (Video)"),
+            "audio" to listOf("Silent Road (Official Audio)")
         )
         requests.forEach { (packaging, titles) ->
             titles.forEach { title ->
@@ -135,6 +137,19 @@ class OriginalSongOrderTest {
             order("silent road lanterns", cover, shorter, original)
         )
         assertEquals(listOf(cover, shorter), order("silent road lanterns", cover, shorter))
+    }
+
+    @Test fun aShorterTitleDoesNotWinThroughRepeatedOrPackagingWords() {
+        listOf(
+            Triple("bye bye bye lanterns", "Bye Bye Bye", "Bye"),
+            Triple("video games lanterns", "Video Games", "Games"),
+            Triple("my video lanterns", "My Video", "My"),
+            Triple("silent road lanterns remix", "Silent Road (Night Remix)", "Silent Road")
+        ).forEach { (query, requested, shorter) ->
+            val asked = requested to "Someone"
+            val other = shorter to "The Lanterns"
+            assertEquals(query, listOf(asked, other), order(query, asked, other))
+        }
     }
 
     @Test fun aRequestedCoverKeepsTheServiceOrder() {
