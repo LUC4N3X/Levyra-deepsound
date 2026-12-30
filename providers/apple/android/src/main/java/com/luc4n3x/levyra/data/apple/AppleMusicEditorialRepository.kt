@@ -218,7 +218,7 @@ class AppleMusicEditorialRepository(
         releases: suspend () -> List<String>
     ): AppleArtistPage? {
         val namesakes = artistNamesakes(storefront, artistName, language)
-        if (namesakes.size < 2) return namesakes.firstOrNull()
+        if (namesakes.isEmpty()) return null
         return selectAppleArtistByReleases(artistName, namesakes, releases(), AppleArtistPage::releaseTitles)
     }
 

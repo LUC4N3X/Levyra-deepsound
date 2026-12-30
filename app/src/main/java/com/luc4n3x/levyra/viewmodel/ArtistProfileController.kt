@@ -105,7 +105,6 @@ internal class ArtistProfileController(
                     runCatchingPreservingCancellation { artistRepository.appleBiographyFor(clean, appleStorefront, releases::await) }.getOrNull()
                 }
                 val onPreview: (ArtistProfile) -> Unit = { preview ->
-                    preview.releaseTitles.takeIf { it.isNotEmpty() }?.let(releases::complete)
                     publishArtistPreview(preview, requestedArtistListStateKey, biographyDeferred.completedOrNull())
                 }
                 val profileDeferred = async {

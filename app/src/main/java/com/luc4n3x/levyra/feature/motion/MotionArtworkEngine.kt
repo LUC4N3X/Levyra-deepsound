@@ -173,7 +173,7 @@ class MotionArtworkEngine(context: Context) {
             MotionArtworkCacheResult.Miss -> Unit
         }
         Timber.d("Artist motion engine background warmup start artist=%s source=%s", clean, source)
-        val request = sharedProgressive("${runtime.epoch}:$identityKey:${releases.isEmpty()}") { emit ->
+        val request = sharedProgressive("${runtime.epoch}:$identityKey:${releases.hashCode()}") { emit ->
             resolveArtistFresh(clean, releases, identityKey, runtime.epoch, config)?.let { emit(it) }
         }
         lookupScope.launch { request.lastOrNull() }

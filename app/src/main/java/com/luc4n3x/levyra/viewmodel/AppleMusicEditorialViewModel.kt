@@ -107,18 +107,17 @@ class AppleMusicEditorialViewModel(application: Application) : AndroidViewModel(
 
     fun loadArtist(artistName: String, pageKey: String, storefront: String, language: String, releases: List<String>) {
         val key = appleArtistKey(artistName, pageKey, storefront, language)
-        val current = _state.value
-        if (key.isBlank() || current.artistKey == key && (current.artist != null || artistReleases == releases)) return
+        if (key.isBlank() || _state.value.artistKey == key && artistReleases == releases) return
         artistJob?.cancel()
         artistReleases = releases
-        _state.update { it.copy(artistKey = key, artist = null) }
+        _state.update { state -> if (state.artistKey == key) state else state.copy(artistKey = key, artist = null) }
         artistJob = viewModelScope.launch {
             val header = repository.artistHeader(storefront, artistName, language) { releases }
             if (header == null) {
-                _state.update { state -> if (state.artistKey == key) state.copy(artistKey = "") else state }
+                _state.update { state -> if (state.artistKey == key) state.copy(artistKey = "", artist = null) else state }
                 return@launch
             }
-            _state.update { state -> if (state.artistKey == key && state.artist == null) state.copy(artist = header) else state }
+            _state.update { state -> if (state.artistKey == key && state.artist?.id != header.id) state.copy(artist = header) else state }
             val page = repository.artist(storefront, header, language) ?: return@launch
             _state.update { state -> if (state.artistKey == key) state.copy(artist = page) else state }
         }

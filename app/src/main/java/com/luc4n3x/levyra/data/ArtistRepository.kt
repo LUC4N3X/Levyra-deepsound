@@ -640,6 +640,9 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         verified
     }
 
+    private fun isKnownNamesake(hit: ArtistHit): Boolean =
+        artistHitMemory[artistIdentityKey(hit.name)]?.browseId?.equals(hit.browseId, ignoreCase = true) == false
+
     private suspend fun withApplePortrait(hit: ArtistHit): ArtistHit {
         val appContext = context ?: return hit
         val portrait = runCatchingPreservingCancellation {
@@ -666,7 +669,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
                         runCatching { verifyArtistCandidate(candidate, candidate.name) }
                             .getOrNull()
                             ?.takeIf { it.officialArtwork && artistNameMatches(candidate.name, it.name) }
-                            ?.let { hit -> if (artistIdentityKey(hit.name) in sharedNames) hit else withApplePortrait(hit) }
+                            ?.let { hit -> if (artistIdentityKey(hit.name) in sharedNames || isKnownNamesake(hit)) hit else withApplePortrait(hit) }
                     }
                 }.map { it.await() }
             }

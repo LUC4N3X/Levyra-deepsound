@@ -347,8 +347,10 @@ Verified lessons from resolver, catalog and provider work.
 - `include=albums&fields[albums]=name` on the Apple artist search returns
   album names per artist in the same request, for about 4 KB more. Ask for
   two shared titles: Apple files stray singles under the wrong namesake, and one
-  match picked an unrelated profile. Without evidence return nothing and keep
-  the YouTube photo.
+  match picked an unrelated profile. A name that is unique on Apple is dropped
+  only when both sides list Latin titles and share none. Without evidence
+  return nothing and keep the YouTube photo. Compare with the full profile, not
+  with its preview, which lists fewer releases.
 - Check a Wikipedia article on its full text, because `cleanBiography` drops the
   discography. When it names no release, look for namesakes on Wikidata: a
   unique name keeps its article, otherwise try the English article of the same

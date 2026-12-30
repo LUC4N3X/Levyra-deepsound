@@ -61,14 +61,20 @@ internal fun <T> selectAppleArtistByReleases(
     releaseTitles: (T) -> List<String>
 ): T? {
     val known = releases.mapTo(HashSet(), ::appleReleaseTitleKey) - setOf("", appleArtistNameKey(artistName))
-    if (known.isEmpty()) return null
-    val required = minOf(MIN_SHARED_RELEASES, known.size)
-    return namesakes
-        .map { candidate -> candidate to releaseTitles(candidate).mapTo(HashSet(), ::appleReleaseTitleKey).count(known::contains) }
-        .filter { (_, shared) -> shared >= required }
-        .maxByOrNull { (_, shared) -> shared }
-        ?.first
+    val candidates = namesakes.map { it to releaseTitles(it).mapTo(HashSet(), ::appleReleaseTitleKey) }
+    if (candidates.size < 2) return candidates.firstOrNull { (_, titles) -> !haveUnrelatedReleases(known, titles) }?.first
+    val shared = candidates.map { (candidate, titles) -> candidate to titles.count(known::contains) }
+    val best = shared.maxOf { it.second }
+    return shared.singleOrNull { it.second == best }?.takeIf { best >= MIN_SHARED_RELEASES }?.first
 }
+
+private fun haveUnrelatedReleases(first: Set<String>, second: Set<String>): Boolean =
+    first.count(::isLatinTitle) >= MIN_SHARED_RELEASES &&
+        second.count(::isLatinTitle) >= MIN_SHARED_RELEASES &&
+        first.none(second::contains)
+
+private fun isLatinTitle(key: String): Boolean =
+    key.isNotEmpty() && key.all { !it.isLetter() || Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
 
 internal fun appleArtistReleaseTitles(artist: JSONObject): List<String> {
     val albums = artist.optJSONObject("relationships")?.optJSONObject("albums")?.optJSONArray("data") ?: return emptyList()

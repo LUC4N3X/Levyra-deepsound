@@ -149,15 +149,7 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
         if (compatible.isEmpty()) return null
 
         val normalizedRequested = normalizeMotionText(artistName)
-        val exact = compatible.filter { normalizeMotionText(it.name) == normalizedRequested }
-        if (exact.size > 1 && releases.isEmpty()) throw MotionProviderException("Apple artist name is ambiguous without releases")
-        val candidates = if (exact.size > 1) {
-            listOfNotNull(selectAppleArtistByReleases(artistName, exact, releases, AppleArtistSearchMatch::releaseTitles))
-        } else {
-            exact.ifEmpty { compatible }.take(MAX_ARTIST_DETAIL_CANDIDATES)
-        }
-
-        for (candidate in candidates) {
+        for (candidate in artistMotionCandidates(artistName, compatible, releases)) {
             candidate.video?.let { video ->
                 Timber.d(
                     "Apple artist search motion found storefront=%s appleArtistId=%s name=%s",
@@ -192,6 +184,20 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
             )
         }
         return null
+    }
+
+    private fun artistMotionCandidates(
+        artistName: String,
+        compatible: List<AppleArtistSearchMatch>,
+        releases: List<String>
+    ): List<AppleArtistSearchMatch> {
+        val normalizedRequested = normalizeMotionText(artistName)
+        val exact = compatible.filter { normalizeMotionText(it.name) == normalizedRequested }
+        if (exact.isEmpty()) return compatible.take(MAX_ARTIST_DETAIL_CANDIDATES)
+        val confirmed = releases.takeIf { it.isNotEmpty() }
+            ?.let { selectAppleArtistByReleases(artistName, exact, it, AppleArtistSearchMatch::releaseTitles) }
+            ?: throw MotionProviderException("Apple artist is not confirmed by the known releases")
+        return listOf(confirmed)
     }
 
     private suspend fun fetchArtistMotionByAppleId(

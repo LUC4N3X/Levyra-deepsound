@@ -318,10 +318,11 @@ internal class MotionArtworkController(
             tracks = profile.topSongs,
             isLocal = isLocalPlaybackTrack
         )
-        val request = ArtistMotionRequest(artistMotionIdentity(profile), seeds.map(::playbackIdentity))
+        val request = ArtistMotionRequest(artistMotionIdentity(profile), seeds.map(::playbackIdentity), profile.releaseTitles)
         if (keepCurrent && request.identity == artistMotionRequest?.identity) {
             val published = uiState.value.artistMotionArtwork != null && artistMotionPublished
             val sameWorkInFlight = artistMotionJob?.isActive == true &&
+                request.releaseTitles == artistMotionRequest?.releaseTitles &&
                 (request == artistMotionRequest || artistMotionRequest?.seedIdentities?.isNotEmpty() == true)
             if (published || sameWorkInFlight) return
         }
@@ -378,7 +379,8 @@ internal class MotionArtworkController(
 
     private data class ArtistMotionRequest(
         val identity: String,
-        val seedIdentities: List<String>
+        val seedIdentities: List<String>,
+        val releaseTitles: List<String>
     )
 
     private fun artistMotionIdentity(profile: ArtistProfile): String =

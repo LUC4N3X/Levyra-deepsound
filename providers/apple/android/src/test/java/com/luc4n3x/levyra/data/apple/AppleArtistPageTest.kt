@@ -196,8 +196,22 @@ class AppleArtistPageTest {
         assertEquals("quiet", select(listOf("Slow Rivers", "Northern Light", "Glass Hours")))
         assertEquals("popular", select(listOf("First Steps", "Loud Nights")))
         assertNull(select(listOf("Glass Hours", "Unknown Album")))
+        assertNull(select(listOf("Glass Hours")))
+        assertNull(select(listOf("Loud Nights", "First Steps", "Slow Rivers", "Northern Light")))
         assertNull(select(listOf("Synthetic")))
         assertNull(select(emptyList()))
+    }
+
+    @Test
+    fun theOnlySameNamedArtistIsDroppedWhenItsReleasesAreUnrelated() {
+        fun select(titles: List<String>, releases: List<String>) =
+            selectAppleArtistByReleases("Synthetic", listOf(titles), releases) { it }
+
+        val latin = listOf("Loud Nights", "Live in the City")
+        assertEquals(latin, select(latin, listOf("Loud Nights", "Unknown Album")))
+        assertEquals(latin, select(latin, emptyList()))
+        assertEquals(latin, select(latin, listOf("群青", "夜に駆ける")))
+        assertNull(select(latin, listOf("Slow Rivers", "Northern Light")))
     }
 
     @Test
