@@ -488,28 +488,38 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         return artistLore.observe(
             artistName = profile.name,
             browseId = profile.browseId,
-            languageCode = contentLanguage()
+            languageCode = contentLanguage(),
+            releases = { profile.releaseTitles }
         )
     }
 
-    suspend fun biographyFor(artistName: String, browseId: String): ArtistBiography? {
+    suspend fun biographyFor(
+        artistName: String,
+        browseId: String,
+        releases: suspend () -> List<String>
+    ): ArtistBiography? {
         val cleanName = artistName.trim()
         if (cleanName.length < 2) return null
         return artistLore.observe(
             artistName = cleanName,
             browseId = browseId.trim(),
-            languageCode = contentLanguage()
+            languageCode = contentLanguage(),
+            releases = releases
         ).firstOrNull()
     }
 
-    suspend fun appleBiographyFor(artistName: String, storefront: String): ArtistBiography? {
+    suspend fun appleBiographyFor(
+        artistName: String,
+        storefront: String,
+        releases: suspend () -> List<String>
+    ): ArtistBiography? {
         val appContext = context?.applicationContext ?: return null
         val cleanName = artistName.trim()
         if (cleanName.length < 2) return null
         val apple = AppleMusicEditorialRepository.get(appContext)
         val front = AppleStorefronts.normalize(storefront)
         return linkedSetOf(AppleStorefronts.language(contentLanguage()), "en").firstNotNullOfOrNull { language ->
-            apple.artistHeader(front, cleanName, language)?.let { appleArtistBiography(it, front, language) }
+            apple.artistHeader(front, cleanName, language, releases)?.let { appleArtistBiography(it, front, language) }
         }
     }
 
@@ -627,9 +637,11 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val verified = verifyArtistCandidate(candidate, requestedName, allowRetry = true)
             ?: return@withContext null
         artistHitMemory[browseCacheKey] = verified
-        artistHitMemory[artistIdentityKey(verified.name)] = verified
         verified
     }
+
+    private fun isKnownNamesake(hit: ArtistHit): Boolean =
+        artistHitMemory[artistIdentityKey(hit.name)]?.browseId?.equals(hit.browseId, ignoreCase = true) == false
 
     private suspend fun withApplePortrait(hit: ArtistHit): ArtistHit {
         val appContext = context ?: return hit
@@ -647,6 +659,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             .take(limit.coerceIn(1, 24))
             .toList()
         if (requested.isEmpty()) return@withContext emptyList()
+        val sharedNames = requested.groupingBy { artistIdentityKey(it.name) }.eachCount().filterValues { it > 1 }.keys
 
         val resolved = ArrayList<ArtistHit>(requested.size)
         requested.chunked(4).forEach { batch ->
@@ -656,7 +669,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
                         runCatching { verifyArtistCandidate(candidate, candidate.name) }
                             .getOrNull()
                             ?.takeIf { it.officialArtwork && artistNameMatches(candidate.name, it.name) }
-                            ?.let { hit -> withApplePortrait(hit) }
+                            ?.let { hit -> if (artistIdentityKey(hit.name) in sharedNames || isKnownNamesake(hit)) hit else withApplePortrait(hit) }
                     }
                 }.map { it.await() }
             }
@@ -692,8 +705,6 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             ?.takeIf { artistProfileMatchesRequest(it, cleanBrowseId, cleanFallbackName) }
             ?.also { profile ->
                 memory[browseKey] = profile
-                memory[cacheKey] = profile
-                memory[artistIdentityKey(profile.name)] = profile
             }
             ?.let { return@withContext it }
 

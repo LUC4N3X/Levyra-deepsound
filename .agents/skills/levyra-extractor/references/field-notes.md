@@ -339,6 +339,27 @@ Verified lessons from resolver, catalog and provider work.
   was not cancelled. Files of a deleted download go away when its job completes,
   and at the next start every `.part` file no record claims is removed.
 
+## Artists sharing a name (issue #1746, 2026-12)
+- The YouTube Music browse id is the artist. Apple Music and Wikipedia can only
+  be searched by name, and the first exact name is often another artist, so any
+  photo, video or biography taken from them needs evidence. Wikidata rarely has
+  the channel id (`P2397`), so compare release titles.
+- `include=albums&fields[albums]=name` on the Apple artist search returns
+  album names per artist in the same request, for about 4 KB more. Ask for
+  two shared titles: Apple files stray singles under the wrong namesake, and one
+  match picked an unrelated profile. A name that is unique on Apple is dropped
+  only when both sides list Latin titles and share none. Without evidence
+  return nothing and keep the YouTube photo. Compare with the full profile, not
+  with its preview, which lists fewer releases.
+- Check a Wikipedia article on its full text, because `cleanBiography` drops the
+  discography. When it names no release, look for namesakes on Wikidata: a
+  unique name keeps its article, otherwise try the English article of the same
+  entity before rejecting. A Wikidata answer can be HTTP 200 and still hold an
+  `error` or no hits: a name is unique only when the search returned the entity
+  of the article itself.
+- Never store a result found by browse id under the artist name, and never merge
+  two search artists that have different `UC` ids.
+
 ## Deadline tests
 - In the Arcod fallback race only, `HighQualityAudioResolver` keeps 100 ms
   (`ARCOD_RETURN_MARGIN_MS`) to return a ready stream before a playback

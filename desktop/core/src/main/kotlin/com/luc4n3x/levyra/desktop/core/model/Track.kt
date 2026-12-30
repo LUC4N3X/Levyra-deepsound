@@ -20,7 +20,8 @@ data class Track(
     val live: Boolean = false,
     val viewCount: Long = 0L,
     val offlineSponsorSegments: List<SponsorSegment> = emptyList(),
-    val genre: String = ""
+    val genre: String = "",
+    val artistUrl: String = ""
 ) {
     val hasArtwork: Boolean get() = artworkUrl.isNotBlank()
     val isOffline: Boolean get() = offlinePath.isNotBlank()

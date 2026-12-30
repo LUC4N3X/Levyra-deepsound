@@ -16,6 +16,7 @@ import com.luc4n3x.levyra.domain.FollowedArtist
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -95,12 +96,13 @@ internal class ArtistProfileController(
         placeholder?.let(::refreshArtistMotionArtwork)
         artistJob = scope.launch {
             coroutineScope {
+                val releases = CompletableDeferred<List<String>>()
                 val biographyDeferred = async {
-                    runCatchingPreservingCancellation { artistRepository.biographyFor(clean, normalizedBrowseId) }.getOrNull()
+                    runCatchingPreservingCancellation { artistRepository.biographyFor(clean, normalizedBrowseId, releases::await) }.getOrNull()
                 }
                 val appleStorefront = ChartsCatalog.defaultRegionForLanguage(uiState.value.languageCode).country
                 val appleBiographyDeferred = async {
-                    runCatchingPreservingCancellation { artistRepository.appleBiographyFor(clean, appleStorefront) }.getOrNull()
+                    runCatchingPreservingCancellation { artistRepository.appleBiographyFor(clean, appleStorefront, releases::await) }.getOrNull()
                 }
                 val onPreview: (ArtistProfile) -> Unit = { preview ->
                     publishArtistPreview(preview, requestedArtistListStateKey, biographyDeferred.completedOrNull())
@@ -117,6 +119,7 @@ internal class ArtistProfileController(
                     )
                 }
                 val profile = profileDeferred.await()
+                releases.complete(profile?.releaseTitles.orEmpty())
                 if (!isActive) return@coroutineScope
                 if (profile == null) {
                     biographyDeferred.cancel()

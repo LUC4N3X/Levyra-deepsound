@@ -67,7 +67,8 @@ data class ArtistDetail(
     val compilations: List<CollectionRef> = emptyList(),
     val featuredPlaylists: List<CollectionRef> = emptyList(),
     val monthlyListeners: Long? = null,
-    val viewsLabel: String = ""
+    val viewsLabel: String = "",
+    val channelUrl: String = ""
 ) {
     val hasContent: Boolean
         get() = tracks.isNotEmpty() ||

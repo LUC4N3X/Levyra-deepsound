@@ -132,9 +132,7 @@ internal fun MonoArtistScreen(state: LevyraUiState, viewModel: LevyraViewModel, 
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var showAllSongs by rememberSaveable(profile?.browseId) { mutableStateOf(false) }
     val appleStorefront = remember(state.selectedChartId) { com.luc4n3x.levyra.domain.ChartsCatalog.region(state.selectedChartId).country }
-    val appleArtist = rememberAppleArtistPage(
-        state.artistRequestName.ifBlank { profile?.name.orEmpty() }.ifBlank { null }, appleStorefront, LocalLevyraStrings.current.code
-    )
+    val appleArtist = rememberAppleArtistPage(state, appleStorefront, LocalLevyraStrings.current.code)
     val heroMotion = remember(appleArtist) { appleArtist?.heroMotion() } ?: state.artistMotionArtwork
     val portrait = remember(profile?.thumbnailUrl, profile?.bannerUrl) {
         profile?.let { fullResolutionArtworkUrl(it.thumbnailUrl.ifBlank { it.bannerUrl }) }.orEmpty()

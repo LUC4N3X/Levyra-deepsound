@@ -177,7 +177,9 @@ class AppContainer {
         catalog = catalogRepository,
         libraryStore = libraryStore,
         editorialPicks = editorialPicks,
-        artistBiography = { name, browseId -> artistBiographies.biography(name, browseId, settingsStore.current.language.tag) }
+        artistBiography = { name, browseId, releases ->
+            artistBiographies.biography(name, browseId, settingsStore.current.language.tag, releases)
+        }
     )
 
     private val discoverController = DiscoverController(

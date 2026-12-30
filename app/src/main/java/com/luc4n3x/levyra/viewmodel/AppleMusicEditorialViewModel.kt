@@ -63,6 +63,7 @@ class AppleMusicEditorialViewModel(application: Application) : AndroidViewModel(
     private var pageJob: Job? = null
     private var collectionJob: Job? = null
     private var artistJob: Job? = null
+    private var artistReleases = emptyList<String>()
     private var genreJob: Job? = null
     private var browseJob: Job? = null
 
@@ -102,21 +103,22 @@ class AppleMusicEditorialViewModel(application: Application) : AndroidViewModel(
     }
 
     suspend fun prefetchArtistHeader(artistName: String, storefront: String, language: String): AppleArtistPage? =
-        repository.artistHeader(storefront, artistName, language)
+        repository.artistNamesakes(storefront, artistName, language).firstOrNull()
 
-    fun loadArtist(artistName: String, storefront: String, language: String) {
-        val key = appleArtistKey(artistName, storefront, language)
-        if (key.isBlank() || _state.value.artistKey == key) return
+    fun loadArtist(artistName: String, pageKey: String, storefront: String, language: String, releases: List<String>) {
+        val key = appleArtistKey(artistName, pageKey, storefront, language)
+        if (key.isBlank() || _state.value.artistKey == key && artistReleases == releases) return
         artistJob?.cancel()
-        _state.update { it.copy(artistKey = key, artist = null) }
+        artistReleases = releases
+        _state.update { state -> if (state.artistKey == key) state else state.copy(artistKey = key, artist = null) }
         artistJob = viewModelScope.launch {
-            val header = repository.artistHeader(storefront, artistName, language)
+            val header = repository.artistHeader(storefront, artistName, language) { releases }
             if (header == null) {
-                _state.update { state -> if (state.artistKey == key) state.copy(artistKey = "") else state }
+                _state.update { state -> if (state.artistKey == key) state.copy(artistKey = "", artist = null) else state }
                 return@launch
             }
-            _state.update { state -> if (state.artistKey == key && state.artist == null) state.copy(artist = header) else state }
-            val page = repository.artist(storefront, artistName, language) ?: return@launch
+            _state.update { state -> if (state.artistKey == key && state.artist?.id != header.id) state.copy(artist = header) else state }
+            val page = repository.artist(storefront, header, language) ?: return@launch
             _state.update { state -> if (state.artistKey == key) state.copy(artist = page) else state }
         }
     }
@@ -196,10 +198,10 @@ class AppleMusicEditorialViewModel(application: Application) : AndroidViewModel(
 internal fun appleGenreKey(storefront: String, language: String, title: String, categoryParams: String): String =
     "${AppleStorefronts.normalize(storefront)}:${AppleStorefronts.language(language)}:${categoryParams.trim().ifBlank { title.trim() }}"
 
-internal fun appleArtistKey(artistName: String, storefront: String, language: String): String {
+internal fun appleArtistKey(artistName: String, pageKey: String, storefront: String, language: String): String {
     val name = artistName.trim().lowercase(java.util.Locale.ROOT)
     if (name.length < 2) return ""
-    return "${AppleStorefronts.normalize(storefront)}:${AppleStorefronts.language(language)}:$name"
+    return "${AppleStorefronts.normalize(storefront)}:${AppleStorefronts.language(language)}:$name:$pageKey"
 }
 
 private fun AppleMusicEditorialUiState.isLoadedFor(front: String, lang: String): Boolean =

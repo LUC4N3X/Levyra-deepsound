@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.desktop.core.catalog
 
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.desktop.core.model.Track
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,7 +25,7 @@ class CatalogArtistDetailTest {
                 "playlistItemData":{"videoId":"video"},
                 "flexColumns":[
                     {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Song"}]}}},
-                    {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Artist"}]}}},
+                    {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Artist","navigationEndpoint":{"browseEndpoint":{"browseId":"UCartist"}}}]}}},
                     {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"$label"}]}}}
                 ],
                 "fixedColumns":[{"musicResponsiveListItemFixedColumnRenderer":{"text":{"runs":[{"text":"3:22"}]}}}]
@@ -35,6 +36,21 @@ class CatalogArtistDetailTest {
         assertEquals(4_200_000L, artist.monthlyListeners)
         assertEquals(expected, artist.tracks.single().viewCount)
         assertEquals(202_000L, artist.tracks.single().durationMs)
+        assertEquals(ref.url, artist.tracks.single().artistUrl)
+        assertEquals(ref.url, artist.channelUrl)
+    }
+
+    @Test
+    fun onlySongsOfThePageArtistInheritItsChannel() {
+        val tracks = with(YoutubeMusicArtistPage) {
+            listOf(
+                Track("1", "Song", "Synthetic", videoUrl = ""),
+                Track("2", "Duet", "Another", videoUrl = ""),
+                Track("3", "Linked", "Synthetic", videoUrl = "", artistUrl = channelUrl("UCother"))
+            ).linkedTo("synthetic", channelUrl("UCquiet"))
+        }
+
+        assertEquals(listOf("UCquiet", "Another", "UCother"), tracks.map { it.artistRef().id })
     }
 
     @Test

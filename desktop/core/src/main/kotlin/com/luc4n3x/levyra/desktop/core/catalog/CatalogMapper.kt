@@ -13,6 +13,7 @@ import org.schabi.newpipe.extractor.playlist.PlaylistInfoItem
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
 object CatalogMapper {
+    private const val MUSIC_ORIGIN = "https://music.youtube.com/"
 
     fun toTrack(item: StreamInfoItem): Track? {
         val url = item.url.orEmpty()
@@ -26,7 +27,8 @@ object CatalogMapper {
             videoUrl = url,
             artworkUrl = item.thumbnailUrl.orEmpty(),
             durationMs = item.duration.coerceAtLeast(0L) * 1000L,
-            viewCount = item.viewCount.coerceAtLeast(0L)
+            viewCount = item.viewCount.coerceAtLeast(0L),
+            artistUrl = item.uploaderUrl.orEmpty().takeIf { url.startsWith(MUSIC_ORIGIN) && collectionIdOf(it).startsWith("UC") }.orEmpty()
         )
     }
 

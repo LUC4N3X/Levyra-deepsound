@@ -139,18 +139,21 @@ class MotionArtworkEngine(context: Context) {
     suspend fun resolveArtist(
         artistName: String,
         artistBrowseId: String,
+        releases: List<String>,
         source: LevyraCanvasSource = LevyraCanvasSource.Auto
-    ): MotionArtwork? = resolveArtistWithin(artistName, artistBrowseId, source, artistMotionForegroundWaitMs(source))
+    ): MotionArtwork? = resolveArtistWithin(artistName, artistBrowseId, releases, source, artistMotionForegroundWaitMs(source))
 
     suspend fun awaitArtist(
         artistName: String,
         artistBrowseId: String,
+        releases: List<String>,
         source: LevyraCanvasSource = LevyraCanvasSource.Auto
-    ): MotionArtwork? = resolveArtistWithin(artistName, artistBrowseId, source, ARTIST_MOTION_REQUEST_TIMEOUT_MS)
+    ): MotionArtwork? = resolveArtistWithin(artistName, artistBrowseId, releases, source, ARTIST_MOTION_REQUEST_TIMEOUT_MS)
 
     private suspend fun resolveArtistWithin(
         artistName: String,
         artistBrowseId: String,
+        releases: List<String>,
         source: LevyraCanvasSource,
         foregroundWaitMs: Long
     ): MotionArtwork? {
@@ -170,8 +173,8 @@ class MotionArtworkEngine(context: Context) {
             MotionArtworkCacheResult.Miss -> Unit
         }
         Timber.d("Artist motion engine background warmup start artist=%s source=%s", clean, source)
-        val request = sharedProgressive("${runtime.epoch}:$identityKey") { emit ->
-            resolveArtistFresh(clean, identityKey, runtime.epoch, config)?.let { emit(it) }
+        val request = sharedProgressive("${runtime.epoch}:$identityKey:${releases.hashCode()}") { emit ->
+            resolveArtistFresh(clean, releases, identityKey, runtime.epoch, config)?.let { emit(it) }
         }
         lookupScope.launch { request.lastOrNull() }
         if (foregroundWaitMs <= 0L) return null
@@ -180,6 +183,7 @@ class MotionArtworkEngine(context: Context) {
 
     private suspend fun resolveArtistFresh(
         artistName: String,
+        releases: List<String>,
         identityKey: String,
         configEpoch: Long,
         config: MotionArtworkConfig
@@ -192,7 +196,7 @@ class MotionArtworkEngine(context: Context) {
         var lookupFailed = false
         val outcome = try {
             withTimeoutOrNull(ARTIST_MOTION_REQUEST_TIMEOUT_MS) {
-                ArtistMotionLookup(artistMotionProvider.findArtistMotion(artistName))
+                ArtistMotionLookup(artistMotionProvider.findArtistMotion(artistName, releases))
             }
         } catch (error: CancellationException) {
             throw error

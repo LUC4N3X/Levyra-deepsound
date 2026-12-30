@@ -3838,7 +3838,7 @@ fun LevyraApp(
                     onOpenPlayer = viewModel::openPlayerScreen,
                     onClose = viewModel::closeArtist,
                     appleArtist = if (LevyraUsesAppleArtistHero) {
-                        rememberAppleArtistPage(state.artistRequestName.ifBlank { state.artistProfile?.name.orEmpty() }.ifBlank { null }, appleStorefront, currentStrings.code)
+                        rememberAppleArtistPage(state, appleStorefront, currentStrings.code)
                     } else null,
                     onOpenAlbum = viewModel::openAlbum,
                     onOpenApplePlaylist = { playlist -> viewModel.openApplePlaylist(playlist, appleStorefront) },

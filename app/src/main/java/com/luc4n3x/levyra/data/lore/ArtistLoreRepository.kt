@@ -46,18 +46,16 @@ class ArtistLoreRepository(
     fun observe(
         artistName: String,
         browseId: String,
-        languageCode: String
+        languageCode: String,
+        releases: suspend () -> List<String>
     ): Flow<ArtistBiography> = flow {
-        emitLore(artistName, browseId, languageCode, this)
+        createObservationRequest(artistName, browseId, languageCode, releases)?.let { emitLore(it, this) }
     }.flowOn(Dispatchers.IO)
 
     private suspend fun emitLore(
-        artistName: String,
-        browseId: String,
-        languageCode: String,
+        request: LoreObservationRequest,
         collector: FlowCollector<ArtistBiography>
     ) {
-        val request = createObservationRequest(artistName, browseId, languageCode) ?: return
         val cacheState = collectCacheState(request)
         val emittedSignature = emitCachedBiography(cacheState.initial, collector)
         if (cacheState.canStop(request.languages.first())) return
@@ -79,7 +77,8 @@ class ArtistLoreRepository(
     private fun createObservationRequest(
         artistName: String,
         browseId: String,
-        languageCode: String
+        languageCode: String,
+        releases: suspend () -> List<String>
     ): LoreObservationRequest? {
         val cleanName = artistName.trim()
         if (cleanName.length < 2) return null
@@ -90,7 +89,8 @@ class ArtistLoreRepository(
             artistKey = artistKey,
             browseId = browseId.trim(),
             languages = languagePriority(languageCode),
-            now = System.currentTimeMillis()
+            now = System.currentTimeMillis(),
+            releases = releases
         )
     }
 
@@ -134,7 +134,7 @@ class ArtistLoreRepository(
     ): ArtistBiography? = coroutineScope {
         val attempts = request.languages
             .filterNot(cacheState::shouldSkip)
-            .map { language -> language to async { resolveNetwork(request.artistName, request.browseId, language) } }
+            .map { language -> language to async { resolveNetwork(request, language) } }
         for ((index, attempt) in attempts.withIndex()) {
             val (language, deferred) = attempt
             val outcome = deferred.await()
@@ -153,8 +153,7 @@ class ArtistLoreRepository(
         val fallbackLanguages = crossLanguagePriority(request.languages)
         if (fallbackLanguages.isEmpty()) return null
         return resolveFromEntitySearch(
-            artistName = request.artistName,
-            browseId = request.browseId,
+            request = request,
             searchLanguageCode = request.languages.first(),
             articleLanguages = fallbackLanguages
         ).biography
@@ -190,10 +189,10 @@ class ArtistLoreRepository(
         val requestedBrowseId = browseId.trim()
         var stored = targetDao.get(key)
         if (stored == null && requestedBrowseId.isNotBlank()) {
-            stored = targetDao.findByBrowseId(requestedBrowseId, languageCode)
+            stored = targetDao.findByBrowseId(requestedBrowseId, languageCode, CACHE_KEY_VERSION)
         }
         if (stored == null && allowsArtistKeyFallback(requestedBrowseId)) {
-            stored = targetDao.findByArtistKey(artistKey, languageCode)
+            stored = targetDao.findByArtistKey(artistKey, languageCode, CACHE_KEY_VERSION)
         }
         val valid = stored?.takeIf { it.staleUntil > now && it.isWikipediaEntry() } ?: return null
         memory[key] = valid
@@ -226,9 +225,9 @@ class ArtistLoreRepository(
             return memoryCandidate
         }
         val stored = if (requestedBrowseId.isNotBlank()) {
-            dao?.findBestByBrowseId(requestedBrowseId, excludedLanguages)
+            dao?.findBestByBrowseId(requestedBrowseId, excludedLanguages, CACHE_KEY_VERSION)
         } else {
-            dao?.findBestByArtistKey(artistKey, excludedLanguages)
+            dao?.findBestByArtistKey(artistKey, excludedLanguages, CACHE_KEY_VERSION)
         } ?: return null
         if (stored.staleUntil <= now || !stored.isWikipediaEntry()) return null
         memory[stored.cacheKey] = stored
@@ -237,13 +236,12 @@ class ArtistLoreRepository(
     }
 
     private suspend fun resolveNetwork(
-        artistName: String,
-        browseId: String,
+        request: LoreObservationRequest,
         languageCode: String
     ): LoreNetworkOutcome {
-        val pageCollection = collectPageCandidates(artistName, languageCode)
+        val pageCollection = collectPageCandidates(request.artistName, languageCode)
         val pageOutcome = resolvePageCandidates(
-            browseId = browseId,
+            request = request,
             languageCode = languageCode,
             candidates = pageCollection.candidates
         )
@@ -255,8 +253,7 @@ class ArtistLoreRepository(
             )
         }
         val entityOutcome = resolveFromEntitySearch(
-            artistName = artistName,
-            browseId = browseId,
+            request = request,
             searchLanguageCode = languageCode,
             articleLanguages = listOf(languageCode)
         )
@@ -302,7 +299,7 @@ class ArtistLoreRepository(
     }
 
     private suspend fun resolvePageCandidates(
-        browseId: String,
+        request: LoreObservationRequest,
         languageCode: String,
         candidates: List<LoreCandidate>
     ): LoreNetworkOutcome {
@@ -311,37 +308,78 @@ class ArtistLoreRepository(
         val signals = fetchEntitySignals(finalists.map { it.entityId }.filter { it.isNotBlank() }.distinct())
         val ranked = finalists.map { candidate ->
             val entitySignals = signals[candidate.entityId]
-            candidate.copy(finalScore = candidate.baseScore + entityBonus(entitySignals, browseId))
+            candidate.copy(finalScore = candidate.baseScore + entityBonus(entitySignals, request.browseId))
         }.sortedByDescending { it.finalScore }
-        val winner = ranked.firstOrNull { candidate ->
-            candidate.finalScore >= ACCEPTED_SCORE
-        } ?: return LoreNetworkOutcome(null, true)
-        val confidence = scoreToConfidence(winner.finalScore)
-        return when (val article = fetchRichArticle(winner.pageTitle, languageCode)) {
-            is RichArticleResult.Success -> {
-                val enriched = article.summary?.let(winner::enrich) ?: winner
-                LoreNetworkOutcome(
-                    biography = enriched.toBiography(languageCode, confidence),
-                    completedWithoutTransientFailure = true
-                )
+        var completed = true
+        var ranking: LoreEntityRanking? = null
+        for (candidate in ranked.filter { it.finalScore >= ACCEPTED_SCORE }) {
+            val summary = when (val article = fetchRichArticle(candidate.pageTitle, languageCode)) {
+                is RichArticleResult.Success -> article.summary
+                RichArticleResult.Failure -> {
+                    completed = false
+                    null
+                }
             }
-            RichArticleResult.Failure -> LoreNetworkOutcome(
-                biography = winner.toBiography(languageCode, confidence),
-                completedWithoutTransientFailure = false
-            )
+            val accepted = describesRequestedArtist(
+                request = request,
+                entityId = candidate.entityId,
+                youtubeChannelIds = signals[candidate.entityId]?.youtubeChannelIds.orEmpty(),
+                article = summary?.fullText ?: candidate.extract,
+                languageCode = languageCode
+            ) {
+                (ranking ?: rankEntities(request, languageCode).also { ranking = it })
+                    .takeIf { it.completedWithoutTransientFailure }
+                    ?.fetched
+            }
+            if (accepted == null) completed = false
+            if (accepted != true) continue
+            val biography = (summary?.let(candidate::enrich) ?: candidate)
+                .toBiography(languageCode, scoreToConfidence(candidate.finalScore))
+            return LoreNetworkOutcome(biography, completed)
+        }
+        return LoreNetworkOutcome(null, completed)
+    }
+
+    private suspend fun describesRequestedArtist(
+        request: LoreObservationRequest,
+        entityId: String,
+        youtubeChannelIds: Set<String>,
+        article: String,
+        languageCode: String,
+        findEntities: suspend () -> List<LoreEntityRecord>?
+    ): Boolean? {
+        if (youtubeChannelIds.any { it.equals(request.browseId, ignoreCase = true) }) return true
+        val releases = request.releases()
+        if (mentionsReleases(request.artistName, article, releases)) return true
+        val entities = findEntities() ?: return null
+        val described = entities.firstOrNull { it.entityId == entityId } ?: return null
+        if (namesakes(request.artistName, entities).none { it.entityId != entityId }) return true
+        if (releases.size < MIN_MENTIONED_RELEASES) return null
+        val englishTitle = described.sitelinks[wikiSiteKey("en")]
+        if (languageCode == "en" || englishTitle.isNullOrBlank()) return false
+        return request.englishConfirmations[entityId] ?: when (val english = fetchRichArticle(englishTitle, "en")) {
+            is RichArticleResult.Success -> mentionsReleases(request.artistName, english.summary?.fullText.orEmpty(), releases)
+                .also { request.englishConfirmations[entityId] = it }
+            RichArticleResult.Failure -> null
         }
     }
 
     private suspend fun resolveFromEntitySearch(
-        artistName: String,
-        browseId: String,
+        request: LoreObservationRequest,
         searchLanguageCode: String,
         articleLanguages: List<String>
-    ): LoreNetworkOutcome = coroutineScope {
-        val search = searchEntityHits(artistName, searchLanguageCode)
-        if (search.hits.isEmpty()) {
-            return@coroutineScope LoreNetworkOutcome(null, search.completedWithoutTransientFailure)
-        }
+    ): LoreNetworkOutcome {
+        val ranking = rankEntities(request, searchLanguageCode)
+        val resolution = resolveEntityArticles(request, ranking, articleLanguages)
+        return LoreNetworkOutcome(
+            biography = resolution.biography,
+            completedWithoutTransientFailure = ranking.completedWithoutTransientFailure && !resolution.transientFailure
+        )
+    }
+
+    private suspend fun rankEntities(request: LoreObservationRequest, searchLanguageCode: String): LoreEntityRanking {
+        val search = searchEntityHits(request.artistName, searchLanguageCode)
+        if (search.hits.isEmpty()) return LoreEntityRanking(emptyList(), emptyList(), search.completedWithoutTransientFailure)
         val records = when (
             val result = fetchEntityRecords(
                 entityIds = search.hits.take(MAX_ENTITY_SEARCH_RESULTS).map { it.entityId },
@@ -349,13 +387,12 @@ class ArtistLoreRepository(
             )
         ) {
             is EntityRecordsResult.Success -> result.records
-            EntityRecordsResult.Failure -> return@coroutineScope LoreNetworkOutcome(null, false)
+            EntityRecordsResult.Failure -> return LoreEntityRanking(emptyList(), emptyList(), false)
         }
-        val accepted = rankEntityRecords(artistName, browseId, search.hits, records)
-        val resolution = resolveEntityArticles(artistName, accepted, articleLanguages)
-        LoreNetworkOutcome(
-            biography = resolution.biography,
-            completedWithoutTransientFailure = search.completedWithoutTransientFailure && !resolution.transientFailure
+        return LoreEntityRanking(
+            records = rankEntityRecords(request.artistName, request.browseId, search.hits, records),
+            fetched = records,
+            completedWithoutTransientFailure = search.completedWithoutTransientFailure
         )
     }
 
@@ -395,14 +432,14 @@ class ArtistLoreRepository(
     }
 
     private suspend fun resolveEntityArticles(
-        artistName: String,
-        records: List<Pair<LoreEntityRecord, Int>>,
+        request: LoreObservationRequest,
+        ranking: LoreEntityRanking,
         articleLanguages: List<String>
     ): EntityArticleResolution {
         var transientFailure = false
         val languages = articleLanguages.distinct()
-        for ((record, score) in records) {
-            val resolution = resolveEntityRecordArticle(artistName, record, score, languages)
+        for ((record, score) in ranking.records) {
+            val resolution = resolveEntityRecordArticle(request, record, score, languages, ranking.fetched)
             resolution.biography?.let { return resolution }
             transientFailure = transientFailure || resolution.transientFailure
         }
@@ -410,21 +447,32 @@ class ArtistLoreRepository(
     }
 
     private suspend fun resolveEntityRecordArticle(
-        artistName: String,
+        request: LoreObservationRequest,
         record: LoreEntityRecord,
         score: Int,
-        articleLanguages: List<String>
+        articleLanguages: List<String>,
+        fetched: List<LoreEntityRecord>
     ): EntityArticleResolution {
         var transientFailure = false
+        var unconfirmedArticles = 0
         for (articleLanguage in articleLanguages) {
             val title = record.sitelinks[wikiSiteKey(articleLanguage)]?.trim().orEmpty()
             if (title.isBlank()) continue
             val rich = resolveRichEntityArticle(record, score, title, articleLanguage)
-            rich.biography?.let { return rich }
-            transientFailure = transientFailure || rich.transientFailure
-            val exact = resolveExactEntityArticle(artistName, record, score, title, articleLanguage)
-            exact.biography?.let { return exact }
-            transientFailure = transientFailure || exact.transientFailure
+            val resolved = rich.takeIf { it.biography != null }
+                ?: resolveExactEntityArticle(request.artistName, record, score, title, articleLanguage)
+            transientFailure = transientFailure || rich.transientFailure || resolved.transientFailure
+            if (resolved.biography == null) continue
+            val accepted = describesRequestedArtist(
+                request = request,
+                entityId = record.entityId,
+                youtubeChannelIds = record.signals.youtubeChannelIds,
+                article = resolved.articleText,
+                languageCode = articleLanguage
+            ) { fetched }
+            if (accepted == true) return resolved
+            transientFailure = transientFailure || accepted == null
+            if (++unconfirmedArticles == MAX_UNCONFIRMED_ARTICLES) break
         }
         return EntityArticleResolution(null, transientFailure)
     }
@@ -450,7 +498,7 @@ class ArtistLoreRepository(
                     baseScore = score,
                     finalScore = score
                 )
-                EntityArticleResolution(candidate.toBiography(articleLanguage, scoreToConfidence(score)), false)
+                EntityArticleResolution(candidate.toBiography(articleLanguage, scoreToConfidence(score)), false, summary.fullText)
             }
             RichArticleResult.Failure -> EntityArticleResolution(null, true)
         }
@@ -475,7 +523,7 @@ class ArtistLoreRepository(
                     entityId = candidate.entityId.ifBlank { record.entityId },
                     finalScore = score
                 ).toBiography(articleLanguage, scoreToConfidence(score))
-                EntityArticleResolution(biography, false)
+                EntityArticleResolution(biography, false, candidate.extract)
             }
             JsonResult.Failure -> EntityArticleResolution(null, true)
         }
@@ -641,7 +689,7 @@ class ArtistLoreRepository(
             .build()
         return when (val response = client.await(request)) {
             is HttpResult.Success -> runCatching { JSONObject(response.body) }
-                .fold(onSuccess = { JsonResult.Success(it) }, onFailure = { JsonResult.Failure })
+                .fold(onSuccess = { if (it.has("error")) JsonResult.Failure else JsonResult.Success(it) }, onFailure = { JsonResult.Failure })
             HttpResult.Failure -> JsonResult.Failure
         }
     }
@@ -783,7 +831,8 @@ class ArtistLoreRepository(
             !it.has("missing") && !it.has("invalid")
         } ?: return null
         val title = page.optString("title").trim()
-        val extract = cleanBiography(page.optString("extract"))
+        val fullText = page.optString("extract")
+        val extract = cleanBiography(fullText)
         val pageProps = page.optJSONObject("pageprops")
         if (title.isBlank() || pageProps?.has("disambiguation") == true || extract.length < MIN_TEXT_LENGTH) return null
         return LoreSummary(
@@ -792,6 +841,7 @@ class ArtistLoreRepository(
             entityId = pageProps?.optString("wikibase_item").orEmpty(),
             description = page.optString("description").trim(),
             extract = extract,
+            fullText = fullText,
             thumbnailUrl = page.optJSONObject("thumbnail")?.optString("source").orEmpty(),
             originalImageUrl = page.optJSONObject("original")?.optString("source").orEmpty(),
             sourceUrl = wikipediaPageUrl(languageCode, title)
@@ -904,6 +954,42 @@ class ArtistLoreRepository(
                 "zh", "ar", "pt", "uk", "ru", "tr", "el", "sv", "da", "cs", "pl", "ro", "nl", "de", "fr", "es", "it", "ja", "ko", "hi", "id", "vi", "th", "he" -> normalized
                 else -> "en"
             }
+        }
+
+        internal fun mentionsReleases(artistName: String, article: String, releases: List<String>): Boolean {
+            val artist = normalize(artistName)
+            val titles = releases
+                .mapTo(HashSet()) { normalize(it.substringBefore(" (").substringBefore(" [")) }
+                .filter { it != artist && (it.length >= MIN_RELEASE_TITLE_LENGTH || it.length >= 2 && it.all(::usesCompactWordBoundaries)) }
+            if (titles.size < MIN_MENTIONED_RELEASES) return false
+            val text = " ${foldText(article)} "
+            val lowercaseText = text.lowercase(Locale.ROOT)
+            return titles.asSequence()
+                .filter { title -> namesTitle(text, lowercaseText, title) }
+                .take(MIN_MENTIONED_RELEASES)
+                .count() == MIN_MENTIONED_RELEASES
+        }
+
+        private fun namesTitle(text: String, lowercaseText: String, title: String): Boolean {
+            if (title.any(::usesCompactWordBoundaries)) return lowercaseText.contains(title)
+            return generateSequence(lowercaseText.indexOf(" $title ")) { lowercaseText.indexOf(" $title ", it + 1) }
+                .takeWhile { it >= 0 }
+                .any { title.count { letter -> letter == ' ' } >= 2 || text.getOrNull(it + 1)?.isLowerCase() == false }
+        }
+
+        private fun namesakes(artistName: String, records: List<LoreEntityRecord>): List<LoreEntityRecord> {
+            val artist = normalize(artistName)
+            return records.filter { record ->
+                isMusicArtist(record) && (record.labels.values + record.aliases.values.flatten()).any { normalize(it) == artist }
+            }
+        }
+
+        private fun isMusicArtist(record: LoreEntityRecord): Boolean {
+            val signals = record.signals
+            if (signals.instanceOf.any(NON_ARTIST_INSTANCE_IDS::contains)) return false
+            return signals.occupations.any(MUSIC_OCCUPATION_IDS::contains) ||
+                signals.instanceOf.any(MUSIC_GROUP_INSTANCE_IDS::contains) ||
+                entityDescriptionScore(record.descriptions.values.joinToString(" ")) > 0
         }
 
         internal fun allowsArtistKeyFallback(browseId: String): Boolean = browseId.trim().isBlank()
@@ -1173,12 +1259,14 @@ class ArtistLoreRepository(
         }
 
         private fun normalize(value: String): String {
-            return Normalizer.normalize(value.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-                .replace(Regex("\\p{Mn}+"), "")
+            return foldText(value.lowercase(Locale.ROOT)).trim()
+        }
+
+        private fun foldText(value: String): String {
+            return Normalizer.normalize(value, Normalizer.Form.NFD)
+                .replace(COMBINING_MARKS, "")
                 .replace('&', ' ')
-                .replace(Regex("[^\\p{L}\\p{N}]+"), " ")
-                .replace(Regex("\\s+"), " ")
-                .trim()
+                .replace(NON_WORD_CHARACTERS, " ")
         }
 
         private fun containsTerm(value: String, term: String): Boolean {
@@ -1245,7 +1333,12 @@ class ArtistLoreRepository(
             return "https://$languageCode.wikipedia.org/wiki/${encodePathSegment(pageTitle.replace(' ', '_'))}"
         }
 
-        private const val CACHE_KEY_VERSION = "v6"
+        private val COMBINING_MARKS = Regex("\\p{Mn}+")
+        private val NON_WORD_CHARACTERS = Regex("[^\\p{L}\\p{N}]+")
+        private const val CACHE_KEY_VERSION = "v7"
+        private const val MIN_RELEASE_TITLE_LENGTH = 4
+        private const val MIN_MENTIONED_RELEASES = 2
+        private const val MAX_UNCONFIRMED_ARTICLES = 3
         private const val MIN_TEXT_LENGTH = 80
         private const val MAX_TEXT_LENGTH = 12_000
         private const val MIN_SAFE_CUT_LENGTH = 2_400
@@ -1312,7 +1405,9 @@ private data class LoreObservationRequest(
     val artistKey: String,
     val browseId: String,
     val languages: List<String>,
-    val now: Long
+    val now: Long,
+    val releases: suspend () -> List<String>,
+    val englishConfirmations: ConcurrentHashMap<String, Boolean> = ConcurrentHashMap()
 )
 
 private data class LoreCacheState(
@@ -1335,9 +1430,16 @@ private data class LoreEntitySearchCollection(
     val completedWithoutTransientFailure: Boolean
 )
 
+private data class LoreEntityRanking(
+    val records: List<Pair<LoreEntityRecord, Int>>,
+    val fetched: List<LoreEntityRecord>,
+    val completedWithoutTransientFailure: Boolean
+)
+
 private data class EntityArticleResolution(
     val biography: ArtistBiography?,
-    val transientFailure: Boolean
+    val transientFailure: Boolean,
+    val articleText: String = ""
 )
 
 private data class LoreNetworkOutcome(
@@ -1400,6 +1502,7 @@ private data class LoreSummary(
     val entityId: String,
     val description: String,
     val extract: String,
+    val fullText: String,
     val thumbnailUrl: String,
     val originalImageUrl: String,
     val sourceUrl: String

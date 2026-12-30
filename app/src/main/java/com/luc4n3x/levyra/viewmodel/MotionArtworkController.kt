@@ -318,13 +318,8 @@ internal class MotionArtworkController(
             tracks = profile.topSongs,
             isLocal = isLocalPlaybackTrack
         )
-        val request = ArtistMotionRequest(artistMotionIdentity(profile), seeds.map(::playbackIdentity))
-        if (keepCurrent && request.identity == artistMotionRequest?.identity) {
-            val published = uiState.value.artistMotionArtwork != null && artistMotionPublished
-            val sameWorkInFlight = artistMotionJob?.isActive == true &&
-                (request == artistMotionRequest || artistMotionRequest?.seedIdentities?.isNotEmpty() == true)
-            if (published || sameWorkInFlight) return
-        }
+        val request = ArtistMotionRequest(artistMotionIdentity(profile), seeds.map(::playbackIdentity), profile.releaseTitles)
+        if (keepCurrent && isArtistMotionCurrent(request)) return
         artistMotionJob?.cancel()
         artistMotionRequest = request
         artistMotionPublished = false
@@ -342,7 +337,7 @@ internal class MotionArtworkController(
                 if (profile.name.isNotBlank()) {
                     add {
                         runCatchingPreservingCancellation {
-                            motionArtworkEngine.awaitArtist(profile.name, profile.browseId, canvasSource)
+                            motionArtworkEngine.awaitArtist(profile.name, profile.browseId, profile.releaseTitles, canvasSource)
                         }.onFailure { error ->
                             Timber.d(error, "Artist motion video resolve failed for %s", profile.name)
                         }.getOrNull()
@@ -376,9 +371,18 @@ internal class MotionArtworkController(
         }
     }
 
+    private fun isArtistMotionCurrent(request: ArtistMotionRequest): Boolean {
+        val current = artistMotionRequest?.takeIf { it.identity == request.identity } ?: return false
+        if (uiState.value.artistMotionArtwork != null && artistMotionPublished) return true
+        return artistMotionJob?.isActive == true &&
+            request.releaseTitles == current.releaseTitles &&
+            (request == current || current.seedIdentities.isNotEmpty())
+    }
+
     private data class ArtistMotionRequest(
         val identity: String,
-        val seedIdentities: List<String>
+        val seedIdentities: List<String>,
+        val releaseTitles: List<String>
     )
 
     private fun artistMotionIdentity(profile: ArtistProfile): String =

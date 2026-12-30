@@ -34,7 +34,8 @@ data class AppleArtistPage(
     val topSongs: List<AppleCatalogItem>,
     val shelves: List<AppleArtistShelf>,
     val info: AppleArtistInfo?,
-    val fetchedAtMs: Long
+    val fetchedAtMs: Long,
+    val releaseTitles: List<String> = emptyList()
 )
 
 internal const val APPLE_TOP_VIDEOS_SHELF_ID = "apple-top-videos"
@@ -48,11 +49,49 @@ internal fun appleArtistShelvesWithTopVideos(shelves: List<AppleArtistShelf>, vi
     return shelves.toMutableList().apply { add(if (similar >= 0) similar else size, topVideos) }
 }
 
-internal fun selectAppleArtistCandidate(requested: String, candidates: List<Pair<String, String>>): String? {
+internal fun isAppleArtistNamesake(requested: String, candidate: String): Boolean {
     val key = appleArtistNameKey(requested)
-    if (key.isBlank()) return null
-    return candidates.firstOrNull { (_, name) -> appleArtistNameKey(name) == key }?.first
+    return key.isNotBlank() && appleArtistNameKey(candidate) == key
 }
+
+internal fun <T> selectAppleArtistByReleases(
+    artistName: String,
+    namesakes: List<T>,
+    releases: Collection<String>,
+    releaseTitles: (T) -> List<String>
+): T? {
+    val known = releases.mapTo(HashSet(), ::appleReleaseTitleKey) - setOf("", appleArtistNameKey(artistName))
+    val candidates = namesakes.map { it to releaseTitles(it).mapTo(HashSet(), ::appleReleaseTitleKey) }
+    if (candidates.size < 2) return candidates.firstOrNull { (_, titles) -> !haveUnrelatedReleases(known, titles) }?.first
+    val shared = candidates.map { (candidate, titles) -> candidate to titles.count(known::contains) }
+    val best = shared.maxOf { it.second }
+    return shared.singleOrNull { it.second == best }?.takeIf { best >= MIN_SHARED_RELEASES }?.first
+}
+
+private fun haveUnrelatedReleases(first: Set<String>, second: Set<String>): Boolean =
+    first.count(::isLatinTitle) >= MIN_SHARED_RELEASES &&
+        second.count(::isLatinTitle) >= MIN_SHARED_RELEASES &&
+        first.none(second::contains)
+
+private fun isLatinTitle(key: String): Boolean =
+    key.isNotEmpty() && key.all { !it.isLetter() || Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+
+internal fun appleArtistReleaseTitles(artist: JSONObject): List<String> {
+    val albums = artist.optJSONObject("relationships")?.optJSONObject("albums")?.optJSONArray("data") ?: return emptyList()
+    return (0 until albums.length()).mapNotNull { index ->
+        albums.optJSONObject(index)?.optJSONObject("attributes")?.optString("name")?.trim()?.takeIf(String::isNotBlank)
+    }
+}
+
+private const val MIN_SHARED_RELEASES = 2
+private val appleReleaseFormat = Regex("\\s+-\\s+(EP|Single)$", RegexOption.IGNORE_CASE)
+private val appleReleaseEdition = Regex(
+    "\\s+[(\\[][^)\\]]*(deluxe|remaster|edition|version|anniversary|expanded|bonus|reissue)[^)\\]]*[)\\]]",
+    RegexOption.IGNORE_CASE
+)
+
+private fun appleReleaseTitleKey(title: String): String =
+    appleArtistNameKey(title.trim().replace(appleReleaseFormat, "").replace(appleReleaseEdition, ""))
 
 private val appleArtistMarks = Regex("\\p{M}+")
 private val appleArtistNonWord = Regex("[^\\p{L}\\p{N}]+")
@@ -188,7 +227,7 @@ internal object AppleArtistPageParser {
             )
         }.distinctBy { it.id }
 
-    fun header(id: String, attributes: JSONObject, fetchedAtMs: Long): AppleArtistPage? {
+    fun header(id: String, attributes: JSONObject, fetchedAtMs: Long, releaseTitles: List<String> = emptyList()): AppleArtistPage? {
         val name = attributes.optString("name").trim().ifBlank { return null }
         val video = attributes.optJSONObject("editorialVideo")
         return AppleArtistPage(
@@ -201,7 +240,8 @@ internal object AppleArtistPageParser {
             topSongs = emptyList(),
             shelves = emptyList(),
             info = info(attributes),
-            fetchedAtMs = fetchedAtMs
+            fetchedAtMs = fetchedAtMs,
+            releaseTitles = releaseTitles
         )
     }
 

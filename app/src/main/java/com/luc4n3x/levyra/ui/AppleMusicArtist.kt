@@ -93,6 +93,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic
 import com.luc4n3x.levyra.ui.theme.LevyraIsNocturne
 import com.luc4n3x.levyra.ui.theme.LevyraIsPrism
 import com.luc4n3x.levyra.viewmodel.AppleMusicEditorialViewModel
+import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import com.luc4n3x.levyra.viewmodel.appleArtistKey
 
 internal fun appleMusicLatestRelease(artist: ArtistProfile): ArtistRelease? =
@@ -257,13 +258,17 @@ internal class AppleArtistActions(
 )
 
 @Composable
-internal fun rememberAppleArtistPage(artistName: String?, storefront: String, language: String): AppleArtistPage? {
+internal fun rememberAppleArtistPage(page: LevyraUiState, storefront: String, language: String): AppleArtistPage? {
     val viewModel = viewModel<AppleMusicEditorialViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(artistName, storefront, language) {
-        artistName?.let { viewModel.loadArtist(it, storefront, language) }
+    val profile = page.artistProfile
+    val artistName = page.artistRequestName.ifBlank { profile?.name.orEmpty() }
+    val pageKey = page.artistListStateKey
+    val releases = remember(profile) { profile?.releaseTitles.orEmpty() }
+    LaunchedEffect(artistName, pageKey, storefront, language, releases) {
+        viewModel.loadArtist(artistName, pageKey, storefront, language, releases)
     }
-    val key = artistName?.let { appleArtistKey(it, storefront, language) }.orEmpty()
+    val key = appleArtistKey(artistName, pageKey, storefront, language)
     return state.artist?.takeIf { key.isNotBlank() && state.artistKey == key }
 }
 

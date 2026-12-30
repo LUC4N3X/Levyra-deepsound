@@ -85,8 +85,8 @@ class AppleMusicEditorialRepository(
     })
     private val playlists = ConcurrentHashMap<String, AppleCatalogPlaylist>()
     private val chartAlbums = ConcurrentHashMap<String, Pair<Long, List<AlbumHit>>>()
-    private val artists = object : LinkedHashMap<String, AppleArtistPage>(MAX_ARTIST_PAGES, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, AppleArtistPage>?): Boolean = size > MAX_ARTIST_PAGES
+    private val artists = object : LinkedHashMap<String, List<AppleArtistPage>>(MAX_ARTIST_PAGES, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<AppleArtistPage>>?): Boolean = size > MAX_ARTIST_PAGES
     }
     private val inFlight = ConcurrentHashMap<String, Deferred<Any?>>()
     private val cacheDirectory by lazy { File(cacheRoot, CACHE_DIRECTORY) }
@@ -211,39 +211,56 @@ class AppleMusicEditorialRepository(
         return collection(AppleCatalogCollection.Album, storefront, id, language)
     }
 
-    suspend fun artistHeader(storefront: String, artistName: String, language: String): AppleArtistPage? =
-        cachedArtist("artist-header", storefront, artistName, language) { front, name, lang -> searchArtist(front, name, lang) }
-
-    suspend fun artist(storefront: String, artistName: String, language: String): AppleArtistPage? =
-        cachedArtist("artist", storefront, artistName, language) { front, name, lang -> fetchArtist(front, name, lang) }
-
-    private suspend fun cachedArtist(
-        kind: String,
+    suspend fun artistHeader(
         storefront: String,
         artistName: String,
         language: String,
-        load: suspend (String, String, String) -> AppleArtistPage?
+        releases: suspend () -> List<String>
     ): AppleArtistPage? {
-        val name = artistName.trim().takeIf { it.length >= 2 } ?: return null
+        val namesakes = artistNamesakes(storefront, artistName, language)
+        if (namesakes.isEmpty()) return null
+        return selectAppleArtistByReleases(artistName, namesakes, releases(), AppleArtistPage::releaseTitles)
+    }
+
+    suspend fun artistNamesakes(storefront: String, artistName: String, language: String): List<AppleArtistPage> {
+        val name = artistName.trim().takeIf { it.length >= 2 } ?: return emptyList()
+        return cachedArtists("artist-header", storefront, name.lowercase(Locale.ROOT), language) { front, lang ->
+            searchArtists(front, name, lang)
+        }
+    }
+
+    suspend fun artist(storefront: String, header: AppleArtistPage, language: String): AppleArtistPage? =
+        cachedArtists("artist", storefront, header.id, language) { front, lang ->
+            listOfNotNull(fetchArtist(front, header, lang))
+        }.firstOrNull()
+
+    private suspend fun cachedArtists(
+        kind: String,
+        storefront: String,
+        identity: String,
+        language: String,
+        load: suspend (String, String) -> List<AppleArtistPage>
+    ): List<AppleArtistPage> {
         val front = AppleStorefronts.normalize(storefront)
         val lang = AppleStorefronts.language(language)
-        val key = "$kind:$front:$lang:${name.lowercase(Locale.ROOT)}"
-        synchronized(artists) { artists[key] }?.takeIf { System.currentTimeMillis() - it.fetchedAtMs < ARTIST_TTL_MS }?.let { return it }
+        val key = "$kind:$front:$lang:$identity"
+        synchronized(artists) { artists[key] }
+            ?.takeIf { System.currentTimeMillis() - it.first().fetchedAtMs < ARTIST_TTL_MS }
+            ?.let { return it }
         @Suppress("UNCHECKED_CAST")
         val shared = inFlight.computeIfAbsent(key) {
             scope.async {
                 try {
-                    load(front, name, lang)?.also { page -> synchronized(artists) { artists[key] = page } }
+                    load(front, lang).also { found -> if (found.isNotEmpty()) synchronized(artists) { artists[key] = found } }
                 } finally {
                     inFlight.remove(key)
                 }
             }
-        } as Deferred<AppleArtistPage?>
-        return awaitOrNull(shared) ?: synchronized(artists) { artists[key] }
+        } as Deferred<List<AppleArtistPage>?>
+        return awaitOrNull(shared)?.takeIf { it.isNotEmpty() } ?: synchronized(artists) { artists[key] }.orEmpty()
     }
 
-    private suspend fun fetchArtist(storefront: String, artistName: String, language: String): AppleArtistPage? {
-        val header = artistHeader(storefront, artistName, language) ?: return null
+    private suspend fun fetchArtist(storefront: String, header: AppleArtistPage, language: String): AppleArtistPage? {
         val html = fetchHtml("https://music.apple.com/$storefront/artist/levyra/${header.id}?l=$language") ?: return null
         val page = AppleArtistPageParser.parse(html, System.currentTimeMillis()) ?: run {
             Timber.w("Apple artist markup changed for %s", header.id)
@@ -307,25 +324,25 @@ class AppleMusicEditorialRepository(
         return runCatching { JSONObject(body) }.getOrNull()
     }
 
-    private suspend fun searchArtist(storefront: String, artistName: String, language: String): AppleArtistPage? {
+    private suspend fun searchArtists(storefront: String, artistName: String, language: String): List<AppleArtistPage> {
         val url = "$CATALOG_API_URL/v1/catalog/$storefront/search".toHttpUrl().newBuilder()
             .addQueryParameter("term", artistName)
             .addQueryParameter("types", "artists")
             .addQueryParameter("limit", ARTIST_SEARCH_LIMIT.toString())
             .addQueryParameter("l", language)
             .addQueryParameter("extend", "origin,bornOrFormed,artistBio,genreNames,isGroup,editorialVideo,artwork")
+            .addQueryParameter("include", "albums")
+            .addQueryParameter("fields[albums]", "name")
             .build()
         val results = catalogJson(url, "Apple artist search")
-            ?.optJSONObject("results")?.optJSONObject("artists")?.optJSONArray("data") ?: return null
-        val candidates = (0 until results.length()).mapNotNull { index ->
+            ?.optJSONObject("results")?.optJSONObject("artists")?.optJSONArray("data") ?: return emptyList()
+        return (0 until results.length()).mapNotNull { index ->
             val item = results.optJSONObject(index) ?: return@mapNotNull null
             val attributes = item.optJSONObject("attributes") ?: return@mapNotNull null
             val id = item.optString("id").trim().takeIf { it.all(Char::isDigit) && it.isNotEmpty() } ?: return@mapNotNull null
-            Triple(id, attributes.optString("name").trim(), attributes)
+            if (!isAppleArtistNamesake(artistName, attributes.optString("name"))) return@mapNotNull null
+            AppleArtistPageParser.header(id, attributes, System.currentTimeMillis(), appleArtistReleaseTitles(item))
         }
-        val chosen = selectAppleArtistCandidate(artistName, candidates.map { it.first to it.second }) ?: return null
-        val attributes = candidates.first { it.first == chosen }.third
-        return AppleArtistPageParser.header(chosen, attributes, System.currentTimeMillis())
     }
 
     private suspend fun collection(kind: AppleCatalogCollection, storefront: String, id: String, language: String): AppleCatalogPlaylist? {

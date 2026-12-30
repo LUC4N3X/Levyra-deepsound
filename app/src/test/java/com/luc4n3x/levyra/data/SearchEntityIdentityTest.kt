@@ -111,6 +111,21 @@ class SearchEntityIdentityTest {
     }
 
     @Test
+    fun `artists sharing a name stay separate when their channels differ`() {
+        val merged = deduplicateSearchArtists(
+            listOf(
+                artist(name = "Synthetic", browseId = "spotify:one"),
+                artist(name = "Synthetic", browseId = "UCone"),
+                artist(name = "Synthetic", browseId = "UCtwo"),
+                artist(name = "Synthetic", browseId = "UCtwo"),
+                artist(name = "Synthetic", browseId = "")
+            )
+        )
+
+        assertEquals(listOf("UCone", "UCtwo"), merged.map { it.browseId })
+    }
+
+    @Test
     fun `different artists with different browse ids are preserved`() {
         val merged = deduplicateSearchArtists(
             listOf(

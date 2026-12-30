@@ -29,8 +29,9 @@ internal object YoutubeMusicArtistPage {
         val name = chooseDesktopArtistName(ref.title.takeUnless { it == ref.url }.orEmpty(), artistText(header, "title"))
         if (name.isBlank()) return null
         val banner = artistArt(header)
-        val tracks = tracks(root, name, videos = false).take(50)
-        val videos = tracks(root, name, videos = true).take(20)
+        val channelUrl = channelUrl(ref.id)
+        val tracks = tracks(root, name, videos = false).take(50).linkedTo(name, channelUrl)
+        val videos = tracks(root, name, videos = true).take(20).linkedTo(name, channelUrl)
         val shelves = shelves(root)
         val releaseCards = shelves.flatMap { shelf -> releases(shelf.renderer, shelf.type) }.distinctBy { it.second.id }
         val playlistCards = collections(root, CollectionKind.PLAYLIST)
@@ -60,7 +61,8 @@ internal object YoutubeMusicArtistPage {
             subscriberCount = artistObjects(header, "subscribeButtonRenderer").firstOrNull()
                 ?.let { parseCompactViewCount(artistText(it, "subscriberCountText")) } ?: -1,
             viewsLabel = artistObjects(root, "musicDescriptionShelfRenderer").asSequence()
-                .map { artistText(it, "subheader") }.firstOrNull { it.any(Char::isDigit) }.orEmpty()
+                .map { artistText(it, "subheader") }.firstOrNull { it.any(Char::isDigit) }.orEmpty(),
+            channelUrl = channelUrl
         )
     }
 
@@ -121,8 +123,18 @@ internal object YoutubeMusicArtistPage {
         val credits = if (videos) artistText(row, "subtitle").substringBefore(" • ") else lines.firstOrNull().orEmpty()
         val metadata = if (videos) artistText(row, "subtitle").split(" • ").drop(1) else lines.drop(1)
         return Track(id, title, credits.ifBlank { artist }, videoUrl = Track.watchUrlOf(id), artworkUrl = artistArt(row),
+            artistUrl = artistUrl(if (videos) row.optJSONObject("subtitle") else columns.getOrNull(1)),
             durationMs = trackDurationMs(lines), musicVideo = videos || (includeMusicVideos && type == "MUSIC_VIDEO_TYPE_OMV"), viewCount = trackViewCount(metadata))
     }
+
+    private fun artistUrl(credits: JSONObject?): String =
+        artistObjects(credits, "browseEndpoint").map { it.optString("browseId") }.firstOrNull { it.startsWith("UC") }
+            ?.let(::channelUrl).orEmpty()
+
+    fun channelUrl(id: String): String = "https://www.youtube.com/channel/$id"
+
+    fun List<Track>.linkedTo(artist: String, artistUrl: String): List<Track> =
+        map { if (it.artistUrl.isBlank() && it.artist.equals(artist, ignoreCase = true)) it.copy(artistUrl = artistUrl) else it }
 
     private fun trackDurationMs(lines: List<String>): Long {
         val duration = lines.firstOrNull(ArtistDuration::matches).orEmpty()
@@ -149,7 +161,7 @@ internal object YoutubeMusicArtistPage {
                     ?: return@mapNotNull null
             }
             val url = when (kind) {
-                CollectionKind.ARTIST -> "https://www.youtube.com/channel/$id"
+                CollectionKind.ARTIST -> channelUrl(id)
                 CollectionKind.ALBUM -> "https://music.youtube.com/browse/$id"
                 CollectionKind.PLAYLIST -> "https://music.youtube.com/playlist?list=$id"
             }
