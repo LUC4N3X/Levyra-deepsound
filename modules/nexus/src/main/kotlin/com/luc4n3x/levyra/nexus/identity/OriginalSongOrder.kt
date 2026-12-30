@@ -58,10 +58,11 @@ private fun <T> requestedSongs(queryKey: String, listed: List<ListedSong<T>>): S
         .filter { " $it " in " $queryKey " }
         .flatMapTo(HashSet()) { artist ->
             val requestedTitle = " $queryKey ".replaceFirst(" $artist ", "  ")
-            val matches = listed.filter { artist in it.artists }
+            val matches = listed
+                .filter { artist in it.artists || " $artist " !in " ${it.identity.fullNormalized} " }
                 .associateWith { matchedWords(requestedTitle, it.identity) }
             val best = matches.values.maxOrNull() ?: 0
-            matches.filterValues { it > 0 && it == best }.keys
+            matches.filter { (song, words) -> artist in song.artists && words > 0 && words == best }.keys
         }
 
 private fun matchedWords(requestedTitle: String, title: TitleIdentity): Int {

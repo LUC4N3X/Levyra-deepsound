@@ -67,6 +67,7 @@ class OriginalSongOrderTest {
             listOf(original, cover, shorter),
             order("silent road lanterns", cover, shorter, original)
         )
+        assertEquals(listOf(cover, shorter), order("silent road lanterns", cover, shorter))
     }
 
     @Test fun aRequestedCoverKeepsTheServiceOrder() {
