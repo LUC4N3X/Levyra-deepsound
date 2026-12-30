@@ -8,7 +8,6 @@ import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.SearchResults
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
-import com.luc4n3x.levyra.nexus.identity.MusicIdentityText
 import com.luc4n3x.levyra.player.LevyraMediaCache
 import com.luc4n3x.levyra.player.fullyCachedPlaybackTrack
 import kotlinx.coroutines.CancellationException
@@ -128,39 +127,6 @@ class YoutubeMusicCatalogProvider(
     override suspend fun playlist(playlistId: String, languageCode: String, limit: Int): YoutubeMusicPlaylistDetail? {
         return generatedMixes?.invoke(playlistId, languageCode, limit) ?: repository.playlist(playlistId, languageCode, limit)
     }
-}
-
-class MemoryCatalogProvider(
-    private val repository: YoutubeMusicRepository
-) : LevyraCatalogProvider {
-    override val id: String = "memory_catalog"
-    override val priority: Int = 90
-
-    override suspend fun searchEverything(query: String, languageCode: String): SearchResults {
-        val tokens = normalize(query).split(' ').filter { it.length >= 2 }
-        val tracks = repository.cachedTracks()
-            .asSequence()
-            .map { track -> track to relevance(track, tokens) }
-            .filter { it.second > 0 }
-            .sortedByDescending { it.second }
-            .map { it.first }
-            .distinctBy { it.id.ifBlank { "${it.title.lowercase()}|${it.artist.lowercase()}" } }
-            .take(36)
-            .toList()
-        return SearchResults(topTrack = tracks.firstOrNull(), songs = tracks)
-    }
-
-    override suspend fun albumDetail(album: AlbumHit, languageCode: String): AlbumDetail? = null
-
-    override suspend fun playlist(playlistId: String, languageCode: String, limit: Int): YoutubeMusicPlaylistDetail? = null
-
-    private fun relevance(track: Track, tokens: List<String>): Int {
-        if (tokens.isEmpty()) return 0
-        val text = normalize("${track.title} ${track.artist} ${track.album}")
-        return tokens.count { token -> text.contains(token) } * 10
-    }
-
-    private fun normalize(value: String): String = MusicIdentityText.normalize(value)
 }
 
 class CachedPlaybackProvider(
