@@ -37,7 +37,7 @@ class LyricsRepository(
         if (resolved.isEmpty) return@withContext resolved
         cache[track.id] = resolved
         val changed = saved?.lines != resolved.lines || saved.synced != resolved.synced
-        if (savedFile != null && changed && Files.exists(Path.of(download.offlinePath))) writeSaved(savedFile, resolved)
+        if (savedFile != null && changed) writeSaved(savedFile, resolved, Path.of(download.offlinePath))
         resolved
     }
 
@@ -64,11 +64,16 @@ class LyricsRepository(
         null
     }
 
-    private fun writeSaved(file: Path, lyrics: Lyrics) {
+    private fun writeSaved(file: Path, lyrics: Lyrics, audio: Path) {
         try {
             val partial = Files.createTempFile(file.parent, "lyrics-", ".part")
-            Files.writeString(partial, LrcParser.format(lyrics))
-            Files.move(partial, file, StandardCopyOption.REPLACE_EXISTING)
+            try {
+                Files.writeString(partial, LrcParser.format(lyrics))
+                Files.move(partial, file, StandardCopyOption.REPLACE_EXISTING)
+            } finally {
+                Files.deleteIfExists(partial)
+            }
+            if (Files.notExists(audio)) Files.deleteIfExists(file)
         } catch (error: IOException) {
             logger.log(System.Logger.Level.WARNING, "Saved lyrics write failed", error)
         }

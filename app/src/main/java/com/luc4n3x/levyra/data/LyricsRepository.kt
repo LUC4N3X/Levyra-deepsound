@@ -68,6 +68,7 @@ class LyricsRepository private constructor(
     private val database: LevyraDatabase? = appContext?.let { LevyraDatabase.get(it) }
     private val lyricsCacheDao: LyricsCacheDao? = cacheDaoOverride ?: database?.lyricsCacheDao()
     private val lyricsSelectionDao: LyricsSelectionDao? = selectionDaoOverride ?: database?.lyricsSelectionDao()
+    @Volatile private var lastPrunedAt = 0L
     private val legacyCacheDir = appContext?.cacheDir?.let { File(it, "lyrics_pro") }
     private val youtubeTranscript = appContext?.let(::YoutubeTranscriptLyricsProvider)
     private val youtubeMusic = YoutubeMusicWatchRepository(appContext)
@@ -1380,8 +1381,11 @@ class LyricsRepository private constructor(
     }
 
     private suspend fun readCacheRow(dao: LyricsCacheDao, entity: LyricsCacheEntity, now: Long): LyricsResult? {
-        val usable = entity.expiresAt >= now - STALE_CACHE_TTL_MS && matchesParserRevision(entity.payload)
-        val result = if (usable) deserializeResult(entity.payload)?.takeIf { it.lines.isNotEmpty() } else null
+        val result = if (matchesParserRevision(entity.payload)) {
+            deserializeResult(entity.payload)?.takeIf { it.lines.isNotEmpty() }
+        } else {
+            null
+        }
         if (result == null) {
             runCatching { dao.delete(entity.cacheKey) }
             return null
@@ -1550,10 +1554,17 @@ class LyricsRepository private constructor(
         }.onFailure { Timber.w(it, "Lyrics negative cache save failed") }
     }
 
-    private suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
-        dao.deleteExpired(now, now - STALE_CACHE_TTL_MS)
-        val count = dao.count()
-        if (count > MAX_ROOM_CACHE_ENTRIES) dao.deleteOldest(count - MAX_ROOM_CACHE_ENTRIES)
+    internal suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
+        if (now - lastPrunedAt < PRUNE_INTERVAL_MS) return
+        lastPrunedAt = now
+        val downloaded = dao.downloadedSongs().mapTo(HashSet()) {
+            LyricsMatcher.normalize(it.title) to LyricsMatcher.normalize(it.artist)
+        }
+        val (expired, live) = dao.evictionOrder()
+            .filterNot { !it.negative && downloaded.contains(it.titleKey to it.artistKey) }
+            .partition { it.expiresAt < if (it.negative) now else now - STALE_CACHE_TTL_MS }
+        val evicted = expired + live.take((live.size - MAX_ROOM_CACHE_ENTRIES).coerceAtLeast(0))
+        evicted.map { it.cacheKey }.chunked(MAX_KEYS_PER_DELETE).forEach { dao.deleteAll(it) }
     }
 
     internal fun serializeResult(result: LyricsResult): String {
@@ -1930,7 +1941,9 @@ class LyricsRepository private constructor(
         private const val NEGATIVE_CACHE_TTL_MS = 15L * 60L * 1_000L
         private const val MEMORY_CACHE_SIZE = 64
         private const val NEGATIVE_CACHE_SIZE = 96
-        private const val MAX_ROOM_CACHE_ENTRIES = 420
+        internal const val MAX_ROOM_CACHE_ENTRIES = 420
+        private const val MAX_KEYS_PER_DELETE = 500
+        private const val PRUNE_INTERVAL_MS = 60L * 60L * 1_000L
         private const val MAX_LYRICS_SELECTIONS = 256
         internal const val MAX_CACHE_LINES = 700
         private const val MAX_CACHE_WORDS_PER_LINE = 120

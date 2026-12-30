@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.data.local.DownloadedSong
 import com.luc4n3x.levyra.data.local.LyricsCacheDao
 import com.luc4n3x.levyra.data.local.LyricsCacheEntity
+import com.luc4n3x.levyra.data.local.LyricsCacheRow
 import com.luc4n3x.levyra.data.local.LyricsSelectionDao
 import com.luc4n3x.levyra.data.local.LyricsSelectionEntity
 import com.luc4n3x.levyra.data.local.findFirst
@@ -215,6 +217,48 @@ class LyricsTranslationToggleTest {
     }
 
     @Test
+    fun fullCacheKeepsTheLyricsOfDownloadedSongs() = runBlocking {
+        val cacheDao = FakeCacheDao()
+        val repository = LyricsRepository.forTests(cacheDao = cacheDao)
+        val now = System.currentTimeMillis()
+        val yearAgo = now - 365L * 24L * 60L * 60L * 1_000L
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(synced = true, lines = listOf(line), provider = "LRCLIB", confidence = 90, cached = false)
+        )
+        val downloaded = LyricsCacheEntity(
+            cacheKey = "download",
+            titleKey = LyricsMatcher.normalize("Song"),
+            artistKey = LyricsMatcher.normalize("Artist"),
+            durationBucket = 180L / 5L,
+            videoId = "",
+            languageCode = "en",
+            translate = false,
+            synced = true,
+            provider = "LRCLIB",
+            confidence = 90,
+            payload = payload,
+            negative = false,
+            createdAt = yearAgo,
+            updatedAt = yearAgo,
+            lastAccessedAt = yearAgo,
+            expiresAt = yearAgo
+        )
+        cacheDao.downloads += DownloadedSong("Song", "Artist")
+        cacheDao.upsert(downloaded)
+        cacheDao.upsert(downloaded.copy(cacheKey = "expired", titleKey = "streamed"))
+        repeat(LyricsRepository.MAX_ROOM_CACHE_ENTRIES + 1) {
+            cacheDao.upsert(downloaded.copy(cacheKey = "streamed-$it", titleKey = "streamed", lastAccessedAt = now + it, expiresAt = now + 60_000L))
+        }
+
+        repository.pruneRoomCache(cacheDao, now)
+
+        assertEquals(LyricsRepository.MAX_ROOM_CACHE_ENTRIES + 1, cacheDao.evictionOrder().size)
+        assertEquals(null, cacheDao.get("expired"))
+        assertEquals(null, cacheDao.get("streamed-0"))
+        assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "it").first().lines.single().text)
+    }
+
+    @Test
     fun lookupsThatChangeNothingLeaveTheSavedSelectionInPlace() = runBlocking {
         val requests = AtomicInteger()
         val selectionDao = FakeSelectionDao()
@@ -384,7 +428,7 @@ class LyricsTranslationToggleTest {
     private class FakeCacheDao : LyricsCacheDao {
         private val rows = ConcurrentHashMap<String, LyricsCacheEntity>()
         var notFound: LyricsCacheEntity? = null
-        override suspend fun get(cacheKey: String) = notFound ?: rows[cacheKey]
+        override suspend fun get(cacheKey: String) = rows[cacheKey] ?: notFound
         override suspend fun upsert(entity: LyricsCacheEntity) {
             rows[entity.cacheKey] = entity
         }
@@ -408,9 +452,12 @@ class LyricsTranslationToggleTest {
             minimumDurationBucket: Long,
             maximumDurationBucket: Long
         ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }
-        override suspend fun deleteExpired(now: Long, positiveCutoff: Long) = Unit
-        override suspend fun count() = rows.size
-        override suspend fun deleteOldest(count: Int) = Unit
+        val downloads = mutableListOf<DownloadedSong>()
+        override suspend fun evictionOrder() = rows.values
+            .sortedWith(compareByDescending<LyricsCacheEntity> { it.negative }.thenBy { it.lastAccessedAt })
+            .map { LyricsCacheRow(it.cacheKey, it.titleKey, it.artistKey, it.negative, it.expiresAt) }
+        override suspend fun downloadedSongs(): List<DownloadedSong> = downloads
+        override suspend fun deleteAll(cacheKeys: List<String>) = cacheKeys.forEach { rows.remove(it) }
     }
 
     private class FakeSelectionDao : LyricsSelectionDao {

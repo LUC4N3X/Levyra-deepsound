@@ -97,6 +97,18 @@ class SavedLyricsTest {
     }
 
     @Test
+    fun `a failed save leaves no temporary file behind`() = runBlocking {
+        val download = download()
+        val target = savedLyricsPath(java.nio.file.Path.of(download.offlinePath))
+        Files.write(Files.createDirectory(target).resolve("blocker"), byteArrayOf(1))
+
+        val shown = LyricsRepository(respondWith("""{"syncedLyrics":"[00:01.25]First"}""")).lyricsFor(download)
+
+        assertEquals("First", shown?.lines?.single()?.text)
+        assertEquals(emptyList<String>(), target.parent.toFile().list().orEmpty().filter { it.endsWith(".part") })
+    }
+
+    @Test
     fun `nothing is written next to the user's own files`() = runBlocking {
         val own = download().copy(videoUrl = "")
         LyricsRepository(respondWith("""{"syncedLyrics":"[00:01.25]First"}""")).lyricsFor(own)
