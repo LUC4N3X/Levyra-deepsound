@@ -7,8 +7,8 @@ private const val COVER_COPY = 2
 private val coverRequest = Regex("(?:^|\\s)(?:covers?|karaoke|tribute|кавер|караоке)(?:\\s|$)")
 private val coverCredit = Regex("\\s(?:cover(?:ed)? by|in the style of|originally performed by|made famous by|tribute to)\\s")
 private val coverWord = Regex("(?:^|\\s)(?:cover band|covers|karaoke|tribute|кавер|караоке)(?:\\s|$)")
-private val trailingCoverLabel = Regex("\\s(?:cover|karaoke|tribute|кавер|караоке)(?: version)?$")
-private val coverStyle = Regex("(?:(?:^|\\s)(?:acoustic|piano|guitar|violin|drum|bass|vocal|live|rock|metal))+$")
+private val trailingCoverLabel = Regex("\\s(?:(?:cover|tribute|кавер)(?: version)?|(?:karaoke|караоке)(?:\\s.*)?)$")
+private val coverStyle = Regex("\\s(?:acoustic|piano|guitar|violin|drum|bass|vocal|live|rock|metal)$")
 private val trailingPackaging = Regex(
     "(?:\\s+(?:official(?: music)?(?: video| audio)?|(?:music|lyrics?) video|lyrics?|hd|hq|4k))+$"
 )
@@ -26,15 +26,18 @@ private class ListedSong<T>(val song: T, title: String, artist: String) {
         titleParts.drop(1).any(coverWord::containsMatchIn) ||
         coverWord.containsMatchIn(MusicIdentityText.normalize(artist))
 
-    fun isCover(listed: List<ListedSong<T>>): Boolean {
-        val coveredTitle = identity.fullNormalized.replace(trailingCoverLabel, "")
-        return labeledCover || coveredTitle != identity.fullNormalized && listed.any { it.isNamedBy(coveredTitle, artists) }
+    fun isCover(listed: List<ListedSong<T>>): Boolean = labeledCover || listOf(identity.core, shortTitle).any { text ->
+        val labeledTitle = text.replace(trailingPackaging, "")
+        val coveredTitle = labeledTitle.replace(trailingCoverLabel, "")
+        coveredTitle != labeledTitle && listed.any { it.isNamedBy(coveredTitle, artists) }
     }
 
     private fun isNamedBy(coveredTitle: String, performers: List<String>): Boolean {
         if (identity.core.isBlank() || !"$coveredTitle ".startsWith("${identity.core} ")) return false
-        val credit = MusicIdentityText.normalizeArtist(coveredTitle.removePrefix(identity.core).replace(coverStyle, ""))
-        return credit.isEmpty() || credit in artists || credit in performers
+        val credit = coveredTitle.removePrefix(identity.core).replaceFirst(" by ", " ")
+        val known = artists + performers
+        return generateSequence(credit) { it.replace(coverStyle, "").takeIf { shorter -> shorter != it } }
+            .any { MusicIdentityText.artistNames(it).all(known::contains) }
     }
 }
 

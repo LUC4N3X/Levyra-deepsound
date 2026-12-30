@@ -94,6 +94,19 @@ class OriginalSongOrderTest {
         assertEquals(listOf(original, cover), order("video lanterns", cover, original))
     }
 
+    @Test fun aCoverMayCreditTheWholeNameOfTheOriginalArtist() {
+        listOf(
+            "Silent Road Night Rock Cover" to "Night Rock",
+            "Silent Road Night Rock Piano Cover" to "Night Rock",
+            "Silent Road Hill and Valley Cover" to "Hill & Valley",
+            "Silent Road by The Lanterns Acoustic Cover" to "The Lanterns"
+        ).forEach { (title, artist) ->
+            val original = "Silent Road" to artist
+            val cover = title to "Someone"
+            assertEquals(title, listOf(original, cover), order("silent road", cover, original))
+        }
+    }
+
     @Test fun coverWordsInsideAnOrdinaryTitleAreNotLabels() {
         val other = "Bright Sea" to "The Lanterns"
         listOf("Tribute", "Karaoke", "Karaoke Night", "Tribute (Live)", "Covers", "Covered by Roses", "Cover Band").forEach { title ->
@@ -107,6 +120,14 @@ class OriginalSongOrderTest {
         listOf(
             "Silent Road Karaoke",
             "Silent Road Karaoke Version",
+            "Silent Road Karaoke (Lyrics)",
+            "Silent Road Karaoke (Official Audio)",
+            "Silent Road Karaoke Instrumental With Lyrics",
+            "Silent Road Cover (2020)",
+            "Silent Road Cover (feat. Guest)",
+            "Silent Road (feat. Guest) Cover",
+            "Silent Road Cover Official Video",
+            "Silent Road Tribute (Live)",
             "Silent Road | Karaoke",
             "Silent Road (Karaoke Version)",
             "Silent Road Tribute",
