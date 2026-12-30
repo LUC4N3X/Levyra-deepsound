@@ -29,8 +29,9 @@ internal object YoutubeMusicArtistPage {
         val name = chooseDesktopArtistName(ref.title.takeUnless { it == ref.url }.orEmpty(), artistText(header, "title"))
         if (name.isBlank()) return null
         val banner = artistArt(header)
-        val tracks = tracks(root, name, videos = false).take(50).linkedTo(name, channelUrl(ref.id))
-        val videos = tracks(root, name, videos = true).take(20).linkedTo(name, channelUrl(ref.id))
+        val channelUrl = channelUrl(ref.id)
+        val tracks = tracks(root, name, videos = false).take(50).linkedTo(name, channelUrl)
+        val videos = tracks(root, name, videos = true).take(20).linkedTo(name, channelUrl)
         val shelves = shelves(root)
         val releaseCards = shelves.flatMap { shelf -> releases(shelf.renderer, shelf.type) }.distinctBy { it.second.id }
         val playlistCards = collections(root, CollectionKind.PLAYLIST)
@@ -60,7 +61,8 @@ internal object YoutubeMusicArtistPage {
             subscriberCount = artistObjects(header, "subscribeButtonRenderer").firstOrNull()
                 ?.let { parseCompactViewCount(artistText(it, "subscriberCountText")) } ?: -1,
             viewsLabel = artistObjects(root, "musicDescriptionShelfRenderer").asSequence()
-                .map { artistText(it, "subheader") }.firstOrNull { it.any(Char::isDigit) }.orEmpty()
+                .map { artistText(it, "subheader") }.firstOrNull { it.any(Char::isDigit) }.orEmpty(),
+            channelUrl = channelUrl
         )
     }
 

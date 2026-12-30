@@ -37,8 +37,9 @@ class ArtistLoreNamesakeTest {
         val prose = "After years away from home the members found new love for the stage."
 
         assertFalse(ArtistLoreRepository.mentionsReleases("Synthetic", prose, listOf("Home", "Love")))
+        assertFalse(ArtistLoreRepository.mentionsReleases("Synthetic", prose, listOf("From Home", "New Love")))
         assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "$prose They released Home and Love.", listOf("Home", "Love")))
-        assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "They released slow rivers and glass hours.", listOf("Slow Rivers", "Glass Hours")))
+        assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "They released slow rivers of glass and all the quiet hours.", listOf("Slow Rivers of Glass", "All the Quiet Hours")))
     }
 
     @Test

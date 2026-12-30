@@ -37,6 +37,7 @@ class CatalogArtistDetailTest {
         assertEquals(expected, artist.tracks.single().viewCount)
         assertEquals(202_000L, artist.tracks.single().durationMs)
         assertEquals(ref.url, artist.tracks.single().artistUrl)
+        assertEquals(ref.url, artist.channelUrl)
     }
 
     @Test

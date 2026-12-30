@@ -85,9 +85,13 @@ internal fun appleArtistReleaseTitles(artist: JSONObject): List<String> {
 
 private const val MIN_SHARED_RELEASES = 2
 private val appleReleaseFormat = Regex("\\s+-\\s+(EP|Single)$", RegexOption.IGNORE_CASE)
+private val appleReleaseEdition = Regex(
+    "\\s+[(\\[][^)\\]]*(deluxe|remaster|edition|version|anniversary|expanded|bonus|reissue)[^)\\]]*[)\\]]",
+    RegexOption.IGNORE_CASE
+)
 
 private fun appleReleaseTitleKey(title: String): String =
-    appleArtistNameKey(title.trim().replace(appleReleaseFormat, "").substringBefore(" (").substringBefore(" ["))
+    appleArtistNameKey(title.trim().replace(appleReleaseFormat, "").replace(appleReleaseEdition, ""))
 
 private val appleArtistMarks = Regex("\\p{M}+")
 private val appleArtistNonWord = Regex("[^\\p{L}\\p{N}]+")
