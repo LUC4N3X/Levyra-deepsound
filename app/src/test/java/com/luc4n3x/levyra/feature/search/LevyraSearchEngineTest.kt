@@ -609,6 +609,29 @@ class LevyraSearchEngineTest {
     }
 
     @Test
+    fun `the original by the searched artist stays above covers on every page`() = runBlocking {
+        val query = "silent road - the lanterns"
+        val cover = searchTestTrack("c1", "Silent Road", "Someone")
+        val original = searchTestTrack("o1", "Silent Road", "The Lanterns")
+        backend.overview(query).complete(
+            SearchResults(topTrack = cover, songs = listOf(cover), videos = listOf(cover, original))
+        )
+        backend.section = { filter, _, _ ->
+            if (filter == SearchFilter.Songs) SearchSectionPage(songs = listOf(original)) else SearchSectionPage()
+        }
+        val engine = engine()
+        engine.submit(query, "it")
+        engine.awaitState { it.queryKey == searchQueryKey(query) && it.settled }
+
+        engine.selectFilter(SearchFilter.Songs)
+        val results = engine.awaitState { SearchFilter.Songs in it.sectionContinuations }.results
+
+        assertEquals(listOf("o1", "c1"), results.songs.map { it.id })
+        assertEquals(listOf("o1", "c1"), results.videos.map { it.id })
+        assertEquals("o1", results.topTrack?.id)
+    }
+
+    @Test
     fun `section failures during carry over belong to the new query and survive fresh data`() = runBlocking {
         val freshSongs = CompletableDeferred<SearchSectionPage>()
         backend.overview("adele").completeExceptionally(IOException("overview down"))

@@ -376,3 +376,9 @@ Verified lessons from resolver, catalog and provider work.
   apart up to `SearchFailure`, or a refused request reads as "No results".
 - When every client is cooling down, one is still probed, so search recovers as
   soon as the network does. Only a 429 keeps a client out until its deadline.
+- Android Auto shares `searchOverview` with the phone search. It plays the first
+  result unseen, so an upload may only reach it as a video.
+- YouTube Music can rank a cover above the original. `originalSongsFirst` (nexus,
+  used by Android, Android Auto, and desktop) lifts the song whose artist the
+  query names and drops labeled covers. With only a title and no label, nothing
+  in the answer tells the original apart, so the service order stays.

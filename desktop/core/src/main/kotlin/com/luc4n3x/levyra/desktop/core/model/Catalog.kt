@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.core.model
 
+import com.luc4n3x.levyra.nexus.identity.originalSongsFirst
 import kotlinx.serialization.Serializable
 import org.schabi.newpipe.extractor.Page
 
@@ -47,6 +48,9 @@ data class CatalogPage(
             cursor = other.cursor
         )
     }
+
+    fun originalsFirst(query: String): CatalogPage =
+        copy(tracks = originalSongsFirst(query, tracks, Track::title, Track::artist))
 }
 
 data class ArtistDetail(

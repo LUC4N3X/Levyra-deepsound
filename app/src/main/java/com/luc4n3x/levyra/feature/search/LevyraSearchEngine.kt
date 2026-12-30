@@ -602,7 +602,10 @@ internal class LevyraSearchEngine(
                 published = null
                 current
             } else {
-                transform(current).also { published = it }
+                val next = transform(current)
+                val tracksChanged = next.results.songs !== current.results.songs ||
+                    next.results.videos !== current.results.videos
+                (if (tracksChanged) next.withOriginalsFirst() else next).also { published = it }
             }
         }
         val snapshot = published ?: return null

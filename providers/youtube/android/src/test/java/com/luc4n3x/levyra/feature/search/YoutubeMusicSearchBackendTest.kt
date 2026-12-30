@@ -53,6 +53,28 @@ class YoutubeMusicSearchBackendTest {
     }
 
     @Test
+    fun androidAutoPlaysTheOriginalSongWhenTheMusicCatalogFails() {
+        val cover = track("cover", "Another singer")
+        val results = androidAuto(REFUSED) { musicOnly -> if (musicOnly) listOf(cover, official) else listOf(upload) }
+
+        assertEquals(listOf(official, cover), results.songs)
+        assertTrue(results.videos.isEmpty())
+    }
+
+    @Test
+    fun androidAutoKeepsUploadsAmongTheVideos() {
+        val results = androidAuto(REFUSED) { musicOnly -> if (musicOnly) emptyList() else listOf(upload) }
+
+        assertTrue(results.songs.isEmpty())
+        assertEquals(listOf(upload), results.videos)
+    }
+
+    @Test
+    fun androidAutoReportsAFailedSearch() {
+        assertThrows(IOException::class.java) { androidAuto(REFUSED) { throw IOException("offline") } }
+    }
+
+    @Test
     fun everySectionReportsARefusedRequest() {
         val backend = backend(repository(REFUSED) { emptyList() })
 
@@ -76,6 +98,11 @@ class YoutubeMusicSearchBackendTest {
         catalog: YoutubeMusicTransportResponse,
         extractor: (musicOnly: Boolean) -> List<Track>
     ): SearchResults = runBlocking { backend(repository(catalog, extractor)).overview("dana winner", "en") }
+
+    private fun androidAuto(
+        catalog: YoutubeMusicTransportResponse,
+        extractor: (musicOnly: Boolean) -> List<Track>
+    ): SearchResults = runBlocking { repository(catalog, extractor).searchForAndroidAuto("song - artist", "en") }
 
     private fun backend(repository: YoutubeMusicRepository) = YoutubeMusicSearchBackend(
         repository = repository,
