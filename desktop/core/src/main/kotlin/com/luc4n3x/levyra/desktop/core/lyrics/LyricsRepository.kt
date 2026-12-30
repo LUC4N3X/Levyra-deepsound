@@ -34,7 +34,7 @@ class LyricsRepository(
         val savedFile = savedLyricsFile(download)
         val saved = savedFile?.let(::readSaved)
         val resolved = saved?.takeIf { it.synced } ?: cache[track.id] ?: fetchOnline(track) ?: return@withContext saved
-        if (resolved.isEmpty) return@withContext resolved
+        if (resolved.isEmpty) return@withContext saved ?: resolved
         cache[track.id] = resolved
         val changed = saved?.lines != resolved.lines || saved.synced != resolved.synced
         if (savedFile != null && changed) writeSaved(savedFile, resolved, Path.of(download.offlinePath))

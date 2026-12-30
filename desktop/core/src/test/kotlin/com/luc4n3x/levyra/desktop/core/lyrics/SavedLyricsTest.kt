@@ -97,6 +97,16 @@ class SavedLyricsTest {
     }
 
     @Test
+    fun `an empty answer does not hide the saved lyrics`() = runBlocking {
+        val download = download()
+        Files.writeString(savedLyricsPath(java.nio.file.Path.of(download.offlinePath)), "Plain")
+
+        val shown = LyricsRepository(respondWith("""{"syncedLyrics":"[ar:Artist]","plainLyrics":""}""")).lyricsFor(download)
+
+        assertEquals("Plain", shown?.lines?.single()?.text)
+    }
+
+    @Test
     fun `a failed save leaves no temporary file behind`() = runBlocking {
         val download = download()
         val target = savedLyricsPath(java.nio.file.Path.of(download.offlinePath))

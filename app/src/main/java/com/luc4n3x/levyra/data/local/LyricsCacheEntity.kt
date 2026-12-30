@@ -70,14 +70,14 @@ interface LyricsCacheDao {
         translate: Boolean
     ): LyricsCacheEntity?
 
-    @Query("SELECT * FROM lyrics_cache WHERE negative = 0 AND titleKey = :titleKey AND artistKey = :artistKey AND durationBucket BETWEEN :minimumDurationBucket AND :maximumDurationBucket ORDER BY translate ASC, ABS(durationBucket - :durationBucket) ASC, synced DESC, confidence DESC, updatedAt DESC LIMIT 1")
-    suspend fun findBestPositiveForOffline(
+    @Query("SELECT * FROM lyrics_cache WHERE negative = 0 AND titleKey = :titleKey AND artistKey = :artistKey AND durationBucket BETWEEN :minimumDurationBucket AND :maximumDurationBucket ORDER BY translate ASC, ABS(durationBucket - :durationBucket) ASC, synced DESC, confidence DESC, updatedAt DESC LIMIT 20")
+    suspend fun findPositivesForOffline(
         titleKey: String,
         artistKey: String,
         durationBucket: Long,
         minimumDurationBucket: Long,
         maximumDurationBucket: Long
-    ): LyricsCacheEntity?
+    ): List<LyricsCacheEntity>
 
     @Query("SELECT cacheKey, titleKey, artistKey, negative, expiresAt FROM lyrics_cache ORDER BY negative DESC, lastAccessedAt ASC")
     suspend fun evictionOrder(): List<LyricsCacheRow>

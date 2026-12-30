@@ -1646,13 +1646,13 @@ class OfflineAudioExporter(
         if (track.title.isBlank()) return ""
         val durationBucket = (track.durationMs.coerceAtLeast(0L) / 1000L) / 5L
         val cachedPayload = try {
-            LevyraDatabase.get(context).lyricsCacheDao().findBestPositiveForOffline(
+            LevyraDatabase.get(context).lyricsCacheDao().findPositivesForOffline(
                 titleKey = LyricsMatcher.normalize(track.title),
                 artistKey = LyricsMatcher.normalize(track.artist),
                 durationBucket = durationBucket,
                 minimumDurationBucket = (durationBucket - 1L).coerceAtLeast(0L),
                 maximumDurationBucket = durationBucket + 1L
-            )?.payload
+            ).firstOrNull()?.payload
         } catch (error: CancellationException) {
             throw error
         } catch (error: Throwable) {

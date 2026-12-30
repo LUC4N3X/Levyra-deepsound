@@ -255,6 +255,7 @@ class LyricsTranslationToggleTest {
         assertEquals(LyricsRepository.MAX_ROOM_CACHE_ENTRIES + 1, cacheDao.evictionOrder().size)
         assertEquals(null, cacheDao.get("expired"))
         assertEquals(null, cacheDao.get("streamed-0"))
+        cacheDao.upsert(downloaded.copy(cacheKey = "unreadable", confidence = 99, payload = "{}"))
         assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "it").first().lines.single().text)
     }
 
@@ -445,13 +446,13 @@ class LyricsTranslationToggleTest {
             languageCode: String,
             translate: Boolean
         ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate && it.languageCode == languageCode }
-        override suspend fun findBestPositiveForOffline(
+        override suspend fun findPositivesForOffline(
             titleKey: String,
             artistKey: String,
             durationBucket: Long,
             minimumDurationBucket: Long,
             maximumDurationBucket: Long
-        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }
+        ) = rows.values.filter { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey }.sortedByDescending { it.confidence }
         val downloads = mutableListOf<DownloadedSong>()
         override suspend fun evictionOrder() = rows.values
             .sortedWith(compareByDescending<LyricsCacheEntity> { it.negative }.thenBy { it.lastAccessedAt })
