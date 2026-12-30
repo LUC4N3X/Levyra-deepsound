@@ -20,6 +20,7 @@ import com.luc4n3x.levyra.domain.LevyraLyricsStudioSettings
 import com.luc4n3x.levyra.domain.LyricsAlignment
 import com.luc4n3x.levyra.domain.LevyraInterfaceSettings
 import com.luc4n3x.levyra.domain.LevyraSkin
+import com.luc4n3x.levyra.domain.LevyraSmartOfflineSettings
 import com.luc4n3x.levyra.domain.DockScrollEffect
 import com.luc4n3x.levyra.domain.LevyraVisualPerformance
 import com.luc4n3x.levyra.domain.OnboardingDraft
@@ -101,6 +102,22 @@ class LevyraPreferencesStoreTest {
     private fun reopen(): LevyraPreferences = open().second
 
     private fun flush(store: LevyraPreferencesStore) = runBlocking { store.commit { } }
+
+    @Test
+    fun smartOfflineRemembersDeletedSongsOnlyWhileItIsOn() = runBlocking {
+        val (store, preferences) = open()
+        preferences.addSmartOfflineRemovedTracks(setOf("before"))
+        flush(store)
+        assertEquals(emptySet<String>(), reopen().smartOfflineRemovedTracks())
+
+        preferences.setSmartOfflineSettings(LevyraSmartOfflineSettings(enabled = true))
+        preferences.addSmartOfflineRemovedTracks(setOf("deleted"))
+        preferences.setSmartOfflineSettings(LevyraSmartOfflineSettings(enabled = true, wifiOnly = false))
+        assertEquals(setOf("deleted"), reopen().smartOfflineRemovedTracks())
+
+        preferences.setSmartOfflineSettings(LevyraSmartOfflineSettings(enabled = false))
+        assertEquals(emptySet<String>(), reopen().smartOfflineRemovedTracks())
+    }
 
     @Test
     fun prismConfigurationSurvivesSkinSwitchAndStoreRecreation() {

@@ -54,6 +54,22 @@ class OfflineDownloadRetryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun deletingADownloadRemovesItsSavedLyrics() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val track = Track("one", "Song", "Artist", videoUrl = Track.watchUrlOf("one"))
+        val audio = Files.write(paths.downloadsDirectory.resolve("song.m4a"), byteArrayOf(1))
+        val lyrics = Files.writeString(paths.downloadsDirectory.resolve("song.lrc"), "[00:01.000]Line")
+        val store = DownloadStore.create(paths)
+        store.upsert(DownloadRecord(track.id, track, DownloadStatus.COMPLETED, filePath = audio.toString()))
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        try {
+            controller.delete(track.id)
+            assertFalse(Files.exists(audio))
+            assertFalse(Files.exists(lyrics))
+        } finally { controller.shutdown() }
+    }
+
     @Test fun onlinePreferenceQueuesTheStreamAndKeepsAnExplicitDownload() = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val track = Track("one", "Song", "Artist", videoUrl = Track.watchUrlOf("one"))

@@ -106,7 +106,7 @@ class AppContainer {
     private val downloadResolver = DirectStreamResolver(DesktopHighQualityResolver.create(scope, YoutubeStreamResolver(), paths.root.resolve("cache"),
         { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }, forDownload = true))
     private val chartsRepository = ChartsRepository(editorial = EditorialCatalog(paths.root.resolve("cache/editorial.json")))
-    private val lyricsRepository = LyricsRepository()
+    private val lyricsRepository = LyricsRepository(completedDownload = downloadStore::completedTrack)
     private val sponsorBlockRepository = SponsorBlockRepository()
 
     internal val updateController: DesktopUpdateController = DesktopUpdateController(
@@ -141,6 +141,7 @@ class AppContainer {
         settingsStore = settingsStore,
         store = downloadStore,
         sponsorBlock = sponsorBlockRepository,
+        saveLyrics = { lyricsRepository.lyricsFor(it) },
         transcodeToMp3 = { source, target ->
             VlcMp3Transcoder.transcode(
                 source = source,

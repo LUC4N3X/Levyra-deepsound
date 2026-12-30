@@ -1325,28 +1325,8 @@ class LyricsRepository private constructor(
         val dao = lyricsCacheDao
         if (dao != null) {
             suspend fun restore(entity: LyricsCacheEntity): CacheLookup? {
-                if (entity.expiresAt < now - STALE_CACHE_TTL_MS) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
-                if (!matchesParserRevision(entity.payload)) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
-                val result = deserializeResult(entity.payload)?.copy(
-                    synced = entity.synced,
-                    provider = entity.provider,
-                    confidence = entity.confidence,
-                    cached = true
-                )
-                if (result == null || result.lines.isEmpty()) {
-                    runCatching { dao.delete(entity.cacheKey) }
-                    return null
-                }
+                val result = readCacheRow(dao, entity, now) ?: return null
                 memoryPut(query.key, result, entity.updatedAt, entity.expiresAt)
-                if (now - entity.lastAccessedAt >= ACCESS_TOUCH_INTERVAL_MS) {
-                    runCatching { dao.touch(entity.cacheKey, now) }
-                }
                 return CacheLookup(
                     result = result,
                     refreshRequired = shouldRefresh(
@@ -1370,25 +1350,15 @@ class LyricsRepository private constructor(
                 restore(exact)?.let { return it }
             }
 
-            val titleKey = LyricsMatcher.normalize(query.requestedTitle)
-            val artistKey = LyricsMatcher.normalize(query.requestedArtist)
-            val durationBucket = query.durationSec.coerceAtLeast(0L) / 5L
             val allowAliasFallback = preferences?.lyricsProviderOrdering()?.isDefault != false
-            if (allowAliasFallback && titleKey.isNotBlank() && artistKey.isNotBlank()) {
-                val alias = runCatching {
-                    dao.findBestPositive(
-                        titleKey = titleKey,
-                        artistKey = artistKey,
-                        durationBucket = durationBucket,
-                        minimumDurationBucket = (durationBucket - 1L).coerceAtLeast(0L),
-                        maximumDurationBucket = durationBucket + 1L,
-                        languageCode = query.languageCode.lowercase(Locale.ROOT),
-                        translate = query.translate
-                    )
-                }.getOrNull()
+            if (allowAliasFallback) {
+                val alias = findCacheAlias(dao, query, query.languageCode, query.translate)
                 if (alias != null && alias.cacheKey != query.key) {
                     restore(alias)?.let { return it }
                 }
+            }
+            if (query.online) {
+                restoreDownloadedLyrics(dao, query, now)?.let { return CacheLookup(result = it) }
             }
         }
 
@@ -1403,6 +1373,53 @@ class LyricsRepository private constructor(
             }
         }
         return CacheLookup()
+    }
+
+    private suspend fun readCacheRow(dao: LyricsCacheDao, entity: LyricsCacheEntity, now: Long): LyricsResult? {
+        val usable = entity.expiresAt >= now - STALE_CACHE_TTL_MS && matchesParserRevision(entity.payload)
+        val result = if (usable) deserializeResult(entity.payload)?.takeIf { it.lines.isNotEmpty() } else null
+        if (result == null) {
+            runCatching { dao.delete(entity.cacheKey) }
+            return null
+        }
+        if (now - entity.lastAccessedAt >= ACCESS_TOUCH_INTERVAL_MS) {
+            runCatching { dao.touch(entity.cacheKey, now) }
+        }
+        return result.copy(
+            synced = entity.synced,
+            provider = entity.provider,
+            confidence = entity.confidence,
+            cached = true
+        )
+    }
+
+    private suspend fun findCacheAlias(
+        dao: LyricsCacheDao,
+        query: QuerySpec,
+        languageCode: String,
+        translate: Boolean
+    ): LyricsCacheEntity? {
+        val titleKey = LyricsMatcher.normalize(query.requestedTitle)
+        val artistKey = LyricsMatcher.normalize(query.requestedArtist)
+        if (titleKey.isBlank() || artistKey.isBlank()) return null
+        val durationBucket = query.durationSec.coerceAtLeast(0L) / 5L
+        return runCatching {
+            dao.findBestPositive(
+                titleKey = titleKey,
+                artistKey = artistKey,
+                durationBucket = durationBucket,
+                minimumDurationBucket = (durationBucket - 1L).coerceAtLeast(0L),
+                maximumDurationBucket = durationBucket + 1L,
+                languageCode = languageCode.lowercase(Locale.ROOT),
+                translate = translate
+            )
+        }.getOrNull()
+    }
+
+    private suspend fun restoreDownloadedLyrics(dao: LyricsCacheDao, query: QuerySpec, now: Long): LyricsResult? {
+        val row = findCacheAlias(dao, query, DOWNLOAD_LYRICS_LANGUAGE, translate = false) ?: return null
+        val stored = readCacheRow(dao, row, now) ?: return null
+        return cleanAndEnrich(stored, query.languageCode).takeIf { it.lines.isNotEmpty() }
     }
 
     private fun shouldRefresh(
@@ -1881,6 +1898,7 @@ class LyricsRepository private constructor(
         )
 
         internal const val CACHE_VERSION = 9
+        internal const val DOWNLOAD_LYRICS_LANGUAGE = ""
         private const val JAPANESE_READINGS_TIMEOUT_MS = 12_000L
         private const val NETEASE_API = "https://music.163.com/api"
         private const val NETEASE_SEARCH_LIMIT = 6

@@ -361,3 +361,17 @@ changes.
   `queueEngine.state` collector, so everything tied to the visible track must be
   refreshed there when `queueSyncReplacedTrack` is true. Lyrics were missing,
   and going back from the notification kept the lyrics of the next song.
+
+## Lyrics of downloaded songs (issue #1752, 2026-12)
+
+- A download caches its lyrics with an empty `languageCode`, while the player asks
+  for the app language, and the DAO matches the language exactly. The player falls
+  back to `DOWNLOAD_LYRICS_LANGUAGE`, or the saved lyrics are never found offline.
+- The lyrics cache is pruned by rows and age. An M4A gets its lyrics back from its
+  own tags through `readEmbeddedLyrics`. A FLAC, or a download made with metadata
+  turned off, only has the cached row.
+- A deletion confirmed through the Android system dialog must end in
+  `deleteDownloads`. Deleting rows from the DAO skips the list that keeps Smart
+  Offline from downloading the same song again.
+- On desktop the lyrics sit next to the audio as `.lrc`. Never write one beside a
+  track with `isLocalFile`, because that folder belongs to the user.

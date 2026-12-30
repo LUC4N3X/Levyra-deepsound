@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.desktop.core.lyrics
 
+import java.nio.file.Path
+import java.util.Locale
+
 data class LyricLine(val timeMs: Long, val text: String)
 
 data class Lyrics(
@@ -19,6 +22,9 @@ data class Lyrics(
         return active
     }
 }
+
+fun savedLyricsPath(audio: Path): Path =
+    audio.resolveSibling("${audio.fileName.toString().substringBeforeLast('.')}.lrc")
 
 object LrcParser {
     private val timestamp = Regex("""\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?]""")
@@ -47,6 +53,16 @@ object LrcParser {
             }
         }
         return lines.sortedBy { it.timeMs }
+    }
+
+    fun format(lyrics: Lyrics): String = lyrics.lines.joinToString("\n") { line ->
+        if (lyrics.synced) {
+            val minutes = line.timeMs / 60_000L
+            val seconds = line.timeMs / 1_000L % 60L
+            "[%02d:%02d.%03d]%s".format(Locale.ROOT, minutes, seconds, line.timeMs % 1_000L, line.text)
+        } else {
+            line.text
+        }
     }
 
     fun plainLines(raw: String): List<LyricLine> = raw.lineSequence()

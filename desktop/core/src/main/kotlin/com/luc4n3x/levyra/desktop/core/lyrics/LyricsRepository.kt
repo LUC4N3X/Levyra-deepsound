@@ -2,8 +2,12 @@ package com.luc4n3x.levyra.desktop.core.lyrics
 
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
 import com.luc4n3x.levyra.desktop.core.model.Track
+import java.io.IOException
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -18,29 +22,54 @@ import okhttp3.Request
 
 class LyricsRepository(
     private val client: OkHttpClient = ExtractorHttp.client,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val completedDownload: (Track) -> Track? = { null }
 ) {
     private val cache = ConcurrentHashMap<String, Lyrics>()
     private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun lyricsFor(track: Track): Lyrics? = withContext(dispatcher) {
         if (track.title.isBlank()) return@withContext null
-        cache[track.id]?.let { return@withContext it }
+        val savedFile = savedLyricsFile(completedDownload(track) ?: track)
+        val saved = savedFile?.let(::readSaved)
+        val resolved = cache[track.id] ?: saved?.takeIf { it.synced } ?: fetchOnline(track) ?: saved
+        if (resolved == null || resolved.isEmpty) return@withContext resolved
+        cache[track.id] = resolved
+        if (savedFile != null && saved?.lines != resolved.lines) writeSaved(savedFile, resolved)
+        resolved
+    }
 
+    private fun fetchOnline(track: Track): Lyrics? {
         val direct = fetch(getUrl(track))?.let(::parseSingle)
         val cleanTitle = cleanTitle(track.title)
         val leadArtist = leadArtist(track.artist)
-        val resolved = direct
+        return direct
             ?: fetch(searchUrl(track.title, track.artist))?.let { parseFirstMatch(it, track.durationMs) }
             ?: if (cleanTitle != track.title || leadArtist != track.artist) {
                 fetch(searchUrl(cleanTitle, leadArtist))?.let { parseFirstMatch(it, track.durationMs) }
             } else {
                 null
             }
-        if (resolved != null && !resolved.isEmpty) {
-            cache[track.id] = resolved
+    }
+
+    private fun savedLyricsFile(track: Track): Path? =
+        if (track.isOffline && !track.isLocalFile) savedLyricsPath(Path.of(track.offlinePath)) else null
+
+    private fun readSaved(file: Path): Lyrics? = try {
+        if (Files.isRegularFile(file)) Files.readString(file).let { lyricsOf(it, it) } else null
+    } catch (error: IOException) {
+        logger.log(System.Logger.Level.WARNING, "Saved lyrics read failed", error)
+        null
+    }
+
+    private fun writeSaved(file: Path, lyrics: Lyrics) {
+        val partial = file.resolveSibling("${file.fileName}.part")
+        try {
+            Files.writeString(partial, LrcParser.format(lyrics))
+            Files.move(partial, file, StandardCopyOption.REPLACE_EXISTING)
+        } catch (error: IOException) {
+            logger.log(System.Logger.Level.WARNING, "Saved lyrics write failed", error)
         }
-        resolved
     }
 
     private fun fetch(url: String): String? {
@@ -78,9 +107,9 @@ class LyricsRepository(
         return ordered.asSequence().mapNotNull(::toLyrics).firstOrNull { !it.isEmpty }
     }
 
-    private fun toLyrics(entry: JsonObject): Lyrics? {
-        val synced = entry.text("syncedLyrics")
-        val plain = entry.text("plainLyrics")
+    private fun toLyrics(entry: JsonObject): Lyrics? = lyricsOf(entry.text("syncedLyrics"), entry.text("plainLyrics"))
+
+    private fun lyricsOf(synced: String, plain: String): Lyrics? {
         if (synced.isBlank() && plain.isBlank()) return null
         val syncedLines = LrcParser.parse(synced)
         return if (syncedLines.isNotEmpty()) {
@@ -114,6 +143,7 @@ class LyricsRepository(
         runCatching { this[key]?.jsonPrimitive?.content }.getOrNull().orEmpty()
 
     companion object {
+        private val logger = System.getLogger("Levyra.Lyrics")
         private const val SOURCE = "LRCLIB"
         private const val MAX_DURATION_DRIFT_SECONDS = 8.0
         private val decoration = Regex("""\s*[(\[][^)\]]*[)\]]""")

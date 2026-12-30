@@ -11,6 +11,7 @@ import com.luc4n3x.levyra.domain.LyricsTranslationState
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -163,6 +164,43 @@ class LyricsTranslationToggleTest {
         assertTrue(cachedEmissions.single().cached)
         assertEquals(0, networkCalls.get())
         assertEquals(0, translationCalls.get())
+    }
+
+    @Test
+    fun lyricsSavedByADownloadAreFoundInEveryAppLanguage() = runBlocking {
+        val cacheDao = FakeCacheDao()
+        val repository = LyricsRepository.forTests(cacheDao = cacheDao)
+        val now = System.currentTimeMillis()
+        val payload = repository.serializeResult(
+            LyricsRepository.LyricsResult(synced = true, lines = listOf(line), provider = "LRCLIB", confidence = 90, cached = false)
+        )
+        cacheDao.upsert(
+            LyricsCacheEntity(
+                cacheKey = "download",
+                titleKey = LyricsMatcher.normalize("Song"),
+                artistKey = LyricsMatcher.normalize("Artist"),
+                durationBucket = 180L / 5L,
+                videoId = "dQw4w9WgXcQ",
+                languageCode = LyricsRepository.DOWNLOAD_LYRICS_LANGUAGE,
+                translate = false,
+                synced = true,
+                provider = "LRCLIB",
+                confidence = 90,
+                payload = payload,
+                negative = false,
+                createdAt = now,
+                updatedAt = now,
+                lastAccessedAt = now,
+                expiresAt = now + 60_000L
+            )
+        )
+
+        val restored = repository.observe("Song", "Artist", 180L, videoId = "dQw4w9WgXcQ", languageCode = "pt").first()
+
+        assertEquals("Buenos dias", restored.lines.single().text)
+        assertTrue(restored.synced)
+        assertTrue(restored.cached)
+        assertTrue(repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList().isEmpty())
     }
 
     @Test
@@ -350,7 +388,7 @@ class LyricsTranslationToggleTest {
             maximumDurationBucket: Long,
             languageCode: String,
             translate: Boolean
-        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate }
+        ) = rows.values.firstOrNull { !it.negative && it.titleKey == titleKey && it.artistKey == artistKey && it.translate == translate && it.languageCode == languageCode }
         override suspend fun findBestPositiveForOffline(
             titleKey: String,
             artistKey: String,
