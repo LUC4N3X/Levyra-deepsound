@@ -1304,6 +1304,13 @@ class LyricsRepository private constructor(
     }
 
     private suspend fun readCached(query: QuerySpec): CacheLookup {
+        val lookup = readCachedInAppLanguage(query)
+        if (lookup.result != null) return lookup
+        val downloaded = lyricsCacheDao?.let { restoreDownloadedLyrics(it, query) } ?: return lookup
+        return CacheLookup(result = downloaded, refreshRequired = lookup.refreshRequired)
+    }
+
+    private suspend fun readCachedInAppLanguage(query: QuerySpec): CacheLookup {
         val now = System.currentTimeMillis()
         memoryGet(query.key)?.let { entry ->
             if (entry.expiresAt >= now - STALE_CACHE_TTL_MS) {
@@ -1357,7 +1364,6 @@ class LyricsRepository private constructor(
                     restore(alias)?.let { return it }
                 }
             }
-            restoreDownloadedLyrics(dao, query, now)?.let { return CacheLookup(result = it) }
         }
 
         val legacy = readLegacyCache(query.key)
@@ -1414,9 +1420,9 @@ class LyricsRepository private constructor(
         }.getOrNull()
     }
 
-    private suspend fun restoreDownloadedLyrics(dao: LyricsCacheDao, query: QuerySpec, now: Long): LyricsResult? {
+    private suspend fun restoreDownloadedLyrics(dao: LyricsCacheDao, query: QuerySpec): LyricsResult? {
         val row = findCacheAlias(dao, query, DOWNLOAD_LYRICS_LANGUAGE, translate = false) ?: return null
-        val stored = readCacheRow(dao, row, now) ?: return null
+        val stored = readCacheRow(dao, row, System.currentTimeMillis()) ?: return null
         return cleanAndEnrich(stored, query.languageCode).takeIf { it.lines.isNotEmpty() }
     }
 

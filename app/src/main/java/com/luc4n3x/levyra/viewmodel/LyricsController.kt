@@ -419,6 +419,7 @@ internal class LyricsController(
         }
         lyricsJob = scope.launch {
             var received = false
+            var embeddedShown = false
             val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
             try {
                 lyricsRepository.observe(
@@ -469,7 +470,7 @@ internal class LyricsController(
                 if (wantsEmbedded && playbackGeneration.isCurrent(ticket) && isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, currentIdentity)) {
                     val embedded = loadEmbeddedLyrics(track)?.takeIf { !received || it.synced }
                     if (embedded != null && playbackGeneration.isCurrent(ticket) && isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, uiState.value.currentTrack?.let(::playbackIdentity))) {
-                        received = true
+                        embeddedShown = true
                         lyricsTrackId = trackIdentity
                         uiState.update {
                             it.copy(
@@ -499,8 +500,9 @@ internal class LyricsController(
                         val unresolved = if (inLocalMode) LyricsTranslationState.UNAVAILABLE else LyricsTranslationState.FAILED
                         uiState.update { it.copy(lyricsTranslationState = unresolved) }
                     }
-                    if (!received && uiState.value.lyrics.isEmpty()) {
-                        val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, emptyList()) }
+                    val shownLines = uiState.value.lyrics
+                    if (embeddedShown || (!received && shownLines.isEmpty())) {
+                        val intelligence = withContext(Dispatchers.Default) { localIntelligence.analyze(track, shownLines) }
                         val latestIdentity = uiState.value.currentTrack?.let(::playbackIdentity)
                         if (isCurrentLyricsRequest(requestGeneration, lyricsRequestGeneration, trackIdentity, latestIdentity)) {
                             uiState.update { it.copy(intelligenceSummary = intelligence) }

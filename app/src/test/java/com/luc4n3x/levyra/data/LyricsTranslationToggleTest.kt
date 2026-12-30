@@ -201,6 +201,9 @@ class LyricsTranslationToggleTest {
         assertTrue(restored.synced)
         assertTrue(restored.cached)
         assertEquals(listOf(restored), repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList())
+
+        cacheDao.notFound = checkNotNull(cacheDao.get("download")).copy(cacheKey = "not-found", languageCode = "es", payload = "", negative = true)
+        assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "es").toList().single().lines.single().text)
     }
 
     @Test
@@ -372,7 +375,8 @@ class LyricsTranslationToggleTest {
 
     private class FakeCacheDao : LyricsCacheDao {
         private val rows = ConcurrentHashMap<String, LyricsCacheEntity>()
-        override suspend fun get(cacheKey: String) = rows[cacheKey]
+        var notFound: LyricsCacheEntity? = null
+        override suspend fun get(cacheKey: String) = notFound ?: rows[cacheKey]
         override suspend fun upsert(entity: LyricsCacheEntity) {
             rows[entity.cacheKey] = entity
         }
