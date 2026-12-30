@@ -38,6 +38,7 @@ class ArtistLoreNamesakeTest {
 
         assertFalse(ArtistLoreRepository.mentionsReleases("Synthetic", prose, listOf("Home", "Love")))
         assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "$prose They released Home and Love.", listOf("Home", "Love")))
+        assertTrue(ArtistLoreRepository.mentionsReleases("Synthetic", "They released slow rivers and glass hours.", listOf("Slow Rivers", "Glass Hours")))
     }
 
     @Test

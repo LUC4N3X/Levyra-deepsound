@@ -974,7 +974,7 @@ class ArtistLoreRepository(
             if (title.any(::usesCompactWordBoundaries)) return lowercaseText.contains(title)
             return generateSequence(lowercaseText.indexOf(" $title ")) { lowercaseText.indexOf(" $title ", it + 1) }
                 .takeWhile { it >= 0 }
-                .any { text.getOrNull(it + 1)?.isLowerCase() == false }
+                .any { ' ' in title || text.getOrNull(it + 1)?.isLowerCase() == false }
         }
 
         private fun namesakes(artistName: String, records: List<LoreEntityRecord>): List<LoreEntityRecord> {
