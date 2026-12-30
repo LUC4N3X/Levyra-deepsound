@@ -67,17 +67,21 @@ fun <T> originalSongsFirst(
     }.toSortedMap().values.flatten().map { it.song }
 }
 
-private fun <T> requestedSongs(queryKey: String, listed: List<ListedSong<T>>): Set<ListedSong<T>> =
-    listed.flatMapTo(HashSet()) { it.artists }
+private fun <T> requestedSongs(queryKey: String, listed: List<ListedSong<T>>): Set<ListedSong<T>> {
+    val explainedWords = listed.flatMapTo(HashSet()) { it.artists }
         .filter { " $it " in " $queryKey " }
-        .flatMapTo(HashSet()) { artist ->
+        .flatMap { artist ->
             val requestedTitle = " $queryKey ".replaceFirst(" $artist ", "  ")
             val matches = listed
                 .filter { artist in it.artists || " $artist " !in " ${it.identity.fullNormalized} " }
                 .associateWith { matchedWords(requestedTitle, it.identity) }
             val best = matches.values.maxOrNull() ?: 0
-            matches.filter { (song, words) -> artist in song.artists && words > 0 && words == best }.keys
+            matches.filter { (song, words) -> artist in song.artists && words > 0 && words == best }
+                .map { (song, words) -> song to words + artist.split(' ').size }
         }
+    val most = explainedWords.maxOfOrNull { it.second }
+    return explainedWords.filter { it.second == most }.mapTo(HashSet()) { it.first }
+}
 
 private fun matchedWords(requestedTitle: String, title: TitleIdentity): Int {
     val requested = titleWords(requestedTitle)

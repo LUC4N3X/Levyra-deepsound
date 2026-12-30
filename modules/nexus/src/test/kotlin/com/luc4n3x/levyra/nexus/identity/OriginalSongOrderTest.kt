@@ -187,6 +187,17 @@ class OriginalSongOrderTest {
         assertEquals(listOf(famous, other), order("love story", famous, other))
     }
 
+    @Test fun theReadingThatExplainsMostOfTheQueryWins() {
+        val other = "Story" to "Love"
+        val famous = "Love Story" to "Famous Singer"
+        val live = "Love Story (Live)" to "Famous Singer & Guest"
+
+        assertEquals(
+            listOf(famous, live, other),
+            order("love story famous singer", other, famous, live)
+        )
+    }
+
     @Test fun unrelatedSongsOfTheNamedArtistDoNotMove() {
         val cover = "Silent Road" to "Someone"
         val unrelated = "Bright Sea" to "The Lanterns"
