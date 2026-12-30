@@ -23868,13 +23868,15 @@ private fun SearchSectionFooter(
         ) {
             CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp, color = LevyraCyan)
         }
-        failed && !canLoadMore -> GlassMessage(strings.searchFailed, LevyraOrange)
-        canLoadMore -> Box(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-            contentAlignment = Alignment.Center
+        failed || canLoadMore -> Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            TextButton(onClick = onLoadMore) {
-                Text(strings.more, color = LevyraCyan, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            if (failed) GlassMessage(strings.searchFailed, LevyraOrange)
+            if (canLoadMore) {
+                TextButton(onClick = onLoadMore, modifier = Modifier.padding(vertical = 8.dp)) {
+                    Text(strings.more, color = LevyraCyan, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

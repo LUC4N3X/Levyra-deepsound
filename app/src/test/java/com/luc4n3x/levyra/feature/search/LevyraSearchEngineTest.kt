@@ -636,10 +636,11 @@ class LevyraSearchEngineTest {
         val karaoke = searchTestTrack("k1", "Silent Road", "Karaoke Stars")
         val original = searchTestTrack("o1", "Silent Road", "The Lanterns")
         backend.local = listOf(LocalSearchCandidate(karaoke, LocalSearchAffinity.RECENT))
-        backend.overview("silent road").complete(SearchResults(topTrack = original, songs = listOf(original)))
         val engine = engine()
 
         engine.submit("silent road", "it")
+        engine.awaitState { it.results.topTrack?.id == "k1" }
+        backend.overview("silent road").complete(SearchResults(topTrack = original, songs = listOf(original)))
         val results = engine.awaitState { it.queryKey == "silent road" && it.settled }.results
 
         assertEquals("o1", results.topTrack?.id)

@@ -50,6 +50,25 @@ class OriginalSongOrderTest {
         )
     }
 
+    @Test fun aSongTitleMadeOfCoverWordsIsNotACoverRequest() {
+        val cover = "Cover Me (Cover)" to "Someone"
+        val original = "Cover Me" to "The Lanterns"
+
+        assertEquals(listOf(original, cover), order("cover me", cover, original))
+        assertEquals(listOf(original, cover), order("cover me lanterns", cover, original))
+    }
+
+    @Test fun aShorterTitleByTheNamedArtistIsNotTheRequestedSong() {
+        val cover = "Silent Road" to "Someone"
+        val shorter = "Silent" to "The Lanterns"
+        val original = "Silent Road" to "The Lanterns"
+
+        assertEquals(
+            listOf(original, cover, shorter),
+            order("silent road lanterns", cover, shorter, original)
+        )
+    }
+
     @Test fun aRequestedCoverKeepsTheServiceOrder() {
         val cover = "Silent Road (Cover)" to "Someone"
         val original = "Silent Road" to "The Lanterns"
