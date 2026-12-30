@@ -445,6 +445,9 @@ data class ArtistProfile(
 
     val hasBio: Boolean
         get() = bio.isNotBlank()
+
+    val releaseTitles: List<String>
+        get() = (albums + singles + compilations).map { it.title }
 }
 
 data class FollowedArtist(

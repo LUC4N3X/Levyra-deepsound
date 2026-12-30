@@ -55,7 +55,7 @@ class CatalogController(
     private val catalog: CatalogRepository,
     private val libraryStore: LibraryStore,
     private val editorialPicks: EditorialPicksService? = null,
-    private val artistBiography: (suspend (name: String, browseId: String) -> com.luc4n3x.levyra.domain.ArtistBiography?)? = null
+    private val artistBiography: (suspend (name: String, browseId: String, releases: List<String>) -> com.luc4n3x.levyra.domain.ArtistBiography?)? = null
 ) {
     private val searchState = MutableStateFlow(SearchUiState())
     private val collectionState = MutableStateFlow(CollectionUiState())
@@ -334,7 +334,8 @@ class CatalogController(
                 artistBiography?.let { resolve ->
                     launch {
                         val browseId = detail.ref.id.takeIf { it.startsWith("UC") }.orEmpty()
-                        val biography = runCatching { resolve(artist.name, browseId) }
+                        val releases = (artist.albums + artist.singles + artist.compilations).map { it.title }
+                        val biography = runCatching { resolve(artist.name, browseId, releases) }
                             .onFailure { if (it is CancellationException) throw it }
                             .getOrNull()?.takeIf { it.text.isNotBlank() } ?: return@launch
                         collectionState.update { current ->

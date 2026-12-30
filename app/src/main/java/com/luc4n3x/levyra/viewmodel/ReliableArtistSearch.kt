@@ -42,7 +42,11 @@ internal fun mergeReliableArtistSearchResults(
             artistNameEditDistance(query, candidate.name) <= typoDistance
     }
     if (nearExactMatches.isNotEmpty()) {
-        nearExactMatches.maxWithOrNull(artistAuthorityOrderFor(query))?.let(::add)
+        val ranked = nearExactMatches.sortedWith(artistAuthorityOrderFor(query).reversed())
+        val best = ranked.first()
+        ranked
+            .filter { it === best || artistIdentityMatches(it.name, query) && artistIdentityKey(it.name) == artistIdentityKey(best.name) }
+            .forEach(::add)
         return merged.values.take(limit.coerceIn(1, 24))
     }
 

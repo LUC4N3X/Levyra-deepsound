@@ -24,7 +24,7 @@ class CatalogArtistDetailTest {
                 "playlistItemData":{"videoId":"video"},
                 "flexColumns":[
                     {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Song"}]}}},
-                    {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Artist"}]}}},
+                    {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Artist","navigationEndpoint":{"browseEndpoint":{"browseId":"UCartist"}}}]}}},
                     {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"$label"}]}}}
                 ],
                 "fixedColumns":[{"musicResponsiveListItemFixedColumnRenderer":{"text":{"runs":[{"text":"3:22"}]}}}]
@@ -35,6 +35,7 @@ class CatalogArtistDetailTest {
         assertEquals(4_200_000L, artist.monthlyListeners)
         assertEquals(expected, artist.tracks.single().viewCount)
         assertEquals(202_000L, artist.tracks.single().durationMs)
+        assertEquals(ref.url, artist.tracks.single().artistUrl)
     }
 
     @Test

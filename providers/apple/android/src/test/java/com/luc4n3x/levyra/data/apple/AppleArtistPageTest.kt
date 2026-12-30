@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data.apple
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -177,10 +178,37 @@ class AppleArtistPageTest {
 
     @Test
     fun artistCandidateRequiresTheSameName() {
-        val candidates = listOf("1" to "Dua Lipa & Friends", "2" to "Dúa Lipa", "3" to "Dua Lipa")
+        assertTrue(isAppleArtistNamesake("dua lipa", "Dúa Lipa"))
+        assertFalse(isAppleArtistNamesake("Dua Lipa", "Dua Lipa & Friends"))
+        assertFalse(isAppleArtistNamesake("Dua Lipa", "Dua Lipa Tribute Band"))
+        assertFalse(isAppleArtistNamesake(" ", " "))
+    }
 
-        assertEquals("2", selectAppleArtistCandidate("dua lipa", candidates))
-        assertNull(selectAppleArtistCandidate("Dua Lipa", listOf("9" to "Dua Lipa Tribute Band")))
-        assertNull(selectAppleArtistCandidate(" ", candidates))
+    @Test
+    fun sameNamedArtistsAreToldApartByTheirReleases() {
+        val popular = "popular" to listOf("Loud Nights", "Live in the City", "First Steps")
+        val quiet = "quiet" to listOf("Slow Rivers", "Northern Light - EP", "Glass Hours - Single")
+        val mislabelled = "mislabelled" to listOf("Glass Hours - Single")
+        val namesakes = listOf(popular, mislabelled, quiet)
+
+        fun select(releases: List<String>) = selectAppleArtistByReleases("Synthetic", namesakes, releases) { it.second }?.first
+
+        assertEquals("quiet", select(listOf("Slow Rivers", "Northern Light", "Glass Hours")))
+        assertEquals("popular", select(listOf("First Steps", "Loud Nights")))
+        assertNull(select(listOf("Glass Hours", "Unknown Album")))
+        assertNull(select(listOf("Synthetic")))
+        assertNull(select(emptyList()))
+    }
+
+    @Test
+    fun releaseTitlesComeFromTheAlbumRelationship() {
+        val artist = JSONObject(
+            """{"id":"1","relationships":{"albums":{"data":[
+                {"id":"10","attributes":{"name":" Slow Rivers "}},{"id":"11"},{"id":"12","attributes":{"name":""}}
+            ]}}}"""
+        )
+
+        assertEquals(listOf("Slow Rivers"), appleArtistReleaseTitles(artist))
+        assertEquals(emptyList<String>(), appleArtistReleaseTitles(JSONObject()))
     }
 }

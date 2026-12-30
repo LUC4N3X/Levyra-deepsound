@@ -20,6 +20,8 @@ import java.io.IOException
 import java.util.Locale
 import com.luc4n3x.levyra.data.apple.AppleCatalogArtwork
 import com.luc4n3x.levyra.data.apple.AppleDeveloperTokenProvider
+import com.luc4n3x.levyra.data.apple.appleArtistReleaseTitles
+import com.luc4n3x.levyra.data.apple.selectAppleArtistByReleases
 import java.util.concurrent.TimeUnit
 
 class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
@@ -37,7 +39,7 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
         developerToken()
     }
 
-    suspend fun findArtistMotion(artistName: String): MotionArtworkCandidate? {
+    suspend fun findArtistMotion(artistName: String, releases: List<String>): MotionArtworkCandidate? {
         val clean = artistName.trim()
         if (clean.length < 2) return null
         val requested = splitArtists(clean)
@@ -49,7 +51,7 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
         for (catalogStorefront in appleMotionStorefronts(storefront())) {
             val selected = try {
                 Timber.d("Apple artist motion storefront=%s artist=%s", catalogStorefront, clean)
-                findArtistMotionInStorefront(clean, requested, catalogStorefront, developerTokenValue)
+                findArtistMotionInStorefront(clean, requested, releases, catalogStorefront, developerTokenValue)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
@@ -101,14 +103,17 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
     private suspend fun findArtistMotionInStorefront(
         artistName: String,
         requested: List<String>,
+        releases: List<String>,
         storefront: String,
         token: String
     ): AppleArtistMotionMatch? {
         val url = "$AMP_BASE_URL/v1/catalog/$storefront/search".toHttpUrl().newBuilder()
             .addQueryParameter("term", artistName)
             .addQueryParameter("types", "artists")
-            .addQueryParameter("limit", "5")
+            .addQueryParameter("limit", ARTIST_SEARCH_LIMIT)
             .addQueryParameter("extend", "editorialVideo,editorialArtwork")
+            .addQueryParameter("include", "albums")
+            .addQueryParameter("fields[albums]", "name")
             .build()
         val data = requestJson(url.toString(), token)
             .optJSONObject("results")
@@ -130,7 +135,8 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
             compatible += AppleArtistSearchMatch(
                 id = artistId,
                 name = name,
-                video = selectAppleArtistEditorialVideo(attributes)
+                video = selectAppleArtistEditorialVideo(attributes),
+                releaseTitles = appleArtistReleaseTitles(item)
             )
         }
         Timber.d(
@@ -144,7 +150,12 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
 
         val normalizedRequested = normalizeMotionText(artistName)
         val exact = compatible.filter { normalizeMotionText(it.name) == normalizedRequested }
-        val candidates = (exact.ifEmpty { compatible }).take(MAX_ARTIST_DETAIL_CANDIDATES)
+        if (exact.size > 1 && releases.isEmpty()) throw MotionProviderException("Apple artist name is ambiguous without releases")
+        val candidates = if (exact.size > 1) {
+            listOfNotNull(selectAppleArtistByReleases(artistName, exact, releases, AppleArtistSearchMatch::releaseTitles))
+        } else {
+            exact.ifEmpty { compatible }.take(MAX_ARTIST_DETAIL_CANDIDATES)
+        }
 
         for (candidate in candidates) {
             candidate.video?.let { video ->
@@ -528,7 +539,8 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
     private data class AppleArtistSearchMatch(
         val id: String,
         val name: String,
-        val video: AppleEditorialVideo?
+        val video: AppleEditorialVideo?,
+        val releaseTitles: List<String>
     )
 
     private data class AppleSearchResult(
@@ -552,6 +564,7 @@ class AppleMotionArtworkProvider(context: Context) : MotionArtworkProvider {
         const val AMP_BASE_URL = "https://amp-api.music.apple.com"
         const val APPLE_BROWSE_URL = "https://music.apple.com/us/browse"
         const val TOKEN_EXPIRY_MARGIN_MS = 5L * 60L * 1000L
+        const val ARTIST_SEARCH_LIMIT = "10"
         const val MAX_ARTIST_DETAIL_CANDIDATES = 3
         const val MAX_TOKEN_SCRIPT_CANDIDATES = 12
         const val MAX_TOKEN_SCRIPT_REDIRECTS = 4

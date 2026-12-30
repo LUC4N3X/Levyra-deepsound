@@ -612,7 +612,11 @@ internal fun mergeSearchAlbums(existing: List<AlbumHit>, incoming: List<AlbumHit
     mergeSearchEntities(existing, incoming, ::searchAlbumCanonicalKey, ::searchAlbumMetadataKey, ::richerAlbum)
 
 internal fun mergeSearchArtists(existing: List<ArtistHit>, incoming: List<ArtistHit>): List<ArtistHit> =
-    mergeSearchEntities(existing, incoming, ::searchArtistCanonicalKey, ::searchArtistMetadataKey, ::richerArtist)
+    mergeSearchEntities(existing, incoming, ::searchArtistCanonicalKey, ::searchArtistMetadataKey, ::richerArtist, ::areDistinctArtists)
+
+private fun areDistinctArtists(first: ArtistHit, second: ArtistHit): Boolean =
+    first.browseId.trim().startsWith("UC") && second.browseId.trim().startsWith("UC") &&
+        !first.browseId.trim().equals(second.browseId.trim(), ignoreCase = true)
 
 internal fun mergeSearchPlaylists(existing: List<PlaylistHit>, incoming: List<PlaylistHit>): List<PlaylistHit> =
     mergeSearchEntities(existing, incoming, ::searchPlaylistCanonicalKey, ::searchPlaylistMetadataKey, ::richerPlaylist)
@@ -632,18 +636,19 @@ private fun <T> mergeSearchEntities(
     incoming: List<T>,
     canonicalKey: (T) -> String,
     metadataKey: (T) -> String,
-    richer: (T, T) -> T
+    richer: (T, T) -> T,
+    distinct: (T, T) -> Boolean = { _, _ -> false }
 ): List<T> {
     if (existing.isEmpty() && incoming.size < 2) return incoming
     val ordered = mutableListOf<T>()
     val slotByKey = HashMap<String, Int>()
     (existing.asSequence() + incoming.asSequence()).forEach { candidate ->
         val keys = entityKeys(candidate, canonicalKey, metadataKey)
-        val slot = keys.firstNotNullOfOrNull(slotByKey::get)
+        val slot = keys.firstNotNullOfOrNull { key -> slotByKey[key]?.takeUnless { distinct(ordered[it], candidate) } }
         if (slot == null) {
             val index = ordered.size
             ordered.add(candidate)
-            keys.forEach { key -> slotByKey[key] = index }
+            keys.forEach { key -> slotByKey.putIfAbsent(key, index) }
         } else {
             ordered[slot] = richer(ordered[slot], candidate)
             keys.forEach { key -> slotByKey.putIfAbsent(key, slot) }

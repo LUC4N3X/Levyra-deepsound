@@ -342,7 +342,7 @@ internal class MotionArtworkController(
                 if (profile.name.isNotBlank()) {
                     add {
                         runCatchingPreservingCancellation {
-                            motionArtworkEngine.awaitArtist(profile.name, profile.browseId, canvasSource)
+                            motionArtworkEngine.awaitArtist(profile.name, profile.browseId, profile.releaseTitles, canvasSource)
                         }.onFailure { error ->
                             Timber.d(error, "Artist motion video resolve failed for %s", profile.name)
                         }.getOrNull()

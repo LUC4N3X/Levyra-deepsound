@@ -1,7 +1,11 @@
 package com.luc4n3x.levyra.desktop.core.catalog
 
+import com.luc4n3x.levyra.desktop.core.model.CollectionKind
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import org.schabi.newpipe.extractor.stream.StreamInfoItem
+import org.schabi.newpipe.extractor.stream.StreamType
 
 class CatalogMapperTest {
 
@@ -32,6 +36,24 @@ class CatalogMapperTest {
     @Test
     fun `unknown urls are used as identifier`() {
         assertEquals("https://example.com", CatalogMapper.collectionIdOf("https://example.com"))
+    }
+
+    @Test
+    fun `music songs keep the channel of their artist`() {
+        fun track(url: String, uploaderUrl: String?) = requireNotNull(
+            CatalogMapper.toTrack(
+                StreamInfoItem(0, url, "Song", StreamType.AUDIO_STREAM).apply {
+                    uploaderName = "Synthetic"
+                    this.uploaderUrl = uploaderUrl
+                }
+            )
+        )
+        val channel = "https://www.youtube.com/channel/UCquiet"
+        val song = track("https://music.youtube.com/watch?v=abc", channel)
+
+        assertEquals(CollectionRef("UCquiet", "Synthetic", url = channel, kind = CollectionKind.ARTIST), song.artistRef())
+        assertEquals(unresolvedArtist("Synthetic"), track("https://www.youtube.com/watch?v=abc", channel).artistRef())
+        assertEquals(unresolvedArtist("Synthetic"), track("https://music.youtube.com/watch?v=abc", null).artistRef())
     }
 
     @Test

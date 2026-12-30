@@ -37,7 +37,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
-import com.luc4n3x.levyra.desktop.core.catalog.unresolvedArtist
+import com.luc4n3x.levyra.desktop.core.catalog.artistRef
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.domain.creditedArtistCandidates
@@ -154,7 +154,7 @@ private fun PlayerArtistButton(
                     role = Role.Button,
                     onClickLabel = strings.openArtist,
                     onClick = {
-                        if (severalArtists) menuExpanded = true else onOpenArtist(unresolvedArtist(track.artist))
+                        if (severalArtists) menuExpanded = true else onOpenArtist(track.artistRef())
                     }
                 )
         )

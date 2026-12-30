@@ -16,21 +16,26 @@ class ArtistBiographyService(
     private val lore: ArtistLoreRepository,
     private val apple: AppleMusicEditorialRepository
 ) {
-    suspend fun biography(artistName: String, browseId: String, languageCode: String): ArtistBiography? = coroutineScope {
+    suspend fun biography(
+        artistName: String,
+        browseId: String,
+        languageCode: String,
+        releases: List<String>
+    ): ArtistBiography? = coroutineScope {
         val name = artistName.trim()
         if (name.length < 2) return@coroutineScope null
-        val wikipedia = async { quietly { lore.observe(name, browseId.trim(), languageCode).firstOrNull() } }
-        val appleBiography = async { quietly { appleBiography(name, languageCode) } }
+        val wikipedia = async { quietly { lore.observe(name, browseId.trim(), languageCode) { releases }.firstOrNull() } }
+        val appleBiography = async { quietly { appleBiography(name, languageCode, releases) } }
         listOfNotNull(appleBiography.await(), wikipedia.await())
             .fold(null as ArtistBiography?) { best, candidate ->
                 if (shouldReplaceArtistBiography(best, candidate, languageCode)) candidate else best
             }
     }
 
-    private suspend fun appleBiography(name: String, languageCode: String): ArtistBiography? {
+    private suspend fun appleBiography(name: String, languageCode: String, releases: List<String>): ArtistBiography? {
         val storefront = AppleStorefronts.normalize(ChartsCatalog.defaultRegionForLanguage(languageCode).country)
         return linkedSetOf(AppleStorefronts.language(languageCode), "en").firstNotNullOfOrNull { language ->
-            apple.artistHeader(storefront, name, language)?.let { appleArtistBiography(it, storefront, language) }
+            apple.artistHeader(storefront, name, language) { releases }?.let { appleArtistBiography(it, storefront, language) }
         }
     }
 

@@ -272,6 +272,19 @@ class ReliableArtistSearchTest {
         assertEquals(listOf("UC-official"), result.map { it.browseId })
     }
 
+    @Test
+    fun differentArtistsSharingTheSearchedNameAreAllKept() {
+        val popular = artist("Synthetic", "UC-popular", subscribers = "7M")
+        val quiet = artist("Synthetic", "UC-quiet", subscribers = "9K")
+        val result = mergeReliableArtistSearchResults(
+            query = "synthetic",
+            exactArtist = popular,
+            verifiedArtists = listOf(quiet, artist("Synthetics", "UC-near", subscribers = "50M"))
+        )
+
+        assertEquals(listOf("UC-popular", "UC-quiet"), result.map { it.browseId })
+    }
+
     private fun artist(
         name: String,
         browseId: String,

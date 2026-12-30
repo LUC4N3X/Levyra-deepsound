@@ -120,7 +120,10 @@ internal object YoutubeMusicArtistPage {
         val lines = columns.drop(1).flatMap { column -> artistText(column, "text").split(" • ", " · ") }
         val credits = if (videos) artistText(row, "subtitle").substringBefore(" • ") else lines.firstOrNull().orEmpty()
         val metadata = if (videos) artistText(row, "subtitle").split(" • ").drop(1) else lines.drop(1)
+        val artistId = artistObjects(if (videos) row.optJSONObject("subtitle") else columns.getOrNull(1), "browseEndpoint")
+            .firstNotNullOfOrNull { endpoint -> endpoint.optString("browseId").takeIf { it.startsWith("UC") } }
         return Track(id, title, credits.ifBlank { artist }, videoUrl = Track.watchUrlOf(id), artworkUrl = artistArt(row),
+            artistUrl = artistId?.let { "https://www.youtube.com/channel/$it" }.orEmpty(),
             durationMs = trackDurationMs(lines), musicVideo = videos || (includeMusicVideos && type == "MUSIC_VIDEO_TYPE_OMV"), viewCount = trackViewCount(metadata))
     }
 
