@@ -50,9 +50,25 @@ class SavedLyricsTest {
         LyricsRepository(respondWith("""{"plainLyrics":"First"}""")).lyricsFor(download)
         assertEquals(false, LyricsRepository(offline()).lyricsFor(download)?.synced)
 
-        LyricsRepository(respondWith("""{"syncedLyrics":"[00:01.25]First"}""")).lyricsFor(download)
+        LyricsRepository(respondWith("""{"syncedLyrics":"[00:00.00]First"}""")).lyricsFor(download)
 
         assertEquals(true, LyricsRepository(offline()).lyricsFor(download)?.synced)
+    }
+
+    @Test
+    fun `plain saved lyrics are looked up again once the connection is back`() = runBlocking {
+        val download = download()
+        LyricsRepository(respondWith("""{"plainLyrics":"First"}""")).lyricsFor(download)
+        val online = respondWith("""{"syncedLyrics":"[00:01.25]First"}""")
+        var connected = false
+        val repository = LyricsRepository(online.newBuilder().apply {
+            interceptors().add(0) { chain -> if (connected) chain.proceed(chain.request()) else throw IOException("offline") }
+        }.build())
+        assertEquals(false, repository.lyricsFor(download)?.synced)
+
+        connected = true
+
+        assertEquals(true, repository.lyricsFor(download)?.synced)
     }
 
     @Test

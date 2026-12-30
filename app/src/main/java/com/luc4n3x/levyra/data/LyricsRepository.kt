@@ -1357,9 +1357,7 @@ class LyricsRepository private constructor(
                     restore(alias)?.let { return it }
                 }
             }
-            if (query.online) {
-                restoreDownloadedLyrics(dao, query, now)?.let { return CacheLookup(result = it) }
-            }
+            restoreDownloadedLyrics(dao, query, now)?.let { return CacheLookup(result = it) }
         }
 
         val legacy = readLegacyCache(query.key)

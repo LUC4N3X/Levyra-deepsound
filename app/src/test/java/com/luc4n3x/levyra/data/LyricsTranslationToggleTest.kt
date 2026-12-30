@@ -200,7 +200,7 @@ class LyricsTranslationToggleTest {
         assertEquals("Buenos dias", restored.lines.single().text)
         assertTrue(restored.synced)
         assertTrue(restored.cached)
-        assertTrue(repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList().isEmpty())
+        assertEquals(listOf(restored), repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList())
     }
 
     @Test
