@@ -32,7 +32,7 @@ class LyricsRepository(
         if (track.title.isBlank()) return@withContext null
         val savedFile = savedLyricsFile(completedDownload(track) ?: track)
         val saved = savedFile?.let(::readSaved)
-        val resolved = cache[track.id] ?: saved?.takeIf { it.synced } ?: fetchOnline(track) ?: return@withContext saved
+        val resolved = saved?.takeIf { it.synced } ?: cache[track.id] ?: fetchOnline(track) ?: return@withContext saved
         if (resolved.isEmpty) return@withContext resolved
         cache[track.id] = resolved
         if (savedFile != null && (saved?.lines != resolved.lines || saved.synced != resolved.synced)) {

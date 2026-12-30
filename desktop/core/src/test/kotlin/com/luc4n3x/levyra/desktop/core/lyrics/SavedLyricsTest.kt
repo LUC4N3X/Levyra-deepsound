@@ -45,6 +45,17 @@ class SavedLyricsTest {
     }
 
     @Test
+    fun `lyrics already seen while streaming are saved when the download ends`() = runBlocking {
+        val download = download()
+        val repository = LyricsRepository(respondWith("""{"syncedLyrics":"[00:01.25]First"}"""))
+        repository.lyricsFor(stream)
+
+        repository.lyricsFor(download)
+
+        assertEquals("First", LyricsRepository(offline()).lyricsFor(download)?.lines?.single()?.text)
+    }
+
+    @Test
     fun `plain saved lyrics are replaced once synced ones are found`() = runBlocking {
         val download = download()
         LyricsRepository(respondWith("""{"plainLyrics":"First"}""")).lyricsFor(download)
