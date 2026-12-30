@@ -209,6 +209,7 @@ class AppleArtistPageTest {
 
         val latin = listOf("Loud Nights", "Live in the City")
         assertEquals(latin, select(latin, listOf("Loud Nights", "Unknown Album")))
+        assertEquals(latin, select(latin, listOf("Loud Nights (Deluxe)", "Live in the City [Remastered]")))
         assertEquals(latin, select(latin, emptyList()))
         assertEquals(latin, select(latin, listOf("群青", "夜に駆ける")))
         assertNull(select(latin, listOf("Slow Rivers", "Northern Light")))

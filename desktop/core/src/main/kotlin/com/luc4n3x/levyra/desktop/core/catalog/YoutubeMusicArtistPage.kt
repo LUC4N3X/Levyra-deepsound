@@ -29,8 +29,8 @@ internal object YoutubeMusicArtistPage {
         val name = chooseDesktopArtistName(ref.title.takeUnless { it == ref.url }.orEmpty(), artistText(header, "title"))
         if (name.isBlank()) return null
         val banner = artistArt(header)
-        val tracks = tracks(root, name, videos = false).take(50)
-        val videos = tracks(root, name, videos = true).take(20)
+        val tracks = tracks(root, name, videos = false).take(50).linkedTo(name, channelUrl(ref.id))
+        val videos = tracks(root, name, videos = true).take(20).linkedTo(name, channelUrl(ref.id))
         val shelves = shelves(root)
         val releaseCards = shelves.flatMap { shelf -> releases(shelf.renderer, shelf.type) }.distinctBy { it.second.id }
         val playlistCards = collections(root, CollectionKind.PLAYLIST)
@@ -127,7 +127,12 @@ internal object YoutubeMusicArtistPage {
 
     private fun artistUrl(credits: JSONObject?): String =
         artistObjects(credits, "browseEndpoint").map { it.optString("browseId") }.firstOrNull { it.startsWith("UC") }
-            ?.let { "https://www.youtube.com/channel/$it" }.orEmpty()
+            ?.let(::channelUrl).orEmpty()
+
+    fun channelUrl(id: String): String = "https://www.youtube.com/channel/$id"
+
+    fun List<Track>.linkedTo(artist: String, artistUrl: String): List<Track> =
+        map { if (it.artistUrl.isBlank() && it.artist.equals(artist, ignoreCase = true)) it.copy(artistUrl = artistUrl) else it }
 
     private fun trackDurationMs(lines: List<String>): Long {
         val duration = lines.firstOrNull(ArtistDuration::matches).orEmpty()
@@ -154,7 +159,7 @@ internal object YoutubeMusicArtistPage {
                     ?: return@mapNotNull null
             }
             val url = when (kind) {
-                CollectionKind.ARTIST -> "https://www.youtube.com/channel/$id"
+                CollectionKind.ARTIST -> channelUrl(id)
                 CollectionKind.ALBUM -> "https://music.youtube.com/browse/$id"
                 CollectionKind.PLAYLIST -> "https://music.youtube.com/playlist?list=$id"
             }

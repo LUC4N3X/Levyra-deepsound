@@ -189,12 +189,12 @@ class ArtistLoreRepository(
         val requestedBrowseId = browseId.trim()
         var stored = targetDao.get(key)
         if (stored == null && requestedBrowseId.isNotBlank()) {
-            stored = targetDao.findByBrowseId(requestedBrowseId, languageCode)
+            stored = targetDao.findByBrowseId(requestedBrowseId, languageCode, CACHE_KEY_VERSION)
         }
         if (stored == null && allowsArtistKeyFallback(requestedBrowseId)) {
-            stored = targetDao.findByArtistKey(artistKey, languageCode)
+            stored = targetDao.findByArtistKey(artistKey, languageCode, CACHE_KEY_VERSION)
         }
-        val valid = stored?.takeIf { it.staleUntil > now && it.isWikipediaEntry() && isCurrentEntry(it) } ?: return null
+        val valid = stored?.takeIf { it.staleUntil > now && it.isWikipediaEntry() } ?: return null
         memory[key] = valid
         targetDao.touch(valid.cacheKey, now)
         return valid
@@ -225,11 +225,11 @@ class ArtistLoreRepository(
             return memoryCandidate
         }
         val stored = if (requestedBrowseId.isNotBlank()) {
-            dao?.findBestByBrowseId(requestedBrowseId, excludedLanguages)
+            dao?.findBestByBrowseId(requestedBrowseId, excludedLanguages, CACHE_KEY_VERSION)
         } else {
-            dao?.findBestByArtistKey(artistKey, excludedLanguages)
+            dao?.findBestByArtistKey(artistKey, excludedLanguages, CACHE_KEY_VERSION)
         } ?: return null
-        if (stored.staleUntil <= now || !stored.isWikipediaEntry() || !isCurrentEntry(stored)) return null
+        if (stored.staleUntil <= now || !stored.isWikipediaEntry()) return null
         memory[stored.cacheKey] = stored
         dao?.touch(stored.cacheKey, now)
         return stored
@@ -991,8 +991,6 @@ class ArtistLoreRepository(
                 signals.instanceOf.any(MUSIC_GROUP_INSTANCE_IDS::contains) ||
                 entityDescriptionScore(record.descriptions.values.joinToString(" ")) > 0
         }
-
-        private fun isCurrentEntry(entry: ArtistLoreEntity): Boolean = entry.cacheKey.startsWith("$CACHE_KEY_VERSION|")
 
         internal fun allowsArtistKeyFallback(browseId: String): Boolean = browseId.trim().isBlank()
 

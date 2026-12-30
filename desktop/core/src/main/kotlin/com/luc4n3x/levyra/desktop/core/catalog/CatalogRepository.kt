@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.desktop.core.extractor.YoutubeMusicBrowse
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.domain.isSingleLike
 import com.luc4n3x.levyra.desktop.core.model.ArtistDetail
+import com.luc4n3x.levyra.desktop.core.catalog.YoutubeMusicArtistPage.linkedTo
 import com.luc4n3x.levyra.desktop.core.model.CatalogPage
 import com.luc4n3x.levyra.desktop.core.model.CollectionDetail
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
@@ -225,7 +226,7 @@ class CatalogRepository(
         if (artist.songsBrowseId.isBlank()) return@withContext emptyList()
         pagedTracks(artist.name, ARTIST_SONGS_LIMIT, ARTIST_SONGS_CONTINUATIONS) { continuation ->
             browseSongsPage(artist.songsBrowseId, continuation)
-        }
+        }.linkedTo(artist.name, artist.tracks.firstOrNull { it.artist.equals(artist.name, ignoreCase = true) }?.artistUrl.orEmpty())
     }
 
     private suspend fun browseSongsPage(browseId: String, continuation: String): JSONObject? {
@@ -301,7 +302,7 @@ class CatalogRepository(
                 val releases = expanded.flatMap { (type, page) -> page?.let { YoutubeMusicArtistPage.releases(it, type) }.orEmpty() }
                 val moreTracks = expanded.filter { it.first == ReleaseType.Unknown }.flatMap { (_, page) ->
                     page?.let { YoutubeMusicArtistPage.tracks(it, preview.name, videos = false) }.orEmpty()
-                }
+                }.linkedTo(preview.name, YoutubeMusicArtistPage.channelUrl(id))
                 val artist = preview.copy(
                     tracks = (preview.tracks + moreTracks).distinctBy { it.id }.take(50),
                     albums = (preview.albums + releases.filter { it.first == ReleaseType.Album }.map { it.second }).distinctBy { it.id },

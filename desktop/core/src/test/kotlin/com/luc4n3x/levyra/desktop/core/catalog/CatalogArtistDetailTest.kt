@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.desktop.core.catalog
 
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.desktop.core.model.Track
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,6 +37,19 @@ class CatalogArtistDetailTest {
         assertEquals(expected, artist.tracks.single().viewCount)
         assertEquals(202_000L, artist.tracks.single().durationMs)
         assertEquals(ref.url, artist.tracks.single().artistUrl)
+    }
+
+    @Test
+    fun onlySongsOfThePageArtistInheritItsChannel() {
+        val tracks = with(YoutubeMusicArtistPage) {
+            listOf(
+                Track("1", "Song", "Synthetic", videoUrl = ""),
+                Track("2", "Duet", "Another", videoUrl = ""),
+                Track("3", "Linked", "Synthetic", videoUrl = "", artistUrl = channelUrl("UCother"))
+            ).linkedTo("synthetic", channelUrl("UCquiet"))
+        }
+
+        assertEquals(listOf("UCquiet", "Another", "UCother"), tracks.map { it.artistRef().id })
     }
 
     @Test
