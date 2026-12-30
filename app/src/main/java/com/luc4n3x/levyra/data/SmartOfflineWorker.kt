@@ -59,7 +59,7 @@ class SmartOfflineWorker(
         if (manualDownloadActive) return@withLock Result.success()
 
         val now = System.currentTimeMillis()
-        val ranked = loadRankedCandidates(database, settings, now, preferences.smartOfflineRemovedTracks())
+        val ranked = loadRankedCandidates(database, settings, now, currentExclusion(database, preferences))
             .filterNot { it.candidate.track.isPersonalCollectionTrack() }
         if (!shouldRunSmartOffline(settings, ranked.size, manualDownloadActive)) {
             return@withLock Result.success()
@@ -91,7 +91,7 @@ class SmartOfflineWorker(
             if (!preferences.smartOfflineSettings().enabled || hasActiveManualDownload(database)) {
                 return@forEach
             }
-            download(candidate)
+            if (!currentExclusion(database, preferences)(candidate.candidate)) download(candidate)
         }
         enforceStorageLimit(database, ranked, settings.storageLimitBytes, currentMediaId, activeTrackKeys)
         preferences.setSmartOfflineSettings(
@@ -104,7 +104,7 @@ class SmartOfflineWorker(
         database: LevyraDatabase,
         settings: LevyraSmartOfflineSettings,
         now: Long,
-        removedTrackKeys: Set<String>
+        isExcluded: (SmartOfflineCandidate) -> Boolean
     ): List<RankedSmartOfflineCandidate> {
         val events = database.listenEventsDao().latest(CANDIDATE_LIMIT)
         val lifetime = database.listenLifetimeDao().topTracks(CANDIDATE_LIMIT)
@@ -181,10 +181,16 @@ class SmartOfflineWorker(
                 estimatedSizeBytes = estimateTrackBytes(track.durationMs)
             )
         }
+        return rankSmartOfflineCandidates(candidates, settings, now, isExcluded)
+    }
+
+    private suspend fun currentExclusion(
+        database: LevyraDatabase,
+        preferences: LevyraPreferences
+    ): (SmartOfflineCandidate) -> Boolean {
+        val removed = preferences.smartOfflineRemovedTracks()
         val blocked = ContentFilterRules(blockedTrackKeys = database.blockedTracksDao().all().map { it.trackKey })
-        return rankSmartOfflineCandidates(candidates, settings, now) {
-            it.key in removedTrackKeys || blocked.reasonFor(it.track) != null
-        }
+        return { it.key in removed || blocked.reasonFor(it.track) != null }
     }
 
     private suspend fun download(candidate: RankedSmartOfflineCandidate) {

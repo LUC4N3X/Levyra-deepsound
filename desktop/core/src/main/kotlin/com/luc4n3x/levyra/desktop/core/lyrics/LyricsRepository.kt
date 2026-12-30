@@ -65,8 +65,8 @@ class LyricsRepository(
     }
 
     private fun writeSaved(file: Path, lyrics: Lyrics) {
-        val partial = file.resolveSibling("${file.fileName}.part")
         try {
+            val partial = Files.createTempFile(file.parent, "lyrics-", ".part")
             Files.writeString(partial, LrcParser.format(lyrics))
             Files.move(partial, file, StandardCopyOption.REPLACE_EXISTING)
         } catch (error: IOException) {

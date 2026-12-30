@@ -202,6 +202,14 @@ class LyricsTranslationToggleTest {
         assertTrue(restored.cached)
         assertEquals(listOf(restored), repository.observe("Song", "Artist", 180L, languageCode = "pt", allowNetwork = false).toList())
 
+        val seenInEnglish = repository.serializeResult(
+            LyricsRepository.LyricsResult(
+                synced = true, lines = listOf(line.copy(translated = "Good morning")), provider = "LRCLIB", confidence = 90, cached = false
+            )
+        )
+        cacheDao.upsert(checkNotNull(cacheDao.get("download")).copy(languageCode = "en", payload = seenInEnglish))
+        assertEquals("", repository.observe("Song", "Artist", 180L, languageCode = "fr").first().lines.single().translated)
+
         cacheDao.notFound = checkNotNull(cacheDao.get("download")).copy(cacheKey = "not-found", languageCode = "es", payload = "", negative = true)
         assertEquals("Buenos dias", repository.observe("Song", "Artist", 180L, languageCode = "es").toList().single().lines.single().text)
     }

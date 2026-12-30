@@ -1359,7 +1359,7 @@ class LyricsRepository private constructor(
 
             val allowAliasFallback = preferences?.lyricsProviderOrdering()?.isDefault != false
             if (allowAliasFallback) {
-                val alias = findCacheAlias(dao, query, query.languageCode, query.translate)
+                val alias = findCacheAlias(dao, query, anyLanguage = false)
                 if (alias != null && alias.cacheKey != query.key) {
                     restore(alias)?.let { return it }
                 }
@@ -1400,30 +1400,40 @@ class LyricsRepository private constructor(
     private suspend fun findCacheAlias(
         dao: LyricsCacheDao,
         query: QuerySpec,
-        languageCode: String,
-        translate: Boolean
+        anyLanguage: Boolean
     ): LyricsCacheEntity? {
         val titleKey = LyricsMatcher.normalize(query.requestedTitle)
         val artistKey = LyricsMatcher.normalize(query.requestedArtist)
         if (titleKey.isBlank() || artistKey.isBlank()) return null
         val durationBucket = query.durationSec.coerceAtLeast(0L) / 5L
+        val shortest = (durationBucket - 1L).coerceAtLeast(0L)
+        val longest = durationBucket + 1L
         return runCatching {
-            dao.findBestPositive(
-                titleKey = titleKey,
-                artistKey = artistKey,
-                durationBucket = durationBucket,
-                minimumDurationBucket = (durationBucket - 1L).coerceAtLeast(0L),
-                maximumDurationBucket = durationBucket + 1L,
-                languageCode = languageCode.lowercase(Locale.ROOT),
-                translate = translate
-            )
+            if (anyLanguage) {
+                dao.findBestPositiveForOffline(titleKey, artistKey, durationBucket, shortest, longest)
+            } else {
+                dao.findBestPositive(
+                    titleKey = titleKey,
+                    artistKey = artistKey,
+                    durationBucket = durationBucket,
+                    minimumDurationBucket = shortest,
+                    maximumDurationBucket = longest,
+                    languageCode = query.languageCode.lowercase(Locale.ROOT),
+                    translate = query.translate
+                )
+            }
         }.getOrNull()
     }
 
     private suspend fun restoreDownloadedLyrics(dao: LyricsCacheDao, query: QuerySpec): LyricsResult? {
-        val row = findCacheAlias(dao, query, DOWNLOAD_LYRICS_LANGUAGE, translate = false) ?: return null
+        if (preferences?.lyricsProviderOrdering()?.isDefault == false) return null
+        val row = findCacheAlias(dao, query, anyLanguage = true) ?: return null
         val stored = readCacheRow(dao, row, System.currentTimeMillis()) ?: return null
-        return cleanAndEnrich(stored, query.languageCode).takeIf { it.lines.isNotEmpty() }
+        val original = stored.copy(
+            lines = stored.lines.map { it.copy(translated = "") },
+            translationState = LyricsTranslationState.DISABLED
+        )
+        return cleanAndEnrich(original, query.languageCode).takeIf { it.lines.isNotEmpty() }
     }
 
     private fun shouldRefresh(
