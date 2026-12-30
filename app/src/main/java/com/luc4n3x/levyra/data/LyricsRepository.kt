@@ -1556,7 +1556,6 @@ class LyricsRepository private constructor(
 
     internal suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
         if (now - lastPrunedAt < PRUNE_INTERVAL_MS) return
-        lastPrunedAt = now
         val downloaded = dao.downloadedSongs().mapTo(HashSet()) {
             LyricsMatcher.normalize(it.title) to LyricsMatcher.normalize(it.artist)
         }
@@ -1565,6 +1564,7 @@ class LyricsRepository private constructor(
             .partition { it.expiresAt < if (it.negative) now else now - STALE_CACHE_TTL_MS }
         val evicted = expired + live.take((live.size - MAX_ROOM_CACHE_ENTRIES).coerceAtLeast(0))
         evicted.map { it.cacheKey }.chunked(MAX_KEYS_PER_DELETE).forEach { dao.deleteAll(it) }
+        lastPrunedAt = now
     }
 
     internal fun serializeResult(result: LyricsResult): String {

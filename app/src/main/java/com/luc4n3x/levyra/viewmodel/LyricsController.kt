@@ -518,7 +518,7 @@ internal class LyricsController(
         val identityKey = com.luc4n3x.levyra.data.locallibrary.localMediaIdentityKey(track)
             ?: state.localLibrary.catalog.mediaByUri[track.streamUrl]?.identityKey
         val libraryLyrics = identityKey?.let {
-            runCatching {
+            com.luc4n3x.levyra.data.runCatchingPreservingCancellation {
                 com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository.get(context).embeddedLyrics(it)
             }.getOrNull()
         }.orEmpty()
