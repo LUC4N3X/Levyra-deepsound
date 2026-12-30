@@ -69,13 +69,12 @@ class SmartOfflineTest {
     @Test
     fun `songs the user deleted or blocked are not downloaded again`() {
         val videoId = "dQw4w9WgXcQ"
+        val blocked = ContentFilterRules(blockedTrackKeys = contentTrackKeys(track(videoId)))
         val ranked = rankSmartOfflineCandidates(
             candidates = listOf(candidate("deleted", favorite = true), candidate(videoId, favorite = true), candidate("kept")),
             settings = enabled,
-            nowMs = now,
-            removedTrackKeys = setOf("deleted"),
-            contentFilter = ContentFilterRules(blockedTrackKeys = contentTrackKeys(track(videoId)))
-        )
+            nowMs = now
+        ) { it.key == "deleted" || blocked.reasonFor(it.track) != null }
 
         assertEquals(listOf("kept"), ranked.map { it.candidate.key })
     }

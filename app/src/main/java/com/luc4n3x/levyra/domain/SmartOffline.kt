@@ -99,8 +99,7 @@ fun rankSmartOfflineCandidates(
     candidates: List<SmartOfflineCandidate>,
     settings: LevyraSmartOfflineSettings,
     nowMs: Long,
-    removedTrackKeys: Set<String> = emptySet(),
-    contentFilter: ContentFilterRules = ContentFilterRules.Inactive
+    isExcluded: (SmartOfflineCandidate) -> Boolean = { false }
 ): List<RankedSmartOfflineCandidate> {
     val excludedArtists = settings.excludedArtists.normalizeExclusions()
     return candidates.asSequence()
@@ -108,8 +107,7 @@ fun rankSmartOfflineCandidates(
             candidate.key.isNotBlank() &&
                 candidate.track.id.isNotBlank() &&
                 candidate.track.artist.normalizedSmartOfflineName() !in excludedArtists &&
-                candidate.key !in removedTrackKeys &&
-                contentFilter.reasonFor(candidate.track) == null
+                !isExcluded(candidate)
         }
         .distinctBy(SmartOfflineCandidate::key)
         .map { candidate -> RankedSmartOfflineCandidate(candidate, candidate.smartOfflineScore(settings, nowMs)) }

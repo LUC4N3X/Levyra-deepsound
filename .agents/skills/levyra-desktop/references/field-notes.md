@@ -196,3 +196,10 @@
 - The sweep may only trust a download list that names every download. A corrupt or empty
   list is moved to `.invalid`, and the next download saves a new list that decodes fine but
   misses the older ones, so the sweep stays off while an `.invalid` copy exists.
+
+## Android files compiled by desktop (PR #1753, 2026-12)
+
+- `sharedAndroidSources` in `desktop/app/build.gradle.kts` lists the Android files that
+  desktop compiles too, such as `SmartOffline.kt`. There `Track` is the Android class and
+  some helpers are missing, like the `reasonFor(track)` extension. Check that list before
+  a shared file starts using another Android class, and pass a lambda instead.

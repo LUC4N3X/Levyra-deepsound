@@ -30,6 +30,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.buildSmartOfflinePlan
 import com.luc4n3x.levyra.domain.normalizedSmartOfflineName
 import com.luc4n3x.levyra.domain.rankSmartOfflineCandidates
+import com.luc4n3x.levyra.domain.reasonFor
 import com.luc4n3x.levyra.domain.smartOfflineConstraintSpec
 import com.luc4n3x.levyra.domain.shouldRunSmartOffline
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
@@ -181,7 +182,9 @@ class SmartOfflineWorker(
             )
         }
         val blocked = ContentFilterRules(blockedTrackKeys = database.blockedTracksDao().all().map { it.trackKey })
-        return rankSmartOfflineCandidates(candidates, settings, now, removedTrackKeys, blocked)
+        return rankSmartOfflineCandidates(candidates, settings, now) {
+            it.key in removedTrackKeys || blocked.reasonFor(it.track) != null
+        }
     }
 
     private suspend fun download(candidate: RankedSmartOfflineCandidate) {
