@@ -365,8 +365,10 @@ changes.
 ## Lyrics of downloaded songs (issue #1752, 2026-12)
 
 - A download caches its lyrics with an empty `languageCode`, while the player asks
-  for the app language, and the DAO matches the language exactly. The player falls
-  back to `DOWNLOAD_LYRICS_LANGUAGE`, or the saved lyrics are never found offline.
+  for the app language, and `findBestPositive` matches the language exactly. When it
+  finds nothing, `restoreDownloadedLyrics` searches the rows of every language and
+  drops their translation. Never narrow it to one language, because a download
+  reuses lyrics already cached in another one.
 - An M4A gets its lyrics back from its own tags through `readEmbeddedLyrics`. A
   FLAC, or a download made with metadata turned off, only has the cached row, so
   `pruneRoomCache` skips rows whose title and artist match a download, for both

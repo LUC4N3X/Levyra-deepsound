@@ -1561,14 +1561,16 @@ class LyricsRepository private constructor(
 
     internal suspend fun pruneRoomCache(dao: LyricsCacheDao, now: Long) {
         if (now - lastPrunedAt < PRUNE_INTERVAL_MS) return
-        val downloaded = dao.downloadedSongs().mapTo(HashSet()) {
-            LyricsMatcher.normalize(it.title) to LyricsMatcher.normalize(it.artist)
+        inTransaction {
+            val downloaded = dao.downloadedSongs().mapTo(HashSet()) {
+                LyricsMatcher.normalize(it.title) to LyricsMatcher.normalize(it.artist)
+            }
+            val (expired, live) = dao.evictionOrder()
+                .filterNot { !it.negative && downloaded.contains(it.titleKey to it.artistKey) }
+                .partition { it.expiresAt < if (it.negative) now else now - STALE_CACHE_TTL_MS }
+            val evicted = expired + live.take((live.size - MAX_ROOM_CACHE_ENTRIES).coerceAtLeast(0))
+            evicted.map { it.cacheKey }.chunked(MAX_KEYS_PER_DELETE).forEach { dao.deleteAll(it) }
         }
-        val (expired, live) = dao.evictionOrder()
-            .filterNot { !it.negative && downloaded.contains(it.titleKey to it.artistKey) }
-            .partition { it.expiresAt < if (it.negative) now else now - STALE_CACHE_TTL_MS }
-        val evicted = expired + live.take((live.size - MAX_ROOM_CACHE_ENTRIES).coerceAtLeast(0))
-        evicted.map { it.cacheKey }.chunked(MAX_KEYS_PER_DELETE).forEach { dao.deleteAll(it) }
         lastPrunedAt = now
     }
 
