@@ -238,7 +238,7 @@ class OfflineDownloadController(
             permits.withPermit {
                 download(id)
             }
-            store.record(id)?.takeIf { it.isPlayable }?.let { saveLyrics(it.playableTrack()) }
+            store.record(id)?.takeIf { it.isPlayable }?.let { scope.launch { saveLyrics(it.playableTrack()) } }
         }.also { job ->
             job.invokeOnCompletion { jobs.remove(id, job) }
         }

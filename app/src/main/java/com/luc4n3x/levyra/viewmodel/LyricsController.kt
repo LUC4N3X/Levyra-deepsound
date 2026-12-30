@@ -523,7 +523,8 @@ internal class LyricsController(
             }.getOrNull()
         }.orEmpty()
         val raw = libraryLyrics.ifBlank {
-            state.downloads.firstOrNull { it.uri.isNotBlank() && (it.trackId == track.id || it.uri == track.streamUrl) }
+            val saved = state.downloads.filter { it.uri.isNotBlank() }
+            (saved.firstOrNull { it.uri == track.streamUrl } ?: saved.firstOrNull { it.trackId == track.id })
                 ?.let { com.luc4n3x.levyra.data.locallibrary.LocalDeepTagReader.readEmbeddedLyrics(context, it.uri) }
                 .orEmpty()
         }.trim()

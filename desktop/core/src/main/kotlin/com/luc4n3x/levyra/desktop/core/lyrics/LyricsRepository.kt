@@ -30,14 +30,14 @@ class LyricsRepository(
 
     suspend fun lyricsFor(track: Track): Lyrics? = withContext(dispatcher) {
         if (track.title.isBlank()) return@withContext null
-        val savedFile = savedLyricsFile(completedDownload(track) ?: track)
+        val download = completedDownload(track) ?: track
+        val savedFile = savedLyricsFile(download)
         val saved = savedFile?.let(::readSaved)
         val resolved = saved?.takeIf { it.synced } ?: cache[track.id] ?: fetchOnline(track) ?: return@withContext saved
         if (resolved.isEmpty) return@withContext resolved
         cache[track.id] = resolved
-        if (savedFile != null && (saved?.lines != resolved.lines || saved.synced != resolved.synced)) {
-            writeSaved(savedFile, resolved)
-        }
+        val changed = saved?.lines != resolved.lines || saved.synced != resolved.synced
+        if (savedFile != null && changed && Files.exists(Path.of(download.offlinePath))) writeSaved(savedFile, resolved)
         resolved
     }
 

@@ -189,8 +189,10 @@ class SmartOfflineWorker(
         preferences: LevyraPreferences
     ): (SmartOfflineCandidate) -> Boolean {
         val removed = preferences.smartOfflineRemovedTracks()
-        val blocked = ContentFilterRules(blockedTrackKeys = database.blockedTracksDao().all().map { it.trackKey })
-        return { it.key in removed || blocked.reasonFor(it.track) != null }
+        val blockedKeys = database.blockedTracksDao().all().map { it.trackKey }
+        val blockedIds = blockedKeys.mapTo(hashSetOf()) { it.substringAfter(':') }
+        val blocked = ContentFilterRules(blockedTrackKeys = blockedKeys)
+        return { it.key in removed || it.track.id in blockedIds || blocked.reasonFor(it.track) != null }
     }
 
     private suspend fun download(candidate: RankedSmartOfflineCandidate) {

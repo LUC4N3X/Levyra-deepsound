@@ -83,6 +83,20 @@ class SavedLyricsTest {
     }
 
     @Test
+    fun `nothing is written when the download is deleted during the lookup`() = runBlocking {
+        val download = download()
+        val audio = java.nio.file.Path.of(download.offlinePath)
+        val online = respondWith("""{"syncedLyrics":"[00:01.25]First"}""")
+        val repository = LyricsRepository(online.newBuilder().apply {
+            interceptors().add(0) { chain -> chain.proceed(chain.request()).also { Files.deleteIfExists(audio) } }
+        }.build())
+
+        repository.lyricsFor(download)
+
+        assertFalse(Files.exists(savedLyricsPath(audio)))
+    }
+
+    @Test
     fun `nothing is written next to the user's own files`() = runBlocking {
         val own = download().copy(videoUrl = "")
         LyricsRepository(respondWith("""{"syncedLyrics":"[00:01.25]First"}""")).lyricsFor(own)
