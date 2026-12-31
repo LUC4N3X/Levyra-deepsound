@@ -137,10 +137,10 @@ with its own playback, packaging, versioning, and release lifecycle.
 ### Settled product decisions
 
 - Adding songs to an existing playlist skips the ones already there, and the import screen offers an explicit choice to add duplicates.
-- When a song cannot be played, try the other available providers, then stop on it with an error. Skipping to the next song is an opt-in setting, off by default, that stops after 3 skips in a row. A song restored as paused is never skipped.
+- When a song cannot be played on Android, try the other available providers, then stop on it with an error. Skipping to the next song is an opt-in setting, off by default, that stops after 3 skips in a row. A song restored as paused is never skipped. Desktop has no such setting yet. It moves to the next song and stops once every song in the queue has failed.
 - When a store of user data cannot be read, the action that would write it fails and the original content is kept. Never treat an unreadable store as empty.
 - Legal terms are the exception to "an update never changes": existing users accept them too, and playback stays blocked on every surface until they do.
-- A support request may open by itself once after an update, never on a fresh install and never next to another prompt. It may read a public total from a server run by the project, only while it is visible and without sending user data.
+- The donation sheet may open by itself once after an update, never on a fresh install and never next to another prompt. It may read a public total from a server run by the project, only while it is visible and without sending user data. The separate Android request for a GitHub star follows `SupportPromptSchedule`, which allows opens 1, 11, 21, 31, 41, and 51 of each version until the user answers it.
 
 ## Architecture boundaries
 

@@ -238,5 +238,10 @@ runs the command.
 A green canary does not prove playback on a phone, and emulator times say nothing
 about a physical device.
 
+The size commands read the latest published release, so they give the baseline and
+not the size of a pull request. To measure a change, build the same artifact from
+the base and from the head with the same configuration and compare the two files.
+Update the size rows after each release.
+
 Update [`TASKS.md`](TASKS.md) when activating a phase. Update this roadmap only
 when the ordered outcomes, risks, or exit criteria themselves change.
