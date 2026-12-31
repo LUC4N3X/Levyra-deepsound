@@ -10,7 +10,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.luc4n3x.levyra.ui.components.LevyraExpressiveIconButton
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -38,8 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -139,8 +136,6 @@ import com.luc4n3x.levyra.domain.PlaylistCoverMode
 import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.ui.i18n.label
 import com.luc4n3x.levyra.domain.Track
-import com.luc4n3x.levyra.domain.containsTracks
-import com.luc4n3x.levyra.domain.orderedLike
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.formatSmartOfflineSongCount
@@ -603,104 +598,6 @@ internal fun LibraryEmpty(
             )
         }
     }
-}
-
-@Composable
-internal fun AddTracksToPlaylistDialog(
-    tracks: List<Track>,
-    playlists: List<Playlist>,
-    onDismiss: () -> Unit,
-    onAdd: (String) -> Unit,
-    onCreate: (String) -> Unit,
-    title: String? = null,
-    presentLabel: String = "",
-    isPresent: (Playlist) -> Boolean = { it.containsTracks(tracks) }
-) {
-    val strings = LocalLevyraStrings.current
-    var creating by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
-    val openingOrder = remember { playlists.map { it.id } }
-    val orderedPlaylists = remember(playlists) { playlists.orderedLike(openingOrder) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                title ?: if (tracks.size == 1) strings.addToPlaylist
-                else "${strings.addToPlaylist} · ${strings.formatTrackCount(tracks.size)}"
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                if (creating) {
-                    OutlinedTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
-                        label = { Text(strings.playlistName) }
-                    )
-                } else {
-                    TextButton(onClick = { creating = true }) {
-                        Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null)
-                        Spacer(Modifier.width(7.dp))
-                        Text(strings.createNewPlaylist)
-                    }
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        items(orderedPlaylists, key = { it.id }, contentType = { "LibraryActions-playlists" }) { playlist ->
-                            val present = remember(playlist, tracks) { isPresent(playlist) }
-                            Surface(
-                                color = Color.Transparent,
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth().selectable(
-                                    selected = present,
-                                    enabled = !present,
-                                    onClick = { onAdd(playlist.id) }
-                                )
-                            ) {
-                                Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.AutoMirrored.Rounded.QueueMusic, contentDescription = null, tint = LevyraMuted)
-                                    Spacer(Modifier.width(10.dp))
-                                    Text(
-                                        playlist.name,
-                                        color = if (present) LevyraMuted else LevyraText,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (present) {
-                                        Spacer(Modifier.width(8.dp))
-                                        if (presentLabel.isNotBlank()) {
-                                            Text(presentLabel, color = LevyraMuted, fontSize = 12.sp, maxLines = 1)
-                                            Spacer(Modifier.width(8.dp))
-                                        }
-                                        Icon(Icons.Rounded.Check, contentDescription = null, tint = LevyraCyan)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            if (creating) {
-                TextButton(
-                    onClick = {
-                        if (name.isNotBlank()) {
-                            onCreate(name.trim())
-                            name = ""
-                            creating = false
-                        }
-                    },
-                    enabled = name.isNotBlank()
-                ) { Text(strings.createAndAdd) }
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(strings.close) } }
-    )
 }
 
 @Composable

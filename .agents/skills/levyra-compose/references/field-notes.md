@@ -207,3 +207,6 @@ Hard limits and traps found in Levyra Compose code.
   playlist, so a list that stays open while songs are added would move the row
   just tapped to the top. `AddTracksToPlaylistDialog` keeps the order it had
   when it opened through `orderedLike`, with playlists created meanwhile first.
+- The picker is a sheet in its own file, `ui/library/AddTracksToPlaylistDialog.kt`.
+  Skins get their look from `HomeStudioSkinTokens.current()`, so a new skin needs
+  no code there. The desktop dialog is `ui/screens/AddToPlaylistDialog.kt`.

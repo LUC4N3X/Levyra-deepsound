@@ -5421,8 +5421,8 @@ private fun AlbumOverlay(
                 presentLabel = albumCopy.inPlaylist,
                 isPresent = { it.containsAlbum(album) },
                 onDismiss = { albumPlaylistPicker = false },
-                onAdd = { playlistId -> onAddAlbumToPlaylist(playlistId) },
-                onCreate = { name -> onCreatePlaylistWithAlbum(name) }
+                onAdd = onAddAlbumToPlaylist,
+                onCreate = onCreatePlaylistWithAlbum
             )
         }
 

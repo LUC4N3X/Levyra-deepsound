@@ -49,7 +49,6 @@ import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
 import com.luc4n3x.levyra.desktop.app.state.QueueStart
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
-import com.luc4n3x.levyra.desktop.app.ui.components.AddToPlaylistDialog
 import com.luc4n3x.levyra.desktop.app.ui.components.DesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.DownloadActions
@@ -61,6 +60,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.screens.LegalTermsScreen
+import com.luc4n3x.levyra.desktop.app.ui.screens.AddToPlaylistDialog
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
 import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.legalTermsRequired

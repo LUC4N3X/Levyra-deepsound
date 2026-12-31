@@ -1,4 +1,4 @@
-package com.luc4n3x.levyra.desktop.app.ui
+package com.luc4n3x.levyra.desktop.app.ui.screens
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -11,7 +11,6 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.use
-import com.luc4n3x.levyra.desktop.app.ui.components.AddToPlaylistDialog
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
@@ -52,13 +51,13 @@ class AddToPlaylistDialogTest {
         }
     }.use { scene ->
         scene.settle()
-        assertTrue(scene.marks("Morning · 1"))
-        assertFalse(scene.marks("Evening · 0"))
+        assertTrue(scene.marks("Morning"))
+        assertFalse(scene.marks("Evening"))
 
-        scene.click("Evening · 0")
-        scene.click("Night · 0")
-        assertTrue(scene.marks("Evening · 1"))
-        assertTrue(scene.marks("Night · 1"))
+        scene.click("Evening")
+        scene.click("Night")
+        assertTrue(scene.marks("Evening"))
+        assertTrue(scene.marks("Night"))
         assertEquals(0, closed)
 
         scene.click(strings.close)

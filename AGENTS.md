@@ -122,6 +122,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Issue replies: thanks, the cause in one or two sentences, and the fixing PR.
 - `docs/RELEASE_NOTES.md` lists only what changed and was fixed: no untested-device caveats, no emoji, no decorative markers; keep `## Validation` with one or two factual lines.
 - Text for the owner or for publication gets one pass with `inkblood`, read in full each time.
+- Every time code is written, use the user-scope `code-humanizer` and `unslop-code` skills together, next to Ponytail and outside the two-skill cap: guard and build mode before the first edit, then an audit of the whole diff before the commit. Where they are not installed, "Code without AI tells" is the checklist.
 - Every verified lesson goes into `.agents/skills/<skill>/references/field-notes.md` in the same PR as the work.
 - Run the fast gate with Python 3.14 (`py -3.14` on Windows), because 3.10 fails `validate_ai_efficiency`. Never pass `--no-daemon` to `./gradlew`, and never pipe Gradle into `tail` or `grep` without keeping its exit status.
 - Builds with neither `-PlevyraFdroidBuild=true` nor `YOUTUBE_INNERTUBE_API_KEY` / `youtubeInnertubeApiKey` cannot load Android InnerTube album tracks because no key is configured; when either key path is active, those failures require investigation. Desktop local and Apple Music album failures do not depend on this key and require normal investigation.
