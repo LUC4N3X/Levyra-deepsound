@@ -70,3 +70,5 @@
   `GITHUB_TOKEN` fires no `release` event. `winget.yml` therefore polls on `schedule`.
 - A scheduled publisher must count closed pull requests as already sent, or it reopens a rejected
   one every day. Only a manual run passes `-RetryClosed`.
+- The `windows-latest` image ships WinGet 1.11.510, where `winget validate` fails on 1.28
+  manifests with a schema header warning. The workflow installs the current WinGet first.

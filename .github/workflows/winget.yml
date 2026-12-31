@@ -59,14 +59,12 @@ jobs:
           "test=$("$test".ToLower())" >> $env:GITHUB_OUTPUT
           Write-Host "::notice::Levyra $version, winget-pkgs status: $status"
 
-      - name: Make WinGet available
+      - name: Install the current WinGet
         if: steps.release.outputs.test == 'true'
         shell: pwsh
         run: |
-          if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-            Install-Module Microsoft.WinGet.Client -Force -Scope CurrentUser
-            Repair-WinGetPackageManager -Latest -Force
-          }
+          Install-Module Microsoft.WinGet.Client -Force -Scope CurrentUser
+          Repair-WinGetPackageManager -Latest -Force
           winget --version
           winget settings --enable LocalManifestFiles
 
