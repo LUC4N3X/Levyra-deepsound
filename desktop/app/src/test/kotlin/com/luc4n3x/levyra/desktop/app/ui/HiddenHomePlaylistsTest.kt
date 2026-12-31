@@ -1,6 +1,8 @@
 package com.luc4n3x.levyra.desktop.app.ui
 
+import com.luc4n3x.levyra.desktop.app.state.DiscoverUiState
 import com.luc4n3x.levyra.desktop.app.ui.screens.HomeExclusions
+import com.luc4n3x.levyra.desktop.core.charts.EditorialShelf
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.moods.MoodPlaylist
 import com.luc4n3x.levyra.desktop.core.moods.MoodShelf
@@ -32,5 +34,17 @@ class HiddenHomePlaylistsTest {
         assertTrue(exclusions.excludes(track("bbbbbbbbbbb", "Second")))
         assertFalse(exclusions.blocks(track("bbbbbbbbbbb", "Second")))
         assertFalse(exclusions.excludes(track("ccccccccccc", "First")))
+
+        val excluded = track("bbbbbbbbbbb", "Second")
+        val shown = exclusions.visible(
+            DiscoverUiState(
+                tracks = listOf(blocked, excluded),
+                freshCurrents = listOf(blocked, excluded),
+                genres = listOf(EditorialShelf("pop", "Pop", listOf(blocked, excluded)), EditorialShelf("rock", "Rock", listOf(blocked)))
+            )
+        )
+        assertEquals(listOf(excluded), shown.tracks)
+        assertTrue(shown.freshCurrents.isEmpty())
+        assertEquals(listOf(EditorialShelf("pop", "Pop", listOf(excluded))), shown.genres)
     }
 }

@@ -147,12 +147,7 @@ fun HomeScreen(
     }
     val suggestedTracks = remember(discover.tracks, exclusions) { discover.tracks.filterNot(exclusions::excludes) }
     val favorites = remember(library.favorites, exclusions) { library.favorites.filterNot(exclusions::blocks) }
-    val shownDiscover = remember(discover, exclusions) {
-        discover.copy(
-            tracks = discover.tracks.filterNot(exclusions::blocks),
-            freshCurrents = discover.freshCurrents.filterNot(exclusions::excludes)
-        )
-    }
+    val shownDiscover = remember(discover, exclusions) { exclusions.visible(discover) }
     val shownFeed = remember(feed, exclusions) { feed.copy(videos = feed.videos.filterNot(exclusions::excludes)) }
     val knownIds = remember(library.history, library.favorites) {
         (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
