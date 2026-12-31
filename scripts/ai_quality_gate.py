@@ -64,6 +64,9 @@ ROOT_GRADLE_FILES = {
 }
 ANDROID_SOURCE_PREFIXES = ("app/", "providers/youtube/player-analysis/", "skins/")
 ANDROID_PROVIDER_SOURCE = re.compile(r"^providers/[^/]+/android/")
+LEVYRA_APP_PATH = "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
+LOWER_LAYER_SOURCE_RE = re.compile(r"^app/src/main/java/com/luc4n3x/levyra/(?:data|domain|player)/")
+UPPER_LAYER_IMPORT_RE = re.compile(r"^import com\.luc4n3x\.levyra\.(?:viewmodel|ui(?!\.i18n\.))\.")
 
 
 @dataclass(frozen=True)
@@ -193,12 +196,18 @@ def forbidden_path_findings(paths: Iterable[str], allowlist: set[str]) -> list[s
 def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
     findings: list[str] = []
     literals_need_quotes = Path(source).suffix.lower() in QUOTED_LITERAL_SOURCE_SUFFIXES
+    lower_layer = LOWER_LAYER_SOURCE_RE.match(source) is not None
     for line_number, line in enumerate(lines, start=1):
         value = line.strip()
         if value.startswith(("+++", "---")):
             continue
         if value.startswith(("<<<<<<<", "=======", ">>>>>>>")):
             findings.append(f"{source}:{line_number}: unresolved conflict marker")
+        if lower_layer and UPPER_LAYER_IMPORT_RE.match(value):
+            findings.append(
+                f"{source}: data, domain and player must not use '{value}'; "
+                "pass the value in as a parameter or move the shared type to domain"
+            )
         lowered = value.lower()
         for marker in PRIVATE_KEY_MARKERS:
             if marker.lower() in lowered:
@@ -314,6 +323,26 @@ def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
             if path not in allowlist:
                 findings.append(f"binary change requires an allowlist entry: {path}")
     return sorted(set(findings))
+
+
+def levyra_app_growth_findings(numstat: str) -> list[str]:
+    findings: list[str] = []
+    for row in numstat.splitlines():
+        added, deleted, path = row.split("\t", 2)
+        growth = int(added) - int(deleted)
+        if growth > 0:
+            findings.append(
+                f"{path} grew by {growth} lines; put new UI in its own file and move at least "
+                f"{growth} lines out of LevyraApp.kt in the same change"
+            )
+    return findings
+
+
+def levyra_app_numstat(base_commit: str) -> str:
+    result = run_capture(("git", "diff", "--numstat", base_commit, "--", LEVYRA_APP_PATH))
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or "git diff --numstat failed")
+    return result.stdout
 
 
 def find_bash() -> str | None:
@@ -548,6 +577,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         findings = run_diff_checks(base_commit)
         findings.extend(forbidden_path_findings(changed, allowlist))
         findings.extend(binary_diff_findings(base_commit, allowlist))
+        findings.extend(levyra_app_growth_findings(levyra_app_numstat(base_commit)))
         findings.extend(scan_patch(collect_patch(base_commit)))
         findings.extend(scan_untracked(untracked, allowlist))
         commands, blocked = build_commands(changed, args.profile)

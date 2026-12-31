@@ -7,6 +7,7 @@ from scripts.ai_quality_gate import (
     classify_changes,
     forbidden_path_findings,
     gradle_wrapper,
+    levyra_app_growth_findings,
     numstat_binary_paths,
     scan_added_lines,
     scan_patch,
@@ -92,6 +93,28 @@ class AiQualityGateTest(unittest.TestCase):
         )
 
         self.assertEqual(2, len(findings))
+
+    def test_levyra_app_may_shrink_but_not_grow(self) -> None:
+        path = "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
+
+        self.assertEqual([], levyra_app_growth_findings(""))
+        self.assertEqual([], levyra_app_growth_findings(f"5\t5\t{path}\n"))
+        findings = levyra_app_growth_findings(f"6\t5\t{path}\n")
+        self.assertEqual(1, len(findings))
+        self.assertIn("move at least 1 lines out", findings[0])
+
+    def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
+        root = "app/src/main/java/com/luc4n3x/levyra"
+        view_model = ["import com.luc4n3x.levyra.viewmodel.LevyraViewModel"]
+        screen = ["import com.luc4n3x.levyra.ui.home.HomeScreen"]
+
+        for layer in ("data", "domain", "player"):
+            self.assertEqual(1, len(scan_added_lines(view_model, f"{root}/{layer}/Sample.kt")))
+            self.assertEqual(1, len(scan_added_lines(screen, f"{root}/{layer}/Sample.kt")))
+        self.assertEqual([], scan_added_lines(view_model, f"{root}/ui/Sample.kt"))
+        self.assertEqual(
+            [], scan_added_lines(["import com.luc4n3x.levyra.ui.i18n.LevyraStrings"], f"{root}/data/Sample.kt")
+        )
 
     def test_allows_synthetic_ci_credentials(self) -> None:
         findings = scan_added_lines(
