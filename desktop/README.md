@@ -115,6 +115,19 @@ Levyra checks shared release tags and recognizes legacy Desktop release tags. Wh
 
 The stable `upgradeUuid` identifies every Windows version as the same installed application.
 
+## Windows Package Manager
+
+The WinGet package is `LUC4N3X.Levyra` and installs the MSI from the GitHub release. It isn't in `microsoft/winget-pkgs` until Microsoft accepts the first submission. The in-app updater keeps working for WinGet installs, because both use the same MSI and `upgradeUuid`.
+
+The manifest templates are in `packaging/winget`. To build the manifest of a published release on Windows, run this from the repository root with PowerShell 7 and an authenticated `gh`
+
+```powershell
+./desktop/packaging/winget/winget.ps1 -Action Manifest -Version <version> -OutputDirectory manifest
+winget validate --manifest manifest
+```
+
+The `WinGet Package` workflow runs after each release, installs, upgrades and uninstalls the package on a clean Windows runner, then opens the update pull request on `microsoft/winget-pkgs`. It skips prereleases, versions already published or submitted, and everything until the package exists there. Submitting needs the `WINGET_TOKEN` repository secret, a classic GitHub token with the `public_repo` scope. Run the workflow by hand to get the tested manifest as an artifact.
+
 Desktop releases are created with `--latest=false`, so the Android release remains the repository's Latest release.
 
 ## Languages

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+PackageIdentifier: LUC4N3X.Levyra
+PackageVersion: '@VERSION@'
+MinimumOSVersion: 10.0.0.0
+InstallerType: wix
+InstallerSwitches:
+  InstallLocation: INSTALLDIR="<INSTALLPATH>"
+Dependencies:
+  PackageDependencies:
+  - PackageIdentifier: VideoLAN.VLC
+ReleaseDate: @RELEASE_DATE@
+AppsAndFeaturesEntries:
+- UpgradeCode: '@UPGRADE_CODE@'
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/LUC4N3X/Levyra-deepsound/releases/download/v@VERSION@/LEVYRA-Windows-@VERSION@-x64.msi
+  InstallerSha256: @SHA256@
+  ProductCode: '@PRODUCT_CODE@'
+ManifestType: installer
+ManifestVersion: 1.28.0
