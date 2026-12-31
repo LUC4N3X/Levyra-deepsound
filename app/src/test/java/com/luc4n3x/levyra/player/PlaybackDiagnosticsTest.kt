@@ -124,7 +124,8 @@ class PlaybackDiagnosticsTest {
         assertTrue(report.contains("9f3a2c1d.order: DIRECT > REEL_AUDIO"))
         assertTrue(report.contains("9f3a2c1d.demoted: REEL_AUDIO quarantined"))
         assertTrue(report.contains("9f3a2c1d.1: DIRECT success 812ms VISIONOS"))
-        assertTrue(report.contains("9f3a2c1d.2: [redacted]"))
+        assertTrue(report.lines().any { it.trim() == "9f3a2c1d.2: [redacted]" })
+        assertFalse(report.contains(signedUrl))
     }
 
     @Test

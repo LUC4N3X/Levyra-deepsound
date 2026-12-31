@@ -2074,23 +2074,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         suspend fun attempt(strategy: PlaybackVideoStrategy, attemptErrors: MutableList<String>): Track? =
             withContext(PlaybackAttribution(resolutionId, strategy.name)) {
-                when (strategy) {
-                    PlaybackVideoStrategy.PERSISTED -> restorePersistentSource(
-                        track = track,
-                        isVideoMode = true,
-                        preferMp4Audio = false,
-                        audioQuality = audioQuality,
-                        errors = attemptErrors,
-                        expectedGeneration = expectedGeneration
-                    )
-
-                    PlaybackVideoStrategy.STANDARD -> resolveStandardVideo(track, audioQuality, attemptErrors)
-                    PlaybackVideoStrategy.REEL -> runCatchingPreservingCancellation {
-                        tracedAttempt(ANDROID_REEL_LABEL, "video") { resolveVideoWithAndroidReel(track) }
-                    }.onFailure { error ->
-                        attemptErrors += "Android Reel: ${error.playbackDiagnostic()}"
-                    }.getOrNull()
-                }
+                attemptVideoStrategy(strategy, track, audioQuality, attemptErrors, expectedGeneration)
             }
         var muxedOnlyFallback: VideoStrategyAttempt? = null
         var upgradeTimedOut = false
@@ -2178,6 +2162,30 @@ class PlaybackResolver private constructor(private val context: Context) {
             )
         }
         return muxedOnlyFallback?.let { accept(it, remember = !upgradeTimedOut) }
+    }
+
+    private suspend fun attemptVideoStrategy(
+        strategy: PlaybackVideoStrategy,
+        track: Track,
+        audioQuality: String,
+        errors: MutableList<String>,
+        expectedGeneration: Long
+    ): Track? = when (strategy) {
+        PlaybackVideoStrategy.PERSISTED -> restorePersistentSource(
+            track = track,
+            isVideoMode = true,
+            preferMp4Audio = false,
+            audioQuality = audioQuality,
+            errors = errors,
+            expectedGeneration = expectedGeneration
+        )
+
+        PlaybackVideoStrategy.STANDARD -> resolveStandardVideo(track, audioQuality, errors)
+        PlaybackVideoStrategy.REEL -> runCatchingPreservingCancellation {
+            tracedAttempt(ANDROID_REEL_LABEL, "video") { resolveVideoWithAndroidReel(track) }
+        }.onFailure { error ->
+            errors += "Android Reel: ${error.playbackDiagnostic()}"
+        }.getOrNull()
     }
 
     private data class VideoStrategyAttempt(
