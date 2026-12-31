@@ -154,7 +154,10 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
             Timber.w(error, "Curated collection refresh failed")
             return@withContext null
         }
-        if (cards.isEmpty() || revision != LevyraMusicRegion.revision) return@withContext null
+        if (revision != LevyraMusicRegion.revision) {
+            return@withContext if (key == cacheKey(collection, languageCode)) refresh(collection, languageCode) else null
+        }
+        if (cards.isEmpty()) return@withContext null
         write(key, CuratedCollectionSnapshot(System.currentTimeMillis(), cards))
         cards
     }
