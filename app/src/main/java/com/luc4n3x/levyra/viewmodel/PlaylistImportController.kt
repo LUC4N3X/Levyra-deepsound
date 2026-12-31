@@ -449,28 +449,9 @@ class PlaylistImportController(
             session = session?.copy(committedPlaylistId = committed, committedEntries = base.committedEntries + batch.mapValues { (position, id) -> base.committedEntries[position].orEmpty() + id })
             persistNow(PlaylistImportPhase.COMMITTED)
             gateway.playlistsChanged()
-            val counts = PlaylistImportReview.counts(working)
+            val summary = summaryFor(committed, name, added, appended = targetId != null, skipDuplicates, tracks)
             _state.update {
-                it.copy(
-                    step = PlaylistImportStep.SUMMARY,
-                    committedPlaylistId = committed,
-                    targetLocked = true,
-                    summary = PlaylistImportSummary(
-                        playlistId = committed,
-                        playlistName = name,
-                        imported = added,
-                        skipped = counts.skipped,
-                        unresolved = counts.missing,
-                        errors = counts.errors,
-                        needsReview = counts.review,
-                        manual = counts.manual,
-                        mergedRepeats = counts.mergedRepeats,
-                        appended = targetId != null,
-                        existingDuplicates = if (targetId != null && skipDuplicates) {
-                            tracks.distinctBy { it.id }.size - added
-                        } else 0
-                    )
-                )
+                it.copy(step = PlaylistImportStep.SUMMARY, committedPlaylistId = committed, targetLocked = true, summary = summary)
             }
         } catch (error: CancellationException) {
             throw error
@@ -763,6 +744,30 @@ class PlaylistImportController(
         } catch (error: IOException) {
             Timber.w(error, "Unable to persist playlist import session")
         }
+    }
+
+    private fun summaryFor(
+        playlistId: String,
+        name: String,
+        added: Int,
+        appended: Boolean,
+        skipDuplicates: Boolean,
+        tracks: List<Track>
+    ): PlaylistImportSummary {
+        val counts = PlaylistImportReview.counts(working)
+        return PlaylistImportSummary(
+            playlistId = playlistId,
+            playlistName = name,
+            imported = added,
+            skipped = counts.skipped,
+            unresolved = counts.missing,
+            errors = counts.errors,
+            needsReview = counts.review,
+            manual = counts.manual,
+            mergedRepeats = counts.mergedRepeats,
+            appended = appended,
+            existingDuplicates = if (appended && skipDuplicates) tracks.distinctBy { it.id }.size - added else 0
+        )
     }
 
     private fun trackFor(candidate: MatchCandidate): Track {
