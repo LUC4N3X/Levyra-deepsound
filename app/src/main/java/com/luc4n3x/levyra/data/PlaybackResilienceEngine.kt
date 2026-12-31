@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.data
 import android.content.Context
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.ArrayDeque
@@ -249,13 +250,15 @@ internal class PlaybackResilienceEngine(context: Context) {
         )
         try {
             return block().also { finish("success", sourceOf(it), persist = true) }
-        } catch (error: CancellationException) {
-            finish(interruptionOutcome(error), "", persist = false)
-            throw error
         } catch (error: Throwable) {
-            val errorName = error::class.java.simpleName
-            val reason = error.message.orEmpty().ifBlank { errorName }
-            finish(classifyPlaybackFailureReason(reason).name, if (includeMessage) reason else errorName, persist = true)
+            val cause = runCatching { currentCoroutineContext().ensureActive() }.exceptionOrNull() ?: error
+            if (cause is CancellationException) {
+                finish(interruptionOutcome(cause), "", persist = false)
+            } else {
+                val errorName = error::class.java.simpleName
+                val reason = error.message.orEmpty().ifBlank { errorName }
+                finish(classifyPlaybackFailureReason(reason).name, if (includeMessage) reason else errorName, persist = true)
+            }
             throw error
         }
     }

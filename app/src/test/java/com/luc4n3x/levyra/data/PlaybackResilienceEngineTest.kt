@@ -5,7 +5,9 @@ import android.content.SharedPreferences
 import java.net.UnknownHostException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -37,12 +39,26 @@ class PlaybackResilienceEngineTest {
             launch(start = CoroutineStart.UNDISPATCHED) {
                 engine.traced<String>("WEB", "audio", { it }) { awaitCancellation() }
             }.cancelAndJoin()
+            launch {
+                runCatching {
+                    engine.traced<String>("ANDROID_REEL", "audio", { it }) {
+                        currentCoroutineContext().cancel()
+                        throw UnknownHostException("Unable to resolve host")
+                    }
+                }
+            }.join()
             engine.traced("VISIONOS", "audio", { it }) { "VISIONOS direct" }
         }
 
         val clients = clientAttempts(engine.recentEvents(), "a")
         assertEquals(
-            listOf("IOS" to "Network", "ANDROID_VR" to "Timeout", "WEB" to "cancelled", "VISIONOS" to "success"),
+            listOf(
+                "IOS" to "Network",
+                "ANDROID_VR" to "Timeout",
+                "WEB" to "cancelled",
+                "ANDROID_REEL" to "cancelled",
+                "VISIONOS" to "success"
+            ),
             clients.map { it.profile to it.outcome }
         )
         assertTrue(clients.all { it.latencyMs >= 1L && it.strategy == "DIRECT" })
