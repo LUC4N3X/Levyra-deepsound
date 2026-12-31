@@ -930,6 +930,7 @@ private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
     val filteredTracks = exclusions.filterTracks(tracks)
     val filteredForgotten = exclusions.filterTracks(forgottenFavorites)
     val filteredFollowed = exclusions.filterFollowedArtists(followedArtists)
+    val filteredRecents = ArtistExclusions(blockedTrackKeys = exclusions.blockedTrackKeys).filterTracks(recentListens)
     val unchanged = filteredSections === homeSections &&
         filteredAlbums === homeAlbums &&
         filteredArtists === homeArtists &&
@@ -939,7 +940,8 @@ private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
         filteredRadar === releaseRadar &&
         filteredTracks === tracks &&
         filteredForgotten === forgottenFavorites &&
-        filteredFollowed === followedArtists
+        filteredFollowed === followedArtists &&
+        filteredRecents === recentListens
     if (unchanged) return this
     return copy(
         homeSections = filteredSections,
@@ -951,7 +953,8 @@ private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
         releaseRadar = filteredRadar,
         tracks = filteredTracks,
         forgottenFavorites = filteredForgotten,
-        followedArtists = filteredFollowed
+        followedArtists = filteredFollowed,
+        recentListens = filteredRecents
     )
 }
 

@@ -8854,7 +8854,7 @@ private fun HomeScreen(
     val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
-        lastHomeVideoTracks.value
+        state.artistExclusions.filterTracks(lastHomeVideoTracks.value)
     } else {
         freshHomeVideoTracks
     }
@@ -10080,7 +10080,7 @@ private fun rememberStudioHomeVideo(
     val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
-        lastHomeVideoTracks.value
+        state.artistExclusions.filterTracks(lastHomeVideoTracks.value)
     } else {
         freshHomeVideoTracks
     }

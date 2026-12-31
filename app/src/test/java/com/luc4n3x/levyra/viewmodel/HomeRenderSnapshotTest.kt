@@ -404,7 +404,8 @@ class HomeRenderSnapshotTest {
         val state = LevyraUiState(
             charts = listOf(blocked, allowed),
             homeSections = listOf(HomeSection("Quick picks", listOf(blocked, allowed))),
-            quickPickSeeds = listOf(blocked, allowed)
+            quickPickSeeds = listOf(blocked, allowed),
+            recentListens = listOf(blocked, allowed)
         )
 
         val shown = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
@@ -413,6 +414,7 @@ class HomeRenderSnapshotTest {
         assertEquals(allowed.id, quickPickIds.first())
         assertFalse(blocked.id in quickPickIds)
         assertEquals(listOf(blocked.id, allowed.id), shown.state.charts.map { it.id })
+        assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
         assertSame(state, state.withBlockedTracks(emptySet()))
     }
 }
