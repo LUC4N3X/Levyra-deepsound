@@ -3,20 +3,19 @@ package com.luc4n3x.levyra.domain
 object LevyraMusicRegion {
     const val AUTO = ""
 
-    @Volatile
-    var selectedId: String = AUTO
-        private set
+    private class Selection(val id: String, val revision: Int)
 
     @Volatile
-    var revision: Int = 0
-        private set
+    private var selection = Selection(AUTO, 0)
+
+    val selectedId: String get() = selection.id
+    val revision: Int get() = selection.revision
 
     @Synchronized
     fun apply(regionId: String?) {
         val normalized = normalize(regionId)
         if (normalized == selectedId) return
-        selectedId = normalized
-        revision++
+        selection = Selection(normalized, revision + 1)
     }
 
     suspend fun <T : Any> loadWhile(isCurrent: () -> Boolean, load: suspend () -> T): T? {
