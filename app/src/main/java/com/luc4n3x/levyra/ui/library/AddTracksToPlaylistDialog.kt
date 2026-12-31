@@ -54,11 +54,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -273,6 +276,9 @@ private fun CreatePlaylistCard(look: PickerLook, startOpen: Boolean, onCreate: (
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics {
+                        if (open) collapse { open = false; true } else expand { open = true; true }
+                    }
                     .clickable(role = Role.Button) { open = !open }
                     .heightIn(min = 72.dp)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -321,8 +327,14 @@ private fun CreatePlaylistForm(look: PickerLook, onCreate: (String) -> Unit) {
     val strings = LocalLevyraStrings.current
     val focus = remember { FocusRequester() }
     var name by rememberSaveable { mutableStateOf("") }
+    var focusRequested by rememberSaveable { mutableStateOf(false) }
     val create = { if (name.isNotBlank()) onCreate(name.trim()) }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(Unit) {
+        if (!focusRequested) {
+            focus.requestFocus()
+            focusRequested = true
+        }
+    }
     Column(
         modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -414,6 +426,7 @@ private fun PresenceMark(presence: Float, look: PickerLook) {
             contentDescription = null,
             tint = look.accent,
             modifier = Modifier.size(20.dp).graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = 1f - progress
                 rotationZ = 90f * progress
             }
@@ -423,6 +436,7 @@ private fun PresenceMark(presence: Float, look: PickerLook) {
             contentDescription = null,
             tint = look.onAccent,
             modifier = Modifier.size(20.dp).graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = progress
                 scaleX = presence
                 scaleY = presence
