@@ -111,6 +111,8 @@ import com.luc4n3x.levyra.data.VideoSourceChoice
 import com.luc4n3x.levyra.data.VideoSourceChoiceStore
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.toTrack
+import com.luc4n3x.levyra.domain.HiddenHomePlaylist
+import com.luc4n3x.levyra.domain.HiddenHomePlaylists
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import com.luc4n3x.levyra.domain.AiMusicFilterSettings
 import com.luc4n3x.levyra.domain.AiTrackLabel
@@ -2096,6 +2098,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val _homeComposition = MutableStateFlow(preferences.homeCompositionSettings())
     val homeComposition: StateFlow<com.luc4n3x.levyra.domain.LevyraHomeCompositionSettings> = _homeComposition.asStateFlow()
 
+    private val _hiddenHomePlaylists = MutableStateFlow(preferences.hiddenHomePlaylists())
+    val hiddenHomePlaylists: StateFlow<List<HiddenHomePlaylist>> = _hiddenHomePlaylists.asStateFlow()
+
     private val _preferredAudioLanguage = MutableStateFlow(preferences.preferredAudioLanguage())
     val preferredAudioLanguage: StateFlow<String> = _preferredAudioLanguage.asStateFlow()
     private val playbackPreferences = PlaybackPreferencesController(
@@ -2117,6 +2122,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (normalized == _homeComposition.value) return
         _homeComposition.value = normalized
         preferences.setHomeCompositionSettings(normalized)
+    }
+
+    fun hideHomePlaylist(playlist: PlaylistHit) =
+        saveHiddenHomePlaylists(HiddenHomePlaylists.add(_hiddenHomePlaylists.value, playlist))
+
+    fun showHomePlaylist(id: String) = saveHiddenHomePlaylists(_hiddenHomePlaylists.value.filterNot { it.id == id })
+
+    private fun saveHiddenHomePlaylists(hidden: List<HiddenHomePlaylist>) {
+        _hiddenHomePlaylists.value = hidden
+        preferences.setHiddenHomePlaylists(hidden)
     }
 
     fun setPreferredAudioLanguage(language: String) = playbackPreferences.setPreferredAudioLanguage(language)
@@ -4297,6 +4312,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         resolver.setPreferredAudioLanguage(snapshot.preferredAudioLanguage)
         _preferredAudioLanguage.value = snapshot.preferredAudioLanguage
         _homeComposition.value = snapshot.homeCompositionSettings
+        _hiddenHomePlaylists.value = snapshot.hiddenHomePlaylists
         if (_musicRegionId.value != snapshot.musicRegionId) {
             _musicRegionId.value = snapshot.musicRegionId
             freshCurrentsJob?.cancel()

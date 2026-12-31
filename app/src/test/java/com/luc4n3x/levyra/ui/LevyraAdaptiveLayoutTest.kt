@@ -108,4 +108,12 @@ class LevyraAdaptiveLayoutTest {
         assertEquals(28f, levyraFoldAwareGutterDp(LevyraLayoutMode.Medium, compactPlayer = false), 0.0001f)
         assertEquals(34f, levyraFoldAwareGutterDp(LevyraLayoutMode.Expanded, compactPlayer = true), 0.0001f)
     }
+
+    @Test
+    fun `only a tablet held in landscape counts as tablet landscape`() {
+        assertTrue(isLevyraTabletLandscape(1280f, 800f))
+        assertFalse(isLevyraTabletLandscape(800f, 1280f))
+        assertFalse(isLevyraTabletLandscape(915f, 412f))
+        assertFalse(isLevyraTabletLandscape(820f, 700f))
+    }
 }

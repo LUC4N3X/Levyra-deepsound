@@ -47,13 +47,15 @@ internal object HomeOfflineContentBuilder {
         playlists: List<Playlist>,
         favorites: List<Track>,
         recentListens: List<Track>,
-        artworkPool: List<Track>
+        artworkPool: List<Track>,
+        isBlocked: (Track) -> Boolean = { false }
     ): HomeOfflineContent {
         if (!deviceOffline) return HomeOfflineContent.Empty
         val playableDownloads = downloads.filter { it.uri.isNotBlank() }
         val artworkByIdentity = buildArtworkIndex(artworkPool)
         val offlineTracks = playableDownloads
             .map { download -> download.toOfflineTrack(artworkByIdentity) }
+            .filterNot(isBlocked)
             .distinctBy(::offlineIdentity)
             .take(SHELF_LIMIT)
         val downloadedIdentities = playableDownloads

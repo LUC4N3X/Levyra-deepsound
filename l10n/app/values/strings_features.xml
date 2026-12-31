@@ -1518,4 +1518,7 @@
     <string name="tv_mode_auto">Automatic</string>
     <string name="tv_mode_always">Always</string>
     <string name="tv_mode_never">Never</string>
+    <string name="home_playlist_hide">Hide from Home</string>
+    <string name="home_playlist_hidden">Hidden from Home</string>
+    <string name="home_playlist_show">Show on Home</string>
 </resources>

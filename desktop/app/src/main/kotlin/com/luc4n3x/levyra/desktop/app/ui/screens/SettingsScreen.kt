@@ -63,11 +63,13 @@ import com.luc4n3x.levyra.ui.i18n.relayTitle
 import com.luc4n3x.levyra.ui.i18n.relayTrusted
 import com.luc4n3x.levyra.ui.i18n.relayVisible
 import com.luc4n3x.levyra.ui.i18n.relayVisibleBody
+import com.luc4n3x.levyra.desktop.app.ui.HiddenHomePlaylistsSettings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.app.util.Format
 import com.luc4n3x.levyra.desktop.core.model.AppLanguage
 import com.luc4n3x.levyra.desktop.core.model.AudioQuality
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 import com.luc4n3x.levyra.desktop.core.model.EqualizerPreset
 import com.luc4n3x.levyra.desktop.core.model.EqualizerSettings
@@ -99,7 +101,9 @@ fun SettingsScreen(
     playlistSync: com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync? = null,
     relayController: RelayController? = null,
     donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository? = null,
-    contentFilter: ContentFilterStore? = null
+    contentFilter: ContentFilterStore? = null,
+    hiddenHomePlaylists: List<CollectionRef> = emptyList(),
+    onShowHomePlaylist: (CollectionRef) -> Unit = {}
 ) {
     val strings = LocalStrings.current
 
@@ -158,6 +162,11 @@ fun SettingsScreen(
         }
         item(key = "settings-primary-$page") {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { SettingsPrimaryPages(page, strings, settings, dataDirectory, vlcStatus, appVersion, audioOutputDevices, audioOutputDeviceMissing, onUpdate, onBrowseVlc, onVerifyVlc, onOpenDataFolder, onRefreshAudioOutputDevices, onImportPhoneBackup) }
+        }
+        if (page == SettingsPage.INTERFACE && hiddenHomePlaylists.isNotEmpty()) {
+            item(key = "settings-hidden-home-playlists") {
+                HiddenHomePlaylistsSettings(hiddenHomePlaylists, strings.languageCode, onShowHomePlaylist)
+            }
         }
         if (page == SettingsPage.PLAYBACK && contentFilter != null) {
             item(key = "settings-ai-music-filter") {

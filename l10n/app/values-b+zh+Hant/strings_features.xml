@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">自動</string>
     <string name="tv_mode_always">一律開啟</string>
     <string name="tv_mode_never">永不</string>
+    <string name="home_playlist_hide">從首頁隱藏</string>
+    <string name="home_playlist_hidden">已從首頁隱藏</string>
+    <string name="home_playlist_show">在首頁顯示</string>
 </resources>

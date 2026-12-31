@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automaticky</string>
     <string name="tv_mode_always">Vždy</string>
     <string name="tv_mode_never">Nikdy</string>
+    <string name="home_playlist_hide">Skrýt z Domů</string>
+    <string name="home_playlist_hidden">Skryto z Domů</string>
+    <string name="home_playlist_show">Zobrazit na Domů</string>
 </resources>

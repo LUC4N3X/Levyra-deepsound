@@ -42,6 +42,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
@@ -712,7 +713,9 @@ internal fun LevyraCollectionActionSheet(
     onDownload: (() -> Unit)? = null,
     downloadLabel: String? = null,
     isPinnedToHome: Boolean = false,
-    onTogglePinToHome: (() -> Unit)? = null
+    onTogglePinToHome: (() -> Unit)? = null,
+    hideFromHomeLabel: String = "",
+    onHideFromHome: (() -> Unit)? = null
 ) {
     val strings = LocalLevyraStrings.current
     val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
@@ -758,7 +761,7 @@ internal fun LevyraCollectionActionSheet(
                 )
             }
         }
-        if (onTogglePinToHome != null || onDownload != null) {
+        if (onTogglePinToHome != null || onDownload != null || onHideFromHome != null) {
             TrackActionDivider()
             Column(modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)) {
                 if (onTogglePinToHome != null) {
@@ -774,6 +777,13 @@ internal fun LevyraCollectionActionSheet(
                         icon = Icons.Rounded.Download,
                         label = downloadLabel ?: strings.download,
                         onClick = { perform(onDownload) }
+                    )
+                }
+                if (onHideFromHome != null) {
+                    TrackActionRow(
+                        icon = Icons.Rounded.VisibilityOff,
+                        label = hideFromHomeLabel,
+                        onClick = { perform(onHideFromHome) }
                     )
                 }
             }

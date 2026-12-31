@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.storage
 
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.Track
 import java.nio.file.Files
 import java.nio.file.Path
@@ -211,5 +213,21 @@ class LibraryStoreTest {
         assertEquals("", store.current.history.single().track.genre)
         assertFalse(store.current.history.single().tracked)
         assertTrue(store.current.listeningEvents.isEmpty())
+    }
+
+    @Test
+    fun `hidden home playlists are saved and can be shown again`() {
+        val playlist = CollectionRef("one", "One", url = "https://www.youtube.com/playlist?list=one", kind = CollectionKind.PLAYLIST)
+        val other = playlist.copy(id = "two")
+        val store = newStore()
+        assertTrue(store.current.hiddenHomePlaylists.isEmpty())
+
+        store.setHomePlaylistHidden(playlist, hidden = true)
+        store.setHomePlaylistHidden(other, hidden = true)
+        store.setHomePlaylistHidden(playlist, hidden = true)
+        assertEquals(listOf("one", "two"), newStore().current.hiddenHomePlaylists.map { it.id })
+
+        store.setHomePlaylistHidden(playlist, hidden = false)
+        assertEquals(listOf(other), newStore().current.hiddenHomePlaylists)
     }
 }

@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">אוטומטי</string>
     <string name="tv_mode_always">תמיד</string>
     <string name="tv_mode_never">אף פעם</string>
+    <string name="home_playlist_hide">הסתרה מדף הבית</string>
+    <string name="home_playlist_hidden">מוסתר מדף הבית</string>
+    <string name="home_playlist_show">הצגה בדף הבית</string>
 </resources>

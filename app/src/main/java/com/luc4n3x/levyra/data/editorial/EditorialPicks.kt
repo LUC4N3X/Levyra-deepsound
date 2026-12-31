@@ -116,8 +116,8 @@ internal object EditorialPickCatalog {
         else -> null
     }
 
-    fun sources(languageCode: String): List<EditorialPickSource> {
-        val local = localTerritory(languageCode)
+    fun sources(languageCode: String, country: String = ""): List<EditorialPickSource> {
+        val local = EditorialTerritory.entries.firstOrNull { it.name.equals(country, ignoreCase = true) } ?: localTerritory(languageCode)
         return EditorialPick.entries.map { pick ->
             val byTerritory = asins.getValue(pick)
             val home = listOfNotNull(local, EditorialTerritory.US, EditorialTerritory.GB).first(byTerritory::containsKey)

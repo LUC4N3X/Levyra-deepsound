@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">স্বয়ংক্রিয়</string>
     <string name="tv_mode_always">সবসময়</string>
     <string name="tv_mode_never">কখনও না</string>
+    <string name="home_playlist_hide">হোম থেকে লুকান</string>
+    <string name="home_playlist_hidden">হোম থেকে লুকানো</string>
+    <string name="home_playlist_show">হোমে দেখান</string>
 </resources>

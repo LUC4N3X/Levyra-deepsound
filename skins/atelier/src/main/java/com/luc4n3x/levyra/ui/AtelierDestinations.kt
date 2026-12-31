@@ -279,11 +279,12 @@ internal fun AtelierDestinationSleeve(
     artwork: String,
     current: Boolean,
     modifier: Modifier = Modifier.width(AtelierDestinationSleeveSide),
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     Column(
         modifier
-            .levyraPressable(onClick = onClick, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+            .levyraPressable(onClick = onClick, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = onLongClick)
             .semantics(mergeDescendants = true) { contentDescription = "$title, $subtitle" }
     ) {
         Box(

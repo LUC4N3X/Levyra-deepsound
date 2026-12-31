@@ -864,8 +864,8 @@ internal fun LazyListScope.atelierHomeCurated(shelves: List<YoutubeMusicHomeShel
                 LazyRow(contentPadding = AtelierRowPadding, horizontalArrangement = Arrangement.spacedBy(AtelierDesign.itemGap)) {
                     items(tiles, key = { it.key }, contentType = { "atelier-curated-sleeve" }) { tile ->
                         Column(
-                            Modifier.width(AtelierCuratedSleeveSide)
-                                .levyraPressable(onClick = { tile.playlist?.let(onOpen) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+                            homePlaylistItemMotion().width(AtelierCuratedSleeveSide)
+                                .levyraPressable(onClick = { tile.playlist?.let(onOpen) }, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = homePlaylistLongClick(tile))
                                 .semantics(mergeDescendants = true) { }
                         ) {
                             Box(

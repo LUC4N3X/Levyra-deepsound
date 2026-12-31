@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.ui.components.levyraMarquee
 import com.luc4n3x.levyra.ui.experiences.LocalMusicExperiences
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.FormatQuote
+import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 import com.luc4n3x.levyra.viewmodel.EXPLORE_BROWSE_ID
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -26,6 +27,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
+import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.ui.i18n.searchDiscographyCopy
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -43,6 +45,7 @@ import com.luc4n3x.levyra.data.editorial.isYoutubeChartVideoPlaylist
 import com.luc4n3x.levyra.viewmodel.EditorialPicksViewModel
 import com.luc4n3x.levyra.viewmodel.YouTubeMusicHomeViewModel
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
 import com.luc4n3x.levyra.domain.PlaylistHit
@@ -428,25 +431,27 @@ internal fun monoWithoutYoutube(text: String): String =
     text.split(" • ", " · ").map(String::trim).filter { it.isNotBlank() && !it.contains("youtube", ignoreCase = true) }.joinToString(" • ")
 
 @Composable
-internal fun rememberNewMusicVideos(code: String): List<YoutubeMusicHomeItem> {
+internal fun rememberNewMusicVideos(code: String, exclusions: ArtistExclusions): List<YoutubeMusicHomeItem> {
     val videosHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-new-videos")
     val videosState by videosHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { videosHome.load(code, browseId = EXPLORE_BROWSE_ID) }
-    return remember(videosState.shelves, code) {
+    LaunchedEffect(code, LocalMusicRegionId.current) { videosHome.load(code, browseId = EXPLORE_BROWSE_ID) }
+    return remember(videosState.shelves, code, exclusions) {
         val items = monoExploreNewVideos(videosState.shelves, Int.MAX_VALUE)
         val byTrack = items.associateBy { it.track?.id }
-        com.luc4n3x.levyra.domain.LocalMusicVideoFilter.localFirst(items.mapNotNull { it.track }, code).mapNotNull { byTrack[it.id] }.take(MonoRailMax)
+        com.luc4n3x.levyra.domain.LocalMusicVideoFilter.localFirst(exclusions.filterTracks(items.mapNotNull { it.track }), code).mapNotNull { byTrack[it.id] }.take(MonoRailMax)
     }
 }
 
 @Composable
 internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHomeShelf> {
+    val region = LocalMusicRegionId.current
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
     val mixedHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-mixed-for-you")
     val mixedState by mixedHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { mixedHome.load(code, browseId = MonoMixedForYouBrowseId) }
+    LaunchedEffect(code, region) { mixedHome.load(code, browseId = MonoMixedForYouBrowseId) }
     val ytHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-yt-home")
     val ytHomeState by ytHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { ytHome.load(code) }
+    LaunchedEffect(code, region) { ytHome.load(code) }
     val featuredShelves = remember(ytHomeState.allShelves) {
         monoPlaylistShelves(ytHomeState.allShelves.filter { it.headerBrowseId == MonoFeaturedPlaylistsBrowseId })
     }
@@ -455,14 +460,14 @@ internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHome
     }
     val editorialPicks = viewModel<EditorialPicksViewModel>(key = "editorial-picks")
     val editorialState by editorialPicks.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { editorialPicks.load(code) }
-    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards) {
+    LaunchedEffect(code, region) { editorialPicks.load(code) }
+    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards, hiddenIds) {
         withEditorialPicks(
             withoutNewReleaseMix(monoPlaylistShelves(mixedState.allShelves))
                 .ifEmpty { withoutNewReleaseMix(featuredShelves) }
                 .ifEmpty { withoutNewReleaseMix(monoPlaylistShelves(ytHomeState.allShelves)) },
             editorialState.cards
-        )
+        ).withoutHiddenPlaylists(hiddenIds)
     }
 }
 
@@ -513,12 +518,13 @@ private fun MonoPlaylistRail(shelfItems: List<YoutubeMusicHomeItem>, onOpen: (Pl
     LazyRow(state = railState, contentPadding = MonoRailPadding, horizontalArrangement = Arrangement.spacedBy(MonoDesign.itemGap)) {
         items(items, key = { it.key }, contentType = { "mono-playlist-card" }) { item ->
             MonoCard(
-                modifier = Modifier.glacierRailItemMotion(railMotion, railState, item.key),
+                modifier = homePlaylistItemMotion().glacierRailItemMotion(railMotion, railState, item.key),
                 title = item.title,
                 subtitle = monoWithoutYoutube(item.subtitle),
                 titleLines = 2,
                 width = MonoDesign.cardWide,
-                onClick = { item.playlist?.let(onOpen) }
+                onClick = { item.playlist?.let(onOpen) },
+                onLongClick = homePlaylistLongClick(item)
             ) { MonoArtwork(item.thumbnailUrl, it) }
         }
     }
@@ -882,14 +888,19 @@ private fun rememberMonoHomeFeed(model: MonoHomeModel, copy: MonoHomeCopy, onOpe
     val orbit = remember(data.personalTracks, data.showPersonal) {
         if (data.showPersonal) data.personalTracks.distinctBy(Track::id).take(MonoRailMax) else emptyList()
     }
-    val rotation = remember(orbit, data.collections, actions, copy, strings.personalOrbitTitle) {
+    val quickActions = LocalCollectionQuickActions.current
+    val rotation = remember(orbit, data.collections, actions, copy, strings.personalOrbitTitle, quickActions) {
         buildList {
             orbit.firstOrNull()?.let { lead ->
                 add(ComposedCard("mono-orbit", strings.personalOrbitTitle, copy.tracksCount.format(orbit.size), lead.largeThumbnailUrl.ifBlank { lead.thumbnailUrl }, track = lead, onClick = onOpenOrbit))
             }
             data.collections.distinctBy { it.id }.filter { it.tracks.isNotEmpty() }.forEach { collection ->
                 val lead = collection.tracks.first()
-                add(ComposedCard("mono-collection-${collection.id}", collection.title, copy.tracksCount.format(collection.tracks.size), lead.thumbnailUrl, track = lead) { actions.openCollection(collection.id) })
+                add(ComposedCard(
+                    "mono-collection-${collection.id}", collection.title, copy.tracksCount.format(collection.tracks.size), lead.thumbnailUrl, track = lead,
+                    onLongClick = quickActions?.homeCollection(collection.id, collection.title, collection.tracks, actions.openCollection),
+                    longClickLabel = homePlaylistCopy(strings.code).hide
+                ) { actions.openCollection(collection.id) })
             }
         }
     }
@@ -951,7 +962,7 @@ private fun MonoHomeContent(
         onPauseOrDispose { }
     }
     val albumShelf = newThisWeek.albums
-    val newVideos = rememberNewMusicVideos(strings.code)
+    val newVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
     val videosHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-new-videos")
     val glowColor = MonoDesign.accent
     val revealed = remember { mutableSetOf<String>() }
@@ -1248,7 +1259,7 @@ internal class MonoHomeKit(
                     width = if (card.wide) width * 1.6f else width,
                     onClick = card.onClick,
                     onLongClick = card.onLongClick,
-                    longClickLabel = card.onLongClick?.let { strings.songOptions },
+                    longClickLabel = card.onLongClick?.let { card.longClickLabel ?: strings.songOptions },
                     circular = card.circular
                 ) { modifier ->
                     val track = card.track

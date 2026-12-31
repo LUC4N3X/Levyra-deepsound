@@ -809,7 +809,8 @@ private class AtelierFeature(
     val subtitle: String,
     val lead: Track,
     val tracks: List<Track>,
-    val external: (() -> Unit)?
+    val external: (() -> Unit)?,
+    val onLongClick: (() -> Unit)? = null
 )
 
 private fun atelierFeatures(
@@ -818,7 +819,8 @@ private fun atelierFeatures(
     picksTitle: String,
     collections: List<AppleMusicHomeCollection>,
     collectionsTitle: String,
-    copy: AtelierCopy
+    copy: AtelierCopy,
+    collectionLongClick: (AppleMusicHomeCollection) -> (() -> Unit)?
 ): List<AtelierFeature> {
     val used = HashSet<String>()
     val cards = ArrayList<AtelierFeature>(AtelierFeatureMax)
@@ -843,7 +845,8 @@ private fun atelierFeatures(
             copy.tracksCount.format(tracks.size),
             lead,
             tracks,
-            null
+            null,
+            collectionLongClick(collection)
         )
     }
     return cards.take(AtelierFeatureMax)
@@ -904,7 +907,7 @@ private fun AtelierFeatureRow(
                         clip = true
                     }
                         .levyraPressable(
-                            onClick = { onPlay(feature) }, role = Role.Button,
+                            onClick = { onPlay(feature) }, onLongClick = feature.onLongClick, role = Role.Button,
                             onClickLabel = if (current && isPlaying) strings.pause else strings.play,
                             pressedScale = LevyraPressScale.Tile
                         )
@@ -1416,18 +1419,20 @@ private fun AtelierHomeContent(
     val collections = remember(data.collections) { data.collections.distinctBy { it.id } }
     val curatedPlaylists = rememberCuratedPlaylistShelves(strings.code)
     val curatedShelves = curatedPlaylists
-    val newVideos = rememberNewMusicVideos(strings.code)
+    val newVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
     val curatedTitle = remember(strings.code) { com.luc4n3x.levyra.ui.i18n.LevyraMonoHomeStrings.forCode(strings.code).mixedForYou }
     val forgotten = remember(data.forgottenFavorites) { data.forgottenFavorites.distinctBy(Track::id).take(20) }
     val fanSleeves = remember(orbit, recents) { (orbit + recents).distinctBy(Track::id).take(AtelierFanMax) }
-    val features = remember(data.soundtrack, picks, picksTitle, collections, strings.code) {
+    val quickActions = LocalCollectionQuickActions.current
+    val features = remember(data.soundtrack, picks, picksTitle, collections, strings.code, quickActions) {
         atelierFeatures(
             soundtrack = data.soundtrack,
             picks = picks,
             picksTitle = picksTitle,
             collections = collections,
             collectionsTitle = strings.collectionsTitle,
-            copy = copy
+            copy = copy,
+            collectionLongClick = { quickActions?.homeCollection(it.id, it.title, it.tracks, actions.openCollection) }
         )
     }
     val nothingToShow = atelierHomeNothingToShow(

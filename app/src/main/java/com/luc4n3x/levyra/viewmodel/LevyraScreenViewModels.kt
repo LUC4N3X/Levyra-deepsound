@@ -176,16 +176,18 @@ class HomeViewModel internal constructor(
 
     private val freezeHomeContent = MutableStateFlow(false)
     private val explicitMoodSelection = MutableStateFlow<Mood?>(null)
+    private val blockedTrackKeys = root.contentFilterState.map { it.rules.blockedTrackKeys }.distinctUntilChanged()
     private val initialRenderSnapshot = initialHomeRenderSnapshot()
 
     internal val renderState: StateFlow<HomeRenderSnapshot> = combine(
         state,
         freezeHomeContent,
         explicitMoodSelection,
-        youtubeMusicHome
-    ) { snapshot, freeze, selectedMood, source ->
+        youtubeMusicHome,
+        blockedTrackKeys
+    ) { snapshot, freeze, selectedMood, source, blocked ->
         HomeRenderInput(
-            state = snapshot.copy(selectedMood = selectedMood),
+            state = snapshot.copy(selectedMood = selectedMood).withBlockedTracks(blocked),
             freezeContent = freeze,
             source = source
         )
@@ -208,7 +210,10 @@ class HomeViewModel internal constructor(
         )
 
     private fun initialHomeRenderSnapshot(): HomeRenderSnapshot =
-        buildHomeRenderSnapshot(root.state.value.copy(selectedMood = null), youtubeMusicHome.value)
+        buildHomeRenderSnapshot(
+            root.state.value.copy(selectedMood = null).withBlockedTracks(root.contentFilterState.value.rules.blockedTrackKeys),
+            youtubeMusicHome.value
+        )
     fun addToPlaylist(playlistId: String, track: Track) = root.addToPlaylist(playlistId, track)
     fun addToQueue(track: Track) = root.addToQueue(track)
     fun createPlaylist(name: String, firstTrack: Track? = null) = root.createPlaylist(name, firstTrack)
@@ -742,7 +747,7 @@ internal fun buildStableHomeRenderSnapshot(
     val sourcedState = state.withYoutubeMusicHome(source)
     val sourceKey = homeSourceKey(source)
     val visibleState = if (freezeContent && previous.sourceKey == sourceKey) {
-        sourcedState.withFrozenHomeContent(previous.state)
+        sourcedState.withFrozenHomeContent(previous.unfiltered)
     } else {
         sourcedState
     }
@@ -830,6 +835,7 @@ private fun frozenResonanceComments(
 internal fun sameHomeRenderSnapshot(previous: HomeRenderSnapshot, current: HomeRenderSnapshot): Boolean {
     return previous.orbitPending == current.orbitPending &&
         previous.sourceKey == current.sourceKey &&
+        previous.chartTitleCount == current.chartTitleCount &&
         homeProjection(previous.state) == homeProjection(current.state) &&
         previous.derived == current.derived
 }
@@ -837,10 +843,15 @@ internal fun sameHomeRenderSnapshot(previous: HomeRenderSnapshot, current: HomeR
 @Immutable
 internal data class HomeRenderSnapshot(
     val state: LevyraUiState,
+    val unfiltered: LevyraUiState,
     val derived: HomeDerivedState,
     val orbitPending: Boolean = false,
     val sourceKey: String = HOME_SOURCE_STANDARD
-)
+) {
+    val chartTitleCount: Int get() = unfiltered.charts.size.coerceAtMost(CHART_TITLE_LIMIT)
+}
+
+private const val CHART_TITLE_LIMIT = 50
 
 @Immutable
 internal data class HomeDerivedState(
@@ -884,9 +895,10 @@ private data class HomeDerivedInput(
 )
 
 internal fun buildHomeRenderSnapshot(state: LevyraUiState): HomeRenderSnapshot {
-    val renderState = state.withoutExcludedArtists().withDeduplicatedHomeAlbums()
+    val renderState = state.toHomeRenderState()
     return HomeRenderSnapshot(
         state = renderState,
+        unfiltered = state,
         derived = buildHomeDerivedState(renderState.toHomeDerivedInput())
     )
 }
@@ -895,33 +907,43 @@ internal fun buildHomeRenderSnapshot(
     state: LevyraUiState,
     previous: HomeRenderSnapshot
 ): HomeRenderSnapshot {
-    val renderState = state.withoutExcludedArtists().withDeduplicatedHomeAlbums()
+    val renderState = state.toHomeRenderState(previous)
     val derived = if (sameHomeDerivedInputs(previous.state, renderState)) {
         previous.derived
     } else {
         buildHomeDerivedState(renderState.toHomeDerivedInput())
     }
-    return HomeRenderSnapshot(state = renderState, derived = derived)
+    return HomeRenderSnapshot(state = renderState, unfiltered = state, derived = derived)
 }
 
-private fun LevyraUiState.withDeduplicatedHomeAlbums(): LevyraUiState {
-    val distinctAlbums = deduplicateHomeAlbums(homeAlbums)
-    return if (distinctAlbums.size == homeAlbums.size) this else copy(homeAlbums = distinctAlbums)
-}
+internal fun LevyraUiState.withBlockedTracks(keys: Set<String>): LevyraUiState =
+    if (keys.isEmpty()) this else copy(artistExclusions = artistExclusions.copy(blockedTrackKeys = keys))
 
-private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
+private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null): LevyraUiState {
     val exclusions = artistExclusions
-    if (exclusions.isEmpty) return this
-    val filteredSections = exclusions.filterHomeSections(homeSections)
-    val filteredAlbums = exclusions.filterAlbumHits(homeAlbums)
-    val filteredArtists = exclusions.filterArtistHits(homeArtists)
-    val filteredSimilar = exclusions.filterArtistHits(similarArtists)
-    val filteredOrbit = exclusions.filterTracks(personalOrbitTracks)
-    val filteredResonance = exclusions.filterTracks(homeResonanceTracks)
-    val filteredRadar = exclusions.filterReleaseRadar(releaseRadar)
-    val filteredTracks = exclusions.filterTracks(tracks)
-    val filteredForgotten = exclusions.filterTracks(forgottenFavorites)
-    val filteredFollowed = exclusions.filterFollowedArtists(followedArtists)
+    val reusable = previous?.takeIf { it.unfiltered.artistExclusions == exclusions }
+    fun <T> visible(select: (LevyraUiState) -> List<T>, filter: (List<T>) -> List<T>): List<T> {
+        val source = select(this)
+        return if (reusable != null && select(reusable.unfiltered) === source) select(reusable.state) else filter(source)
+    }
+    val filteredSections = visible({ it.homeSections }, exclusions::filterHomeSections)
+    val filteredAlbums = visible({ it.homeAlbums }) { albums ->
+        val kept = exclusions.filterAlbumHits(albums)
+        deduplicateHomeAlbums(kept).takeIf { it.size < kept.size } ?: kept
+    }
+    val filteredArtists = visible({ it.homeArtists }, exclusions::filterArtistHits)
+    val filteredSimilar = visible({ it.similarArtists }, exclusions::filterArtistHits)
+    val filteredOrbit = visible({ it.personalOrbitTracks }, exclusions::filterTracks)
+    val filteredResonance = visible({ it.homeResonanceTracks }, exclusions::filterTracks)
+    val filteredRadar = visible({ it.releaseRadar }, exclusions::filterReleaseRadar)
+    val filteredTracks = visible({ it.tracks }, exclusions::filterTracks)
+    val filteredForgotten = visible({ it.forgottenFavorites }, exclusions::filterTracks)
+    val filteredFollowed = visible({ it.followedArtists }, exclusions::filterFollowedArtists)
+    val blockedOnly = exclusions.blockedTracksOnly()
+    val filteredRecents = visible({ it.recentListens }, blockedOnly::filterTracks)
+    val filteredCharts = visible({ it.charts }, blockedOnly::filterTracks)
+    val filteredFavorites = visible({ it.favorites }, blockedOnly::filterTracks)
+    val filteredMostPlayed = visible({ it.mostPlayedTracks }, blockedOnly::filterTracks)
     val unchanged = filteredSections === homeSections &&
         filteredAlbums === homeAlbums &&
         filteredArtists === homeArtists &&
@@ -931,7 +953,11 @@ private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
         filteredRadar === releaseRadar &&
         filteredTracks === tracks &&
         filteredForgotten === forgottenFavorites &&
-        filteredFollowed === followedArtists
+        filteredFollowed === followedArtists &&
+        filteredRecents === recentListens &&
+        filteredCharts === charts &&
+        filteredFavorites === favorites &&
+        filteredMostPlayed === mostPlayedTracks
     if (unchanged) return this
     return copy(
         homeSections = filteredSections,
@@ -943,7 +969,11 @@ private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
         releaseRadar = filteredRadar,
         tracks = filteredTracks,
         forgottenFavorites = filteredForgotten,
-        followedArtists = filteredFollowed
+        followedArtists = filteredFollowed,
+        recentListens = filteredRecents,
+        charts = filteredCharts,
+        favorites = filteredFavorites,
+        mostPlayedTracks = filteredMostPlayed
     )
 }
 
@@ -1090,8 +1120,8 @@ private fun buildHomeDerivedState(input: HomeDerivedInput): HomeDerivedState {
         personalTracks = if (input.showPersonalOrbit) moodRank(input.personalOrbitTracks) else emptyList(),
         resonanceTracks = if (input.showResonance) moodRank(resonanceTracks) else emptyList(),
         quickPickTracks = moodRank(quickPicks?.tracks.orEmpty()),
-        chartTracks = if (input.showCharts) moodRank(input.charts) else emptyList(),
-        favorites = input.favorites,
+        chartTracks = if (input.showCharts) moodRank(input.artistExclusions.filterTracks(input.charts)) else emptyList(),
+        favorites = input.artistExclusions.filterTracks(input.favorites),
         libraryTracks = input.tracks,
         includeFresh = input.showNewReleases
     )
@@ -1114,7 +1144,8 @@ private fun buildHomeDerivedState(input: HomeDerivedInput): HomeDerivedState {
                 playlists = input.playlists,
                 favorites = input.favorites,
                 recentListens = input.recentListens,
-                artworkPool = input.recentListens + input.favorites + input.personalOrbitTracks + input.tracks
+                artworkPool = input.recentListens + input.favorites + input.personalOrbitTracks + input.tracks,
+                isBlocked = input.artistExclusions.blockedTracksOnly()::excludesTrack
             )
         } else {
             HomeOfflineContent.Empty

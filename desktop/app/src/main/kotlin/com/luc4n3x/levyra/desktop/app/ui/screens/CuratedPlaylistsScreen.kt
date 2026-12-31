@@ -69,8 +69,10 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 fun CuratedPlaylistsScreen(
     shelves: List<MoodShelf>,
     page: CuratedPageState,
+    hiddenIds: Set<String>,
     onSelectCategory: (String) -> Unit,
     onOpen: (CollectionRef) -> Unit,
+    onHide: (CollectionRef) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -79,7 +81,7 @@ fun CuratedPlaylistsScreen(
     val copy = remember(code) { LevyraMonoHomeStrings.forCode(code) }
     val browseCopy = remember(code) { curatedCollectionsCopy(code) }
     val title = copy.mixedForYou
-    val groups = remember(shelves, page.collections, copy, browseCopy) {
+    val groups = remember(shelves, page.collections, hiddenIds, copy, browseCopy) {
         val collections = page.collections
         val lead = shelves.mapIndexed { index, shelf ->
             if (index == 0) shelf.copy(title = copy.rotationOverline, subtitle = "") else shelf
@@ -88,14 +90,14 @@ fun CuratedPlaylistsScreen(
             MoodShelf(browseCopy.decadesTitle, collections?.decades.orEmpty(), subtitle = browseCopy.decadesSubtitle),
             MoodShelf(browseCopy.everydayTitle, collections?.everyday.orEmpty(), subtitle = browseCopy.everydaySubtitle)
         )
-        val seen = HashSet<String>()
+        val seen = HashSet(hiddenIds)
         candidates.mapNotNull { shelf ->
             val unique = shelf.playlists.filter { seen.add(it.id) }
             shelf.copy(playlists = unique).takeIf { unique.isNotEmpty() }
         }
     }
     val ids = remember(groups) { groups.flatMapTo(HashSet()) { shelf -> shelf.playlists.map { it.id } } }
-    val browse = remember(ids, page.playlists) { page.playlists.filterNot { it.id in ids }.take(12) }
+    val browse = remember(ids, hiddenIds, page.playlists) { page.playlists.filterNot { it.id in ids || it.id in hiddenIds }.take(12) }
     val categories = page.collections?.categories.orEmpty()
     val browseShelf = MoodShelf(browseCopy.browseTitle, browse, subtitle = browseCopy.browseSubtitle)
     val visibleGroups = if (categories.isEmpty()) groups else groups + browseShelf
@@ -155,7 +157,7 @@ fun CuratedPlaylistsScreen(
                 }
                 curatedGroupItems(
                     visibleGroups, groups.size, columns, categories, page.category,
-                    browseCopy.decadesTitle, shared.playlistsPlain, onSelectCategory, onOpen
+                    browseCopy.decadesTitle, shared.playlistsPlain, onSelectCategory, onOpen, onHide
                 )
                 if (page.loading || page.categoryLoading) {
                     item(key = "curated-loading") { LoadingRow(LocalStrings.current.loading) }
@@ -192,7 +194,8 @@ private fun LazyListScope.curatedGroupItems(
     decadesTitle: String,
     playlistsLabel: String,
     onSelectCategory: (String) -> Unit,
-    onOpen: (CollectionRef) -> Unit
+    onOpen: (CollectionRef) -> Unit,
+    onHide: (CollectionRef) -> Unit
 ) {
     visibleGroups.forEachIndexed { group, shelf ->
         val picker = group == categoryGroupIndex && categories.isNotEmpty()
@@ -211,7 +214,8 @@ private fun LazyListScope.curatedGroupItems(
                             playlist.title,
                             playlist.subtitle,
                             playlist.artworkUrl,
-                            Modifier.weight(1f)
+                            Modifier.weight(1f),
+                            onHide = { onHide(playlist.toCollectionRef()) }
                         ) { onOpen(playlist.toCollectionRef()) }
                     }
                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

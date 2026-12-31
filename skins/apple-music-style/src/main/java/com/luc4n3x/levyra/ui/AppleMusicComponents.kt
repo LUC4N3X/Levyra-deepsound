@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.*
@@ -61,6 +62,7 @@ internal class AppleMusicCardModel(
     val explicit: Boolean = false,
     val circular: Boolean = false,
     val cover: (@Composable (androidx.compose.ui.graphics.Shape) -> Unit)? = null,
+    val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit
 )
 
@@ -74,6 +76,7 @@ internal class AppleMusicHeroModel(
     val imageUrl: String,
     val coverUrl: String,
     val backgroundColor: Color?,
+    val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit
 )
 
@@ -84,6 +87,7 @@ internal class AppleMusicChartCardModel(
     val name: String,
     val title: String,
     val subtitle: String,
+    val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit
 )
 
@@ -153,7 +157,7 @@ internal fun AppleMusicHeroCarousel(items: List<AppleMusicHeroModel>) {
 
 @Composable
 internal fun AppleMusicHeroCard(hero: AppleMusicHeroModel, modifier: Modifier = Modifier) {
-    Column(modifier.clip(RoundedCornerShape(AppleMusicDesign.cornerL)).clickable(role = Role.Button, onClick = hero.onClick)) {
+    Column(modifier.clip(RoundedCornerShape(AppleMusicDesign.cornerL)).combinedClickable(role = Role.Button, onLongClick = hero.onLongClick, onClick = hero.onClick)) {
         if (hero.heading.isNotBlank()) {
             Text(
                 hero.heading.uppercase(), style = MaterialTheme.typography.labelSmall.copy(lineHeight = 16.sp, letterSpacing = 0.2.sp), color = AppleMusicDesign.secondaryLabel,
@@ -318,7 +322,7 @@ internal fun AppleMusicCardCarousel(cards: List<AppleMusicCardModel>, rows: Int 
 @Composable
 internal fun AppleMusicSquareCard(card: AppleMusicCardModel, explicitLabel: String, modifier: Modifier = Modifier) {
     val shape = if (card.circular) CircleShape else AppleMusicDesign.artworkShape
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(AppleMusicDesign.cornerS)).clickable(role = Role.Button, onClick = card.onClick)) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(AppleMusicDesign.cornerS)).combinedClickable(role = Role.Button, onLongClick = card.onLongClick, onClick = card.onClick)) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f).clip(shape).background(AppleMusicDesign.placeholder)
                 .border(0.5.dp, AppleMusicDesign.artworkStroke, shape)
@@ -366,7 +370,7 @@ internal fun AppleMusicChartCarousel(cards: List<AppleMusicChartCardModel>) {
 internal fun AppleMusicChartCard(card: AppleMusicChartCardModel, modifier: Modifier = Modifier) {
     val seed = remember(card.name) { card.name.hashCode().absoluteValue }
     val accent = AppleMusicDesign.accent
-    Column(modifier.clip(RoundedCornerShape(AppleMusicDesign.cornerS)).clickable(role = Role.Button, onClick = card.onClick)) {
+    Column(modifier.clip(RoundedCornerShape(AppleMusicDesign.cornerS)).combinedClickable(role = Role.Button, onLongClick = card.onLongClick, onClick = card.onClick)) {
         Column(
             Modifier.fillMaxWidth().aspectRatio(1f).clip(AppleMusicDesign.artworkShape).background(AppleMusicDesign.groupedBackground)
                 .border(0.5.dp, AppleMusicDesign.artworkStroke, AppleMusicDesign.artworkShape)

@@ -11,18 +11,27 @@ import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.SpeedDial
 import com.luc4n3x.levyra.domain.SpeedDialPin
+import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.catalogId
+import com.luc4n3x.levyra.domain.homeCollectionKey
 import com.luc4n3x.levyra.ui.components.LevyraCollectionActionSheet
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 
 internal sealed interface CollectionQuickTarget {
     data class Album(val album: AlbumHit) : CollectionQuickTarget
-    data class Playlist(val playlist: PlaylistHit) : CollectionQuickTarget
+    data class Playlist(val playlist: PlaylistHit, val onHome: Boolean = false) : CollectionQuickTarget
+    data class HomeCard(val card: PlaylistHit, val open: () -> Unit) : CollectionQuickTarget
 }
 
 internal class CollectionQuickActions(private val show: (CollectionQuickTarget) -> Unit) {
     fun album(album: AlbumHit): () -> Unit = { show(CollectionQuickTarget.Album(album)) }
     fun playlist(playlist: PlaylistHit): () -> Unit = { show(CollectionQuickTarget.Playlist(playlist)) }
+    fun homePlaylist(playlist: PlaylistHit): () -> Unit = { show(CollectionQuickTarget.Playlist(playlist, onHome = true)) }
+    fun homeCard(card: PlaylistHit, open: () -> Unit): () -> Unit = { show(CollectionQuickTarget.HomeCard(card, open)) }
+    fun homeCollection(id: String, title: String, tracks: List<Track>, open: (String) -> Unit): () -> Unit =
+        homeCard(PlaylistHit(title, "", tracks.firstOrNull()?.thumbnailUrl.orEmpty(), playlistId = homeCollectionKey(id))) { open(id) }
 }
 
 internal val LocalCollectionQuickActions = staticCompositionLocalOf<CollectionQuickActions?> { null }
@@ -33,7 +42,8 @@ internal class CollectionQuickHandlers(
     val togglePinAlbum: (AlbumHit) -> Unit,
     val openPlaylist: (PlaylistHit) -> Unit,
     val playPlaylist: (PlaylistHit) -> Unit,
-    val downloadPlaylist: (PlaylistHit) -> Unit
+    val downloadPlaylist: (PlaylistHit) -> Unit,
+    val hidePlaylistFromHome: (PlaylistHit) -> Unit
 )
 
 @Composable
@@ -80,9 +90,24 @@ internal fun CollectionQuickActionSheet(
                 onPlay = { handlers.playPlaylist(playlist) },
                 onShare = { sharePlaylistHit(context, playlist, strings) },
                 onDownload = { handlers.downloadPlaylist(playlist) },
-                downloadLabel = strings.downloadPlaylist
+                downloadLabel = strings.downloadPlaylist,
+                hideFromHomeLabel = homePlaylistCopy(strings.code).hide,
+                onHideFromHome = { handlers.hidePlaylistFromHome(playlist) }.takeIf { target.onHome && playlist.catalogId.isNotBlank() }
             )
         }
+        is CollectionQuickTarget.HomeCard -> LevyraCollectionActionSheet(
+            title = target.card.title,
+            subtitle = "",
+            artworkUrl = target.card.thumbnailUrl,
+            explicit = false,
+            animationsEnabled = animationsEnabled,
+            onDismiss = onDismiss,
+            onOpen = target.open,
+            openLabel = strings.open,
+            openIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+            hideFromHomeLabel = homePlaylistCopy(strings.code).hide,
+            onHideFromHome = { handlers.hidePlaylistFromHome(target.card) }
+        )
     }
 }
 
@@ -96,7 +121,7 @@ internal fun shareAlbumHit(context: Context, album: AlbumHit, strings: LevyraStr
 }
 
 internal fun sharePlaylistHit(context: Context, playlist: PlaylistHit, strings: LevyraStrings) {
-    val id = playlist.playlistId.ifBlank { playlist.browseId.removePrefix("VL") }
+    val id = playlist.catalogId
         .takeUnless {
             com.luc4n3x.levyra.data.apple.AppleCatalogIds.playlist(it) != null ||
                 com.luc4n3x.levyra.data.editorial.EditorialPickSource.parse(it) != null

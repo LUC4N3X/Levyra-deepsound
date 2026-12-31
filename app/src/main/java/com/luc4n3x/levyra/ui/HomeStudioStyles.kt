@@ -4191,7 +4191,8 @@ internal class StudioCollection(
     val title: String,
     val subtitle: String,
     val tracks: List<Track>,
-    val accent: Color
+    val accent: Color,
+    val onLongClick: (() -> Unit)? = null
 )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -4219,7 +4220,7 @@ internal fun MxCollectionFan(title: String, collections: List<StudioCollection>,
                 Column(
                     modifier = Modifier
                         .width(220.dp)
-                        .levyraPressable(onClick = { onOpen(collection.id) }, onClickLabel = collection.title, role = Role.Button),
+                        .levyraPressable(onClick = { onOpen(collection.id) }, onLongClick = collection.onLongClick, onClickLabel = collection.title, role = Role.Button),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Box(

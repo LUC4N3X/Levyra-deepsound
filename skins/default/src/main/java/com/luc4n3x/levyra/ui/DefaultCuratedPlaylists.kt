@@ -33,6 +33,7 @@ import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.ui.components.LevyraCardCaption
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
@@ -66,7 +67,8 @@ internal fun rememberDefaultCuratedShelves(chartId: String): List<YoutubeMusicHo
             editorialViewModel.load(storefront, code)
         }
     }
-    val apple = remember(editorial.newMusic) { appleCuratedShelves(editorial.newMusic) }
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    val apple = remember(editorial.newMusic, hiddenIds) { appleCuratedShelves(editorial.newMusic).withoutHiddenPlaylists(hiddenIds) }
     return if (needsFallback) apple else youtube
 }
 
@@ -132,7 +134,7 @@ internal fun DefaultCuratedPlaylistShelf(index: Int, shelf: YoutubeMusicHomeShel
             horizontalArrangement = Arrangement.spacedBy(LevyraHomeDesign.ShelfItemGap)
         ) {
             items(items, key = { it.key }, contentType = { "default-curated-playlist" }) { item ->
-                Box(Modifier.defaultRailItemMotion(railMotion, rowState, item.key)) {
+                Box(homePlaylistItemMotion().defaultRailItemMotion(railMotion, rowState, item.key)) {
                     DefaultCuratedPlaylistCard(item, Modifier.defaultRailParallax(railMotion, rowState, item.key), Modifier.width(CuratedCardWidth)) {
                         item.playlist?.let(onOpen)
                     }
@@ -148,7 +150,6 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
     val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     var failed by remember(item.thumbnailUrl) { mutableStateOf(false) }
     val transformSource = rememberCardTransformSource(item.thumbnailUrl, CuratedArtCorner)
-    val quickActions = LocalCollectionQuickActions.current
     Column(
         modifier
             .cardTransformTrigger(transformSource)
@@ -156,7 +157,7 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
                 onClick = onClick,
                 pressedScale = LevyraPressScale.Tile,
                 role = Role.Button,
-                onLongClick = item.playlist?.let { playlist -> quickActions?.playlist(playlist) }
+                onLongClick = homePlaylistLongClick(item)
             )
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {

@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">อัตโนมัติ</string>
     <string name="tv_mode_always">เสมอ</string>
     <string name="tv_mode_never">ไม่ใช้</string>
+    <string name="home_playlist_hide">ซ่อนจากหน้าแรก</string>
+    <string name="home_playlist_hidden">ซ่อนจากหน้าแรกแล้ว</string>
+    <string name="home_playlist_show">แสดงในหน้าแรก</string>
 </resources>

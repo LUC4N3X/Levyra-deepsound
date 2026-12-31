@@ -18,6 +18,11 @@ const val LevyraCompactLandscapeMaxHeightDp: Float = 480f
 fun isLevyraCompactLandscape(widthDp: Float, heightDp: Float): Boolean =
     heightDp > 0f && heightDp < LevyraCompactLandscapeMaxHeightDp && widthDp > heightDp
 
+fun isLevyraTabletLandscape(widthDp: Float, heightDp: Float): Boolean =
+    widthDp > heightDp &&
+        !isLevyraCompactLandscape(widthDp, heightDp) &&
+        resolveLevyraLayoutMode(widthDp, heightDp) == LevyraLayoutMode.Expanded
+
 fun levyraCompactLandscapeVideoPaneWeight(widthDp: Float): Float =
     if (widthDp >= 760f) 1.5f else 1f
 

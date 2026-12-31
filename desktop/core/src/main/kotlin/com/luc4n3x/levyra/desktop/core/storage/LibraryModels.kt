@@ -41,6 +41,7 @@ data class LibraryData(
     val followedArtists: List<CollectionRef> = emptyList(),
     val pinnedArtists: List<CollectionRef> = emptyList(),
     val excludedArtists: Map<String, String> = emptyMap(),
+    val hiddenHomePlaylists: List<CollectionRef> = emptyList(),
     val playlistSyncs: List<PlaylistSyncLink> = emptyList()
 )
 

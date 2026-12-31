@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automatski</string>
     <string name="tv_mode_always">Uvijek</string>
     <string name="tv_mode_never">Nikad</string>
+    <string name="home_playlist_hide">Sakrij s Početne</string>
+    <string name="home_playlist_hidden">Skriveno s Početne</string>
+    <string name="home_playlist_show">Prikaži na Početnoj</string>
 </resources>

@@ -68,9 +68,9 @@ private fun SpotifyRadioCircle(track: Track, backdrop: Color, size: Dp, ring: Dp
 }
 
 @Composable
-internal fun SpotifyRadioCard(title: String, subtitle: String, accent: Color, tracks: List<Track>, onClick: () -> Unit) {
+internal fun SpotifyRadioCard(title: String, subtitle: String, accent: Color, tracks: List<Track>, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val pastel = spotifyRadioPastel(accent)
-    Column(Modifier.width(SpotifyDesign.radioCard).levyraPressable(onClick = onClick, onClickLabel = title, role = Role.Button)) {
+    Column(Modifier.width(SpotifyDesign.radioCard).levyraPressable(onClick = onClick, onLongClick = onLongClick, onClickLabel = title, role = Role.Button)) {
         BoxWithConstraints(Modifier.size(SpotifyDesign.radioCard).clip(SpotifyDesign.coverShape).background(pastel)) {
             SpotifyRadioCircles(tracks, pastel, maxWidth * 0.5f, Modifier.align(Alignment.Center).offset(y = -(maxWidth * 0.06f)))
             Text(

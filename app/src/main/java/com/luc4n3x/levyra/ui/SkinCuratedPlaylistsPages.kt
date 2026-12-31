@@ -255,7 +255,10 @@ internal fun TorqueCuratedPlaylistsPage(page: CuratedPageData, onOpen: (Playlist
             }
         },
         cell = { item, number, modifier ->
-            TorqueCuratedCard(number, item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, modifier.aspectRatio(TorqueCuratedWidth / TorqueCuratedHeight)) {
+            TorqueCuratedCard(
+                number, item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl,
+                modifier.aspectRatio(TorqueCuratedWidth / TorqueCuratedHeight), homePlaylistLongClick(item)
+            ) {
                 item.playlist?.let(onOpen)
             }
         }
@@ -320,7 +323,7 @@ internal fun IvoryCuratedPlaylistsPage(page: CuratedPageData, onOpen: (PlaylistH
 private fun IvoryCuratedCell(item: YoutubeMusicHomeItem, modifier: Modifier, onOpen: () -> Unit) {
     val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     Column(
-        modifier.levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+        modifier.levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = homePlaylistLongClick(item))
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(IvoryDesign.coverShape).background(LevyraPanel)) {
@@ -456,7 +459,7 @@ internal fun AtelierCuratedPlaylistsPage(page: CuratedPageData, onOpen: (Playlis
             }
         },
         cell = { item, _, modifier ->
-            AtelierDestinationSleeve(item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, false, modifier) { item.playlist?.let(onOpen) }
+            AtelierDestinationSleeve(item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, false, modifier, homePlaylistLongClick(item)) { item.playlist?.let(onOpen) }
         }
     )
 }
@@ -520,7 +523,7 @@ internal fun NocturneCuratedPlaylistsPage(page: CuratedPageData, onOpen: (Playli
             }
         },
         cell = { item, _, modifier ->
-            NocturnePlaylistCard(item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, modifier) { item.playlist?.let(onOpen) }
+            NocturnePlaylistCard(item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, modifier, homePlaylistLongClick(item)) { item.playlist?.let(onOpen) }
         }
     )
 }

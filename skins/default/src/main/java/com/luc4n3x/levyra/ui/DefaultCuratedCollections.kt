@@ -21,7 +21,7 @@ import com.luc4n3x.levyra.viewmodel.DefaultCuratedCollectionsViewModel
 internal fun rememberDefaultCuratedCollectionShelves(code: String): List<YoutubeMusicHomeShelf> {
     val collectionsModel = viewModel<DefaultCuratedCollectionsViewModel>(key = "default-curated-collections")
     val collections by collectionsModel.collections.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { collectionsModel.load(code) }
+    LaunchedEffect(code, LocalMusicRegionId.current) { collectionsModel.load(code) }
     return remember(collections, code) {
         val copy = curatedCollectionsCopy(code)
         listOfNotNull(
@@ -35,7 +35,7 @@ internal fun rememberDefaultCuratedCollectionShelves(code: String): List<Youtube
 internal fun rememberDecadeCategories(code: String): List<ExploreCategory> {
     val collectionsModel = viewModel<DefaultCuratedCollectionsViewModel>(key = "default-curated-collections")
     val collections by collectionsModel.collections.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { collectionsModel.load(code) }
+    LaunchedEffect(code, LocalMusicRegionId.current) { collectionsModel.load(code) }
     val decades = collections[CuratedCollection.Decades].orEmpty()
     return remember(decades, code) { decadeCategories(decades, curatedCollectionsCopy(code).decadesTitle) }
 }

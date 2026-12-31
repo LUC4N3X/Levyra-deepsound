@@ -35,6 +35,8 @@ import com.luc4n3x.levyra.data.local.PlaylistTagLinkEntity
 import com.luc4n3x.levyra.domain.ADVANCED_QUEUE_PREFETCH_OFF
 import com.luc4n3x.levyra.domain.ExcludedArtist
 import com.luc4n3x.levyra.domain.FollowedArtist
+import com.luc4n3x.levyra.domain.HiddenHomePlaylist
+import com.luc4n3x.levyra.domain.HiddenHomePlaylists
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import com.luc4n3x.levyra.domain.LevyraAmbientMode
 import com.luc4n3x.levyra.domain.LevyraAmbientSettings
@@ -1177,6 +1179,7 @@ class LevyraBackupManager(private val context: Context) {
             .put("lyricsStudioSettings", JSONObject(snapshot.lyricsStudioSettings.encode()))
             .put("homeStudioSettings", JSONObject(snapshot.homeStudioSettings.encode()))
             .put("homeCompositionSettings", JSONObject(snapshot.homeCompositionSettings.encode()))
+            .put(HIDDEN_HOME_PLAYLISTS, HiddenHomePlaylists.toJson(snapshot.hiddenHomePlaylists))
             .put("audioLanguageChoice", snapshot.preferredAudioLanguage)
             .put("miniPlayerStudioSettings", JSONObject(snapshot.miniPlayerStudioSettings.encode()))
             .put("navigationStudioSettings", JSONObject(snapshot.navigationStudioSettings.encode()))
@@ -1250,6 +1253,7 @@ class LevyraBackupManager(private val context: Context) {
                 ?.toString()
                 ?.let(com.luc4n3x.levyra.domain.LevyraHomeCompositionSettings::decode)
                 ?: preferences.homeCompositionSettings(),
+            hiddenHomePlaylists = backupHiddenHomePlaylists(json, preferences::hiddenHomePlaylists),
             preferredAudioLanguage = if (json.has("audioLanguageChoice")) {
                 com.luc4n3x.levyra.data.AudioLanguageIntelligence.normalizeLanguage(json.optString("audioLanguageChoice"))
             } else {
@@ -2069,6 +2073,11 @@ internal fun backupMusicRegionId(json: JSONObject): String =
     } else {
         com.luc4n3x.levyra.domain.LevyraMusicRegion.selectedId
     }
+
+internal const val HIDDEN_HOME_PLAYLISTS = "hiddenHomePlaylists"
+
+internal fun backupHiddenHomePlaylists(json: JSONObject, current: () -> List<HiddenHomePlaylist>): List<HiddenHomePlaylist> =
+    json.optJSONArray(HIDDEN_HOME_PLAYLISTS)?.let(HiddenHomePlaylists::fromJson) ?: current()
 
 internal fun backupAudioSettingsFromJson(json: JSONObject?): LevyraAudioSettings {
     if (json == null) return LevyraAudioSettings()

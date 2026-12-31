@@ -13,6 +13,8 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.luc4n3x.levyra.domain.ADVANCED_QUEUE_PREFETCH_OFF
 import com.luc4n3x.levyra.domain.AlbumHit
+import com.luc4n3x.levyra.domain.HiddenHomePlaylist
+import com.luc4n3x.levyra.domain.HiddenHomePlaylists
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import com.luc4n3x.levyra.domain.LevyraTvMode
 import com.luc4n3x.levyra.domain.withPlaylistTrackSort
@@ -147,6 +149,7 @@ data class LevyraPreferencesSnapshot(
     val lyricsStudioSettings: LevyraLyricsStudioSettings = LevyraLyricsStudioSettings(),
     val homeStudioSettings: LevyraHomeStudioSettings = LevyraHomeStudioSettings(),
     val homeCompositionSettings: com.luc4n3x.levyra.domain.LevyraHomeCompositionSettings = com.luc4n3x.levyra.domain.LevyraHomeCompositionSettings(),
+    val hiddenHomePlaylists: List<HiddenHomePlaylist> = emptyList(),
     val preferredAudioLanguage: String = "",
     val miniPlayerStudioSettings: LevyraMiniPlayerStudioSettings = LevyraMiniPlayerStudioSettings(),
     val customThemes: List<LevyraCustomTheme> = emptyList(),
@@ -217,6 +220,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_LYRICS_STUDIO_SETTINGS] = snapshot.lyricsStudioSettings.encode()
             mutable[KEY_HOME_STUDIO_SETTINGS] = snapshot.homeStudioSettings.encode()
             mutable[KEY_HOME_COMPOSITION_SETTINGS] = snapshot.homeCompositionSettings.encode()
+            mutable[KEY_HIDDEN_HOME_PLAYLISTS] = HiddenHomePlaylists.toJson(snapshot.hiddenHomePlaylists).toString()
             mutable[KEY_PREFERRED_AUDIO_LANGUAGE] = com.luc4n3x.levyra.data.AudioLanguageIntelligence.normalizeLanguage(snapshot.preferredAudioLanguage)
             mutable[KEY_MINI_PLAYER_STUDIO_SETTINGS] = snapshot.miniPlayerStudioSettings.encode()
             mutable[KEY_NAVIGATION_STUDIO_SETTINGS] = snapshot.navigationStudioSettings.encode()
@@ -1165,6 +1169,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             lyricsStudioSettings = LevyraLyricsStudioSettings.decode(preferences[KEY_LYRICS_STUDIO_SETTINGS]),
             homeStudioSettings = LevyraHomeStudioSettings.decode(preferences[KEY_HOME_STUDIO_SETTINGS]),
             homeCompositionSettings = com.luc4n3x.levyra.domain.LevyraHomeCompositionSettings.decode(preferences[KEY_HOME_COMPOSITION_SETTINGS]),
+            hiddenHomePlaylists = HiddenHomePlaylists.decode(preferences[KEY_HIDDEN_HOME_PLAYLISTS]),
             preferredAudioLanguage = com.luc4n3x.levyra.data.AudioLanguageIntelligence.normalizeLanguage(preferences[KEY_PREFERRED_AUDIO_LANGUAGE]),
             miniPlayerStudioSettings = LevyraMiniPlayerStudioSettings.decode(preferences[KEY_MINI_PLAYER_STUDIO_SETTINGS]),
             customThemes = LevyraCustomThemes.decode(preferences[KEY_CUSTOM_THEMES]),
@@ -1592,6 +1597,12 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write { it[KEY_HOME_COMPOSITION_SETTINGS] = value.normalized().encode() }
     }
 
+    fun hiddenHomePlaylists(): List<HiddenHomePlaylist> = read { HiddenHomePlaylists.decode(it[KEY_HIDDEN_HOME_PLAYLISTS]) }
+
+    fun setHiddenHomePlaylists(value: List<HiddenHomePlaylist>) {
+        write { it[KEY_HIDDEN_HOME_PLAYLISTS] = HiddenHomePlaylists.toJson(value).toString() }
+    }
+
     fun preferredAudioLanguage(): String =
         read { com.luc4n3x.levyra.data.AudioLanguageIntelligence.normalizeLanguage(it[KEY_PREFERRED_AUDIO_LANGUAGE]) }
 
@@ -1964,6 +1975,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_LYRICS_STUDIO_SETTINGS = stringPreferencesKey("lyrics_studio_settings")
         val KEY_HOME_STUDIO_SETTINGS = stringPreferencesKey("home_studio_settings")
         val KEY_HOME_COMPOSITION_SETTINGS = stringPreferencesKey("home_composition_settings")
+        val KEY_HIDDEN_HOME_PLAYLISTS = stringPreferencesKey("hidden_home_playlists")
         val KEY_PREFERRED_AUDIO_LANGUAGE = stringPreferencesKey("audio_language_choice_v2")
         val KEY_MINI_PLAYER_STUDIO_SETTINGS = stringPreferencesKey("mini_player_studio_settings")
         val KEY_NAVIGATION_STUDIO_SETTINGS = stringPreferencesKey("navigation_studio_settings")

@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.data.editorial.EditorialPickCovers
 import com.luc4n3x.levyra.data.editorial.EditorialPickPlaylist
 import com.luc4n3x.levyra.data.editorial.EditorialPickSource
 import com.luc4n3x.levyra.data.editorial.EditorialPicksRepository
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
@@ -28,7 +29,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Immutable
-data class EditorialPicksState(val code: String = "", val cards: List<YoutubeMusicHomeItem> = emptyList())
+data class EditorialPicksState(val code: String = "", val region: String = LevyraMusicRegion.AUTO, val cards: List<YoutubeMusicHomeItem> = emptyList())
 
 class EditorialPicksViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = EditorialPicksRepository.get(application)
@@ -38,17 +39,19 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
     private var loadedAtMs = 0L
 
     fun load(code: String) {
+        val region = LevyraMusicRegion.selectedId
         val current = _state.value
+        val same = current.code == code && current.region == region
         val fresh = System.currentTimeMillis() - loadedAtMs < REFRESH_MS
-        if (current.code == code && (job?.isActive == true || (current.cards.size == EditorialPick.entries.size && fresh))) return
+        if (same && (job?.isActive == true || (current.cards.size == EditorialPick.entries.size && fresh))) return
         job?.cancel()
-        if (current.code != code) _state.value = EditorialPicksState(code)
+        if (!same) _state.value = EditorialPicksState(code, region)
         job = viewModelScope.launch {
-            val sources = EditorialPickCatalog.sources(code)
-            publish(code, cards(sources, code) { repository.cached(it) })
+            val sources = EditorialPickCatalog.sources(code, region)
+            publish(cards(sources, code) { repository.cached(it) })
             val fetched = cards(sources, code) { repository.playlist(it) }
             if (fetched.isNotEmpty()) loadedAtMs = System.currentTimeMillis()
-            publish(code, fetched)
+            publish(fetched)
         }
     }
 
@@ -85,9 +88,8 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
         )
     }
 
-    private fun publish(code: String, cards: List<YoutubeMusicHomeItem>) {
-        if (cards.isEmpty()) return
-        _state.update { if (it.code == code) it.copy(cards = cards) else it }
+    private fun publish(cards: List<YoutubeMusicHomeItem>) {
+        if (cards.isNotEmpty()) _state.update { it.copy(cards = cards) }
     }
 
     private companion object {
