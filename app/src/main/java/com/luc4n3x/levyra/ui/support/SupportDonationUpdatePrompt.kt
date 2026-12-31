@@ -26,6 +26,7 @@ import com.luc4n3x.levyra.ui.i18n.supportDonationUpdateBadge
 import com.luc4n3x.levyra.ui.i18n.supportNewYearAnswers
 import com.luc4n3x.levyra.ui.i18n.supportNewYearCopy
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -74,13 +75,11 @@ internal fun SupportDonationUpdateGate(
         onClosed()
     }
     DonationUpdateSheet(newYear, languageCode) {
+        close()
         if (newYear) {
-            scope.launch {
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
                 withContext(NonCancellable) { saveNewYearAnswer(preferences) }
-                close()
             }
-        } else {
-            close()
         }
     }
 }
