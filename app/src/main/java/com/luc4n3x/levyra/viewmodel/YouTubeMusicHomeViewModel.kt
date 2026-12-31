@@ -84,13 +84,13 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     private var job: Job? = null
     private var generation = 0L
     private var region: String? = LevyraMusicRegion.AUTO
+    private var shownRegion = LevyraMusicRegion.AUTO
 
     fun load(language: String, force: Boolean = false, browseId: String = HOME_BROWSE_ID) {
         val current = _state.value
         val samePage = current.language == language && current.browseId == browseId
         val same = samePage && region == LevyraMusicRegion.selectedId
         if (!force && same && (current.loading || current.shelves.isNotEmpty())) return
-        region = LevyraMusicRegion.selectedId
         if (force) refreshGeneratedMixes()
         fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, keepShelves = samePage, browseId = browseId)
     }
@@ -165,6 +165,8 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     private fun fetch(language: String, chip: String, keepChips: Boolean, keepShelves: Boolean, browseId: String) {
         job?.cancel()
         val requestGeneration = ++generation
+        val requestRegion = LevyraMusicRegion.selectedId
+        region = requestRegion
         _state.update { state ->
             YouTubeMusicHomeUiState(
                 language = language,
@@ -178,11 +180,11 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
         }
         job = viewModelScope.launch {
             val feed = request(language, chip, "", browseId)
-            val sourceFailed = !keepChips && feed.shelves.isEmpty()
-            if (generation == requestGeneration && sourceFailed) region = null
-            _state.update { state ->
-                if (generation != requestGeneration) state else state.withMainFeed(feed, sameSource = keepChips)
-            }
+            if (generation != requestGeneration) return@launch
+            val sameSource = shownRegion == requestRegion
+            val sourceFailed = !sameSource && feed.shelves.isEmpty()
+            if (sourceFailed) region = null else shownRegion = requestRegion
+            _state.update { state -> state.withMainFeed(feed, sameSource) }
             if (sourceFailed && _state.value.shelves.isNotEmpty()) return@launch
             if (chip.isBlank()) discoverySource(browseId)?.let { source -> appendDiscovery(language, requestGeneration, source) }
         }
