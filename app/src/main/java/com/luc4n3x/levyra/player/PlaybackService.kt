@@ -1540,7 +1540,7 @@ class PlaybackService : MediaLibraryService() {
                 if (error.cause?.cause is PureDirectUsbException) return
                 PlaybackDiagnosticHistory.recordError(error.errorCodeName)
                 if (VideoDecoderFallback.Shared.redirect(error)) {
-                    Timber.w("Video decoder failed; retrying with the next available decoder")
+                    Timber.w("Video decoder failed with %s; preparing playback again", error.errorCodeName)
                     player.prepare()
                     return
                 }
