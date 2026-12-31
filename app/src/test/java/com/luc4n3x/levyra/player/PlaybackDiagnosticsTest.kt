@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.player
 
+import com.luc4n3x.levyra.data.PlaybackResolution
+import com.luc4n3x.levyra.data.PlaybackStrategyAttempt
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -100,6 +102,38 @@ class PlaybackDiagnosticsTest {
         assertTrue(report.contains("ANDROID_VR"))
         assertTrue(report.contains("cache_bytes: 12345"))
         assertTrue(report.contains("duration_ms: 200000"))
+    }
+
+    @Test
+    fun reportSeparatesConfiguredOrderFromWhatEachResolutionTried() {
+        val resolution = PlaybackResolution(
+            id = "9f3a2c1d",
+            mode = "audio",
+            configured = listOf("REEL_AUDIO", "DIRECT"),
+            order = listOf("DIRECT", "REEL_AUDIO"),
+            demotions = mapOf("REEL_AUDIO" to "quarantined"),
+            attempts = mapOf(
+                "DIRECT" to PlaybackStrategyAttempt("success", 812L, "VISIONOS"),
+                "SEARCH" to PlaybackStrategyAttempt("Forbidden $signedUrl", 5L)
+            )
+        )
+        val report = hostileSnapshot().copy(activeResolution = "9f3a2c1d", resolutions = listOf(resolution)).safeReport()
+
+        assertTrue(report.contains("policy_audio_order: REEL_AUDIO > DIRECT"))
+        assertTrue(report.contains("active_resolution: 9f3a2c1d"))
+        assertTrue(report.contains("9f3a2c1d.order: DIRECT > REEL_AUDIO"))
+        assertTrue(report.contains("9f3a2c1d.demoted: REEL_AUDIO quarantined"))
+        assertTrue(report.contains("9f3a2c1d.1: DIRECT success 812ms VISIONOS"))
+        assertTrue(report.contains("9f3a2c1d.2: [redacted]"))
+    }
+
+    @Test
+    fun resolutionOfThePlayingSongComesBeforeNewerPrefetches() {
+        fun resolution(id: String, mode: String) = PlaybackResolution(id, mode, emptyList(), emptyList(), emptyMap())
+        val recent = listOf("d", "c", "b", "a").map { resolution(it, "audio") } + resolution("v", "video")
+
+        assertEquals(listOf("a", "d", "c"), diagnosticResolutions(recent, videoMode = false, "a").map { it.id })
+        assertEquals(listOf("v"), diagnosticResolutions(recent, videoMode = true, "a").map { it.id })
     }
 
     @Test

@@ -81,9 +81,12 @@ internal fun <T : Enum<T>> orderPlaybackStrategiesByHealth(
     retryStaleDemotions: Boolean = false
 ): List<T> {
     if (strategies.size <= 1) return strategies
-    if (statsFor(strategies.first().name) == null) return strategies
     val hasHealthData = strategies.any { statsFor(it.name) != null }
     if (!hasHealthData) return strategies
+    if (statsFor(strategies.first().name) == null) {
+        return strategies.take(1) +
+            orderPlaybackStrategiesByHealth(strategies.drop(1), statsFor, nowMs, retryStaleDemotions)
+    }
 
     val ranked = strategies.mapIndexed { index, strategy ->
         val stats = statsFor(strategy.name) ?: PlaybackStrategyStats()
@@ -119,6 +122,25 @@ internal fun <T : Enum<T>> orderPlaybackStrategiesByHealth(
     }
 
     return ranked.sortedWith(comparator).map { it.strategy }
+}
+
+internal fun <T : Enum<T>> healthDemotions(
+    before: List<T>,
+    after: List<T>,
+    statsFor: (String) -> PlaybackStrategyStats?,
+    nowMs: Long
+): Map<T, String> = demotedStrategies(before, after).associateWith { strategy ->
+    when (statsFor(strategy.name)?.circuitAt(nowMs)) {
+        PlaybackStrategyCircuit.OPEN -> "quarantined"
+        PlaybackStrategyCircuit.HALF_OPEN -> "recovering"
+        else -> "low_score"
+    }
+}
+
+internal fun playbackStrategyFailureKind(strategy: String, failureReason: String?): PlaybackFailureKind? = when {
+    failureReason != null -> classifyPlaybackFailureReason(failureReason)
+    strategy == PlaybackAudioStrategy.PERSISTED.name -> null
+    else -> PlaybackFailureKind.Unknown
 }
 
 internal fun playbackStrategyStatsAfterSuccess(
@@ -261,6 +283,9 @@ internal class PlaybackStrategyHealthStore(context: Context) {
             retryStaleDemotions = retryStaleDemotions
         )
     }
+
+    fun <T : Enum<T>> demotions(mode: String, before: List<T>, after: List<T>, nowMs: Long): Map<T, String> =
+        healthDemotions(before, after, { strategyName -> stats[keyFor(mode, strategyName)] }, nowMs)
 
     fun recordSuccess(mode: String, strategy: String, latencyMs: Long) {
         val key = keyFor(mode, strategy)

@@ -256,6 +256,58 @@ class PlaybackStrategyHealthTest {
     }
 
     @Test
+    fun unseenFirstStrategyDoesNotHideTheHealthOfTheOthers() {
+        val strategies = listOf(
+            PlaybackAudioStrategy.PERSISTED,
+            PlaybackAudioStrategy.DIRECT,
+            PlaybackAudioStrategy.REEL_MUXED
+        )
+        val stats = mapOf(
+            "DIRECT" to PlaybackStrategyStats(failures = 13, consecutiveFailures = 13, lastFailureAtMs = 1_000L),
+            "REEL_MUXED" to PlaybackStrategyStats(successes = 134, failures = 3)
+        )
+
+        assertEquals(
+            listOf(PlaybackAudioStrategy.PERSISTED, PlaybackAudioStrategy.REEL_MUXED, PlaybackAudioStrategy.DIRECT),
+            orderPlaybackStrategiesByHealth(strategies, stats::get, 2_000L, retryStaleDemotions = true)
+        )
+    }
+
+    @Test
+    fun aSongWithoutASavedSourceIsNotAFailure() {
+        assertNull(playbackStrategyFailureKind("PERSISTED", null))
+        assertEquals(PlaybackFailureKind.Timeout, playbackStrategyFailureKind("PERSISTED", "Read timed out"))
+        assertEquals(PlaybackFailureKind.Unknown, playbackStrategyFailureKind("DIRECT", null))
+    }
+
+    @Test
+    fun demotionsNameTheReasonForEveryStrategyThatLostItsPlace() {
+        val now = 10_000L
+        val strategies = listOf(
+            PlaybackAudioStrategy.REEL_AUDIO,
+            PlaybackAudioStrategy.PERSISTED,
+            PlaybackAudioStrategy.SEARCH,
+            PlaybackAudioStrategy.DIRECT
+        )
+        val stats = mapOf(
+            "REEL_AUDIO" to PlaybackStrategyStats(failures = 84, consecutiveFailures = 84, quarantineUntilMs = now + 1L),
+            "PERSISTED" to PlaybackStrategyStats(failures = 3, consecutiveFailures = 3, lastFailureAtMs = now),
+            "SEARCH" to PlaybackStrategyStats(failures = 3, consecutiveFailures = 3, quarantineUntilMs = now - 1L),
+            "DIRECT" to PlaybackStrategyStats(successes = 582, failures = 47)
+        )
+        val order = orderPlaybackStrategiesByHealth(strategies, stats::get, now, retryStaleDemotions = true)
+
+        assertEquals(
+            mapOf(
+                PlaybackAudioStrategy.REEL_AUDIO to "quarantined",
+                PlaybackAudioStrategy.PERSISTED to "low_score",
+                PlaybackAudioStrategy.SEARCH to "recovering"
+            ),
+            healthDemotions(strategies, order, stats::get, now)
+        )
+    }
+
+    @Test
     fun corruptPersistedJsonDegradesToEmptyHealth() {
         assertEquals(emptyMap<String, PlaybackStrategyStats>(), parsePlaybackStrategyHealthSnapshot("{not valid json"))
         assertEquals(emptyMap<String, PlaybackStrategyStats>(), parsePlaybackStrategyHealthSnapshot("[1,2,3]"))

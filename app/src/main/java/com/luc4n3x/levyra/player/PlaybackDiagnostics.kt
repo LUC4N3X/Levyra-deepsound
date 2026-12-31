@@ -10,9 +10,12 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.data.PlaybackResolution
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
 import com.luc4n3x.levyra.data.PlaybackStrategyStats
 import com.luc4n3x.levyra.data.PlaybackClientCapabilities
+import com.luc4n3x.levyra.data.RESOLUTION_MODE_AUDIO
+import com.luc4n3x.levyra.data.RESOLUTION_MODE_VIDEO
 import com.luc4n3x.levyra.data.isAppVersionSupported
 import com.luc4n3x.levyra.data.isExpired
 import com.luc4n3x.levyra.data.network.YoutubeStreamClientIdentityRegistry
@@ -25,6 +28,7 @@ import kotlinx.coroutines.withContext
 private const val DIAGNOSTIC_RECENT_FAILURE_MS = 30L * 60L * 1_000L
 private const val DIAGNOSTIC_FIELD_MAX_CHARS = 200
 private const val DIAGNOSTIC_MAX_STRATEGIES = 8
+private const val DIAGNOSTIC_MAX_RESOLUTIONS = 3
 private const val DIAGNOSTIC_REDACTED = "[redacted]"
 private const val DIAGNOSTIC_MISSING = "-"
 
@@ -139,7 +143,9 @@ internal data class PlaybackDiagnosticSnapshot(
     val activeStrategy: String = "",
     val client: PlaybackDiagnosticClient = PlaybackDiagnosticClient(),
     val policy: PlaybackDiagnosticPolicy = PlaybackDiagnosticPolicy(),
-    val strategies: List<PlaybackDiagnosticStrategy> = emptyList()
+    val strategies: List<PlaybackDiagnosticStrategy> = emptyList(),
+    val activeResolution: String = "",
+    val resolutions: List<PlaybackResolution> = emptyList()
 ) {
     fun playbackRows(): List<Pair<String, String>> = listOf(
         "app" to safeDiagnosticValue(appVersion),
@@ -189,6 +195,8 @@ internal data class PlaybackDiagnosticSnapshot(
         if (policy.restrictedClients.isNotEmpty()) {
             add("policy_restricted_clients" to safeDiagnosticValue(policy.restrictedClients.joinToString(", ")))
         }
+        add("active_resolution" to safeDiagnosticValue(activeResolution))
+        resolutions.forEach { addAll(it.diagnosticRows()) }
         strategies.forEach { strategy ->
             add(
                 safeDiagnosticValue(strategy.name) to buildString {
@@ -226,6 +234,26 @@ internal data class PlaybackDiagnosticSnapshot(
         }
     }
 }
+
+private fun PlaybackResolution.diagnosticRows(): List<Pair<String, String>> = buildList {
+    add("$id.order" to safeDiagnosticValue(order.joinToString(" > ")))
+    if (demotions.isNotEmpty()) {
+        add("$id.demoted" to safeDiagnosticValue(demotions.entries.joinToString(", ") { "${it.key} ${it.value}" }))
+    }
+    attempts.entries.forEachIndexed { index, (strategy, attempt) ->
+        val summary = "$strategy ${attempt.outcome} ${attempt.latencyMs}ms ${attempt.client}"
+        add("$id.${index + 1}" to safeDiagnosticValue(summary))
+    }
+}
+
+internal fun diagnosticResolutions(
+    recent: List<PlaybackResolution>,
+    videoMode: Boolean,
+    activeResolution: String
+): List<PlaybackResolution> = recent
+    .filter { it.mode == if (videoMode) RESOLUTION_MODE_VIDEO else RESOLUTION_MODE_AUDIO }
+    .sortedByDescending { it.id == activeResolution }
+    .take(DIAGNOSTIC_MAX_RESOLUTIONS)
 
 internal fun sanitizeDiagnosticField(value: String): String {
     val singleLine = value
@@ -276,7 +304,9 @@ internal class PlaybackDiagnosticsReader(context: Context) {
 
     suspend fun capture(
         fallbackTrack: Track? = null,
-        activeStrategy: String = ""
+        activeStrategy: String = "",
+        activeResolution: String = "",
+        recentResolutions: List<PlaybackResolution> = emptyList()
     ): PlaybackDiagnosticSnapshot {
         val playerState = withContext(Dispatchers.Main.immediate) { capturePlayerState(fallbackTrack) }
         val now = System.currentTimeMillis()
@@ -316,7 +346,9 @@ internal class PlaybackDiagnosticsReader(context: Context) {
                 activeStrategy = activeStrategy,
                 client = playerState.client,
                 policy = readPolicy(),
-                strategies = strategies
+                strategies = strategies,
+                activeResolution = activeResolution,
+                resolutions = diagnosticResolutions(recentResolutions, playerState.videoMode, activeResolution)
             ).also(PlaybackDiagnosticHistory::recordSnapshot)
         }
     }

@@ -52,7 +52,9 @@ internal data class PlaybackTraceEvent(
     val mode: String,
     val latencyMs: Long,
     val outcome: String,
-    val detail: String
+    val detail: String,
+    val resolutionId: String = "",
+    val strategy: String = ""
 )
 
 private val playbackHttpStatusPattern = Regex(
@@ -208,7 +210,7 @@ internal class PlaybackResilienceEngine(context: Context) {
         restore()
     }
 
-    fun recordAttempt(profile: String, mode: String) {
+    fun recordAttempt(profile: String, mode: String, attribution: PlaybackAttribution?) {
         append(
             PlaybackTraceEvent(
                 atMs = System.currentTimeMillis(),
@@ -217,13 +219,21 @@ internal class PlaybackResilienceEngine(context: Context) {
                 mode = mode,
                 latencyMs = 0L,
                 outcome = "attempt",
-                detail = ""
+                detail = "",
+                resolutionId = attribution?.resolutionId.orEmpty(),
+                strategy = attribution?.strategy.orEmpty()
             ),
             persist = false
         )
     }
 
-    fun recordSuccess(profile: String, mode: String, latencyMs: Long, source: String) {
+    fun recordSuccess(
+        profile: String,
+        mode: String,
+        latencyMs: Long,
+        source: String,
+        attribution: PlaybackAttribution?
+    ) {
         append(
             PlaybackTraceEvent(
                 atMs = System.currentTimeMillis(),
@@ -232,23 +242,34 @@ internal class PlaybackResilienceEngine(context: Context) {
                 mode = mode,
                 latencyMs = latencyMs.coerceAtLeast(1L),
                 outcome = "success",
-                detail = sanitize(source)
+                detail = sanitize(source),
+                resolutionId = attribution?.resolutionId.orEmpty(),
+                strategy = attribution?.strategy.orEmpty()
             ),
             persist = true
         )
     }
 
-    fun recordFailure(profile: String, mode: String, latencyMs: Long?, error: Throwable) {
-        val detail = error.message.orEmpty().ifBlank { error::class.java.simpleName }
+    fun recordFailure(
+        profile: String,
+        mode: String,
+        latencyMs: Long,
+        error: Throwable,
+        attribution: PlaybackAttribution?,
+        includeMessage: Boolean = true
+    ) {
+        val reason = error.message.orEmpty().ifBlank { error::class.java.simpleName }
         append(
             PlaybackTraceEvent(
                 atMs = System.currentTimeMillis(),
                 phase = "resolve",
                 profile = profile,
                 mode = mode,
-                latencyMs = latencyMs?.coerceAtLeast(1L) ?: 0L,
-                outcome = classifyPlaybackFailureReason(detail).name,
-                detail = sanitize(detail)
+                latencyMs = latencyMs.coerceAtLeast(1L),
+                outcome = classifyPlaybackFailureReason(reason).name,
+                detail = sanitize(if (includeMessage) reason else error::class.java.simpleName),
+                resolutionId = attribution?.resolutionId.orEmpty(),
+                strategy = attribution?.strategy.orEmpty()
             ),
             persist = true
         )
@@ -324,7 +345,9 @@ internal class PlaybackResilienceEngine(context: Context) {
                             mode = json.optString("mode"),
                             latencyMs = json.optLong("latencyMs"),
                             outcome = json.optString("outcome"),
-                            detail = json.optString("detail")
+                            detail = json.optString("detail"),
+                            resolutionId = json.optString("resolutionId"),
+                            strategy = json.optString("strategy")
                         )
                     )
                 }
@@ -363,6 +386,8 @@ internal class PlaybackResilienceEngine(context: Context) {
         .put("latencyMs", latencyMs)
         .put("outcome", outcome)
         .put("detail", detail)
+        .put("resolutionId", resolutionId)
+        .put("strategy", strategy)
 
     private companion object {
         const val PREFS_NAME = "levyra_playback_resilience"

@@ -382,3 +382,18 @@ Verified lessons from resolver, catalog and provider work.
   used by Android, Android Auto, and desktop) lifts the song whose artist the
   query names and drops labeled covers. With only a title and no label, nothing
   in the answer tells the original apart, so the service order stays.
+
+## Strategy attribution (issue #1727)
+- `PERSISTED` with nothing saved for the song is not a failure. Counting it as one
+  put the strategy behind the others for up to 320 minutes and turned the report
+  status to `FALLBACK_HISTORY` while playback was fine. `playbackStrategyFailureKind`
+  returns `null` for it, so a real failure in that path must add a line to `errors`.
+- A first strategy without history keeps its turn, and the others still follow
+  their health. `PERSISTED` can stay without history for long now.
+- Resolve times on the API 37 emulator, 2026-12-31, five songs: 9 to 21 ms from a
+  valid saved source, 440 to 1052 ms for a new song, 1500 to 3211 ms for an expired
+  saved source refreshed one resolver at a time. The refresh now uses the same race
+  as a new song.
+- `PlaybackAttribution` carries the resolution id and strategy in the coroutine
+  context, so client attempts inherit it through the hedge. Work started in
+  `resolveScope` does not inherit it: set it inside the launched block.
