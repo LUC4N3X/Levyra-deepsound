@@ -66,6 +66,9 @@ private val playbackHttpStatusPattern = Regex(
     RegexOption.IGNORE_CASE
 )
 
+private val traceUrlPattern = Regex("""[a-zA-Z][a-zA-Z0-9+.-]*://[^\s]+""")
+private val traceSecretPattern = Regex("""(?i)(authorization|cookie|visitor|token|signature)=[^&\s]+""")
+private val traceWhitespacePattern = Regex("""\s+""")
 private val serverErrorHttpStatuses = setOf(500, 502, 503, 504)
 
 internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
@@ -295,11 +298,11 @@ internal class PlaybackResilienceEngine(context: Context) {
 
     private fun sanitize(value: String): String {
         return value
-            .replace(Regex("""[a-zA-Z][a-zA-Z0-9+.-]*://[^\s]+"""), "<redacted-url>")
-            .replace(Regex("""(?i)(authorization|cookie|visitor|token|signature)=[^&\s]+""")) { match ->
+            .replace(traceUrlPattern, "<redacted-url>")
+            .replace(traceSecretPattern) { match ->
                 "${match.groupValues[1]}=<redacted>"
             }
-            .replace(Regex("""\s+"""), " ")
+            .replace(traceWhitespacePattern, " ")
             .trim()
             .take(280)
     }
