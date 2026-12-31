@@ -1,12 +1,20 @@
 package com.luc4n3x.levyra.player
 
+import android.media.MediaCodec
+import android.os.SystemClock
+import android.text.TextUtils
 import androidx.media3.common.PlaybackException
+import androidx.media3.exoplayer.ExoPlaybackException
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
+import androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.mockStatic
 
 class VideoDecoderFallbackTest {
 
@@ -55,6 +63,38 @@ class VideoDecoderFallbackTest {
         assertFalse(fallback.consumeRecoveredControllerError(DECODING_FAILED, 10L))
     }
 
+    @Test
+    fun `a video codec that fails while flushing is retried once per track and hidden from the controller`() {
+        val flush = failureAt(MediaCodec::class.java, MediaCodecRenderer::class.java, MediaCodecVideoRenderer::class.java)
+        assertTrue(fallback.redirect(unexpectedError(flush, 10L)))
+        assertTrue(fallback.consumeRecoveredControllerError(RUNTIME_CHECK, 10L))
+        assertFalse(fallback.redirect(unexpectedError(flush, 20L)))
+        assertFalse(fallback.consumeRecoveredControllerError(RUNTIME_CHECK, 20L))
+        fallback.reset()
+        assertTrue(fallback.redirect(unexpectedError(flush, 30L)))
+    }
+
+    @Test
+    fun `unexpected failures outside the video codec keep the normal recovery`() {
+        val audioCodec = failureAt(MediaCodec::class.java, MediaCodecRenderer::class.java, MediaCodecAudioRenderer::class.java)
+        val rendererBug = failureAt(MediaCodecRenderer::class.java, MediaCodecVideoRenderer::class.java)
+        val withoutStack = failureAt()
+        listOf(audioCodec, rendererBug, withoutStack).forEach { failure ->
+            assertFalse(fallback.redirect(unexpectedError(failure, 10L)))
+        }
+        assertFalse(fallback.consumeRecoveredControllerError(RUNTIME_CHECK, 10L))
+    }
+
+    private fun unexpectedError(cause: RuntimeException, timestampMs: Long): ExoPlaybackException =
+        mockStatic(SystemClock::class.java).use { clock ->
+            clock.`when`<Long> { SystemClock.elapsedRealtime() }.thenReturn(timestampMs)
+            mockStatic(TextUtils::class.java).use { ExoPlaybackException.createForUnexpected(cause, RUNTIME_CHECK) }
+        }
+
+    private fun failureAt(vararg owners: Class<*>) = IllegalStateException().apply {
+        stackTrace = owners.map { StackTraceElement(it.name, "flush", null, -1) }.toTypedArray()
+    }
+
     private fun baseSelector() = MediaCodecSelector { mimeType, _, _ ->
         val names = if (mimeType == AVC) avcDecoders else listOf(AudioDecoder)
         names.map { name ->
@@ -69,5 +109,6 @@ class VideoDecoderFallbackTest {
         const val SoftwareDecoder = "c2.android.avc.decoder"
         const val AudioDecoder = "c2.android.opus.decoder"
         const val DECODING_FAILED = PlaybackException.ERROR_CODE_DECODING_FAILED
+        const val RUNTIME_CHECK = PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK
     }
 }

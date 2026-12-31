@@ -125,6 +125,11 @@ changes.
 - Recovery after process death (`restoreCurrentPlayback`) uses the same
   downloaded-record lookup as the service skip path, so an `Offline` queue entry
   whose stored `streamUrl` is not local still restores from its download.
+- Media3 wraps a codec exception thrown by `flush` or `setOutputSurface` as
+  `TYPE_UNEXPECTED` with code 1004, without the renderer format or the codec name.
+  `VideoDecoderFallback.retryUnexpected` recognizes the video codec from the stack
+  trace and prepares the player again once per track. The controller receives a
+  `PlaybackException` rebuilt from a bundle, so this check works only in the service.
 
 ## AutoMix (#1305)
 
