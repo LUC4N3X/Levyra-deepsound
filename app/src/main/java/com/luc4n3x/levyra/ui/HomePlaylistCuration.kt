@@ -22,7 +22,7 @@ import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.catalogId
 import com.luc4n3x.levyra.ui.components.LevyraUndoPill
-import com.luc4n3x.levyra.ui.components.UndoPillVisibleMs
+import com.luc4n3x.levyra.ui.components.undoPillTimeoutMs
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 import com.luc4n3x.levyra.ui.i18n.trackDislikeCopy
@@ -56,9 +56,10 @@ internal fun HiddenHomePlaylistNotice(
     val currentOnDismiss by rememberUpdatedState(onDismiss)
     var shown by remember { mutableStateOf(playlist) }
     if (playlist != null) shown = playlist
+    val timeoutMs = undoPillTimeoutMs()
     LaunchedEffect(playlist) {
         if (playlist != null) {
-            delay(UndoPillVisibleMs)
+            delay(timeoutMs)
             currentOnDismiss()
         }
     }

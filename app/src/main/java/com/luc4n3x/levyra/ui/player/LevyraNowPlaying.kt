@@ -96,7 +96,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraUndoPill
-import com.luc4n3x.levyra.ui.components.UndoPillVisibleMs
+import com.luc4n3x.levyra.ui.components.undoPillTimeoutMs
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -372,9 +372,10 @@ private fun LevyraNowPlayingContent(
     var showRelay by remember { mutableStateOf(false) }
     val relayState by viewModel.relayViewModel.relayState.collectAsStateWithLifecycle()
     var dislikeUndoTrack by remember { mutableStateOf<Track?>(null) }
+    val undoTimeoutMs = undoPillTimeoutMs()
     LaunchedEffect(dislikeUndoTrack) {
         if (dislikeUndoTrack != null) {
-            delay(UndoPillVisibleMs)
+            delay(undoTimeoutMs)
             dislikeUndoTrack = null
         }
     }

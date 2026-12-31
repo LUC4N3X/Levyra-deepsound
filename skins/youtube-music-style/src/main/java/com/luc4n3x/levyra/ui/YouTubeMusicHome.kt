@@ -77,7 +77,9 @@ internal fun YouTubeMusicHomeContent(
     val homeViewModel = viewModel<YouTubeMusicHomeViewModel>()
     val feed by homeViewModel.state.collectAsStateWithLifecycle()
     val previewsState = homeViewModel.previews.collectAsStateWithLifecycle()
-    val previews: (String) -> List<Track> = remember(previewsState) { { playlistId -> previewsState.value[playlistId].orEmpty() } }
+    val previews: (String) -> List<Track> = remember(previewsState, exclusions) {
+        { playlistId -> exclusions.filterTracks(previewsState.value[playlistId].orEmpty()) }
+    }
     val hiddenIds = LocalHiddenHomePlaylistIds.current
     val allShelves = remember(feed.shelves, feed.discovery, hiddenIds, exclusions) {
         feed.allShelves.filter(::isYouTubeMusicHomeShelf).withoutHiddenPlaylists(hiddenIds).withoutExcluded(exclusions)
