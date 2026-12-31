@@ -21,6 +21,8 @@ import org.schabi.newpipe.extractor.MetaInfo;
 import org.schabi.newpipe.extractor.Page;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.downloader.Downloader;
+import org.schabi.newpipe.extractor.downloader.Response;
+import org.schabi.newpipe.extractor.exceptions.AntiBotException;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
@@ -42,6 +44,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
+    private static final String SEARCH_HOST = "https://music.youtube.com/";
+    private static final String FALLBACK_SEARCH_HOST = "https://youtubei.googleapis.com/";
+
     private JsonObject initialData;
 
     public YoutubeMusicSearchExtractor(final StreamingService service,
@@ -61,8 +66,7 @@ public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
     @Override
     public void onFetchPage(@Nonnull final Downloader downloader)
             throws IOException, ExtractionException {
-        final String url = "https://music.youtube.com/youtubei/v1/search?"
-                + DISABLE_PRETTY_PRINT_PARAMETER;
+        final String url = SEARCH_HOST + "youtubei/v1/search?" + DISABLE_PRETTY_PRINT_PARAMETER;
 
         final YoutubeFilters.MusicYoutubeContentFilterItem contentFilterItem =
             getSelectedContentFilterItem(YoutubeFilters.MusicYoutubeContentFilterItem.class);
@@ -97,14 +101,30 @@ public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
             .end().done().getBytes(StandardCharsets.UTF_8);
         // @formatter:on
 
+        initialData = postSearch(url, json);
+    }
+
+    @Nonnull
+    private JsonObject postSearch(@Nonnull final String url, @Nonnull final byte[] json)
+            throws IOException, ExtractionException {
         final Map<String, List<String>> headers = getYoutubeMusicHeaders();
         headers.put("Content-Type", Collections.singletonList("application/json"));
 
-        final String responseBody = getValidJsonResponseBody(getDownloader().post(url, headers,
-                json));
+        Response response = getDownloader().post(url, headers, json);
+        if (response.responseCode() == 403) {
+            response = getDownloader().post(
+                    url.replace(SEARCH_HOST, FALLBACK_SEARCH_HOST), headers, json);
+        }
+        if (response.responseCode() == 403) {
+            throw new AntiBotException("YouTube Music refused the search (HTTP 403)");
+        }
+        if (response.responseCode() != 200) {
+            throw new ParsingException(
+                    "YouTube Music search failed (HTTP " + response.responseCode() + ")");
+        }
 
         try {
-            initialData = JsonParser.object().from(responseBody);
+            return JsonParser.object().from(getValidJsonResponseBody(response));
         } catch (final JsonParserException e) {
             throw new ParsingException("Could not parse JSON", e);
         }
@@ -224,20 +244,8 @@ public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
             .end().done().getBytes(StandardCharsets.UTF_8);
         // @formatter:on
 
-        final Map<String, List<String>> headers = getYoutubeMusicHeaders();
-        headers.put("Content-Type", Collections.singletonList("application/json"));
-
-        final String responseBody = getValidJsonResponseBody(getDownloader().post(page.getUrl(),
-                headers, json));
-
-        final JsonObject ajaxJson;
-        try {
-            ajaxJson = JsonParser.object().from(responseBody);
-        } catch (final JsonParserException e) {
-            throw new ParsingException("Could not parse JSON", e);
-        }
-
-        final JsonObject musicShelfContinuation = ajaxJson.getObject("continuationContents")
+        final JsonObject musicShelfContinuation = postSearch(page.getUrl(), json)
+                .getObject("continuationContents")
                 .getObject("musicShelfContinuation");
 
         collectMusicStreamsFrom(collector, musicShelfContinuation.getArray("contents"));
@@ -296,7 +304,7 @@ public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
                 .getObject("nextContinuationData");
         final String continuation = nextContinuationData.getString("continuation");
 
-        return new Page("https://music.youtube.com/youtubei/v1/search?ctoken=" + continuation
+        return new Page(SEARCH_HOST + "youtubei/v1/search?ctoken=" + continuation
                 + "&continuation=" + continuation + "&" + DISABLE_PRETTY_PRINT_PARAMETER);
     }
 }

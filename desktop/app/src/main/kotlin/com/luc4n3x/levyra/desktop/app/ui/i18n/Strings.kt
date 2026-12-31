@@ -274,6 +274,9 @@ data class LevyraStrings(
     val openArtist: String
         get() = SharedLevyraStrings.forCode(languageCode).openArtist
 
+    val searchRefused: String
+        get() = LevyraL10n.app(languageCode)["playlist_sync_error_service"]
+
     fun formatPlaylistOverwriteConfirm(fileName: String): String {
         val safeName = fileName.trim().let { name ->
             if (LevyraLanguageCatalog.isRtl(languageCode) && name.isNotBlank()) "\u2068$name\u2069" else name

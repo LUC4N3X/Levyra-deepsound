@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.state
 
 import com.luc4n3x.levyra.desktop.core.catalog.CatalogRepository
+import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRateLimitException
 import com.luc4n3x.levyra.desktop.core.model.ArtistDetail
 import com.luc4n3x.levyra.desktop.core.model.CatalogPage
 import com.luc4n3x.levyra.desktop.core.model.CollectionDetail
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.schabi.newpipe.extractor.exceptions.AntiBotException
 
 data class SearchUiState(
     val query: String = "",
@@ -30,7 +32,8 @@ data class SearchUiState(
     val suggestions: List<String> = emptyList(),
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
-    val error: String = ""
+    val error: String = "",
+    val refused: Boolean = false
 ) {
     val hasResults: Boolean get() = !page.isEmpty
     val canLoadMore: Boolean get() = page.cursor != null && !loadingMore && !loading
@@ -130,7 +133,8 @@ class CatalogController(
             } catch (error: Exception) {
                 searchState.value = searchState.value.copy(
                     loading = false,
-                    error = error.message ?: SEARCH_ERROR
+                    error = error.message ?: SEARCH_ERROR,
+                    refused = error.isRefusal()
                 )
             }
         }
@@ -161,7 +165,8 @@ class CatalogController(
             } catch (error: Exception) {
                 searchState.value = searchState.value.copy(
                     loadingMore = false,
-                    error = error.message ?: LOAD_ERROR
+                    error = error.message ?: LOAD_ERROR,
+                    refused = error.isRefusal()
                 )
             }
         }
@@ -376,6 +381,8 @@ class CatalogController(
         collectionJob?.cancel()
         collectionMoreJob?.cancel()
     }
+
+    private fun Exception.isRefusal(): Boolean = this is AntiBotException || this is ExtractorRateLimitException
 
     private inline fun <T> runCatchingCancellable(block: () -> T): Result<T> = try {
         Result.success(block())
