@@ -103,7 +103,7 @@ Playback got a lot of work too. When YouTube refuses a song, Levyra changes the 
 
 Thanks to [@Boy-Offi9](https://github.com/Boy-Offi9) for "Play the highest quality".
 
-Many of these changes started as an issue. Thanks to [@smbd-az](https://github.com/smbd-az), [@rodolfomusic-beep](https://github.com/rodolfomusic-beep), [@FlintsXzzz](https://github.com/FlintsXzzz), [@Gopinathmpg](https://github.com/Gopinathmpg), [@RaeonAction](https://github.com/RaeonAction), [@plenus81](https://github.com/plenus81), [@tej787](https://github.com/tej787), [@growvv](https://github.com/growvv), [@gamerplay545](https://github.com/gamerplay545), [@vp-2022](https://github.com/vp-2022), [@windex-paster](https://github.com/windex-paster) and [@ar9431242-afk](https://github.com/ar9431242-afk) for writing them, and to everyone who translates Levyra on Crowdin.
+Many of these changes started as an issue. Thanks to [@smbd-az](https://github.com/smbd-az), [@rodolfomusic-beep](https://github.com/rodolfomusic-beep), [@FlintsXzzz](https://github.com/FlintsXzzz), [@Gopinathmpg](https://github.com/Gopinathmpg), [@RaeonAction](https://github.com/RaeonAction), [@plenus81](https://github.com/plenus81), [@tej787](https://github.com/tej787), [@growvv](https://github.com/growvv), [@gamerplay545](https://github.com/gamerplay545), [@vp-2022](https://github.com/vp-2022), [@windex-paster](https://github.com/windex-paster) and [@ar9431242-afk](https://github.com/ar9431242-afk) for writing them.
 
 ## Validation
 
