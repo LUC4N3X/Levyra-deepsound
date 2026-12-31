@@ -240,9 +240,9 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
 def collect_patch(base_commit: str) -> str:
     patches: list[str] = []
     for argv in (
-        ("git", "diff", "--unified=0", "--no-renames", f"{base_commit}...HEAD"),
-        ("git", "diff", "--unified=0", "--no-renames", "--cached"),
-        ("git", "diff", "--unified=0", "--no-renames"),
+        ("git", "diff", "--unified=0", f"{base_commit}...HEAD"),
+        ("git", "diff", "--unified=0", "--cached"),
+        ("git", "diff", "--unified=0"),
     ):
         result = run_capture(argv)
         if result.returncode != 0:
@@ -263,6 +263,25 @@ def scan_patch(patch: str) -> list[str]:
         elif line.startswith("+"):
             added.append(line[1:])
     findings.extend(scan_added_lines(added, source))
+    return findings
+
+
+def moved_into_lower_layer_findings(base_commit: str) -> list[str]:
+    findings: list[str] = []
+    for diff, revision in (((f"{base_commit}...HEAD",), "HEAD"), (("--cached",), "")):
+        listing = run_capture(("git", "diff", "--name-status", "--find-renames", *diff))
+        if listing.returncode != 0:
+            raise RuntimeError(listing.stderr.strip() or "git diff --name-status failed")
+        for row in listing.stdout.splitlines():
+            status, *paths = row.split("\t")
+            if status[0] not in "RC" or LOWER_LAYER_SOURCE_RE.match(paths[0]):
+                continue
+            if not LOWER_LAYER_SOURCE_RE.match(paths[1]):
+                continue
+            content = run_capture(("git", "show", f"{revision}:{paths[1]}"))
+            if content.returncode != 0:
+                raise RuntimeError(content.stderr.strip() or f"git show {paths[1]} failed")
+            findings.extend(scan_added_lines(content.stdout.splitlines(), paths[1]))
     return findings
 
 
@@ -582,6 +601,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         findings.extend(binary_diff_findings(base_commit, allowlist))
         findings.extend(levyra_app_growth_findings(levyra_app_numstat(base_commit)))
         findings.extend(scan_patch(collect_patch(base_commit)))
+        findings.extend(moved_into_lower_layer_findings(base_commit))
         findings.extend(scan_untracked(untracked, allowlist))
         commands, blocked = build_commands(changed, args.profile)
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:

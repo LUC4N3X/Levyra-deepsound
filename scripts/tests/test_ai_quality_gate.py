@@ -15,6 +15,7 @@ from scripts.ai_quality_gate import (
     LEVYRA_APP_PATH,
     levyra_app_growth_findings,
     levyra_app_numstat,
+    moved_into_lower_layer_findings,
     numstat_binary_paths,
     scan_added_lines,
     scan_patch,
@@ -149,14 +150,13 @@ class AiQualityGateTest(unittest.TestCase):
     def test_a_file_moved_into_a_lower_layer_keeps_its_imports_checked(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            package = root / "app/src/main/java/com/luc4n3x/levyra"
-            (package / "ui").mkdir(parents=True)
-            (package / "player").mkdir(parents=True)
+            package = "app/src/main/java/com/luc4n3x/levyra"
+            for layer in ("ui", "player"):
+                (root / package / layer).mkdir(parents=True)
             body = "".join(f"val line{n} = {n}\n" for n in range(20))
-            (package / "ui/Helper.kt").write_text(
-                "package com.luc4n3x.levyra.ui\n\nimport com.luc4n3x.levyra.viewmodel.LevyraViewModel\n\n" + body,
-                encoding="utf-8",
-            )
+            source = "\nimport com.luc4n3x.levyra.viewmodel.LevyraViewModel\n\n" + body
+            (root / package / "ui/Helper.kt").write_text("package com.luc4n3x.levyra.ui\n" + source, encoding="utf-8")
+            (root / package / "player/Old.kt").write_text("package com.luc4n3x.levyra.player\n" + source, encoding="utf-8")
 
             def git(*args: str) -> str:
                 return subprocess.run(
@@ -164,18 +164,21 @@ class AiQualityGateTest(unittest.TestCase):
                     cwd=root, check=True, capture_output=True, text=True,
                 ).stdout.strip()
 
+            def findings() -> list[str]:
+                with mock.patch("scripts.ai_quality_gate.ROOT", root):
+                    return scan_patch(collect_patch(base)) + moved_into_lower_layer_findings(base)
+
             git("init", "-q")
             git("add", ".")
             git("commit", "-qm", "base")
             base = git("rev-parse", "HEAD")
-            git("mv", "app/src/main/java/com/luc4n3x/levyra/ui/Helper.kt", "app/src/main/java/com/luc4n3x/levyra/player/Helper.kt")
+            git("mv", f"{package}/player/Old.kt", f"{package}/player/Renamed.kt")
+            self.assertEqual([], findings())
 
-            with mock.patch("scripts.ai_quality_gate.ROOT", root):
-                staged = scan_patch(collect_patch(base))
-                git("commit", "-qm", "move")
-                committed = scan_patch(collect_patch(base))
-            self.assertEqual(1, len(staged))
-            self.assertEqual(1, len(committed))
+            git("mv", f"{package}/ui/Helper.kt", f"{package}/player/Helper.kt")
+            self.assertEqual(1, len(findings()))
+            git("commit", "-qm", "move")
+            self.assertEqual(1, len(findings()))
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"
