@@ -39,6 +39,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -415,6 +416,7 @@ class PlaylistImportController(
         targetJob?.cancel()
         _state.update { it.copy(step = PlaylistImportStep.SAVING, failure = null, targetOptions = emptyList()) }
         job = scope.launch {
+            persistJob?.cancelAndJoin()
             val base = session ?: return@launch
             val resumeId = committedTarget(base)
             val targetId = resumeId ?: base.targetPlaylistId
