@@ -340,7 +340,7 @@ def levyra_app_growth_findings(numstat: str) -> list[str]:
 
 def levyra_app_numstat(base_commit: str) -> str:
     outputs: list[str] = []
-    for snapshot in ((base_commit, "HEAD"), ("--cached", base_commit), (base_commit,)):
+    for snapshot in (("--cached", base_commit), (base_commit,)):
         result = run_capture(("git", "diff", "--numstat", *snapshot, "--", LEVYRA_APP_PATH))
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip() or "git diff --numstat failed")

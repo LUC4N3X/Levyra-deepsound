@@ -1,13 +1,19 @@
 from __future__ import annotations
 
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from scripts.ai_quality_gate import (
     build_commands,
     classify_changes,
     forbidden_path_findings,
     gradle_wrapper,
+    LEVYRA_APP_PATH,
     levyra_app_growth_findings,
+    levyra_app_numstat,
     numstat_binary_paths,
     scan_added_lines,
     scan_patch,
@@ -104,6 +110,40 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertIn("move at least 1 line(s) out", findings[0])
         self.assertEqual(1, len(levyra_app_growth_findings(f"6\t5\t{path}\n5\t5\t{path}\n7\t5\t{path}\n")))
         self.assertIn("grew by 2 line(s)", levyra_app_growth_findings(f"6\t5\t{path}\n7\t5\t{path}\n")[0])
+
+    def test_levyra_app_growth_checks_the_tree_being_committed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            app = root / LEVYRA_APP_PATH
+            app.parent.mkdir(parents=True)
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ("git", "-c", "user.name=gate", "-c", "user.email=gate@example.invalid", *args),
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            def growth() -> list[str]:
+                with mock.patch("scripts.ai_quality_gate.ROOT", root):
+                    return levyra_app_growth_findings(levyra_app_numstat(base))
+
+            git("init", "-q")
+            app.write_text("a\nb\nc\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+
+            app.write_text("a\nb\nc\nd\n", encoding="utf-8")
+            git("commit", "-qam", "grow")
+            app.write_text("a\nb\nc\n", encoding="utf-8")
+            git("add", ".")
+            self.assertEqual([], growth())
+
+            git("reset", "-q", "--hard", base)
+            app.write_text("a\nb\nc\nd\n", encoding="utf-8")
+            git("add", ".")
+            app.write_text("a\nb\n", encoding="utf-8")
+            self.assertEqual(1, len(growth()))
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"
