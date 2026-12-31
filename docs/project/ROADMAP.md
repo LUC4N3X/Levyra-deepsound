@@ -215,5 +215,28 @@ When priorities conflict, use this order:
 6. release and repository integrity;
 7. optional enrichment and visual polish.
 
+## Measured goals
+
+The rows follow the order above. Until the owner sets a stricter number, a change
+passes when it does not make the last measured value worse. When a change affects
+a row, run its command before and after, then update the value and the date in the
+same pull request. Values marked "not measured yet" must stay so until someone
+runs the command.
+
+| Goal | How to measure | Value today | Done when |
+| --- | --- | --- | --- |
+| No known bugs left open | `gh issue list --state open --label bug --json number --jq length` | 0 (2026-12-31) | 0 |
+| YouTube canary stays green | `gh run list --workflow nightly-extractor-check.yml --limit 100 --json conclusion --jq '[.[] \| select(.conclusion == "success")] \| length'` | 100 of 100 (2026-12-31) | 100 of 100 |
+| A new song resolves fast | Playback diagnostics report, five songs without a saved source | 440 to 1052 ms on the API 37 emulator (2026-12-31) | No song above 1052 ms on the same emulator |
+| Cold start | `adb shell am force-stop com.luc4n3x.levyra`, then `adb shell am start -W -n com.luc4n3x.levyra/.MainActivity`, median `TotalTime` of 10 runs on a physical device | Not measured yet | No slower than the first measurement |
+| Smooth scrolling | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, 7 swipe cycles on Home, then the same command without `reset`, on a physical device running `benchmarkRelease` | Not measured yet | Janky frames no higher than the first measurement |
+| A screen at rest stops drawing | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, wait 5 s, then read `Total frames rendered` | Not measured yet | 0 frames |
+| Android APK size | `gh release view --json assets --jq '.assets[] \| select(.name \| endswith(".apk")) \| .size'` | 63,153,377 bytes in 3.2.13 (54,615,091 in 3.2.8) | No larger than 63,153,377 bytes, or the pull request explains the growth |
+| Windows installer size | The same command with `.msi` | 134,285,854 bytes in 3.2.13 | No larger than 134,285,854 bytes, or the pull request explains the growth |
+| Linux package size | The same command with `.deb` | 112,185,678 bytes in 3.2.13 | No larger than 112,185,678 bytes, or the pull request explains the growth |
+
+A green canary does not prove playback on a phone, and emulator times say nothing
+about a physical device.
+
 Update [`TASKS.md`](TASKS.md) when activating a phase. Update this roadmap only
 when the ordered outcomes, risks, or exit criteria themselves change.

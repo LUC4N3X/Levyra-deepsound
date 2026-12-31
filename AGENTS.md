@@ -134,6 +134,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Every new string ships in all 46 languages, written by us and uploaded to Crowdin before merge (standing authorization; token in `CROWDIN_PERSONAL_TOKEN`, project in `CROWDIN_PROJECT_ID`), or the Crowdin sync overwrites it with English.
 - Service, website, API, streaming-provider, and APK analysis follows `levyra-android-reverse-engineering`: tag claims VERIFIED, OBSERVED, or HYPOTHESIS and never invent endpoints.
 - Do not spawn subagents or multi-agent panels unless the owner asks; review locally.
+- Before asking the owner to decide, check these rules, "Product invariants", "Settled product decisions" in `docs/project/SPEC.md`, and the priority order and "Measured goals" in `docs/project/ROADMAP.md`. If one of them answers, decide and name the rule used. If none does, ask once and record the answer in the same PR, product behavior in `SPEC.md` and working rules here.
 
 ## Product invariants
 
