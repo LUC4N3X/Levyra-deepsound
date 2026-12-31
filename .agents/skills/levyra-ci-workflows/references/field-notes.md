@@ -75,3 +75,11 @@
 - With `--manifest`, WinGet finds an installed app by `ProductCode` or Id, never by
   `UpgradeCode`, so `winget upgrade --manifest` cannot see an older MSI version. The workflow
   installs the new manifest over the old one; `winget upgrade` needs the published package.
+
+## Planted bugs (2026-12-31)
+- Five bugs were planted in playback, queue and import code. Existing tests caught
+  the retry limit, the hidden queue read error and the unsafe playlist link. Nothing
+  caught a playlist id saved after the playlist was written, or a `player` file that
+  imported a view model. Both now have a check.
+- `pr-check.yml` does not run the `modules/nexus` tests. `desktop/core` compiles them
+  into its own test source set, so they run in the desktop workflows.

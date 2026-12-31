@@ -130,7 +130,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Before broad Grep or Read sweeps, orient with the verified code map launcher (`levyra-code-map`, via `scripts/resolve_managed_graphify.py --run`), and run noisy commands through RTK. Both save tokens without cutting evidence. Never commit `graphify-out/`.
 - Device checks run on the phone over wireless adb (`adb mdns services`), never USB, unless the owner moves them to the emulator; follow `levyra-release-check/references/field-notes.md`.
 - An update never changes existing users' settings, sound, profiles, or defaults: new behavior is opt-in and gets a legacy-path test with old data.
-- New UI goes in dedicated files, never in `LevyraApp.kt`. Skins have no "Levyra" in their names, no "inspired by" in descriptions, and every surface distinct per skin.
+- New UI goes in dedicated files, never in `LevyraApp.kt`; the quality gate rejects a change that makes that file longer. Skins have no "Levyra" in their names, no "inspired by" in descriptions, and every surface distinct per skin.
 - Every new string ships in all 46 languages, written by us and uploaded to Crowdin before merge (standing authorization; token in `CROWDIN_PERSONAL_TOKEN`, project in `CROWDIN_PROJECT_ID`), or the Crowdin sync overwrites it with English.
 - Service, website, API, streaming-provider, and APK analysis follows `levyra-android-reverse-engineering`: tag claims VERIFIED, OBSERVED, or HYPOTHESIS and never invent endpoints.
 - Do not spawn subagents or multi-agent panels unless the owner asks; review locally.
@@ -183,7 +183,7 @@ Missing SDK/JDK/signing/device/libvlc/WiX/network/OS prerequisites are `BLOCKED`
 
 ## Publication
 
-Commit, push, PR creation, merge, tag, release, deployment, version changes, external messages, and repository-setting changes require explicit owner authorization for that action and scope. When PR publication is authorized, use a dedicated branch and draft PR by default, write the body in the format that Owner rules set (fall back to the complete `.github/pull_request_template.md` only when no owner format applies), keep validation claims truthful, and use just one prose pass with `inkblood`; do not change facts.
+Commit, push, PR creation, merge, tag, release, deployment, version changes, external messages, and repository-setting changes require explicit owner authorization for that action and scope. When PR publication is authorized, use a dedicated branch and draft PR by default, write the body in the format that Owner rules set (fall back to the complete `.github/pull_request_template.md` only when no owner format applies), keep validation claims truthful, and use just one prose pass with `inkblood`; do not change facts. Merge only when every workflow that applies to the PR ran and passed on its exact head commit; a missing or cancelled check is not green. When code on `main` changed after that run, merge `main` into the branch and wait for a new run; README badge commits do not count. A check that failed and then passed without a change is flaky, so name it to the owner before merging.
 
 ## Delivery contract
 
