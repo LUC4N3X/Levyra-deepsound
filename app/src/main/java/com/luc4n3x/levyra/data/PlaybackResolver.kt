@@ -1878,9 +1878,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
                 return resolved
             }
-            val failureReason = synchronized(errors) { errors.toList() }
-        .drop(errorsBefore)
-        .lastOrNull()
+            val failureReason = lastErrorSince(errors, errorsBefore)
             val failureKind = playbackStrategyFailureKind(strategy.name, failureReason)
             resolutionLog.record(
                 resolutionId,
@@ -1907,8 +1905,12 @@ class PlaybackResolver private constructor(private val context: Context) {
         return null
     }
 
+    private fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
+        synchronized(errors) { errors.toList() }.drop(index).lastOrNull()
+
     private suspend fun resolveAudioCandidateByPolicy(
         candidate: Track,
+        candidateNumber: Int,
         audioQuality: String,
         errors: MutableList<String>,
         expectedGeneration: Long
@@ -1919,9 +1921,24 @@ class PlaybackResolver private constructor(private val context: Context) {
             .filterNot { it == PlaybackAudioStrategy.SEARCH }
         for (strategy in strategies) {
             currentCoroutineContext().ensureActive()
-            withContext(PlaybackAttribution(resolutionId, "${PlaybackAudioStrategy.SEARCH.name}:${strategy.name}")) {
+            val label = "${PlaybackAudioStrategy.SEARCH.name}#$candidateNumber:${strategy.name}"
+            val startedAt = System.nanoTime()
+            val errorsBefore = errors.size
+            resolutionLog.record(resolutionId, label, PlaybackStrategyAttempt("unfinished"))
+            val resolved = withContext(PlaybackAttribution(resolutionId, label)) {
                 attemptAudioStrategy(strategy, candidate, audioQuality, errors, expectedGeneration)
-            }?.let { return it }
+            }
+            val outcome = if (resolved != null) {
+                "success"
+            } else {
+                playbackStrategyFailureKind(strategy.name, lastErrorSince(errors, errorsBefore))?.name ?: NO_SAVED_SOURCE
+            }
+            resolutionLog.record(
+                resolutionId,
+                label,
+                PlaybackStrategyAttempt(outcome, elapsedMs(startedAt), resolved?.resolvedClient().orEmpty())
+            )
+            if (resolved != null) return resolved
         }
         return null
     }
@@ -1961,13 +1978,17 @@ class PlaybackResolver private constructor(private val context: Context) {
             audioQuality = audioQuality
         )
 
-        PlaybackAudioStrategy.SEARCH -> resolveAudioWithSearchFallback(
-            track = track,
-            errors = errors,
-            preferMp4Audio = false,
-            audioQuality = audioQuality
-        ) { candidate, candidateErrors ->
-            resolveAudioCandidateByPolicy(candidate, audioQuality, candidateErrors, expectedGeneration)
+        PlaybackAudioStrategy.SEARCH -> {
+            var candidateNumber = 0
+            resolveAudioWithSearchFallback(
+                track = track,
+                errors = errors,
+                preferMp4Audio = false,
+                audioQuality = audioQuality
+            ) { candidate, candidateErrors ->
+                candidateNumber++
+                resolveAudioCandidateByPolicy(candidate, candidateNumber, audioQuality, candidateErrors, expectedGeneration)
+            }
         }
     }
 
@@ -2135,9 +2156,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 if (muxedOnlyFallback == null) muxedOnlyFallback = result
                 continue
             }
-            val failureReason = synchronized(errors) { errors.toList() }
-        .drop(errorsBefore)
-        .lastOrNull()
+            val failureReason = lastErrorSince(errors, errorsBefore)
             val failureKind = playbackStrategyFailureKind(strategy.name, failureReason)
             resolutionLog.record(
                 resolutionId,

@@ -1,8 +1,11 @@
 package com.luc4n3x.levyra.player
 
+import com.luc4n3x.levyra.data.PlaybackAudioStrategy
 import com.luc4n3x.levyra.data.PlaybackResolution
+import com.luc4n3x.levyra.data.PlaybackResolutionLog
 import com.luc4n3x.levyra.data.PlaybackStrategyAttempt
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
+import com.luc4n3x.levyra.data.PlaybackStrategyPlan
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -126,6 +129,23 @@ class PlaybackDiagnosticsTest {
         assertTrue(report.contains("9f3a2c1d.1: DIRECT success 812ms VISIONOS"))
         assertTrue(report.lines().any { it.trim() == "9f3a2c1d.2: [redacted]" })
         assertFalse(report.contains(signedUrl))
+    }
+
+    @Test
+    fun reportKeepsTheStrategiesOfEachSearchResultApart() {
+        val log = PlaybackResolutionLog()
+        val order = listOf(PlaybackAudioStrategy.SEARCH)
+        val id = log.begin("audio", PlaybackStrategyPlan(order, order, emptyMap()))
+        log.record(id, "SEARCH", PlaybackStrategyAttempt("unfinished"))
+        log.record(id, "SEARCH#1:DIRECT", PlaybackStrategyAttempt("Forbidden", 90L))
+        log.record(id, "SEARCH#2:DIRECT", PlaybackStrategyAttempt("success", 310L, "VISIONOS"))
+        log.record(id, "SEARCH", PlaybackStrategyAttempt("success", 640L, "VISIONOS"))
+
+        val rows = hostileSnapshot().copy(resolutions = log.recent()).safeReport().lines().map { it.trim() }
+
+        assertTrue("$id.1: SEARCH success 640ms VISIONOS" in rows)
+        assertTrue("$id.2: SEARCH#1:DIRECT Forbidden 90ms" in rows)
+        assertTrue("$id.3: SEARCH#2:DIRECT success 310ms VISIONOS" in rows)
     }
 
     @Test

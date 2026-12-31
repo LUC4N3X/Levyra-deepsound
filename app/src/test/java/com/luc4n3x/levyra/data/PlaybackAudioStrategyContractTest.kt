@@ -30,6 +30,16 @@ class PlaybackAudioStrategyContractTest {
     }
 
     @Test
+    fun `strategies tried on a search result reach the resolution log`() {
+        val candidate = readResolverSource()
+            .substringAfter("private suspend fun resolveAudioCandidateByPolicy")
+            .substringBefore("private suspend fun attemptAudioStrategy")
+
+        assertTrue(candidate.contains("#\$candidateNumber:\${strategy.name}"))
+        assertTrue(candidate.contains("PlaybackStrategyAttempt(outcome, elapsedMs(startedAt)"))
+    }
+
+    @Test
     fun `malformed persisted stream entries are removed during restore`() {
         val restore = readResolverSource()
             .substringAfter("private fun restoreCache()")
