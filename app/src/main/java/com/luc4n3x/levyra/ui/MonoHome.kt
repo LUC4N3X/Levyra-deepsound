@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.ui.components.levyraMarquee
 import com.luc4n3x.levyra.ui.experiences.LocalMusicExperiences
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.FormatQuote
+import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 import com.luc4n3x.levyra.viewmodel.EXPLORE_BROWSE_ID
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -887,14 +888,19 @@ private fun rememberMonoHomeFeed(model: MonoHomeModel, copy: MonoHomeCopy, onOpe
     val orbit = remember(data.personalTracks, data.showPersonal) {
         if (data.showPersonal) data.personalTracks.distinctBy(Track::id).take(MonoRailMax) else emptyList()
     }
-    val rotation = remember(orbit, data.collections, actions, copy, strings.personalOrbitTitle) {
+    val quickActions = LocalCollectionQuickActions.current
+    val rotation = remember(orbit, data.collections, actions, copy, strings.personalOrbitTitle, quickActions) {
         buildList {
             orbit.firstOrNull()?.let { lead ->
                 add(ComposedCard("mono-orbit", strings.personalOrbitTitle, copy.tracksCount.format(orbit.size), lead.largeThumbnailUrl.ifBlank { lead.thumbnailUrl }, track = lead, onClick = onOpenOrbit))
             }
             data.collections.distinctBy { it.id }.filter { it.tracks.isNotEmpty() }.forEach { collection ->
                 val lead = collection.tracks.first()
-                add(ComposedCard("mono-collection-${collection.id}", collection.title, copy.tracksCount.format(collection.tracks.size), lead.thumbnailUrl, track = lead) { actions.openCollection(collection.id) })
+                add(ComposedCard(
+                    "mono-collection-${collection.id}", collection.title, copy.tracksCount.format(collection.tracks.size), lead.thumbnailUrl, track = lead,
+                    onLongClick = quickActions?.homeCollection(collection.id, collection.title, collection.tracks, actions.openCollection),
+                    longClickLabel = homePlaylistCopy(strings.code).hide
+                ) { actions.openCollection(collection.id) })
             }
         }
     }
@@ -1253,7 +1259,7 @@ internal class MonoHomeKit(
                     width = if (card.wide) width * 1.6f else width,
                     onClick = card.onClick,
                     onLongClick = card.onLongClick,
-                    longClickLabel = card.onLongClick?.let { strings.songOptions },
+                    longClickLabel = card.onLongClick?.let { card.longClickLabel ?: strings.songOptions },
                     circular = card.circular
                 ) { modifier ->
                     val track = card.track

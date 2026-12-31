@@ -280,7 +280,7 @@ internal fun SpotifyTrackCarousel(
 
 @Composable
 internal fun SpotifyMixCard(collection: StudioCollection, tracks: List<Track>, onOpen: (String) -> Unit) {
-    SpotifyRadioCard(collection.title, collection.subtitle, collection.accent, tracks) { onOpen(collection.id) }
+    SpotifyRadioCard(collection.title, collection.subtitle, collection.accent, tracks, collection.onLongClick) { onOpen(collection.id) }
 }
 
 @Composable

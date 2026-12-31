@@ -27,6 +27,11 @@ data class QobuzDiscoverUiState(
     val failed: Boolean = false
 ) {
     fun shelf(kind: QobuzShelfKind): QobuzShelf? = shelves[kind]?.takeUnless { it.isEmpty }
+
+    fun withoutHiddenPlaylists(hiddenIds: Set<String>): QobuzDiscoverUiState {
+        if (hiddenIds.isEmpty()) return this
+        return copy(shelves = shelves.mapValues { (_, shelf) -> shelf.copy(playlists = shelf.playlists.filterNot { it.id in hiddenIds }) })
+    }
 }
 
 data class QobuzPlaylistUiState(

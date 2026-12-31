@@ -417,4 +417,21 @@ class HomeRenderSnapshotTest {
         assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
         assertSame(state, state.withBlockedTracks(emptySet()))
     }
+
+    @Test
+    fun unblockedTrackReturnsWhileHomeContentIsFrozen() {
+        val blocked = track("aaaaaaaaaaa")
+        val allowed = track("bbbbbbbbbbb")
+        val state = LevyraUiState(homeSections = listOf(HomeSection("Editorial", listOf(blocked, allowed))), recentListens = listOf(blocked, allowed))
+        val hidden = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+        val refreshed = state.copy(homeSections = listOf(HomeSection("Editorial", listOf(track("ccccccccccc")))))
+
+        val stillHidden = buildStableHomeRenderSnapshot(refreshed.withBlockedTracks(contentTrackKeys(blocked).toSet()), hidden, freezeContent = true)
+        val restored = buildStableHomeRenderSnapshot(refreshed, stillHidden, freezeContent = true)
+
+        assertEquals(listOf(allowed.id), stillHidden.state.recentListens.map { it.id })
+        assertSame(hidden.derived, stillHidden.derived)
+        assertEquals(listOf(blocked.id, allowed.id), restored.state.recentListens.map { it.id })
+        assertEquals(listOf(blocked.id, allowed.id), restored.state.homeSections.single().tracks.map { it.id })
+    }
 }

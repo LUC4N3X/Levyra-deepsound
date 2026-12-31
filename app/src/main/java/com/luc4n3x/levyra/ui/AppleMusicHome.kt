@@ -100,12 +100,19 @@ internal fun AppleMusicHomeContent(
     val storefront = remember(data.selectedChartId) { ChartsCatalog.region(data.selectedChartId).country }
     LaunchedEffect(storefront, strings.code, showsFeed) { if (showsFeed) editorialViewModel.load(storefront, strings.code) }
     val copy = remember(strings.code) { LevyraAppleMusicStrings.forCode(strings.code) }
-    val shelves = remember(editorial.newMusic, showsFeed) { if (showsFeed) AppleMusicHomeShelves.select(editorial.newMusic) else emptyList() }
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    val shelves = remember(editorial.newMusic, showsFeed, hiddenIds) {
+        if (showsFeed) AppleMusicHomeShelves.select(editorial.newMusic).withoutHiddenPlaylists(hiddenIds) else emptyList()
+    }
+    val quickActions = LocalCollectionQuickActions.current
+    val playlistLongClick = remember(quickActions) {
+        { item: AppleCatalogItem -> quickActions?.homePlaylist(item.toApplePlaylistHit())?.takeIf { item.kind == AppleCatalogItemKind.Playlist } }
+    }
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val openItem = remember(actions, editorialViewModel) { appleMusicItemOpener(actions, editorialViewModel::openCollection) }
     var levyraChartOpen by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     var seeAllShelfId by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
-    val levyraBlocks = if (composition == null) appleMusicLevyraBlocks(data, actions, copy, strings) { levyraChartOpen = true } else emptyList()
+    val levyraBlocks = if (composition == null) appleMusicLevyraBlocks(data, actions, copy, strings, quickActions) { levyraChartOpen = true } else emptyList()
     val plan = AppleMusicHomePlan.of(shelves, levyraBlocks)
     val reload = { editorialViewModel.load(storefront, strings.code, force = true) }
     val composedKit = remember(copy.explicit) { AppleMusicComposedKit(copy.explicit) { levyraChartOpen = true } }
@@ -113,7 +120,7 @@ internal fun AppleMusicHomeContent(
         composition == null || showsFeed || HomeBlock.Section(HomeSectionId.Charts) in composition.blocks
     }.orEmpty()
     val feedShelf: @Composable (AppleHomeShelf) -> Unit = { homeShelf ->
-        AppleMusicEditorialShelf(homeShelf, data.currentId, copy.explicit, openItem, actions.onTrackActions) { seeAllShelfId = homeShelf.shelf.id }
+        AppleMusicEditorialShelf(homeShelf, data.currentId, copy.explicit, openItem, actions.onTrackActions, playlistLongClick) { seeAllShelfId = homeShelf.shelf.id }
     }
     Box(Modifier.fillMaxSize().background(AppleMusicDesign.background)) {
         LazyColumn(
@@ -151,7 +158,7 @@ internal fun AppleMusicHomeContent(
             ) { levyraChartOpen = false }
         }
         plan.shelf(seeAllShelfId)?.let { homeShelf ->
-            AppleMusicShelfScreen(homeShelf, data.currentId, copy.explicit, homeBottomInset, openItem, actions.onTrackActions) { seeAllShelfId = null }
+            AppleMusicShelfScreen(homeShelf, data.currentId, copy.explicit, homeBottomInset, openItem, actions.onTrackActions, playlistLongClick) { seeAllShelfId = null }
         }
         editorial.collection?.takeIf { showsFeed }?.let { collection ->
             AppleMusicEditorialCollectionOverlay(collection, data.currentId, homeBottomInset, actions, editorialViewModel)
@@ -224,6 +231,14 @@ private fun androidx.compose.foundation.lazy.LazyListScope.appleMusicHomeSection
 
 private fun androidx.compose.foundation.lazy.LazyListScope.appleMusicHomeBlocks(blocks: List<AppleHomeBlock>) {
     blocks.forEach { (key, block) -> item(key = key, contentType = key) { block() } }
+}
+
+private fun List<AppleHomeShelf>.withoutHiddenPlaylists(hiddenIds: Set<String>): List<AppleHomeShelf> {
+    if (hiddenIds.isEmpty()) return this
+    return mapNotNull { homeShelf ->
+        val shown = homeShelf.shelf.items.filterNot { it.kind == AppleCatalogItemKind.Playlist && it.id in hiddenIds }
+        homeShelf.copy(shelf = homeShelf.shelf.copy(items = shown)).takeIf { shown.isNotEmpty() }
+    }
 }
 
 private fun appleMusicItemOpener(
@@ -328,6 +343,7 @@ private fun appleMusicLevyraBlocks(
     actions: AppleMusicHomeActions,
     copy: com.luc4n3x.levyra.ui.i18n.AppleMusicSkinCopy,
     strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings,
+    quickActions: CollectionQuickActions?,
     openCharts: () -> Unit
 ): List<AppleHomeBlock> = listOfNotNull(
     songsBlock(TOP50_KEY, data.chartsTitle, data.charts, data, actions, copy.explicit, openCharts, limit = 20),
@@ -341,17 +357,22 @@ private fun appleMusicLevyraBlocks(
     cardsBlock("levyra-albums", strings.albumsForYou, data.albums.takeIf { data.showAlbums }.orEmpty().map { album ->
         AppleMusicCardModel("album-${album.title}-${album.artist}", album.title, album.artist, album.thumbnailUrl, album.explicit) { actions.openAlbum(album) }
     }, copy.explicit),
-    cardsBlock("levyra-collections", "Levyra", data.collections.map { collection -> collection.toCard(copy.songs, actions) }, copy.explicit),
+    cardsBlock("levyra-collections", "Levyra", data.collections.map { collection -> collection.toCard(copy.songs, actions, quickActions) }, copy.explicit),
     cardsBlock("levyra-artists", strings.trendingArtists, data.artists.takeIf { data.showArtists }.orEmpty().map { artist ->
         AppleMusicCardModel("artist-${artist.browseId.ifBlank { artist.name }}", artist.name, "", artist.thumbnailUrl, circular = true) { actions.openArtist(artist) }
     }, copy.explicit),
     songsBlock("levyra-forgotten", strings.forgottenFavorites, data.forgottenFavorites, data, actions, copy.explicit)
 )
 
-private fun AppleMusicHomeCollection.toCard(songs: (Int) -> String, actions: AppleMusicHomeActions): AppleMusicCardModel {
+private fun AppleMusicHomeCollection.toCard(
+    songs: (Int) -> String,
+    actions: AppleMusicHomeActions,
+    quickActions: CollectionQuickActions?
+): AppleMusicCardModel {
     val cover = tracks.firstOrNull()
     return AppleMusicCardModel(
-        "collection-$id", title, songs(tracks.size), cover?.largeThumbnailUrl?.ifBlank { cover.thumbnailUrl }.orEmpty()
+        "collection-$id", title, songs(tracks.size), cover?.largeThumbnailUrl?.ifBlank { cover.thumbnailUrl }.orEmpty(),
+        onLongClick = quickActions?.homeCollection(id, title, tracks, actions.openCollection)
     ) { actions.openCollection(id) }
 }
 
@@ -416,6 +437,7 @@ internal fun AppleMusicEditorialShelf(
     explicitLabel: String,
     openItem: (AppleCatalogItem, List<Track>) -> Unit,
     onTrackActions: (Track) -> Unit,
+    onItemLongClick: (AppleCatalogItem) -> (() -> Unit)? = { null },
     onSeeAll: () -> Unit
 ) {
     val shelf = homeShelf.shelf
@@ -427,7 +449,7 @@ internal fun AppleMusicEditorialShelf(
                         key = item.id, heading = item.heading, title = item.title, subtitle = item.subtitle,
                         description = item.description, imageUrl = item.heroUrl(1200),
                         coverUrl = if (item.coverArtworkTemplate.isNotBlank()) item.coverUrl(200) else "",
-                        backgroundColor = item.backgroundColor?.let(::Color), onClick = { openItem(item, emptyList()) }
+                        backgroundColor = item.backgroundColor?.let(::Color), onLongClick = onItemLongClick(item), onClick = { openItem(item, emptyList()) }
                     )
                 }
             }
@@ -447,7 +469,7 @@ internal fun AppleMusicEditorialShelf(
             AppleMusicCardCarousel(
                 remember(shelf) {
                     shelf.items.map { item ->
-                        AppleMusicCardModel(item.id, item.title, item.subtitle, item.artworkUrl(400), item.explicit, item.kind == AppleCatalogItemKind.Artist) { openItem(item, emptyList()) }
+                        AppleMusicCardModel(item.id, item.title, item.subtitle, item.artworkUrl(400), item.explicit, item.kind == AppleCatalogItemKind.Artist, onLongClick = onItemLongClick(item)) { openItem(item, emptyList()) }
                     }
                 },
                 rows = shelf.rows,
@@ -460,7 +482,7 @@ internal fun AppleMusicEditorialShelf(
                 remember(shelf) {
                     shelf.items.mapNotNull { item ->
                         val (badge, name) = AppleMusicHomeShelves.chartParts(item.title) ?: return@mapNotNull null
-                        AppleMusicChartCardModel(item.id, badge, name, item.title, item.subtitle) { openItem(item, emptyList()) }
+                        AppleMusicChartCardModel(item.id, badge, name, item.title, item.subtitle, onItemLongClick(item)) { openItem(item, emptyList()) }
                     }
                 }
             )
@@ -476,6 +498,7 @@ internal fun AppleMusicShelfScreen(
     bottomInset: Dp,
     openItem: (AppleCatalogItem, List<Track>) -> Unit,
     onTrackActions: (Track) -> Unit,
+    onItemLongClick: (AppleCatalogItem) -> (() -> Unit)? = { null },
     onDismiss: () -> Unit
 ) {
     androidx.activity.compose.BackHandler(onBack = onDismiss)
@@ -509,13 +532,13 @@ internal fun AppleMusicShelfScreen(
                     val item = shelf.items[index]
                     val parts = AppleMusicHomeShelves.chartParts(item.title)
                     if (parts != null) {
-                        AppleMusicChartCard(AppleMusicChartCardModel(item.id, parts.first, parts.second, item.title, item.subtitle) { openItem(item, emptyList()) })
+                        AppleMusicChartCard(AppleMusicChartCardModel(item.id, parts.first, parts.second, item.title, item.subtitle, onItemLongClick(item)) { openItem(item, emptyList()) })
                     }
                 }
                 else -> items(shelf.items.size, key = { shelf.items[it].id }) { index ->
                     val item = shelf.items[index]
                     AppleMusicSquareCard(
-                        AppleMusicCardModel(item.id, item.title, item.subtitle, item.artworkUrl(400), item.explicit, item.kind == AppleCatalogItemKind.Artist) { openItem(item, emptyList()) },
+                        AppleMusicCardModel(item.id, item.title, item.subtitle, item.artworkUrl(400), item.explicit, item.kind == AppleCatalogItemKind.Artist, onLongClick = onItemLongClick(item)) { openItem(item, emptyList()) },
                         explicitLabel
                     )
                 }

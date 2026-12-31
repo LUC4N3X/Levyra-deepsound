@@ -223,6 +223,13 @@ Hard limits and traps found in Levyra Compose code.
   from another. Every new Home rail has to filter with `withoutHiddenPlaylists`,
   read `LocalHiddenHomePlaylistIds`, and pass `homePlaylistLongClick(item)` to its
   card. A rail that skips the filter brings the hidden list back in that skin only.
+- Editorial collections share that hidden list through `homeCollectionKey`, which drops
+  the trailing position from ids such as `editorial-<hash>-<index>`, because the index
+  moves on every refresh. Their cards use `CollectionQuickActions.homeCollection`.
+- A frozen Home restarts from `HomeRenderSnapshot.unfiltered`. Freezing from the already
+  filtered `state` lost unblocked songs until the next refresh. `toHomeRenderState`
+  reuses the previous filtered list when its source is the same instance, otherwise each
+  player tick rebuilds the derived content.
 - A Home load that depends on the content country needs `LocalMusicRegionId` in its
   `LaunchedEffect` keys and the region in its cache key. Keyed on the language
   alone, changing the country kept the old rows until the app restarted.

@@ -36,6 +36,17 @@ class HiddenHomePlaylistsTest {
     }
 
     @Test
+    fun aHiddenCollectionStaysHiddenWhenItsPositionChanges() {
+        fun collection(id: String) =
+            HomeEditorialCollection(id, HomeCollectionKind.Editorial, "", emptyList(), HomeCollectionSource.Editorial, false, 0, 0)
+        val hidden = setOf(homeCollectionKey("editorial-123-4"))
+
+        val shown = listOf(collection("editorial-123-0"), collection("editorial-99-4"), collection("charts")).withoutHiddenCollections(hidden)
+
+        assertEquals(listOf("editorial-99-4", "charts"), shown.map { it.id })
+    }
+
+    @Test
     fun blockedSongsAndExcludedArtistsLeaveTheFeed() {
         val blocked = song("dQw4w9WgXcQ", "First")
         val kept = song("aaaaaaaaaaa", "First")

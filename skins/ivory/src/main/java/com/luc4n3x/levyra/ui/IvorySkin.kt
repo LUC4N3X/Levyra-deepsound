@@ -347,7 +347,7 @@ internal fun IvoryChartPage(page: List<IndexedValue<Track>>, currentId: String?,
 @Composable
 internal fun IvoryCollectionCard(collection: StudioCollection, tracks: List<Track>, onOpen: (String) -> Unit) {
     Column(
-        Modifier.width(196.dp).levyraPressable(onClick = { onOpen(collection.id) }, onClickLabel = collection.title, role = Role.Button),
+        Modifier.width(196.dp).levyraPressable(onClick = { onOpen(collection.id) }, onLongClick = collection.onLongClick, onClickLabel = collection.title, role = Role.Button),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(IvoryDesign.coverShape).background(LevyraPanel).padding(6.dp)) {

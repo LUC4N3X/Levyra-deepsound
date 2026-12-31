@@ -38,6 +38,7 @@ internal class ComposedCard(
     val explicit: Boolean = false,
     val track: Track? = null,
     val onLongClick: (() -> Unit)? = null,
+    val longClickLabel: String? = null,
     val onClick: () -> Unit
 )
 
@@ -243,13 +244,15 @@ private fun LazyListScope.composedCollections(content: ComposedHomeContent, kit:
     if (!content.deferredReady || data.collections.isEmpty()) return
     item(key = "composed-collections", contentType = "composed-cards") {
         val strings = LocalLevyraStrings.current
-        val collections = remember(data.collections) {
+        val quickActions = LocalCollectionQuickActions.current
+        val collections = remember(data.collections, quickActions) {
             data.collections.map { collection ->
                 val cover = collection.tracks.firstOrNull()
                 ComposedCard(
                     "collection-${collection.id}", collection.title,
                     collection.tracks.map { it.artist }.distinct().take(2).joinToString(" · "),
-                    cover?.largeThumbnailUrl?.ifBlank { cover.thumbnailUrl }.orEmpty()
+                    cover?.largeThumbnailUrl?.ifBlank { cover.thumbnailUrl }.orEmpty(),
+                    onLongClick = quickActions?.homeCollection(collection.id, collection.title, collection.tracks, content.actions.openCollection)
                 ) { content.actions.openCollection(collection.id) }
             }
         }

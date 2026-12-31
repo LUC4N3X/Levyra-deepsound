@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.data.qobuz.QobuzAlbum
 import com.luc4n3x.levyra.data.qobuz.QobuzPlaylist
+import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.i18n.QobuzSkinCopy
@@ -236,7 +237,11 @@ internal fun QobuzAlbumCard(album: QobuzAlbum, copy: QobuzSkinCopy, width: Dp, o
 
 @Composable
 internal fun QobuzPlaylistCard(playlist: QobuzPlaylist, caption: String, width: Dp, onClick: () -> Unit) =
-    QobuzPlaylistCard(playlist.title, playlist.imageUrl, caption, width, onClick = onClick)
+    QobuzPlaylistCard(
+        playlist.title, playlist.imageUrl, caption, width,
+        onLongClick = LocalCollectionQuickActions.current?.homeCard(PlaylistHit(playlist.title, "", playlist.imageUrl, playlistId = playlist.id), onClick),
+        onClick = onClick
+    )
 
 @Composable
 internal fun QobuzPlaylistCard(
@@ -245,10 +250,11 @@ internal fun QobuzPlaylistCard(
     caption: String,
     width: Dp,
     cover: (@Composable (androidx.compose.ui.graphics.Shape) -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val playlist = QobuzPlaylist("", "", title, imageUrl)
-    Column(Modifier.cardWidth(width).clickable(role = Role.Button, onClick = onClick)) {
+    Column(Modifier.cardWidth(width).combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = onClick)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(QobuzDesign.cardShape).background(Color(0xFF2B2522))) {
             if (cover != null) {
                 cover(QobuzDesign.cardShape)

@@ -24,6 +24,14 @@ fun List<YoutubeMusicHomeShelf>.withoutExcluded(exclusions: ArtistExclusions): L
     }
 }
 
+private const val HOME_COLLECTION_PREFIX = "levyra-collection:"
+private val collectionPosition = Regex("-\\d+$")
+
+fun homeCollectionKey(collectionId: String): String = HOME_COLLECTION_PREFIX + collectionId.replace(collectionPosition, "")
+
+fun List<HomeEditorialCollection>.withoutHiddenCollections(hiddenIds: Set<String>): List<HomeEditorialCollection> =
+    if (hiddenIds.isEmpty()) this else filterNot { homeCollectionKey(it.id) in hiddenIds }
+
 private fun List<YoutubeMusicHomeShelf>.withoutItems(hidden: (YoutubeMusicHomeItem) -> Boolean): List<YoutubeMusicHomeShelf> =
     mapNotNull { shelf ->
         val shown = shelf.withoutItems(hidden)

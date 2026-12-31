@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.domain.withoutHiddenCollections
 import com.luc4n3x.levyra.ui.automix.AutoMixStudioHost
 import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
@@ -8920,8 +8921,10 @@ private fun HomeScreen(
     val spotlightTracks = remember(spotlightCandidates) { spotlightCandidates.map { it.track } }
     val visiblePersonalTracks = homeDerivedState.personalOrbitDisplayTracks
     val curatedShelves = rememberDefaultCuratedShelves(state.selectedChartId)
-    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id) {
+    val hiddenHomePlaylistIds = LocalHiddenHomePlaylistIds.current
+    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id, hiddenHomePlaylistIds) {
         editorialCollections
+            .withoutHiddenCollections(hiddenHomePlaylistIds)
             .map { collection ->
                 val filteredTracks = collection.tracks.filterNot { it.id == spotlightCandidate?.track?.id }
                 collection.copy(tracks = filteredTracks)
@@ -10135,8 +10138,10 @@ private fun rememberStudioSpotlight(
         }
     }
     val spotlightTracks = remember(spotlightCandidates) { spotlightCandidates.map { it.track } }
-    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id) {
+    val hiddenHomePlaylistIds = LocalHiddenHomePlaylistIds.current
+    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id, hiddenHomePlaylistIds) {
         editorialCollections
+            .withoutHiddenCollections(hiddenHomePlaylistIds)
             .map { collection ->
                 val filteredTracks = collection.tracks.filterNot { it.id == spotlightCandidate?.track?.id }
                 collection.copy(tracks = filteredTracks)
@@ -10915,11 +10920,14 @@ private fun LazyListScope.homeStudioSectionEditorialCollections(c: StudioHomeCon
                 item(key = "home-editorial-collections", contentType = "home-collections") {
                     HomeSectionLead(compactHome) {
                         if (homeStyle == HomeStyle.MaterialExpressive || LevyraIsPrism) {
-                            val fans = remember(visibleEditorialCollections, homeCollectionAccents, strings) {
+                            val quickActions = LocalCollectionQuickActions.current
+                            val fans = remember(visibleEditorialCollections, homeCollectionAccents, strings, quickActions) {
                                 visibleEditorialCollections.map { collection ->
+                                    val collectionTitle = homeCollectionTitle(strings, collection)
                                     StudioCollection(
                                         id = collection.id,
-                                        title = homeCollectionTitle(strings, collection),
+                                        title = collectionTitle,
+                                        onLongClick = quickActions?.homeCollection(collection.id, collectionTitle, collection.tracks) { selectedHomeCollectionId = it },
                                         subtitle = collection.tracks.map { it.artist }.distinct().take(2).joinToString(" · "),
                                         tracks = collection.tracks.take(3),
                                         accent = homeCollectionAccents[collection.id]?.first
@@ -12368,6 +12376,7 @@ private fun HomeEditorialCollectionsShelf(
     onOpen: (HomeEditorialCollection) -> Unit
 ) {
     val strings = LocalLevyraStrings.current
+    val quickActions = LocalCollectionQuickActions.current
     Column(verticalArrangement = Arrangement.spacedBy(homeHeaderContentGap())) {
         HomeSectionHeader(
             title = homeCollectionsTitle(strings),
@@ -12426,15 +12435,17 @@ private fun HomeEditorialCollectionsShelf(
                     val artworkTrack = collectionArtworks[collection.id]
                     val (accentStart, accentEnd) = accents[collection.id]
                         ?: exploreEditorialPalette(collection.id)
+                    val collectionTitle = homeCollectionTitle(strings, collection)
                     DiscoveryEditorialCard(
-                        title = homeCollectionTitle(strings, collection),
+                        title = collectionTitle,
                         subtitle = artistLine,
                         artwork = artworkTrack,
                         accentStart = accentStart,
                         accentEnd = accentEnd,
                         artworkShape = homeCollectionArtworkShape(collections.indexOf(collection)),
                         onOpen = { onOpen(collection) },
-                        modifier = Modifier
+                        onLongClick = quickActions?.homeCollection(collection.id, collectionTitle, collection.tracks) { onOpen(collection) },
+                        modifier = homePlaylistItemMotion()
                             .width(cardWidth)
                             .height(cardHeight)
                     )
