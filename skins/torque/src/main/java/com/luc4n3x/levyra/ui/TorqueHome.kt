@@ -87,7 +87,10 @@ internal fun TorqueCuratedPlaylists(viewModel: HomeViewModel, inset: Dp, fallbac
             }
             LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 itemsIndexed(tiles, key = { _, tile -> tile.key }, contentType = { _, _ -> "torque-curated" }) { position, tile ->
-                    TorqueCuratedCard(position + 1, tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl) {
+                    TorqueCuratedCard(
+                        position + 1, tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl,
+                        homePlaylistItemMotion().size(TorqueCuratedWidth, TorqueCuratedHeight), homePlaylistLongClick(tile)
+                    ) {
                         tile.playlist?.let(viewModel::openPlaylistHit)
                     }
                 }
@@ -102,12 +105,13 @@ internal fun TorqueCuratedCard(
     title: String,
     subtitle: String,
     artwork: String,
-    modifier: Modifier = Modifier.size(TorqueCuratedWidth, TorqueCuratedHeight),
+    modifier: Modifier,
+    onLongClick: (() -> Unit)?,
     onOpen: () -> Unit
 ) {
     Box(
         modifier.background(LevyraPanel)
-            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = onLongClick)
             .semantics(mergeDescendants = true) { contentDescription = listOf(title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         AsyncImage(artwork, null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxWidth().aspectRatio(1f).clearAndSetSemantics { })

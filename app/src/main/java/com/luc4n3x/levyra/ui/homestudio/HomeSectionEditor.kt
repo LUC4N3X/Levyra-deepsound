@@ -375,7 +375,7 @@ private fun LazyItemScope.homeEditorItemModifier(dragging: Boolean): Modifier {
 }
 
 @Composable
-private fun HomeEditorZoneHeader(title: String, hint: String?) {
+internal fun HomeEditorZoneHeader(title: String, hint: String? = null) {
     Column(Modifier.fillMaxWidth().padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = SkinChrome.label(title, rememberHomeStudioLocale()),

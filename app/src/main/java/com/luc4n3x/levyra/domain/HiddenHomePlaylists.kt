@@ -1,0 +1,53 @@
+package com.luc4n3x.levyra.domain
+
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+data class HiddenHomePlaylist(val id: String, val title: String, val artworkUrl: String = "")
+
+val PlaylistHit.catalogId: String
+    get() = playlistId.ifBlank { browseId.removePrefix("VL") }
+
+fun List<YoutubeMusicHomeShelf>.withoutHiddenPlaylists(hiddenIds: Set<String>): List<YoutubeMusicHomeShelf> {
+    if (hiddenIds.isEmpty()) return this
+    return mapNotNull { shelf ->
+        val shown = shelf.withoutHiddenPlaylists(hiddenIds)
+        shown.takeIf { it === shelf || it.items.isNotEmpty() }
+    }
+}
+
+fun YoutubeMusicHomeShelf.withoutHiddenPlaylists(hiddenIds: Set<String>): YoutubeMusicHomeShelf {
+    val shown = items.filterNot { it.playlist?.catalogId in hiddenIds }
+    return if (shown.size == items.size) this else copy(items = shown)
+}
+
+object HiddenHomePlaylists {
+    const val LIMIT = 500
+
+    fun add(current: List<HiddenHomePlaylist>, playlist: PlaylistHit): List<HiddenHomePlaylist> {
+        val id = playlist.catalogId
+        if (id.isBlank()) return current
+        return (listOf(HiddenHomePlaylist(id, playlist.title, playlist.thumbnailUrl)) + current.filterNot { it.id == id }).take(LIMIT)
+    }
+
+    fun toJson(hidden: List<HiddenHomePlaylist>): JSONArray = JSONArray().apply {
+        hidden.forEach { put(JSONObject().put("id", it.id).put("title", it.title).put("artworkUrl", it.artworkUrl)) }
+    }
+
+    fun decode(raw: String?): List<HiddenHomePlaylist> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return try {
+            fromJson(JSONArray(raw))
+        } catch (_: JSONException) {
+            emptyList()
+        }
+    }
+
+    fun fromJson(json: JSONArray): List<HiddenHomePlaylist> =
+        (0 until json.length()).mapNotNull { index ->
+            val entry = json.optJSONObject(index) ?: return@mapNotNull null
+            val id = entry.optString("id").trim().ifEmpty { return@mapNotNull null }
+            HiddenHomePlaylist(id, entry.optString("title"), entry.optString("artworkUrl"))
+        }.distinctBy { it.id }.take(LIMIT)
+}

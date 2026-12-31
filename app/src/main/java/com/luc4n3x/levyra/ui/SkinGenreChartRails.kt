@@ -372,8 +372,10 @@ private fun NocturneCuratedCollections(spec: HomeStyleSpec, onOpen: (PlaylistHit
                     val rowState = rememberLazyListState()
                     LazyRow(state = rowState, contentPadding = PaddingValues(horizontal = spec.inset), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         items(tiles, key = { it.key }, contentType = { "nocturne-collection" }) { tile ->
-                            Box(Modifier.railEdgeMotion(motion, rowState, tile.key, SkinGenreRail.Nocturne.edgeScale, SkinGenreRail.Nocturne.edgeFade)) {
-                                NocturnePlaylistCard(tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl) { tile.playlist?.let(onOpen) }
+                            Box(homePlaylistItemMotion().railEdgeMotion(motion, rowState, tile.key, SkinGenreRail.Nocturne.edgeScale, SkinGenreRail.Nocturne.edgeFade)) {
+                                NocturnePlaylistCard(tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl, onLongClick = homePlaylistLongClick(tile)) {
+                                    tile.playlist?.let(onOpen)
+                                }
                             }
                         }
                     }
@@ -389,13 +391,14 @@ internal fun NocturnePlaylistCard(
     subtitle: String,
     artwork: String,
     modifier: Modifier = Modifier.width(NocturnePlaylistSide),
+    onLongClick: (() -> Unit)? = null,
     onOpen: () -> Unit
 ) {
     val p = Nocturne78Palette
     val shape = RoundedCornerShape(Nocturne78Design.artworkCorner)
     Column(
         modifier
-            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onClickLabel = title)
+            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onClickLabel = title, onLongClick = onLongClick)
             .semantics(mergeDescendants = true) { contentDescription = listOf(title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(shape).background(p.panel).border(1.dp, p.outline, shape).clearAndSetSemantics { }) {

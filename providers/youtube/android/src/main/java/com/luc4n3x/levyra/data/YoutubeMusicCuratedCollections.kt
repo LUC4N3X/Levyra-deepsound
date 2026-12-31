@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.data
 
 import android.content.Context
 import com.luc4n3x.levyra.domain.ExploreCategory
-import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
@@ -168,7 +168,7 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
     }
 
     private fun cacheKey(collection: CuratedCollection, languageCode: String): String =
-        collection.cacheName + "-" + LevyraLanguageCatalog.normalize(languageCode).replace(Regex("[^A-Za-z0-9-]"), "_")
+        collection.cacheName + "-" + LevyraMusicRegion.cacheScope(languageCode).replace(Regex("[^A-Za-z0-9-]"), "_")
 
     private fun read(key: String): CuratedCollectionSnapshot? {
         memory[key]?.let { return it }

@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Automatisch</string>
     <string name="tv_mode_always">Altijd</string>
     <string name="tv_mode_never">Nooit</string>
+    <string name="home_playlist_hide">Verbergen op Home</string>
+    <string name="home_playlist_hidden">Verborgen op Home</string>
+    <string name="home_playlist_show">Tonen op Home</string>
 </resources>

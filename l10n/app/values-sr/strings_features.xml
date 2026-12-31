@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Аутоматски</string>
     <string name="tv_mode_always">Увек</string>
     <string name="tv_mode_never">Никад</string>
+    <string name="home_playlist_hide">Сакриј са Почетне</string>
+    <string name="home_playlist_hidden">Сакривено са Почетне</string>
+    <string name="home_playlist_show">Прикажи на Почетној</string>
 </resources>

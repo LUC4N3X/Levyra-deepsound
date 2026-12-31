@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Automatikus</string>
     <string name="tv_mode_always">Mindig</string>
     <string name="tv_mode_never">Soha</string>
+    <string name="home_playlist_hide">Elrejtés a Kezdőlapról</string>
+    <string name="home_playlist_hidden">Elrejtve a Kezdőlapról</string>
+    <string name="home_playlist_show">Megjelenítés a Kezdőlapon</string>
 </resources>

@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Автоматты</string>
     <string name="tv_mode_always">Әрқашан</string>
     <string name="tv_mode_never">Ешқашан</string>
+    <string name="home_playlist_hide">Басты беттен жасыру</string>
+    <string name="home_playlist_hidden">Басты беттен жасырылған</string>
+    <string name="home_playlist_show">Басты бетте көрсету</string>
 </resources>

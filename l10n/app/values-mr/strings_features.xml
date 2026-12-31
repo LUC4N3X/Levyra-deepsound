@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">आपोआप</string>
     <string name="tv_mode_always">नेहमी</string>
     <string name="tv_mode_never">कधीही नाही</string>
+    <string name="home_playlist_hide">मुख्यपृष्ठावरून लपवा</string>
+    <string name="home_playlist_hidden">मुख्यपृष्ठावरून लपवलेले</string>
+    <string name="home_playlist_show">मुख्यपृष्ठावर दाखवा</string>
 </resources>

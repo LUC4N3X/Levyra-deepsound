@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Tự động</string>
     <string name="tv_mode_always">Luôn bật</string>
     <string name="tv_mode_never">Không bao giờ</string>
+    <string name="home_playlist_hide">Ẩn khỏi Trang chủ</string>
+    <string name="home_playlist_hidden">Đã ẩn khỏi Trang chủ</string>
+    <string name="home_playlist_show">Hiện trên Trang chủ</string>
 </resources>

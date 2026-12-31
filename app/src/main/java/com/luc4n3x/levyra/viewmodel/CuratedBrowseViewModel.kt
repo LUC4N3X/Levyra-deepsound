@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.luc4n3x.levyra.data.YoutubeMusicMoodPlaylist
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +18,7 @@ import timber.log.Timber
 
 private const val CURATED_BROWSE_FETCH_LIMIT = 40
 
-internal fun curatedBrowseKey(language: String, params: String): String = "$language|$params"
+internal fun curatedBrowseKey(language: String, params: String): String = "${LevyraMusicRegion.cacheScope(language)}|$params"
 
 internal class CuratedBrowseViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = YoutubeMusicRepository(application)
@@ -32,14 +33,15 @@ internal class CuratedBrowseViewModel(application: Application) : AndroidViewMod
     private val _previous = MutableStateFlow("")
     val previous: StateFlow<String> = _previous.asStateFlow()
     private val pending = HashSet<String>()
-    private var categoriesLanguage = ""
+    private var categoriesScope = ""
     private var categoriesJob: Job? = null
 
     fun load(language: String) {
-        if (language.isBlank() || _categories.value[language].orEmpty().isNotEmpty()) return
-        if (categoriesLanguage == language && categoriesJob?.isActive == true) return
+        val scope = LevyraMusicRegion.cacheScope(language)
+        if (language.isBlank() || _categories.value[scope].orEmpty().isNotEmpty()) return
+        if (categoriesScope == scope && categoriesJob?.isActive == true) return
         categoriesJob?.cancel()
-        categoriesLanguage = language
+        categoriesScope = scope
         categoriesJob = viewModelScope.launch {
             val loaded = try {
                 repository.moodCategories(language)
@@ -49,7 +51,7 @@ internal class CuratedBrowseViewModel(application: Application) : AndroidViewMod
                 Timber.w(error, "Curated browse categories lookup failed")
                 emptyList()
             }
-            if (loaded.isNotEmpty()) _categories.update { it + (language to loaded) }
+            if (loaded.isNotEmpty()) _categories.update { it + (scope to loaded) }
         }
     }
 

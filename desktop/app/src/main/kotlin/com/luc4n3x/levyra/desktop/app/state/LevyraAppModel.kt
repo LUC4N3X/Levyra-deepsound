@@ -215,6 +215,10 @@ class LevyraAppModel internal constructor(
         scope.launch(Dispatchers.IO) { contentFilterStore.setUserLabel(track, label) }
     }
 
+    fun setHomePlaylistHidden(playlist: CollectionRef, hidden: Boolean) {
+        scope.launch { libraryStore.setHomePlaylistHidden(playlist, hidden) }
+    }
+
     fun toggleExcludedArtist(artist: CollectionRef) {
         scope.launch { libraryStore.toggleExcludedArtist(artist) }
     }

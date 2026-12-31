@@ -42,6 +42,11 @@ class LibraryStore(
         data.copy(excludedArtists = if (artist.id in excluded) excluded - artist.id else excluded + (artist.id to artist.title))
     }
 
+    fun setHomePlaylistHidden(playlist: CollectionRef, hidden: Boolean) = mutate { data ->
+        val others = data.hiddenHomePlaylists.filterNot { it.id == playlist.id }
+        data.copy(hiddenHomePlaylists = if (hidden) listOf(playlist) + others else others)
+    }
+
     private fun List<CollectionRef>.toggleArtist(artist: CollectionRef): List<CollectionRef> =
         if (any { it.id == artist.id }) filterNot { it.id == artist.id } else this + artist
 

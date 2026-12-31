@@ -42,8 +42,8 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
     private val locks = ConcurrentHashMap<String, Mutex>()
     private val fetchPermit = Semaphore(1)
 
-    suspend fun cards(languageTag: String): List<MoodPlaylist> = coroutineScope {
-        EditorialPickCatalog.sources(languageTag).map { source ->
+    suspend fun cards(languageTag: String, country: String): List<MoodPlaylist> = coroutineScope {
+        EditorialPickCatalog.sources(languageTag, country).map { source ->
             async { runCatchingKeepingCancellation { card(source, languageTag) } }
         }.awaitAll().filterNotNull()
     }

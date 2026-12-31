@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">자동</string>
     <string name="tv_mode_always">항상</string>
     <string name="tv_mode_never">사용 안 함</string>
+    <string name="home_playlist_hide">홈에서 숨기기</string>
+    <string name="home_playlist_hidden">홈에서 숨김</string>
+    <string name="home_playlist_show">홈에 표시</string>
 </resources>

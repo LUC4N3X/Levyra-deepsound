@@ -132,4 +132,14 @@ class ArtistExclusionsTest {
         accentEnd = 0,
         artistBrowseIds = browseIds
     )
+
+    @Test
+    fun blockedTracksDropOutWhateverTheirArtist() {
+        val blocked = track("dQw4w9WgXcQ", "Same Artist")
+        val exclusions = ArtistExclusions(blockedTrackKeys = contentTrackKeys(blocked).toSet())
+
+        assertFalse(exclusions.isEmpty)
+        assertEquals(listOf("aaaaaaaaaaa"), exclusions.filterTracks(listOf(blocked, track("aaaaaaaaaaa", "Same Artist"))).map { it.id })
+        assertFalse(exclusions.excludesArtistName("Same Artist"))
+    }
 }

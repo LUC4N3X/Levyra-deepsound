@@ -155,15 +155,23 @@ internal fun SpotifyGenreHitsShelf(onOpen: (ExploreZone) -> Unit) {
     }
 }
 
-private fun youTubeMusicCuratedCards(shelf: YoutubeMusicHomeShelf, onOpen: (PlaylistHit) -> Unit): List<YouTubeMusicCardModel> =
+private fun youTubeMusicCuratedCards(
+    shelf: YoutubeMusicHomeShelf,
+    quickActions: CollectionQuickActions?,
+    onOpen: (PlaylistHit) -> Unit
+): List<YouTubeMusicCardModel> =
     shelf.items.distinctBy { it.key }.mapNotNull { item ->
         val playlist = item.playlist ?: return@mapNotNull null
-        YouTubeMusicCardModel("curated-${shelf.key}-${item.key}", item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl, onClick = { onOpen(playlist) })
+        YouTubeMusicCardModel(
+            "curated-${shelf.key}-${item.key}", item.title, monoWithoutYoutube(item.subtitle), item.thumbnailUrl,
+            onClick = { onOpen(playlist) }, onLongClick = quickActions?.homePlaylist(playlist)
+        )
     }
 
 @Composable
 private fun YouTubeMusicCuratedRow(shelf: YoutubeMusicHomeShelf, title: String, onOpen: (PlaylistHit) -> Unit, onShowAll: (() -> Unit)?) {
-    val cards = remember(shelf, onOpen) { youTubeMusicCuratedCards(shelf, onOpen) }
+    val quickActions = LocalCollectionQuickActions.current
+    val cards = remember(shelf, onOpen, quickActions) { youTubeMusicCuratedCards(shelf, quickActions, onOpen) }
     if (cards.isEmpty()) return
     Column {
         YouTubeMusicSectionHeader(title, strapline = shelf.strapline, onOpen = onShowAll)
@@ -174,7 +182,8 @@ private fun YouTubeMusicCuratedRow(shelf: YoutubeMusicHomeShelf, title: String, 
 
 @Composable
 private fun YouTubeMusicCuratedBrowse(shelf: YoutubeMusicHomeShelf, browse: CuratedBrowse, onOpen: (PlaylistHit) -> Unit) {
-    val cards = remember(shelf, onOpen) { youTubeMusicCuratedCards(shelf, onOpen) }
+    val quickActions = LocalCollectionQuickActions.current
+    val cards = remember(shelf, onOpen, quickActions) { youTubeMusicCuratedCards(shelf, quickActions, onOpen) }
     Column {
         YouTubeMusicSectionHeader(shelf.title, strapline = shelf.strapline, onOpen = null)
         CuratedBrowsePicker(

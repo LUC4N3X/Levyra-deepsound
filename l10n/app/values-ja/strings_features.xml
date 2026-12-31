@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">自動</string>
     <string name="tv_mode_always">常にオン</string>
     <string name="tv_mode_never">オフ</string>
+    <string name="home_playlist_hide">ホームに表示しない</string>
+    <string name="home_playlist_hidden">ホームで非表示</string>
+    <string name="home_playlist_show">ホームに表示</string>
 </resources>

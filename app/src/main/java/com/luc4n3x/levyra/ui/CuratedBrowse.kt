@@ -45,6 +45,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.luc4n3x.levyra.data.YoutubeMusicDecades
 import com.luc4n3x.levyra.data.YoutubeMusicMoodPlaylist
 import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelfStyle
 import com.luc4n3x.levyra.ui.i18n.CuratedCollectionsCopy
@@ -114,13 +115,14 @@ internal fun rememberCuratedBrowseSection(code: String): CuratedBrowseSection? {
     val selectedParams by model.selected.collectAsStateWithLifecycle()
     val previousParams by model.previous.collectAsStateWithLifecycle()
     val decades = rememberDecadeCategories(code)
-    LaunchedEffect(code) { model.load(code) }
+    val region = LocalMusicRegionId.current
+    LaunchedEffect(code, region) { model.load(code) }
     val copy = remember(code) { curatedCollectionsCopy(code) }
-    val providerCategories = categories[code].orEmpty()
+    val providerCategories = categories[LevyraMusicRegion.cacheScope(code, region)].orEmpty()
     val groups = remember(providerCategories, decades, copy) { curatedBrowseGroups(providerCategories, decades, copy.decadesTitle) }
     val selection = remember(groups, selectedParams) { curatedBrowseSelection(groups, selectedParams) } ?: return null
     val (group, category) = selection
-    LaunchedEffect(code, category.params) { model.request(code, category.params) }
+    LaunchedEffect(code, region, category.params) { model.request(code, category.params) }
     val key = curatedBrowseKey(code, category.params)
     val loaded = playlists[key]
     val loading = loaded == null && key !in failed

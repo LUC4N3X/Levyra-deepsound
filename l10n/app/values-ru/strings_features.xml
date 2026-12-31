@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Автоматически</string>
     <string name="tv_mode_always">Всегда</string>
     <string name="tv_mode_never">Никогда</string>
+    <string name="home_playlist_hide">Скрыть с главной</string>
+    <string name="home_playlist_hidden">Скрыто с главной</string>
+    <string name="home_playlist_show">Показать на главной</string>
 </resources>

@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Automàtica</string>
     <string name="tv_mode_always">Sempre</string>
     <string name="tv_mode_never">Mai</string>
+    <string name="home_playlist_hide">Amaga de l’Inici</string>
+    <string name="home_playlist_hidden">Amagat de l’Inici</string>
+    <string name="home_playlist_show">Mostra a l’Inici</string>
 </resources>

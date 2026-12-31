@@ -43,6 +43,7 @@ import com.luc4n3x.levyra.data.editorial.isYoutubeChartVideoPlaylist
 import com.luc4n3x.levyra.viewmodel.EditorialPicksViewModel
 import com.luc4n3x.levyra.viewmodel.YouTubeMusicHomeViewModel
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
 import com.luc4n3x.levyra.domain.PlaylistHit
@@ -431,7 +432,7 @@ internal fun monoWithoutYoutube(text: String): String =
 internal fun rememberNewMusicVideos(code: String): List<YoutubeMusicHomeItem> {
     val videosHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-new-videos")
     val videosState by videosHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { videosHome.load(code, browseId = EXPLORE_BROWSE_ID) }
+    LaunchedEffect(code, LocalMusicRegionId.current) { videosHome.load(code, browseId = EXPLORE_BROWSE_ID) }
     return remember(videosState.shelves, code) {
         val items = monoExploreNewVideos(videosState.shelves, Int.MAX_VALUE)
         val byTrack = items.associateBy { it.track?.id }
@@ -441,12 +442,14 @@ internal fun rememberNewMusicVideos(code: String): List<YoutubeMusicHomeItem> {
 
 @Composable
 internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHomeShelf> {
+    val region = LocalMusicRegionId.current
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
     val mixedHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-mixed-for-you")
     val mixedState by mixedHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { mixedHome.load(code, browseId = MonoMixedForYouBrowseId) }
+    LaunchedEffect(code, region) { mixedHome.load(code, browseId = MonoMixedForYouBrowseId) }
     val ytHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-yt-home")
     val ytHomeState by ytHome.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { ytHome.load(code) }
+    LaunchedEffect(code, region) { ytHome.load(code) }
     val featuredShelves = remember(ytHomeState.allShelves) {
         monoPlaylistShelves(ytHomeState.allShelves.filter { it.headerBrowseId == MonoFeaturedPlaylistsBrowseId })
     }
@@ -455,14 +458,14 @@ internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHome
     }
     val editorialPicks = viewModel<EditorialPicksViewModel>(key = "editorial-picks")
     val editorialState by editorialPicks.state.collectAsStateWithLifecycle()
-    LaunchedEffect(code) { editorialPicks.load(code) }
-    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards) {
+    LaunchedEffect(code, region) { editorialPicks.load(code) }
+    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards, hiddenIds) {
         withEditorialPicks(
             withoutNewReleaseMix(monoPlaylistShelves(mixedState.allShelves))
                 .ifEmpty { withoutNewReleaseMix(featuredShelves) }
                 .ifEmpty { withoutNewReleaseMix(monoPlaylistShelves(ytHomeState.allShelves)) },
             editorialState.cards
-        )
+        ).withoutHiddenPlaylists(hiddenIds)
     }
 }
 
@@ -513,12 +516,13 @@ private fun MonoPlaylistRail(shelfItems: List<YoutubeMusicHomeItem>, onOpen: (Pl
     LazyRow(state = railState, contentPadding = MonoRailPadding, horizontalArrangement = Arrangement.spacedBy(MonoDesign.itemGap)) {
         items(items, key = { it.key }, contentType = { "mono-playlist-card" }) { item ->
             MonoCard(
-                modifier = Modifier.glacierRailItemMotion(railMotion, railState, item.key),
+                modifier = homePlaylistItemMotion().glacierRailItemMotion(railMotion, railState, item.key),
                 title = item.title,
                 subtitle = monoWithoutYoutube(item.subtitle),
                 titleLines = 2,
                 width = MonoDesign.cardWide,
-                onClick = { item.playlist?.let(onOpen) }
+                onClick = { item.playlist?.let(onOpen) },
+                onLongClick = homePlaylistLongClick(item)
             ) { MonoArtwork(item.thumbnailUrl, it) }
         }
     }

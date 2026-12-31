@@ -1,4 +1,4 @@
-package com.luc4n3x.levyra.ui.player
+package com.luc4n3x.levyra.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ThumbDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -16,6 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -23,13 +22,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.luc4n3x.levyra.ui.i18n.TrackDislikeCopy
 
-internal const val DislikeUndoVisibleMs = 5_000L
+internal const val UndoPillVisibleMs = 5_000L
 
 @Composable
-internal fun PlayerDislikeUndoPill(
-    copy: TrackDislikeCopy,
+internal fun LevyraUndoPill(
+    icon: ImageVector,
+    message: String,
+    undoLabel: String,
     onUndo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -47,13 +47,9 @@ internal fun PlayerDislikeUndoPill(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Icon(
-                imageVector = Icons.Rounded.ThumbDown,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp)
-            )
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
-                text = copy.skipped,
+                text = message,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
@@ -62,7 +58,7 @@ internal fun PlayerDislikeUndoPill(
             )
             TextButton(onClick = onUndo) {
                 Text(
-                    text = copy.undo,
+                    text = undoLabel,
                     color = MaterialTheme.colorScheme.inversePrimary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold

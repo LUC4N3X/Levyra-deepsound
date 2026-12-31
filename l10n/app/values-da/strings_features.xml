@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Automatisk</string>
     <string name="tv_mode_always">Altid</string>
     <string name="tv_mode_never">Aldrig</string>
+    <string name="home_playlist_hide">Skjul fra Hjem</string>
+    <string name="home_playlist_hidden">Skjult fra Hjem</string>
+    <string name="home_playlist_show">Vis på Hjem</string>
 </resources>

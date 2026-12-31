@@ -64,6 +64,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
@@ -124,8 +125,13 @@ internal fun GlacierCuratedPlaylistsScreen(
     val collectionsModel = viewModel<DefaultCuratedCollectionsViewModel>(key = "default-curated-collections")
     val collectionsLoading by collectionsModel.loading.collectAsStateWithLifecycle()
     val browse = rememberCuratedBrowseSection(strings.code)
-    val curated = remember(curatedShelves, collections, leadTitle) { glacierCuratedGroups(curatedShelves, collections, leadTitle) }
-    val groups = remember(curated, browse) { curated + listOfNotNull(browse?.shelf?.let { curatedBrowseDistinct(it, curated) }) }
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    val curated = remember(curatedShelves, collections, leadTitle, hiddenIds) {
+        glacierCuratedGroups(curatedShelves, collections, leadTitle).withoutHiddenPlaylists(hiddenIds)
+    }
+    val groups = remember(curated, browse, hiddenIds) {
+        curated + listOfNotNull(browse?.shelf?.let { curatedBrowseDistinct(it, curated).withoutHiddenPlaylists(hiddenIds) })
+    }
     val covers = remember(curated) {
         curated.flatMap { it.items }.map { it.thumbnailUrl }.filter(String::isNotBlank).distinct().take(GlacierCuratedSheetCovers)
     }
@@ -306,7 +312,7 @@ private fun GlacierCuratedGroupHeader(index: Int, shelf: YoutubeMusicHomeShelf) 
 private fun GlacierCuratedCell(item: YoutubeMusicHomeItem, number: Int, modifier: Modifier, onClick: () -> Unit) {
     val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     Column(
-        modifier.levyraPressable(onClick = onClick, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+        modifier.levyraPressable(onClick = onClick, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = homePlaylistLongClick(item))
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(

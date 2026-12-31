@@ -176,16 +176,18 @@ class HomeViewModel internal constructor(
 
     private val freezeHomeContent = MutableStateFlow(false)
     private val explicitMoodSelection = MutableStateFlow<Mood?>(null)
+    private val blockedTrackKeys = root.contentFilterState.map { it.rules.blockedTrackKeys }.distinctUntilChanged()
     private val initialRenderSnapshot = initialHomeRenderSnapshot()
 
     internal val renderState: StateFlow<HomeRenderSnapshot> = combine(
         state,
         freezeHomeContent,
         explicitMoodSelection,
-        youtubeMusicHome
-    ) { snapshot, freeze, selectedMood, source ->
+        youtubeMusicHome,
+        blockedTrackKeys
+    ) { snapshot, freeze, selectedMood, source, blocked ->
         HomeRenderInput(
-            state = snapshot.copy(selectedMood = selectedMood),
+            state = snapshot.copy(selectedMood = selectedMood).withBlockedTracks(blocked),
             freezeContent = freeze,
             source = source
         )
@@ -208,7 +210,10 @@ class HomeViewModel internal constructor(
         )
 
     private fun initialHomeRenderSnapshot(): HomeRenderSnapshot =
-        buildHomeRenderSnapshot(root.state.value.copy(selectedMood = null), youtubeMusicHome.value)
+        buildHomeRenderSnapshot(
+            root.state.value.copy(selectedMood = null).withBlockedTracks(root.contentFilterState.value.rules.blockedTrackKeys),
+            youtubeMusicHome.value
+        )
     fun addToPlaylist(playlistId: String, track: Track) = root.addToPlaylist(playlistId, track)
     fun addToQueue(track: Track) = root.addToQueue(track)
     fun createPlaylist(name: String, firstTrack: Track? = null) = root.createPlaylist(name, firstTrack)
@@ -908,6 +913,9 @@ private fun LevyraUiState.withDeduplicatedHomeAlbums(): LevyraUiState {
     val distinctAlbums = deduplicateHomeAlbums(homeAlbums)
     return if (distinctAlbums.size == homeAlbums.size) this else copy(homeAlbums = distinctAlbums)
 }
+
+internal fun LevyraUiState.withBlockedTracks(keys: Set<String>): LevyraUiState =
+    if (keys.isEmpty()) this else copy(artistExclusions = artistExclusions.copy(blockedTrackKeys = keys))
 
 private fun LevyraUiState.withoutExcludedArtists(): LevyraUiState {
     val exclusions = artistExclusions

@@ -14,9 +14,10 @@ data class ExcludedArtist(
 
 data class ArtistExclusions(
     val browseIds: Set<String> = emptySet(),
-    val nameKeys: Set<String> = emptySet()
+    val nameKeys: Set<String> = emptySet(),
+    val blockedTrackKeys: Set<String> = emptySet()
 ) {
-    val isEmpty: Boolean get() = browseIds.isEmpty() && nameKeys.isEmpty()
+    val isEmpty: Boolean get() = browseIds.isEmpty() && nameKeys.isEmpty() && blockedTrackKeys.isEmpty()
 
     fun excludesBrowseId(browseId: String): Boolean {
         if (browseIds.isEmpty()) return false
@@ -37,6 +38,7 @@ data class ArtistExclusions(
 
     fun excludesTrack(track: Track): Boolean {
         if (isEmpty) return false
+        if (blockedTrackKeys.isNotEmpty() && contentTrackKeys(track).any(blockedTrackKeys::contains)) return true
         if (track.artistBrowseIds.any(::excludesBrowseId)) return true
         return excludesArtistName(track.artist)
     }

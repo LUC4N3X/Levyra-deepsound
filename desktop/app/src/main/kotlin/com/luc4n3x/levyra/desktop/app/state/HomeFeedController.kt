@@ -79,7 +79,7 @@ class HomeFeedController(
             curatedState.value = CuratedPageState()
             state.update { it.copy(curatedShelves = emptyList()) }
             curatedJob = scope.launch {
-                val picks = async { editorialPicks?.let { service -> safely { service.cards(languageTag) } }.orEmpty() }
+                val picks = async { editorialPicks?.let { service -> safely { service.cards(languageTag, country) } }.orEmpty() }
                 val shelves = safely { moods.curatedShelves(languageTag, country) }.orEmpty()
                 synchronized(this@HomeFeedController) {
                     if (curatedRegion == locale) state.update { it.copy(curatedShelves = shelves) }
@@ -109,7 +109,7 @@ class HomeFeedController(
         val service = editorialPicks ?: return
         if (curatedJob?.isActive == true || System.currentTimeMillis() - picksLoadedAtMs < EDITORIAL_REFRESH_MS) return
         curatedJob = scope.launch {
-            val picks = safely { service.cards(locale.first) }.orEmpty()
+            val picks = safely { service.cards(locale.first, locale.second) }.orEmpty()
             if (picks.isEmpty()) return@launch
             picksLoadedAtMs = System.currentTimeMillis()
             synchronized(this@HomeFeedController) {

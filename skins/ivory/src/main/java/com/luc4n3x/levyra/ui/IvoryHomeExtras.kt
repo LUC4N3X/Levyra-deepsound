@@ -80,8 +80,10 @@ internal fun IvoryCuratedPlaylists(viewModel: HomeViewModel, inset: Dp, fallback
             val motion = ivoryRailMotionEnabled()
             LazyRow(state = rowState, contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 itemsIndexed(tiles, key = { _, tile -> tile.key }, contentType = { _, _ -> "ivory-curated" }) { _, tile ->
-                    Box(Modifier.ivoryRailItemMotion(motion, rowState, tile.key)) {
-                        IvoryArtworkCard(tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl, 188.dp) { tile.playlist?.let(viewModel::openPlaylistHit) }
+                    Box(homePlaylistItemMotion().ivoryRailItemMotion(motion, rowState, tile.key)) {
+                        IvoryArtworkCard(tile.title, monoWithoutYoutube(tile.subtitle), tile.thumbnailUrl, 188.dp, onLongClick = homePlaylistLongClick(tile)) {
+                            tile.playlist?.let(viewModel::openPlaylistHit)
+                        }
                     }
                 }
             }
@@ -100,9 +102,17 @@ internal fun IvoryShowAll(onClick: () -> Unit) {
 }
 
 @Composable
-internal fun IvoryArtworkCard(title: String, subtitle: String, artwork: String, width: Dp, badge: String = "", onOpen: () -> Unit) {
+internal fun IvoryArtworkCard(
+    title: String,
+    subtitle: String,
+    artwork: String,
+    width: Dp,
+    badge: String = "",
+    onLongClick: (() -> Unit)? = null,
+    onOpen: () -> Unit
+) {
     Column(
-        Modifier.width(width).levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+        Modifier.width(width).levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = onLongClick)
             .semantics(mergeDescendants = true) { contentDescription = listOf(title, badge, subtitle).filter(String::isNotBlank).joinToString(", ") },
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {

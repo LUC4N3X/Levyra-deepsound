@@ -1424,4 +1424,7 @@
     <string name="tv_mode_auto">Otomatis</string>
     <string name="tv_mode_always">Selalu</string>
     <string name="tv_mode_never">Tidak pernah</string>
+    <string name="home_playlist_hide">Sembunyikan dari Beranda</string>
+    <string name="home_playlist_hidden">Disembunyikan dari Beranda</string>
+    <string name="home_playlist_show">Tampilkan di Beranda</string>
 </resources>

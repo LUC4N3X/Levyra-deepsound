@@ -34,6 +34,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelfStyle
 import com.luc4n3x.levyra.ui.i18n.speedDialCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraYouTubeMusicSkinStrings
@@ -74,8 +75,11 @@ internal fun YouTubeMusicHomeContent(
     val feed by homeViewModel.state.collectAsStateWithLifecycle()
     val previewsState = homeViewModel.previews.collectAsStateWithLifecycle()
     val previews: (String) -> List<Track> = remember(previewsState) { { playlistId -> previewsState.value[playlistId].orEmpty() } }
-    val allShelves = remember(feed.shelves, feed.discovery) { feed.allShelves.filter(::isYouTubeMusicHomeShelf) }
-    LaunchedEffect(strings.code, showsFeed) { if (showsFeed) homeViewModel.load(strings.code) }
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    val allShelves = remember(feed.shelves, feed.discovery, hiddenIds) {
+        feed.allShelves.filter(::isYouTubeMusicHomeShelf).withoutHiddenPlaylists(hiddenIds)
+    }
+    LaunchedEffect(strings.code, showsFeed, LocalMusicRegionId.current) { if (showsFeed) homeViewModel.load(strings.code) }
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val levyraBlocks = if (composition == null) youTubeMusicLevyraBlocks(data, actions.home, copy, strings, actions.openPlaylist, actions.openInsights) else emptyList()
     val seed = remember(feed.shelves, showsFeed, data.personalTracks, data.charts) { youTubeMusicBackdropSeed(feed.shelves, showsFeed, data) }
@@ -406,7 +410,8 @@ internal fun YouTubeMusicFeedShelf(
             )
             else -> {
                 val cardWidth = if (artistShelf) 200.dp else YouTubeMusicDesign.cardArtwork
-                val cards = remember(shelf) { shelf.items.map { item -> item.toCard(tracks, actions) } }
+                val quickActions = LocalCollectionQuickActions.current
+                val cards = remember(shelf, quickActions) { shelf.items.map { item -> item.toCard(tracks, actions, quickActions) } }
                 androidx.compose.foundation.lazy.LazyRow(
                     contentPadding = PaddingValues(horizontal = YouTubeMusicDesign.gutter),
                     horizontalArrangement = Arrangement.spacedBy(YouTubeMusicDesign.itemGap)
@@ -421,7 +426,11 @@ internal fun YouTubeMusicFeedShelf(
     }
 }
 
-private fun YoutubeMusicHomeItem.toCard(siblings: List<Track>, actions: YouTubeMusicHomeActions): YouTubeMusicCardModel {
+private fun YoutubeMusicHomeItem.toCard(
+    siblings: List<Track>,
+    actions: YouTubeMusicHomeActions,
+    quickActions: CollectionQuickActions?
+): YouTubeMusicCardModel {
     val onClick: () -> Unit = when (kind) {
         YoutubeMusicHomeItemKind.Song, YoutubeMusicHomeItemKind.Video -> {
             { track?.let { actions.home.playFrom(siblings.ifEmpty { listOf(it) }, it) } }
@@ -436,7 +445,7 @@ private fun YoutubeMusicHomeItem.toCard(siblings: List<Track>, actions: YouTubeM
         wide = kind == YoutubeMusicHomeItemKind.Video,
         track = track,
         onClick = onClick,
-        onLongClick = track?.let { song -> { actions.home.onTrackActions(song) } }
+        onLongClick = track?.let { song -> { actions.home.onTrackActions(song) } } ?: playlist?.let { quickActions?.homePlaylist(it) }
     )
 }
 

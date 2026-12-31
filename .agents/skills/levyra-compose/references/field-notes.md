@@ -218,3 +218,16 @@ Hard limits and traps found in Levyra Compose code.
   or a slow old one publishes last and the row loses its check. Mockito leaves the
   continuation out of `arguments` for suspend functions, so a double that has to
   suspend reads it from `rawArguments` (`PlaylistReloadOrderTest`).
+- A playlist hidden from Home is stored by `PlaylistHit.catalogId`, never by title
+  or by browse id, because the same list arrives as `VL…` from one feed and as `PL…`
+  from another. Every new Home rail has to filter with `withoutHiddenPlaylists`,
+  read `LocalHiddenHomePlaylistIds`, and pass `homePlaylistLongClick(item)` to its
+  card. A rail that skips the filter brings the hidden list back in that skin only.
+- A Home load that depends on the content country needs `LocalMusicRegionId` in its
+  `LaunchedEffect` keys and the region in its cache key. Keyed on the language
+  alone, changing the country kept the old rows until the app restarted.
+  `LevyraMusicRegion.cacheScope` returns the plain language when the country is that
+  language's default, so the editorial picks compare the raw region instead.
+- Blocked songs reach Home through `ArtistExclusions.blockedTrackKeys`, added only to
+  the Home snapshot. Put in the root state, they would make `excludesTrack` answer
+  yes in the song sheet and show the artist as excluded.

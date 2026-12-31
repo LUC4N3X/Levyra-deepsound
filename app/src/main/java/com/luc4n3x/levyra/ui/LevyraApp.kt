@@ -2073,6 +2073,9 @@ fun LevyraApp(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val musicRegionId by viewModel.musicRegionId.collectAsStateWithLifecycle()
     val homeComposition by viewModel.homeComposition.collectAsStateWithLifecycle()
+    val hiddenHomePlaylists by viewModel.hiddenHomePlaylists.collectAsStateWithLifecycle()
+    val hiddenHomePlaylistIds = remember(hiddenHomePlaylists) { hiddenHomePlaylists.mapTo(HashSet()) { it.id } }
+    var hiddenHomePlaylistNotice by remember { mutableStateOf<PlaylistHit?>(null) }
     val preferredAudioLanguage by viewModel.preferredAudioLanguage.collectAsStateWithLifecycle()
     val miniPlayerStudio by viewModel.miniPlayerStudio.collectAsStateWithLifecycle()
     val customThemes by viewModel.customThemes.collectAsStateWithLifecycle()
@@ -2428,6 +2431,8 @@ fun LevyraApp(
         LocalLevyraVisualCapabilities provides visualCapabilities,
         LocalLevyraStrings provides currentStrings,
         LocalCollectionQuickActions provides remember { CollectionQuickActions { collectionQuickTarget = it } },
+        LocalHiddenHomePlaylistIds provides hiddenHomePlaylistIds,
+        LocalMusicRegionId provides musicRegionId,
         LocalLevyraHaptics provides rememberLevyraHaptics(state.interfaceSettings.hapticFeedback),
         LocalLayoutDirection provides layoutDirection,
         LocalNocturneNavigationHeight provides remember { mutableStateOf(64.dp) },
@@ -4091,6 +4096,8 @@ fun LevyraApp(
                     interfaceSettings = state.interfaceSettings,
                     onUpdate = viewModel::setHomeStudioSettings,
                     onInterfaceSettings = viewModel::setInterfaceSettings,
+                    hiddenPlaylists = hiddenHomePlaylists,
+                    onShowPlaylist = viewModel::showHomePlaylist,
                     onClose = viewModel::closeHomeStudio
                 )
                 }
@@ -4215,6 +4222,13 @@ fun LevyraApp(
                 )
             }
 
+            HiddenHomePlaylistNotice(
+                playlist = hiddenHomePlaylistNotice,
+                onUndo = viewModel::showHomePlaylist,
+                onDismiss = { hiddenHomePlaylistNotice = null },
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
+
             collectionQuickTarget?.let { target ->
                 CollectionQuickActionSheet(
                     target = target,
@@ -4224,7 +4238,11 @@ fun LevyraApp(
                         togglePinAlbum = viewModel::toggleSpeedDialAlbum,
                         openPlaylist = viewModel::openPlaylistHit,
                         playPlaylist = viewModel::playPlaylistHit,
-                        downloadPlaylist = viewModel::exportPlaylistHit
+                        downloadPlaylist = viewModel::exportPlaylistHit,
+                        hidePlaylistFromHome = { playlist ->
+                            viewModel.hideHomePlaylist(playlist)
+                            hiddenHomePlaylistNotice = playlist
+                        }
                     ),
                     speedDialPins = state.speedDialPins,
                     animationsEnabled = state.animationsEnabled,
@@ -9090,6 +9108,7 @@ private fun HomeScreen(
                                 loading = state.isResolving,
                                 onSelect = viewModel::openHomeChip,
                                 onSettings = viewModel::openSettings,
+                                onSearch = viewModel::openSearch,
                                 moodsSheet = { dismiss -> DefaultMoodsSheet(viewModel, dismiss) }
                             )
                         } else {

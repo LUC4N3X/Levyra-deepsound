@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.luc4n3x.levyra.data.YoutubeMusicMoodPlaylist
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicAccountRepository
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicMixes
 import com.luc4n3x.levyra.data.youtubemusic.isYoutubeMusicGeneratedMix
@@ -72,11 +73,13 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     private var previewGeneration = 0L
     private var job: Job? = null
     private var generation = 0L
+    private var region = LevyraMusicRegion.AUTO
 
     fun load(language: String, force: Boolean = false, browseId: String = HOME_BROWSE_ID) {
         val current = _state.value
-        val same = current.language == language && current.browseId == browseId
+        val same = current.language == language && current.browseId == browseId && region == LevyraMusicRegion.selectedId
         if (!force && same && (current.loading || current.shelves.isNotEmpty())) return
+        region = LevyraMusicRegion.selectedId
         if (force) refreshGeneratedMixes()
         fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, browseId = browseId)
     }

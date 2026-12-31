@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.domain.contentTrackKeys
 import com.luc4n3x.levyra.data.LevyraStartupCatalog
 import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.ExcludedArtist
@@ -394,5 +395,24 @@ class HomeRenderSnapshotTest {
             accentStart = 0,
             accentEnd = 0
         )
+    }
+
+    @Test
+    fun blockedTrackLeavesHomeWhileChartsStayComplete() {
+        val blocked = track("aaaaaaaaaaa").copy(artist = "Same Artist")
+        val allowed = track("bbbbbbbbbbb").copy(artist = "Same Artist")
+        val state = LevyraUiState(
+            charts = listOf(blocked, allowed),
+            homeSections = listOf(HomeSection("Quick picks", listOf(blocked, allowed))),
+            quickPickSeeds = listOf(blocked, allowed)
+        )
+
+        val shown = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+
+        val quickPickIds = shown.derived.quickPicks?.tracks.orEmpty().map { it.id }
+        assertEquals(allowed.id, quickPickIds.first())
+        assertFalse(blocked.id in quickPickIds)
+        assertEquals(listOf(blocked.id, allowed.id), shown.state.charts.map { it.id })
+        assertSame(state, state.withBlockedTracks(emptySet()))
     }
 }
