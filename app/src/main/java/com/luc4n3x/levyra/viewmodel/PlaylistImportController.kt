@@ -423,6 +423,10 @@ class PlaylistImportController(
             val playlistId = targetId ?: base.committedPlaylistId ?: UUID.randomUUID().toString()
             val batch = committableEntries(working).filter { (position, id) -> id !in base.committedEntries[position].orEmpty() }
             val selection = PlaylistImportReview.commitSelection(working.filter { it.identity.position in batch })
+            if (targetId == null && selection.isEmpty()) {
+                _state.update { it.copy(step = PlaylistImportStep.REVIEW, failure = PlaylistImportFailureKind.NO_MATCHES) }
+                return@launch
+            }
             session = if (targetId == null) base.copy(committedPlaylistId = playlistId) else base
             try {
                 persistNow()
