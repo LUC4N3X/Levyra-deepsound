@@ -171,8 +171,9 @@ class PlaybackDiagnosticsTest {
         }
 
         val report = hostileSnapshot().copy(resolutions = log.recent()).safeReport()
+        val timing = Regex("\\d+ms")
         val rows = report.lines().filter { it.trim().startsWith("$id.") && "SEARCH#" in it }
-            .map { it.trim().substringAfter(": ").replace(Regex("\\d+ms"), "ms") }
+            .map { it.trim().substringAfter(": ").replace(timing, "ms") }
         val expected = listOf(
             "SEARCH#1:PERSISTED no_usable_saved_source ms",
             "SEARCH#1:REEL_AUDIO Forbidden ms",

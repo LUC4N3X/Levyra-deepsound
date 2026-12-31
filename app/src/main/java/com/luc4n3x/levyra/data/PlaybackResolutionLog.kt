@@ -80,7 +80,8 @@ internal fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
 internal fun clientAttempts(events: List<PlaybackTraceEvent>, resolutionId: String): List<PlaybackTraceEvent> {
     val (started, finished) = events.filter { it.resolutionId == resolutionId }.partition { it.outcome == TRACE_ATTEMPT }
     val answered = finished.mapTo(mutableSetOf()) { it.strategy to it.profile }
-    return finished + started.filter { (it.strategy to it.profile) !in answered }.map { it.copy(outcome = UNFINISHED) }
+    val silent = started.filterNot { answered.contains(it.strategy to it.profile) }
+    return finished + silent.map { it.copy(outcome = UNFINISHED) }
 }
 
 internal class PlaybackResolutionLog {
