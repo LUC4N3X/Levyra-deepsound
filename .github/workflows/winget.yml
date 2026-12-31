@@ -74,9 +74,13 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          $previous = gh release list --repo $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases --limit 30 --json tagName --jq '.[].tagName' |
-            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
-            ForEach-Object { [version]$_.Substring(1) } |
+          $previous = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json |
+            Where-Object { -not $_.draft -and -not $_.prerelease -and $_.tag_name -match '^v\d+\.\d+\.\d+$' } |
+            Where-Object {
+              $msi = "LEVYRA-Windows-$($_.tag_name.Substring(1))-x64.msi"
+              $_.assets.name -ccontains $msi -and $_.assets.name -ccontains "$msi.sha256"
+            } |
+            ForEach-Object { [version]$_.tag_name.Substring(1) } |
             Where-Object { $_ -lt [version]$env:VERSION } |
             Sort-Object -Descending |
             Select-Object -First 1
