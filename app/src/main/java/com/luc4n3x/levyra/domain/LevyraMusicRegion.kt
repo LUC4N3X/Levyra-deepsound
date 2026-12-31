@@ -7,8 +7,16 @@ object LevyraMusicRegion {
     var selectedId: String = AUTO
         private set
 
+    @Volatile
+    var revision: Int = 0
+        private set
+
+    @Synchronized
     fun apply(regionId: String?) {
-        selectedId = normalize(regionId)
+        val normalized = normalize(regionId)
+        if (normalized == selectedId) return
+        selectedId = normalized
+        revision++
     }
 
     fun normalize(regionId: String?): String =

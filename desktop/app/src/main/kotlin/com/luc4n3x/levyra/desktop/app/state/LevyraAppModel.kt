@@ -18,6 +18,7 @@ import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -215,9 +216,8 @@ class LevyraAppModel internal constructor(
         scope.launch(Dispatchers.IO) { contentFilterStore.setUserLabel(track, label) }
     }
 
-    fun setHomePlaylistHidden(playlist: CollectionRef, hidden: Boolean) {
+    fun setHomePlaylistHidden(playlist: CollectionRef, hidden: Boolean): Job =
         scope.launch { libraryStore.setHomePlaylistHidden(playlist, hidden) }
-    }
 
     fun toggleExcludedArtist(artist: CollectionRef) {
         scope.launch { libraryStore.toggleExcludedArtist(artist) }

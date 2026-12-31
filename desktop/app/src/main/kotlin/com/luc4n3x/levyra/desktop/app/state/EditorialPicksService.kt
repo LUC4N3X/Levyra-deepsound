@@ -148,7 +148,9 @@ fun withEditorialPicks(shelves: List<MoodShelf>, picks: List<MoodPlaylist>): Lis
 
 fun refreshedEditorialPicks(shelves: List<MoodShelf>, picks: List<MoodPlaylist>): List<MoodShelf> {
     val byId = picks.associateBy { it.id }
-    return shelves.map { shelf -> shelf.copy(playlists = shelf.playlists.map { byId[it.id] ?: it }) }
+    val refreshed = shelves.map { shelf -> shelf.copy(playlists = shelf.playlists.map { byId[it.id] ?: it }) }
+    val shownIds = shelves.flatMapTo(HashSet()) { shelf -> shelf.playlists.map { it.id } }
+    return withEditorialPicks(refreshed, picks.filterNot { it.id in shownIds })
 }
 
 private const val FALLBACK_INDEX = 2

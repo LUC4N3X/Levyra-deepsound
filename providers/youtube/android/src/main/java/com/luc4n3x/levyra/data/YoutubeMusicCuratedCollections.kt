@@ -141,6 +141,7 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
         withContext(Dispatchers.IO) { read(cacheKey(collection, languageCode)) }
 
     suspend fun refresh(collection: CuratedCollection, languageCode: String): List<CuratedCollectionCard>? = withContext(Dispatchers.IO) {
+        val revision = LevyraMusicRegion.revision
         val key = cacheKey(collection, languageCode)
         val cards = try {
             when (collection) {
@@ -153,7 +154,7 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
             Timber.w(error, "Curated collection refresh failed")
             return@withContext null
         }
-        if (cards.isEmpty()) return@withContext null
+        if (cards.isEmpty() || revision != LevyraMusicRegion.revision) return@withContext null
         write(key, CuratedCollectionSnapshot(System.currentTimeMillis(), cards))
         cards
     }
@@ -200,5 +201,5 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
 }
 
 internal const val CURATED_COLLECTION_TTL_MS = 24L * 60L * 60L * 1000L
-private const val CURATED_COLLECTION_SCHEMA = 2
+private const val CURATED_COLLECTION_SCHEMA = 3
 private const val CURATED_COLLECTION_MAX_CARDS = 24

@@ -72,6 +72,7 @@ class HomeFeedController(
         val locale = languageTag to country
         if (locale != curatedRegion) {
             curatedRegion = locale
+            picksLoadedAtMs = 0L
             curatedJob?.cancel()
             collectionsJob?.cancel()
             categoryJob?.cancel()

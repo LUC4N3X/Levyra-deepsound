@@ -186,8 +186,9 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     }
 
     val hidePlaylist: (CollectionRef) -> Unit = { playlist ->
-        model.setHomePlaylistHidden(playlist, hidden = true)
+        val saved = model.setHomePlaylistHidden(playlist, hidden = true)
         scope.launch {
+            saved.join()
             snackbarState.offerHomePlaylistUndo(playlist, settings.language.tag) { model.setHomePlaylistHidden(playlist, hidden = false) }
         }
     }

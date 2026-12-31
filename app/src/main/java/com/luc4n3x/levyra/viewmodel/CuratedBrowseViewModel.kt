@@ -67,7 +67,13 @@ internal class CuratedBrowseViewModel(application: Application) : AndroidViewMod
         _failed.update { it - key }
         viewModelScope.launch {
             try {
-                val loaded = repository.moodPlaylists(params, language, CURATED_BROWSE_FETCH_LIMIT)
+                var revision: Int
+                var loaded: List<YoutubeMusicMoodPlaylist>
+                do {
+                    revision = LevyraMusicRegion.revision
+                    if (key != curatedBrowseKey(language, params)) return@launch
+                    loaded = repository.moodPlaylists(params, language, CURATED_BROWSE_FETCH_LIMIT)
+                } while (revision != LevyraMusicRegion.revision)
                 if (loaded.isEmpty()) _failed.update { it + key } else _playlists.update { it + (key to loaded) }
             } catch (error: CancellationException) {
                 throw error
