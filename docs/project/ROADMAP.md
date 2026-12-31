@@ -237,7 +237,12 @@ runs the command.
 
 A green workflow run is not a canary result, because the probe step ends green
 also when it decides `blocked`. A `none` decision does not prove playback on a
-phone, and emulator times say nothing about a physical device.
+phone, and emulator times say nothing about a physical device. To check the required
+probes of one run, download its artifact with `gh run download <run id> -n
+youtube-canary-<run number>`, then run `jq '[.sentinels[] | select(.required) | .ok]
+| all' observation.json`. It prints `true` only when every required probe passed.
+Artifacts are kept for 14 days. In run 615 on 2026-12-31 `stable-music-video` passed
+and `iframe-api-demo` failed.
 
 The size commands read the newest published release that holds the file, because
 the desktop packages join a release after the APK. They give the baseline and not

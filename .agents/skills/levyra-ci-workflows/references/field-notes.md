@@ -86,4 +86,6 @@
 - The nightly YouTube canary workflow ends green even when `youtube_canary.py probe`
   decides `blocked`, so run conclusions say nothing about YouTube. Read the decision
   from the run log. All 100 runs from 2026-12-11 to 2026-12-31 decided `blocked` and
-  the baseline was never seeded.
+  the baseline was never seeded. The required probe that fails is `iframe-api-demo`;
+  `stable-music-video` passes. Per-probe results are in `observation.json` inside the
+  run artifact, not in the log.
