@@ -69,6 +69,7 @@ internal class PlaylistLibraryController(
     private val playlistSync: PlaylistSyncController get() = playlistSyncProvider()
     private var replacementSearchJob: Job? = null
     private var playlistHitJob: Job? = null
+    private var playlistsReloadJob: Job? = null
 
     fun cancelReplacementSearch() {
         replacementSearchJob?.cancel()
@@ -79,7 +80,8 @@ internal class PlaylistLibraryController(
     }
 
     fun loadPlaylists() {
-        scope.launch {
+        playlistsReloadJob?.cancel()
+        playlistsReloadJob = scope.launch {
             val lists = playlistStore.loadAll()
             val tags = playlistStore.allTags()
             uiState.update { it.copy(playlists = lists, playlistTags = tags) }

@@ -57,7 +57,7 @@ class PlaylistStore(context: Context) {
     }
 
     suspend fun loadAll(): List<Playlist> = withContext(Dispatchers.IO) {
-        runCatching {
+        runCatchingPreservingCancellation {
             val tagsByPlaylist = tagAssignments()
             dao.allPlaylists().map { entity ->
                 val content = content(entity.id)
@@ -143,7 +143,7 @@ class PlaylistStore(context: Context) {
     }
 
     suspend fun allTags(): List<PlaylistTag> = withContext(Dispatchers.IO) {
-        runCatching { tagsDao.allTags().map { it.toDomain() } }
+        runCatchingPreservingCancellation { tagsDao.allTags().map { it.toDomain() } }
             .onFailure { Timber.w(it, "Playlist tag load failed") }
             .getOrDefault(emptyList())
     }

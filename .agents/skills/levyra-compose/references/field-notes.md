@@ -210,3 +210,11 @@ Hard limits and traps found in Levyra Compose code.
 - The picker is a sheet in its own file, `ui/library/AddTracksToPlaylistDialog.kt`.
   Skins get their look from `HomeStudioSkinTokens.current()`, so a new skin needs
   no code there. The desktop dialog is `ui/screens/AddToPlaylistDialog.kt`.
+- A button pinned under a sheet list keeps its height when the keyboard opens. On
+  a phone in landscape it took all the room left and the list, with the focused
+  field inside, shrank to nothing. The picker hides the button while
+  `WindowInsets.isImeVisible`.
+- Every add reloads all playlists. `loadPlaylists` cancels the reload before it,
+  or a slow old one publishes last and the row loses its check. Mockito leaves the
+  continuation out of `arguments` for suspend functions, so a double that has to
+  suspend reads it from `rawArguments` (`PlaylistReloadOrderTest`).
