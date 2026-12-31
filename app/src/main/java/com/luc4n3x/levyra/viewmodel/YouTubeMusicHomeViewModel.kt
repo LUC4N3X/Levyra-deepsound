@@ -73,15 +73,16 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     private var previewGeneration = 0L
     private var job: Job? = null
     private var generation = 0L
-    private var region = LevyraMusicRegion.AUTO
+    private var region: String? = LevyraMusicRegion.AUTO
 
     fun load(language: String, force: Boolean = false, browseId: String = HOME_BROWSE_ID) {
         val current = _state.value
-        val same = current.language == language && current.browseId == browseId && region == LevyraMusicRegion.selectedId
+        val samePage = current.language == language && current.browseId == browseId
+        val same = samePage && region == LevyraMusicRegion.selectedId
         if (!force && same && (current.loading || current.shelves.isNotEmpty())) return
         region = LevyraMusicRegion.selectedId
         if (force) refreshGeneratedMixes()
-        fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, browseId = browseId)
+        fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, keepShelves = samePage, browseId = browseId)
     }
 
     fun requestPreview(playlistId: String) {
@@ -127,7 +128,7 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     fun selectChip(params: String) {
         val current = _state.value
         val next = if (current.selectedChip == params) "" else params
-        fetch(current.language, next, keepChips = true, browseId = current.browseId)
+        fetch(current.language, next, keepChips = true, keepShelves = true, browseId = current.browseId)
     }
 
     fun loadMore() {
@@ -151,7 +152,7 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
         }
     }
 
-    private fun fetch(language: String, chip: String, keepChips: Boolean, browseId: String) {
+    private fun fetch(language: String, chip: String, keepChips: Boolean, keepShelves: Boolean, browseId: String) {
         job?.cancel()
         val requestGeneration = ++generation
         _state.update { state ->
@@ -160,13 +161,14 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
                 browseId = browseId,
                 chips = if (keepChips) state.chips else emptyList(),
                 selectedChip = chip,
-                shelves = if (keepChips && state.selectedChip == chip) state.shelves else emptyList(),
-                discovery = if (keepChips && state.selectedChip == chip) state.discovery else emptyList(),
+                shelves = if (keepShelves && state.selectedChip == chip) state.shelves else emptyList(),
+                discovery = if (keepShelves && state.selectedChip == chip) state.discovery else emptyList(),
                 loading = true
             )
         }
         job = viewModelScope.launch {
             val feed = request(language, chip, "", browseId)
+            if (generation == requestGeneration && !keepChips && feed.shelves.isEmpty()) region = null
             _state.update { state ->
                 if (generation != requestGeneration) return@update state
                 state.copy(

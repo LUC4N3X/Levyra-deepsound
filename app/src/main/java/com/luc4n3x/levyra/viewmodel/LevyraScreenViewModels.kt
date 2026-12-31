@@ -1105,8 +1105,8 @@ private fun buildHomeDerivedState(input: HomeDerivedInput): HomeDerivedState {
         personalTracks = if (input.showPersonalOrbit) moodRank(input.personalOrbitTracks) else emptyList(),
         resonanceTracks = if (input.showResonance) moodRank(resonanceTracks) else emptyList(),
         quickPickTracks = moodRank(quickPicks?.tracks.orEmpty()),
-        chartTracks = if (input.showCharts) moodRank(input.charts) else emptyList(),
-        favorites = input.favorites,
+        chartTracks = if (input.showCharts) moodRank(input.artistExclusions.filterTracks(input.charts)) else emptyList(),
+        favorites = input.artistExclusions.filterTracks(input.favorites),
         libraryTracks = input.tracks,
         includeFresh = input.showNewReleases
     )

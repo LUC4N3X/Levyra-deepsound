@@ -419,6 +419,22 @@ class HomeRenderSnapshotTest {
     }
 
     @Test
+    fun blockedChartSongsAndFavoritesStayOutOfHomeCollections() {
+        val chart = (1..12).map { track("chart%06d".format(it)).copy(artist = "Chart Artist $it", title = "Chart Song $it") }
+        val favorites = (1..12).map { track("liked%06d".format(it)).copy(artist = "Liked Artist $it", title = "Liked Song $it") }
+        val state = LevyraUiState(charts = chart, favorites = favorites)
+        val blocked = listOf(chart.first(), favorites.first())
+        fun collectionIds(state: LevyraUiState) =
+            buildHomeRenderSnapshot(state).derived.editorialCollections.flatMap { it.tracks }.mapTo(HashSet()) { it.id }
+
+        val before = collectionIds(state)
+        val after = collectionIds(state.withBlockedTracks(blocked.flatMap(::contentTrackKeys).toSet()))
+
+        assertTrue(before.containsAll(blocked.map { it.id }))
+        assertTrue(after.isNotEmpty() && blocked.none { it.id in after })
+    }
+
+    @Test
     fun unblockedTrackReturnsWhileHomeContentIsFrozen() {
         val blocked = track("aaaaaaaaaaa")
         val allowed = track("bbbbbbbbbbb")
