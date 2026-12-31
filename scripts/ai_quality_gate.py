@@ -240,9 +240,9 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
 def collect_patch(base_commit: str) -> str:
     patches: list[str] = []
     for argv in (
-        ("git", "diff", "--unified=0", f"{base_commit}...HEAD"),
-        ("git", "diff", "--unified=0", "--cached"),
-        ("git", "diff", "--unified=0"),
+        ("git", "-c", "core.quotePath=false", "diff", "--unified=0", f"{base_commit}...HEAD"),
+        ("git", "-c", "core.quotePath=false", "diff", "--unified=0", "--cached"),
+        ("git", "-c", "core.quotePath=false", "diff", "--unified=0"),
     ):
         result = run_capture(argv)
         if result.returncode != 0:
@@ -269,7 +269,7 @@ def scan_patch(patch: str) -> list[str]:
 def moved_into_lower_layer_findings(base_commit: str) -> list[str]:
     findings: list[str] = []
     for diff, revision in (((f"{base_commit}...HEAD",), "HEAD"), (("--cached",), "")):
-        listing = run_capture(("git", "diff", "--name-status", "--find-renames", *diff))
+        listing = run_capture(("git", "-c", "core.quotePath=false", "diff", "--name-status", "--find-renames", *diff))
         if listing.returncode != 0:
             raise RuntimeError(listing.stderr.strip() or "git diff --name-status failed")
         for row in listing.stdout.splitlines():

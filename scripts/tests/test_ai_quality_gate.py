@@ -175,10 +175,13 @@ class AiQualityGateTest(unittest.TestCase):
             git("mv", f"{package}/player/Old.kt", f"{package}/player/Renamed.kt")
             self.assertEqual([], findings())
 
-            git("mv", f"{package}/ui/Helper.kt", f"{package}/player/Helper.kt")
+            git("mv", f"{package}/ui/Helper.kt", f"{package}/player/Hélper.kt")
             self.assertEqual(1, len(findings()))
             git("commit", "-qm", "move")
             self.assertEqual(1, len(findings()))
+            (root / package / "player/Nuovoè.kt").write_text(source, encoding="utf-8")
+            git("add", ".")
+            self.assertEqual(2, len(findings()))
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"
