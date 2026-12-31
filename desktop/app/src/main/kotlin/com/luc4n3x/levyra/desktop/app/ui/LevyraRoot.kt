@@ -49,6 +49,7 @@ import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
 import com.luc4n3x.levyra.desktop.app.state.QueueStart
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.app.ui.components.AddToPlaylistDialog
 import com.luc4n3x.levyra.desktop.app.ui.components.DesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.DownloadActions
@@ -172,7 +173,6 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     var pendingPlaylistTrack by remember { mutableStateOf<Track?>(null) }
     var pendingFileImport by remember { mutableStateOf<PendingFileImport?>(null) }
     var importAddDuplicates by remember { mutableStateOf(false) }
-    var newPlaylistName by remember { mutableStateOf("") }
     var importPlaylistName by remember { mutableStateOf("") }
     var vlcStatus by remember { mutableStateOf("") }
     var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
@@ -796,55 +796,14 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
 
                         val pending = pendingPlaylistTrack
                         if (pending != null) {
-                            AlertDialog(
-                                onDismissRequest = { pendingPlaylistTrack = null },
-                                title = { Text(strings.addToPlaylist) },
-                                text = {
-                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        library.playlists.forEach { playlist ->
-                                            Text(
-                                                text = "${playlist.name} · ${playlist.tracks.size}",
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .clip(RoundedCornerShape(9.dp))
-                                                    .clickable {
-                                                        model.libraryStore.addToPlaylist(
-                                                            playlist.id,
-                                                            listOf(pending)
-                                                        )
-                                                        pendingPlaylistTrack = null
-                                                    }
-                                                    .padding(horizontal = 12.dp, vertical = 10.dp)
-                                            )
-                                        }
-                                        OutlinedTextField(
-                                            value = newPlaylistName,
-                                            onValueChange = { newPlaylistName = it },
-                                            label = { Text(strings.playlistName) },
-                                            singleLine = true,
-                                            modifier = Modifier.fillMaxWidth().tracksTextInputFocus()
-                                        )
-                                    }
+                            AddToPlaylistDialog(
+                                track = pending,
+                                playlists = library.playlists,
+                                onAdd = { playlistId -> model.libraryStore.addToPlaylist(playlistId, listOf(pending)) },
+                                onCreate = { name ->
+                                    model.libraryStore.addToPlaylist(model.libraryStore.createPlaylist(name), listOf(pending))
                                 },
-                                confirmButton = {
-                                    Button(
-                                        onClick = {
-                                            val playlistId = model.libraryStore.createPlaylist(newPlaylistName)
-                                            model.libraryStore.addToPlaylist(playlistId, listOf(pending))
-                                            newPlaylistName = ""
-                                            pendingPlaylistTrack = null
-                                        },
-                                        enabled = newPlaylistName.isNotBlank()
-                                    ) {
-                                        Text(strings.playlistCreate)
-                                    }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = { pendingPlaylistTrack = null }) {
-                                        Text(strings.cancel)
-                                    }
-                                }
+                                onClose = { pendingPlaylistTrack = null }
                             )
                         }
 

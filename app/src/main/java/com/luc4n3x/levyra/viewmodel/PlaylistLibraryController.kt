@@ -280,7 +280,7 @@ internal class PlaylistLibraryController(
 
     fun addToPlaylist(playlistId: String, track: Track) {
         scope.launch {
-            playlistStore.addTrack(playlistId, track.copy(streamUrl = ""))
+            playlistStore.addTracks(playlistId, listOf(track.copy(streamUrl = "")))
             loadPlaylists()
             refreshOpenPlaylist(playlistId)
         }

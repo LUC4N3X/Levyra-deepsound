@@ -10,8 +10,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.luc4n3x.levyra.ui.components.LevyraExpressiveIconButton
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -140,6 +139,8 @@ import com.luc4n3x.levyra.domain.PlaylistCoverMode
 import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.ui.i18n.label
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.containsTracks
+import com.luc4n3x.levyra.domain.orderedLike
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.formatSmartOfflineSongCount
@@ -604,7 +605,6 @@ internal fun LibraryEmpty(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun AddTracksToPlaylistDialog(
     tracks: List<Track>,
@@ -613,16 +613,22 @@ internal fun AddTracksToPlaylistDialog(
     onAdd: (String) -> Unit,
     onCreate: (String) -> Unit,
     title: String? = null,
-    unavailablePlaylistIds: Set<String> = emptySet(),
-    unavailableLabel: String = ""
+    presentLabel: String = "",
+    isPresent: (Playlist) -> Boolean = { it.containsTracks(tracks) }
 ) {
     val strings = LocalLevyraStrings.current
     var creating by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
-    var submitting by remember { mutableStateOf(false) }
+    val openingOrder = remember { playlists.map { it.id } }
+    val orderedPlaylists = remember(playlists) { playlists.orderedLike(openingOrder) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title ?: "${strings.addToPlaylist} · ${strings.formatTrackCount(tracks.size)}") },
+        title = {
+            Text(
+                title ?: if (tracks.size == 1) strings.addToPlaylist
+                else "${strings.addToPlaylist} · ${strings.formatTrackCount(tracks.size)}"
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 if (creating) {
@@ -633,7 +639,7 @@ internal fun AddTracksToPlaylistDialog(
                         label = { Text(strings.playlistName) }
                     )
                 } else {
-                    TextButton(onClick = { creating = true }, enabled = !submitting) {
+                    TextButton(onClick = { creating = true }) {
                         Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null)
                         Spacer(Modifier.width(7.dp))
                         Text(strings.createNewPlaylist)
@@ -642,17 +648,15 @@ internal fun AddTracksToPlaylistDialog(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        items(playlists, key = { it.id }, contentType = { "LibraryActions-playlists" }) { playlist ->
-                            val unavailable = playlist.id in unavailablePlaylistIds
+                        items(orderedPlaylists, key = { it.id }, contentType = { "LibraryActions-playlists" }) { playlist ->
+                            val present = remember(playlist, tracks) { isPresent(playlist) }
                             Surface(
                                 color = Color.Transparent,
                                 shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth().combinedClickable(
-                                    enabled = !submitting && !unavailable,
-                                    onClick = {
-                                        submitting = true
-                                        onAdd(playlist.id)
-                                    }
+                                modifier = Modifier.fillMaxWidth().selectable(
+                                    selected = present,
+                                    enabled = !present,
+                                    onClick = { onAdd(playlist.id) }
                                 )
                             ) {
                                 Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -660,15 +664,19 @@ internal fun AddTracksToPlaylistDialog(
                                     Spacer(Modifier.width(10.dp))
                                     Text(
                                         playlist.name,
-                                        color = if (unavailable) LevyraMuted else LevyraText,
+                                        color = if (present) LevyraMuted else LevyraText,
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                     )
-                                    if (unavailable && unavailableLabel.isNotBlank()) {
+                                    if (present) {
                                         Spacer(Modifier.width(8.dp))
-                                        Text(unavailableLabel, color = LevyraMuted, fontSize = 12.sp, maxLines = 1)
+                                        if (presentLabel.isNotBlank()) {
+                                            Text(presentLabel, color = LevyraMuted, fontSize = 12.sp, maxLines = 1)
+                                            Spacer(Modifier.width(8.dp))
+                                        }
+                                        Icon(Icons.Rounded.Check, contentDescription = null, tint = LevyraCyan)
                                     }
                                 }
                             }
@@ -681,13 +689,14 @@ internal fun AddTracksToPlaylistDialog(
             if (creating) {
                 TextButton(
                     onClick = {
-                        if (name.isNotBlank() && !submitting) {
-                            submitting = true
+                        if (name.isNotBlank()) {
                             onCreate(name.trim())
+                            name = ""
+                            creating = false
                         }
                     },
-                    enabled = name.isNotBlank() && !submitting
-                ) { Text(strings.create) }
+                    enabled = name.isNotBlank()
+                ) { Text(strings.createAndAdd) }
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(strings.close) } }

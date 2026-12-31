@@ -186,14 +186,8 @@ internal fun LocalModeSearchScreen(
             tracks = listOf(target),
             playlists = results.allLocalPlaylists,
             onDismiss = { addToPlaylistTarget = null },
-            onAdd = { playlistId ->
-                viewModel.addToPlaylist(playlistId, target)
-                addToPlaylistTarget = null
-            },
-            onCreate = { name ->
-                viewModel.createPlaylist(name, target)
-                addToPlaylistTarget = null
-            }
+            onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, target) },
+            onCreate = { name -> viewModel.createPlaylist(name, target) }
         )
     }
 

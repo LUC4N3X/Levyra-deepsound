@@ -247,10 +247,7 @@ internal fun PersonalCollectionScreen(
         onDismiss = { playlistTargets = emptyList() },
         onAdd = { viewModel.addTracksToPlaylist(it, playlistTargets) },
         onCreate = { viewModel.createPlaylistWithTracks(it, playlistTargets) },
-        onComplete = {
-            playlistTargets = emptyList()
-            selection.exit()
-        }
+        onComplete = selection::exit
     )
     PersonalCollectionSettingsDialog(showSettings, collection, strings.save, collectionStrings, {
         showSettings = false

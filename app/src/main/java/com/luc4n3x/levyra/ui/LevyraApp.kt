@@ -4304,18 +4304,12 @@ fun LevyraApp(
             }
 
             trackActionPlaylistTarget?.let { track ->
-                AddToPlaylistDialog(
-                    track = track,
+                AddTracksToPlaylistDialog(
+                    tracks = listOf(track),
                     playlists = state.playlists,
                     onDismiss = { trackActionPlaylistTarget = null },
-                    onAddTo = { playlistId ->
-                        viewModel.addToPlaylist(playlistId, track)
-                        trackActionPlaylistTarget = null
-                    },
-                    onCreateWith = { name ->
-                        viewModel.createPlaylist(name, track)
-                        trackActionPlaylistTarget = null
-                    }
+                    onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, track) },
+                    onCreate = { name -> viewModel.createPlaylist(name, track) }
                 )
             }
             }
@@ -5409,41 +5403,26 @@ private fun AlbumOverlay(
         )
 
         addTarget?.let { track ->
-            AddToPlaylistDialog(
-                track = track,
+            AddTracksToPlaylistDialog(
+                tracks = listOf(track),
                 playlists = state.playlists,
                 onDismiss = { addTarget = null },
-                onAddTo = { playlistId ->
-                    onAddToPlaylist(playlistId, track)
-                    addTarget = null
-                },
-                onCreateWith = { name ->
-                    onCreatePlaylistWithTrack(name, track)
-                    addTarget = null
-                }
+                onAdd = { playlistId -> onAddToPlaylist(playlistId, track) },
+                onCreate = { name -> onCreatePlaylistWithTrack(name, track) }
             )
         }
 
         if (albumPlaylistPicker && album != null && tracks.isNotEmpty()) {
             val albumCopy = strings.playlistAlbumCopy()
-            val containing = remember(state.playlists, album) {
-                state.playlists.filter { it.containsAlbum(album) }.mapTo(hashSetOf()) { it.id }
-            }
             com.luc4n3x.levyra.ui.library.AddTracksToPlaylistDialog(
                 tracks = tracks,
                 playlists = state.playlists,
                 title = albumCopy.addAlbumToPlaylist,
-                unavailablePlaylistIds = containing,
-                unavailableLabel = albumCopy.inPlaylist,
+                presentLabel = albumCopy.inPlaylist,
+                isPresent = { it.containsAlbum(album) },
                 onDismiss = { albumPlaylistPicker = false },
-                onAdd = { playlistId ->
-                    onAddAlbumToPlaylist(playlistId)
-                    albumPlaylistPicker = false
-                },
-                onCreate = { name ->
-                    onCreatePlaylistWithAlbum(name)
-                    albumPlaylistPicker = false
-                }
+                onAdd = { playlistId -> onAddAlbumToPlaylist(playlistId) },
+                onCreate = { name -> onCreatePlaylistWithAlbum(name) }
             )
         }
 
@@ -5454,12 +5433,10 @@ private fun AlbumOverlay(
                 onDismiss = { batchAddTargets = emptyList() },
                 onAdd = { playlistId ->
                     onAddTracksToPlaylist(playlistId, batchAddTargets)
-                    batchAddTargets = emptyList()
                     selection.exit()
                 },
                 onCreate = { name ->
                     onCreatePlaylistWithTracks(name, batchAddTargets)
-                    batchAddTargets = emptyList()
                     selection.exit()
                 }
             )
@@ -6290,12 +6267,10 @@ private fun ArtistOverlay(
                 onDismiss = { batchAddTargets = emptyList() },
                 onAdd = { playlistId ->
                     onAddTracksToPlaylist(playlistId, batchAddTargets)
-                    batchAddTargets = emptyList()
                     selection.exit()
                 },
                 onCreate = { name ->
                     onCreatePlaylistWithTracks(name, batchAddTargets)
-                    batchAddTargets = emptyList()
                     selection.exit()
                 }
             )
@@ -9743,18 +9718,12 @@ private fun HomeScreen(
     }
 
     addTarget?.let { track ->
-        AddToPlaylistDialog(
-            track = track,
+        AddTracksToPlaylistDialog(
+            tracks = listOf(track),
             playlists = state.playlists,
             onDismiss = { addTarget = null },
-            onAddTo = { playlistId ->
-                viewModel.addToPlaylist(playlistId, track)
-                addTarget = null
-            },
-            onCreateWith = { name ->
-                viewModel.createPlaylist(name, track)
-                addTarget = null
-            }
+            onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, track) },
+            onCreate = { name -> viewModel.createPlaylist(name, track) }
         )
     }
 
@@ -10731,18 +10700,12 @@ private fun StudioHomeOverlays(c: StudioHomeContext, homeBottomInset: Dp) {
         }
 
         addTarget?.let { track ->
-            AddToPlaylistDialog(
-                track = track,
+            AddTracksToPlaylistDialog(
+                tracks = listOf(track),
                 playlists = state.playlists,
                 onDismiss = { addTarget = null },
-                onAddTo = { playlistId ->
-                    viewModel.addToPlaylist(playlistId, track)
-                    addTarget = null
-                },
-                onCreateWith = { name ->
-                    viewModel.createPlaylist(name, track)
-                    addTarget = null
-                }
+                onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, track) },
+                onCreate = { name -> viewModel.createPlaylist(name, track) }
             )
         }
 
@@ -15030,18 +14993,12 @@ private fun SearchScreen(
     }
 
     addTarget?.let { track ->
-        AddToPlaylistDialog(
-            track = track,
+        AddTracksToPlaylistDialog(
+            tracks = listOf(track),
             playlists = state.playlists,
             onDismiss = { addTarget = null },
-            onAddTo = { playlistId ->
-                viewModel.addToPlaylist(playlistId, track)
-                addTarget = null
-            },
-            onCreateWith = { name ->
-                viewModel.createPlaylist(name, track)
-                addTarget = null
-            }
+            onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, track) },
+            onCreate = { name -> viewModel.createPlaylist(name, track) }
         )
     }
     if (batchAddTargets.isNotEmpty()) {
@@ -15051,12 +15008,10 @@ private fun SearchScreen(
             onDismiss = { batchAddTargets = emptyList() },
             onAdd = { playlistId ->
                 viewModel.addTracksToPlaylist(playlistId, batchAddTargets)
-                batchAddTargets = emptyList()
                 selection.exit()
             },
             onCreate = { name ->
                 viewModel.createPlaylistWithTracks(name, batchAddTargets)
-                batchAddTargets = emptyList()
                 selection.exit()
             }
         )
@@ -15759,18 +15714,12 @@ private fun LibraryScreen(
         }
 
         addTarget?.let { track ->
-            AddToPlaylistDialog(
-                track = track,
+            AddTracksToPlaylistDialog(
+                tracks = listOf(track),
                 playlists = state.playlists,
                 onDismiss = { addTarget = null },
-                onAddTo = { playlistId ->
-                    viewModel.addToPlaylist(playlistId, track)
-                    addTarget = null
-                },
-                onCreateWith = { name ->
-                    viewModel.createPlaylist(name, track)
-                    addTarget = null
-                }
+                onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, track) },
+                onCreate = { name -> viewModel.createPlaylist(name, track) }
             )
         }
     }
@@ -16402,84 +16351,6 @@ private fun PlaylistCreateDialog(onDismiss: () -> Unit, onConfirm: (String) -> U
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(LocalLevyraStrings.current.cancel, color = LevyraMuted) }
-        }
-    )
-}
-
-@Composable
-private fun AddToPlaylistDialog(
-    track: Track,
-    playlists: List<com.luc4n3x.levyra.domain.Playlist>,
-    onDismiss: () -> Unit,
-    onAddTo: (String) -> Unit,
-    onCreateWith: (String) -> Unit
-) {
-    val strings = LocalLevyraStrings.current
-    var creating by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = LevyraPanel,
-        title = { Text(LocalLevyraStrings.current.addToPlaylist, color = LevyraText, fontWeight = FontWeight.Black) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (creating) {
-                    OutlinedTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
-                        placeholder = { Text(LocalLevyraStrings.current.newPlaylistName, color = LevyraMuted) },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = LevyraText,
-                            unfocusedTextColor = LevyraText,
-                            focusedBorderColor = LevyraCyan,
-                            unfocusedBorderColor = LevyraMuted.copy(alpha = 0.4f),
-                            cursorColor = LevyraCyan
-                        )
-                    )
-                } else {
-                    LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                        item(key = "create") {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable { creating = true }
-                                    .padding(vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Icon(Icons.Rounded.Add, null, tint = LevyraCyan)
-                                Text(LocalLevyraStrings.current.createNewPlaylist, color = LevyraCyan, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        items(playlists, key = { "playlist-${it.id}" }, contentType = { "LevyraApp-playlists" }) { pl ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable { onAddTo(pl.id) }
-                                    .padding(vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Icon(Icons.AutoMirrored.Rounded.QueueMusic, null, tint = LevyraMuted)
-                                Text(pl.name, color = LevyraText, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            if (creating) {
-                TextButton(onClick = { if (name.isNotBlank()) onCreateWith(name) }) {
-                    Text(LocalLevyraStrings.current.createAndAdd, color = LevyraCyan, fontWeight = FontWeight.Bold)
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(strings.close, color = LevyraMuted) }
         }
     )
 }
@@ -18035,18 +17906,12 @@ private fun PlayerScreen(
         },
         playlistDialogContent = {
             playlistTarget?.let { target ->
-                AddToPlaylistDialog(
-                    track = target,
+                AddTracksToPlaylistDialog(
+                    tracks = listOf(target),
                     playlists = state.playlists,
                     onDismiss = { playlistTarget = null },
-                    onAddTo = { playlistId ->
-                        viewModel.addToPlaylist(playlistId, target)
-                        playlistTarget = null
-                    },
-                    onCreateWith = { name ->
-                        viewModel.createPlaylist(name, target)
-                        playlistTarget = null
-                    }
+                    onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, target) },
+                    onCreate = { name -> viewModel.createPlaylist(name, target) }
                 )
             }
         },
@@ -24974,18 +24839,12 @@ private fun ExploreOverlays(
 ) {
     val appleStyle = LevyraIsAppleMusic
     addToPlaylistTarget?.let { target ->
-        AddToPlaylistDialog(
-            track = target,
+        AddTracksToPlaylistDialog(
+            tracks = listOf(target),
             playlists = state.playlists,
             onDismiss = { onAddToPlaylistTargetChange(null) },
-            onAddTo = { playlistId ->
-                viewModel.addToPlaylist(playlistId, target)
-                onAddToPlaylistTargetChange(null)
-            },
-            onCreateWith = { name ->
-                viewModel.createPlaylist(name, target)
-                onAddToPlaylistTargetChange(null)
-            }
+            onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, target) },
+            onCreate = { name -> viewModel.createPlaylist(name, target) }
         )
     }
 

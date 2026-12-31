@@ -570,12 +570,10 @@ internal fun SmartCollectionDetail(
                     onDismiss = { batchAddTargets = emptyList() },
                     onAdd = { playlistId ->
                         viewModel.addTracksToPlaylist(playlistId, batchAddTargets)
-                        batchAddTargets = emptyList()
                         selection.exit()
                     },
                     onCreate = { name ->
                         viewModel.createPlaylistWithTracks(name, batchAddTargets)
-                        batchAddTargets = emptyList()
                         selection.exit()
                     }
                 )

@@ -333,12 +333,10 @@ internal fun PlaylistHitOverlay(
             onDismiss = { batchAddTargets = emptyList() },
             onAdd = { playlistId ->
                 onAddTracksToPlaylist(playlistId, batchAddTargets)
-                batchAddTargets = emptyList()
                 selection.exit()
             },
             onCreate = { name ->
                 onCreatePlaylistWithTracks(name, batchAddTargets)
-                batchAddTargets = emptyList()
                 selection.exit()
             }
         )

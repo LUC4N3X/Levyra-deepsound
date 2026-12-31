@@ -161,14 +161,8 @@ internal fun LocalModeLibraryScreen(
             tracks = listOf(target),
             playlists = projection.playlists,
             onDismiss = { addToPlaylistTarget = null },
-            onAdd = { playlistId ->
-                viewModel.addToPlaylist(playlistId, target)
-                addToPlaylistTarget = null
-            },
-            onCreate = { name ->
-                viewModel.createPlaylist(name, target)
-                addToPlaylistTarget = null
-            }
+            onAdd = { playlistId -> viewModel.addToPlaylist(playlistId, target) },
+            onCreate = { name -> viewModel.createPlaylist(name, target) }
         )
     }
 
