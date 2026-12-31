@@ -106,7 +106,7 @@ Stop earlier and ask the owner when the same real finding returns after two fixe
 Merge when all of these hold on the current head:
 
 - GitHub reports the PR as mergeable.
-- Every required check is green.
+- Every workflow that applies ran and passed on this head, `Dependency review` included when dependencies change, as "Publication" in root `AGENTS.md` requires. `main` has no required checks, so GitHub calls a PR mergeable even when a check is missing or red.
 - Every bot still in the loop has reviewed the head. When both bots dropped out, the independent review covers the head.
 - No Critical, Major, bug, or security finding from CodeRabbit is open, and no P0, P1, or P2 finding from Greptile is open.
 - The device check is done when the change needs one.

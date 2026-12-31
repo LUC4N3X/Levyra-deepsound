@@ -76,6 +76,20 @@
   `UpgradeCode`, so `winget upgrade --manifest` cannot see an older MSI version. The workflow
   installs the new manifest over the old one; `winget upgrade` needs the published package.
 
+## Planted bugs (2026-12-31)
+- Five bugs were planted in playback, queue and import code. Existing tests caught
+  the retry limit, the hidden queue read error and the unsafe playlist link. Nothing
+  caught a playlist id saved after the playlist was written, or a `player` file that
+  imported a view model. Both now have a check.
+- `pr-check.yml` does not run the `modules/nexus` tests. `desktop/core` compiles them
+  into its own test source set, so they run in the desktop workflows.
+- The nightly YouTube canary workflow ends green even when `youtube_canary.py probe`
+  decides `blocked`, so run conclusions say nothing about YouTube. Read the decision
+  from the run log. All 100 runs from 2026-12-11 to 2026-12-31 decided `blocked` and
+  the baseline was never seeded. The required probe that fails is `iframe-api-demo`;
+  `stable-music-video` passes. Per-probe results are in `observation.json` inside the
+  run artifact, not in the log.
+
 ## F-Droid pickup (2026-12)
 
 - The live fdroiddata recipe checks tags with `^fdroid-[\d.]+$` since 2026-12-25, when F-Droid

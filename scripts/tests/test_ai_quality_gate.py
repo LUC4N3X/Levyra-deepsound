@@ -1,12 +1,21 @@
 from __future__ import annotations
 
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from scripts.ai_quality_gate import (
     build_commands,
     classify_changes,
+    collect_patch,
     forbidden_path_findings,
     gradle_wrapper,
+    LEVYRA_APP_PATH,
+    levyra_app_growth_findings,
+    levyra_app_numstat,
+    moved_into_lower_layer_findings,
     numstat_binary_paths,
     scan_added_lines,
     scan_patch,
@@ -92,6 +101,108 @@ class AiQualityGateTest(unittest.TestCase):
         )
 
         self.assertEqual(2, len(findings))
+
+    def test_levyra_app_may_shrink_but_not_grow(self) -> None:
+        path = "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
+
+        self.assertEqual([], levyra_app_growth_findings(""))
+        self.assertEqual([], levyra_app_growth_findings(f"5\t5\t{path}\n"))
+        findings = levyra_app_growth_findings(f"6\t5\t{path}\n")
+        self.assertEqual(1, len(findings))
+        self.assertIn("move at least 1 line(s) out", findings[0])
+        self.assertEqual(1, len(levyra_app_growth_findings(f"6\t5\t{path}\n5\t5\t{path}\n7\t5\t{path}\n")))
+        self.assertIn("grew by 2 line(s)", levyra_app_growth_findings(f"6\t5\t{path}\n7\t5\t{path}\n")[0])
+
+    def test_levyra_app_growth_checks_the_tree_being_committed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            app = root / LEVYRA_APP_PATH
+            app.parent.mkdir(parents=True)
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ("git", "-c", "user.name=gate", "-c", "user.email=gate@example.invalid", *args),
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            def growth() -> list[str]:
+                with mock.patch("scripts.ai_quality_gate.ROOT", root):
+                    return levyra_app_growth_findings(levyra_app_numstat(base))
+
+            git("init", "-q")
+            app.write_text("a\nb\nc\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+
+            app.write_text("a\nb\nc\nd\n", encoding="utf-8")
+            git("commit", "-qam", "grow")
+            app.write_text("a\nb\nc\n", encoding="utf-8")
+            git("add", ".")
+            self.assertEqual([], growth())
+
+            git("reset", "-q", "--hard", base)
+            app.write_text("a\nb\nc\nd\n", encoding="utf-8")
+            git("add", ".")
+            app.write_text("a\nb\n", encoding="utf-8")
+            self.assertEqual(1, len(growth()))
+
+    def test_a_file_moved_into_a_lower_layer_keeps_its_imports_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = "app/src/main/java/com/luc4n3x/levyra"
+            for layer in ("ui", "player"):
+                (root / package / layer).mkdir(parents=True)
+            body = "".join(f"val line{n} = {n}\n" for n in range(20))
+            source = "\nimport com.luc4n3x.levyra.viewmodel.LevyraViewModel\n\n" + body
+            (root / package / "ui/Helper.kt").write_text("package com.luc4n3x.levyra.ui\n" + source, encoding="utf-8")
+            (root / package / "player/Old.kt").write_text("package com.luc4n3x.levyra.player\n" + source, encoding="utf-8")
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ("git", "-c", "user.name=gate", "-c", "user.email=gate@example.invalid", *args),
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            def findings() -> list[str]:
+                with mock.patch("scripts.ai_quality_gate.ROOT", root):
+                    return scan_patch(collect_patch(base)) + moved_into_lower_layer_findings(base)
+
+            git("init", "-q")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            git("mv", f"{package}/player/Old.kt", f"{package}/player/Renamed.kt")
+            self.assertEqual([], findings())
+
+            git("mv", f"{package}/ui/Helper.kt", f"{package}/player/Hélper.kt")
+            self.assertEqual(1, len(findings()))
+            git("commit", "-qm", "move")
+            self.assertEqual(1, len(findings()))
+            (root / package / "player/Nuovoè.kt").write_text(source, encoding="utf-8")
+            git("add", ".")
+            self.assertEqual(2, len(findings()))
+
+    def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
+        root = "app/src/main/java/com/luc4n3x/levyra"
+        view_model = ["import com.luc4n3x.levyra.viewmodel.LevyraViewModel"]
+        screen = ["import com.luc4n3x.levyra.ui.home.HomeScreen"]
+
+        provider = "providers/youtube/android/src/main/java/com/luc4n3x/levyra"
+        spaced = ["import  com.luc4n3x.levyra.viewmodel.LevyraViewModel", "import\tcom.luc4n3x.levyra.ui.home.HomeScreen"]
+
+        for layer in ("data", "domain", "player"):
+            self.assertEqual(1, len(scan_added_lines(view_model, f"{root}/{layer}/Sample.kt")))
+            self.assertEqual(1, len(scan_added_lines(screen, f"{root}/{layer}/Sample.kt")))
+            self.assertEqual(1, len(scan_added_lines(view_model, f"{provider}/{layer}/Sample.kt")))
+            for variant in ("fdroid", "upstream"):
+                path = f"app/src/{variant}/java/com/luc4n3x/levyra/{layer}/Sample.kt"
+                self.assertEqual(1, len(scan_added_lines(view_model, path)))
+            self.assertEqual(2, len(scan_added_lines(spaced, f"{root}/{layer}/Sample.kt")))
+        self.assertEqual([], scan_added_lines(view_model, f"{root}/ui/Sample.kt"))
+        self.assertEqual(
+            [], scan_added_lines(["import com.luc4n3x.levyra.ui.i18n.LevyraStrings"], f"{root}/data/Sample.kt")
+        )
 
     def test_allows_synthetic_ci_credentials(self) -> None:
         findings = scan_added_lines(

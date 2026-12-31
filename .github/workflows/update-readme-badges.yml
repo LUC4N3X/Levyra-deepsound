@@ -2,9 +2,6 @@ name: Update README badges
 
 on:
   workflow_dispatch:
-  watch:
-    types:
-      - started
   release:
     types:
       - published

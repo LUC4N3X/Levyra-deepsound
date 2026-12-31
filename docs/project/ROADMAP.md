@@ -215,5 +215,40 @@ When priorities conflict, use this order:
 6. release and repository integrity;
 7. optional enrichment and visual polish.
 
+## Measured goals
+
+The rows follow the order above. Until the owner sets a stricter number, a change
+passes when it does not make the last measured value worse. When a change affects
+a row, run its command before and after, then update the value and the date in the
+same pull request. Values marked "not measured yet" must stay so until someone
+runs the command.
+
+| Goal | How to measure | Value today | Done when |
+| --- | --- | --- | --- |
+| No known bugs left open | `gh issue list --state open --label bug --json number --jq length` | 0 (2026-12-31) | 0 |
+| The YouTube canary sees live YouTube | `for id in $(gh run list --workflow nightly-extractor-check.yml --limit 100 --json databaseId --jq '.[].databaseId'); do gh run view "$id" --log \| grep -m1 -oE '"decision": "[a-z_]+"'; done \| sort \| uniq -c` | 0 of 100 runs report `none`, all 100 report `blocked` because the required live probes fail (2026-12-11 to 2026-12-31) | 100 of 100 runs report `none` and every required probe in the run summary passed |
+| A new song resolves fast | Playback diagnostics report, five songs without a saved source | 440 to 1052 ms on the API 37 emulator (2026-12-31) | No song above 1052 ms on the same emulator |
+| Cold start | `adb shell am force-stop com.luc4n3x.levyra`, then `adb shell am start -W -n com.luc4n3x.levyra/.MainActivity`, median `TotalTime` of 10 runs on a physical device | Not measured yet | No slower than the first measurement |
+| Smooth scrolling | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, 7 swipe cycles on Home, then the same command without `reset`, on a physical device running `benchmarkRelease` | Not measured yet | Janky frames no higher than the first measurement |
+| A screen at rest stops drawing | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, wait 5 s, then read `Total frames rendered` | Not measured yet | 0 frames |
+| Android APK size | `gh api repos/LUC4N3X/Levyra-deepsound/releases --jq '[.[] \| select(.draft == false and .prerelease == false) \| .assets[] \| select(.name \| endswith(".apk"))][0].size'` | 63,153,377 bytes in 3.2.13 (54,615,091 in 3.2.8) | No larger than 63,153,377 bytes, or the pull request explains the growth |
+| Windows installer size | The same command with `.msi` | 134,285,854 bytes in 3.2.13 | No larger than 134,285,854 bytes, or the pull request explains the growth |
+| Linux package size | The same command with `.deb` | 112,185,678 bytes in 3.2.13 | No larger than 112,185,678 bytes, or the pull request explains the growth |
+
+A green workflow run is not a canary result, because the probe step ends green
+also when it decides `blocked`. A `none` decision does not prove playback on a
+phone, and emulator times say nothing about a physical device. To check the required
+probes of one run, download its artifact with `gh run download <run id> -n
+youtube-canary-<run number>`, then run `jq '[.sentinels[] | select(.required) | .ok]
+| all' observation.json`. It prints `true` only when every required probe passed.
+Artifacts are kept for 14 days. In run 615 on 2026-12-31 `stable-music-video` passed
+and `iframe-api-demo` failed.
+
+The size commands read the newest published release that holds the file, because
+the desktop packages join a release after the APK. They give the baseline and not
+the size of a pull request. To measure a change, build the same artifact from
+the base and from the head with the same configuration and compare the two files.
+Update the size rows after each release.
+
 Update [`TASKS.md`](TASKS.md) when activating a phase. Update this roadmap only
 when the ordered outcomes, risks, or exit criteria themselves change.
