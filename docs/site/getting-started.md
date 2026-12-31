@@ -22,6 +22,17 @@ Levyra is also available through the alternative Android repositories listed on 
 3. Run the installer or extract the archive to your preferred folder.
 4. Launch Levyra.
 
+Playback on Windows needs the 64-bit [VLC](https://www.videolan.org/vlc/) 3.0, so install it first if you don't have it.
+
+### Windows Package Manager
+
+Levyra isn't in the Windows Package Manager community repository yet. Once Microsoft accepts the package, you can install it together with VLC and update it from a terminal.
+
+```powershell
+winget install --id LUC4N3X.Levyra --exact
+winget upgrade --id LUC4N3X.Levyra --exact
+```
+
 ## Linux
 
 1. Open the [latest Levyra release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest).

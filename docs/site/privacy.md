@@ -38,7 +38,42 @@ Levyra connects to external services only when necessary to perform features you
 
 When contacting these third-party services, standard HTTP request metadata (such as your IP address and User-Agent) is transmitted to the respective providers according to their own privacy policies.
 
-You can configure a proxy or DNS in Levyra's settings.
+The Android app lets you set a proxy or DNS in its settings.
+
+## Windows, Linux and macOS desktop
+
+### Data on your computer
+
+The desktop app keeps its data in `%APPDATA%\Levyra` on Windows, `~/.local/share/Levyra` or `$XDG_DATA_HOME/Levyra` on Linux, and `~/Library/Application Support/Levyra` on macOS. That folder holds your settings, favorites, playlists, listening history, queue, offline downloads, caches and crash reports. Crash reports stay in that folder and Levyra doesn't send them anywhere. Updating or uninstalling the app doesn't delete it, so delete the folder yourself if you want the data gone.
+
+### Optional YouTube Music sign-in
+
+You don't need an account. If you choose to sign in, you can link the account from the Android app over your local network or import the YouTube sign-in cookies from a browser on the same computer. Levyra reads browser cookies only when you start the import. It stores the session encrypted (with Windows DPAPI on Windows), uses it with YouTube only and removes it when you sign out. Playlist sync then reads and changes playlists in your YouTube Music account.
+
+### Services the desktop app contacts
+
+Each service receives your IP address, the request headers and the data listed here.
+
+| Service | When | What it receives |
+| --- | --- | --- |
+| YouTube and YouTube Music | Search, browsing, playback and downloads | Your searches, the items you open and play, and your session if you signed in |
+| JioSaavn and independent third-party audio providers | High-quality audio (320 kbps by default, FLAC if you choose it), or a track that doesn't play from its usual source | Track details such as title, artist, album and duration |
+| Apple Music and iTunes, with a developer token from `am-mint.binimum.org` | Artwork, charts and motion artwork | Artist, album and track names |
+| LRCLIB | Lyrics | Track title, artist, album and duration |
+| SponsorBlock | Segment skipping, on by default | A short prefix of a hash of the video ID |
+| `api.pipepipe.dev` | At app start, when YouTube changes its player, and during YouTube playback | The identifier of YouTube's player and the stream values to decode |
+| Wikipedia and Wikidata | Artist biographies | The artist name |
+| MusicBrainz | Discovery by city or decade | The city or decade you browse |
+| Spotify | Monthly listeners on artist pages | The artist name |
+| Amazon Music | Editorial playlists | Your region, your time zone and the playlist requested |
+| Deezer, Qobuz, Tidal and fanart.tv | Artist pictures in Home | The artist being shown |
+| Image servers of the services above | Covers and artist pictures | The address of the picture |
+| radio-browser.info and radio stations | Radio | Your search and the station you play |
+| Music news sites | News feeds | The feed request |
+| GitHub | Update checks, downloads and editorial content | The app version during update checks |
+| Levyra's donation goal service on Cloudflare | While the donation goal is on screen | Only the request itself |
+
+Importing a Spotify library reads the export file you pick on your computer, then searches YouTube Music for those tracks. Relay links the desktop app with other devices on your local network. It starts the first time you open its panel, and from then on it runs whenever Levyra does. While it is set to visible, other devices on the network can find your computer. A device you have paired and trusted can control playback, move the listening session, and read your queue, playback state, local library and favorites, including local cover art.
 
 ## Android permissions
 
