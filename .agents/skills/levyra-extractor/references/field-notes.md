@@ -382,3 +382,10 @@ Verified lessons from resolver, catalog and provider work.
   used by Android, Android Auto, and desktop) lifts the song whose artist the
   query names and drops labeled covers. With only a title and no label, nothing
   in the answer tells the original apart, so the service order stays.
+- Google refuses a YouTube Music search with HTTP 403 and an HTML "Sorry" page.
+  The extractor only checked the content type, so desktop showed "Got HTML
+  document, expected JSON response" (issue #1756). `YoutubeMusicSearchExtractor`
+  now repeats a 403 once on `youtubei.googleapis.com`, which gives the same
+  `WEB_REMIX` page and continuation (checked live 2026-12-31), then throws
+  `AntiBotException`. Whether that host also answers a refused network was not
+  observed. A foreign `Origin` header gets the same 403 page on demand.
