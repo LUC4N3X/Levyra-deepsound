@@ -169,7 +169,7 @@ internal fun SearchScreen(
 
         if (state.error.isNotBlank()) {
             ErrorBanner(
-                message = state.error,
+                message = if (state.refused) strings.searchRefused else state.error,
                 actionLabel = strings.retry,
                 onAction = { onSubmit(state.submittedQuery) },
                 modifier = Modifier.padding(bottom = 12.dp)
