@@ -36,6 +36,24 @@ class HiddenHomePlaylistsTest {
     }
 
     @Test
+    fun blockedSongsAndExcludedArtistsLeaveTheFeed() {
+        val blocked = song("dQw4w9WgXcQ", "First")
+        val kept = song("aaaaaaaaaaa", "First")
+        val excluded = song("bbbbbbbbbbb", "Second")
+        val artist = YoutubeMusicHomeItem("artist", YoutubeMusicHomeItemKind.Artist, "Second", "", "", artist = ArtistHit("Second", "", "", 0, 0, browseId = "UC2"))
+        val songs = shelf("songs").copy(items = listOf(blocked, kept, excluded))
+        val shelves = listOf(songs, shelf("artists").copy(items = listOf(artist)), shelf("lists", hit("one")))
+        val exclusions = ArtistExclusions.from(listOf(ExcludedArtist("", "Second", 0L)))
+            .copy(blockedTrackKeys = contentTrackKeys(checkNotNull(blocked.track)).toSet())
+
+        val shown = shelves.withoutExcluded(exclusions)
+
+        assertEquals(listOf("songs", "lists"), shown.map { it.key })
+        assertEquals(listOf(kept), shown.first().items)
+        assertSame(shelves, shelves.withoutExcluded(ArtistExclusions.Empty))
+    }
+
+    @Test
     fun savedListSurvivesARoundTripAndRejectsDamagedData() {
         val hidden = listOf(HiddenHomePlaylist("one", "Fresh \"drops\"", "https://img/a.jpg"), HiddenHomePlaylist("two", ""))
 
@@ -49,6 +67,27 @@ class HiddenHomePlaylistsTest {
     }
 
     private fun hit(id: String) = PlaylistHit(title = "Playlist $id", author = "", thumbnailUrl = "", playlistId = id)
+
+    private fun song(id: String, artist: String) =
+        YoutubeMusicHomeItem(id, YoutubeMusicHomeItemKind.Song, id, artist, "", track = Track(
+            id = id,
+            title = id,
+            artist = artist,
+            album = "",
+            durationMs = 1_000L,
+            streamUrl = "",
+            videoUrl = "",
+            thumbnailUrl = "",
+            largeThumbnailUrl = "",
+            source = "test",
+            moodTags = emptySet(),
+            energy = 0,
+            vocal = 0,
+            replayScore = 0,
+            cacheScore = 0,
+            accentStart = 0,
+            accentEnd = 0
+        ))
 
     private fun shelf(key: String, vararg playlists: PlaylistHit) = YoutubeMusicHomeShelf(
         key = key,

@@ -150,8 +150,8 @@ fun HomeScreen(
     val knownIds = remember(library.history, library.favorites) {
         (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
     }
-    val orbitTracks = remember(currentTrack, historyTracks, favorites, suggestedTracks) {
-        (listOfNotNull(currentTrack) + historyTracks + favorites + suggestedTracks)
+    val orbitTracks = remember(currentTrack, historyTracks, favorites, suggestedTracks, exclusions) {
+        (listOfNotNull(currentTrack?.takeUnless(exclusions::blocks)) + historyTracks + favorites + suggestedTracks)
             .filter { it.title.isNotBlank() && it.artist.isNotBlank() }
             .distinctBy(::trackIdentity)
             .take(ORBIT_LIMIT)

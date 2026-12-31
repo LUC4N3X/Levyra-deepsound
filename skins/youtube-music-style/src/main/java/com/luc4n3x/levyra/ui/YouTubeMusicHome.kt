@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
+import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.HomeBlock
 import androidx.compose.ui.unit.Dp
@@ -34,6 +35,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutExcluded
 import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelfStyle
 import com.luc4n3x.levyra.ui.i18n.speedDialCopy
@@ -64,6 +66,7 @@ internal fun YouTubeMusicHomeContent(
     homeRefreshing: Boolean,
     homePullState: PullToRefreshState,
     onPullRefresh: () -> Unit,
+    exclusions: ArtistExclusions,
     composition: ComposedHomeRequest? = null,
     pins: List<ComposedCard> = emptyList()
 ) {
@@ -76,8 +79,8 @@ internal fun YouTubeMusicHomeContent(
     val previewsState = homeViewModel.previews.collectAsStateWithLifecycle()
     val previews: (String) -> List<Track> = remember(previewsState) { { playlistId -> previewsState.value[playlistId].orEmpty() } }
     val hiddenIds = LocalHiddenHomePlaylistIds.current
-    val allShelves = remember(feed.shelves, feed.discovery, hiddenIds) {
-        feed.allShelves.filter(::isYouTubeMusicHomeShelf).withoutHiddenPlaylists(hiddenIds)
+    val allShelves = remember(feed.shelves, feed.discovery, hiddenIds, exclusions) {
+        feed.allShelves.filter(::isYouTubeMusicHomeShelf).withoutHiddenPlaylists(hiddenIds).withoutExcluded(exclusions)
     }
     LaunchedEffect(strings.code, showsFeed, LocalMusicRegionId.current) { if (showsFeed) homeViewModel.load(strings.code) }
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()

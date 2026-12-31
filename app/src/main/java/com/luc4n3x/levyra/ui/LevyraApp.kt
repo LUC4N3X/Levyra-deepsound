@@ -9978,6 +9978,7 @@ private fun StudioHomeScreen(
                 homeRefreshing = homeRefreshing,
                 homePullState = homePullState,
                 onPullRefresh = onPullRefresh,
+                exclusions = state.artistExclusions,
                 composition = composedRequest,
                 pins = skinPinnedCards
             )
