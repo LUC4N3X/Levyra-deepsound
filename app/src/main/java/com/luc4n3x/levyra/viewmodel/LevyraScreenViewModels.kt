@@ -846,7 +846,11 @@ internal data class HomeRenderSnapshot(
     val derived: HomeDerivedState,
     val orbitPending: Boolean = false,
     val sourceKey: String = HOME_SOURCE_STANDARD
-)
+) {
+    val chartTitleCount: Int get() = unfiltered.charts.size.coerceAtMost(CHART_TITLE_LIMIT)
+}
+
+private const val CHART_TITLE_LIMIT = 50
 
 @Immutable
 internal data class HomeDerivedState(
@@ -934,7 +938,9 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
     val filteredTracks = visible({ it.tracks }, exclusions::filterTracks)
     val filteredForgotten = visible({ it.forgottenFavorites }, exclusions::filterTracks)
     val filteredFollowed = visible({ it.followedArtists }, exclusions::filterFollowedArtists)
-    val filteredRecents = visible({ it.recentListens }, ArtistExclusions(blockedTrackKeys = exclusions.blockedTrackKeys)::filterTracks)
+    val blockedOnly = ArtistExclusions(blockedTrackKeys = exclusions.blockedTrackKeys)
+    val filteredRecents = visible({ it.recentListens }, blockedOnly::filterTracks)
+    val filteredCharts = visible({ it.charts }, blockedOnly::filterTracks)
     val unchanged = filteredSections === homeSections &&
         filteredAlbums === homeAlbums &&
         filteredArtists === homeArtists &&
@@ -945,7 +951,8 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
         filteredTracks === tracks &&
         filteredForgotten === forgottenFavorites &&
         filteredFollowed === followedArtists &&
-        filteredRecents === recentListens
+        filteredRecents === recentListens &&
+        filteredCharts === charts
     if (unchanged) return this
     return copy(
         homeSections = filteredSections,
@@ -958,7 +965,8 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
         tracks = filteredTracks,
         forgottenFavorites = filteredForgotten,
         followedArtists = filteredFollowed,
-        recentListens = filteredRecents
+        recentListens = filteredRecents,
+        charts = filteredCharts
     )
 }
 

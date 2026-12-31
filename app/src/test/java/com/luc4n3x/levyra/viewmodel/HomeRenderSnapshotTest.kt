@@ -398,7 +398,7 @@ class HomeRenderSnapshotTest {
     }
 
     @Test
-    fun blockedTrackLeavesHomeWhileChartsStayComplete() {
+    fun blockedTrackLeavesHomeAndItsCharts() {
         val blocked = track("aaaaaaaaaaa").copy(artist = "Same Artist")
         val allowed = track("bbbbbbbbbbb").copy(artist = "Same Artist")
         val state = LevyraUiState(
@@ -413,7 +413,8 @@ class HomeRenderSnapshotTest {
         val quickPickIds = shown.derived.quickPicks?.tracks.orEmpty().map { it.id }
         assertEquals(allowed.id, quickPickIds.first())
         assertFalse(blocked.id in quickPickIds)
-        assertEquals(listOf(blocked.id, allowed.id), shown.state.charts.map { it.id })
+        assertEquals(listOf(allowed.id), shown.state.charts.map { it.id })
+        assertEquals(2, shown.chartTitleCount)
         assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
         assertSame(state, state.withBlockedTracks(emptySet()))
     }

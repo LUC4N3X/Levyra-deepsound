@@ -147,7 +147,12 @@ fun HomeScreen(
     }
     val suggestedTracks = remember(discover.tracks, exclusions) { discover.tracks.filterNot(exclusions::excludes) }
     val favorites = remember(library.favorites, exclusions) { library.favorites.filterNot(exclusions::blocks) }
-    val shownDiscover = remember(discover, exclusions) { discover.copy(freshCurrents = discover.freshCurrents.filterNot(exclusions::excludes)) }
+    val shownDiscover = remember(discover, exclusions) {
+        discover.copy(
+            tracks = discover.tracks.filterNot(exclusions::blocks),
+            freshCurrents = discover.freshCurrents.filterNot(exclusions::excludes)
+        )
+    }
     val shownFeed = remember(feed, exclusions) { feed.copy(videos = feed.videos.filterNot(exclusions::excludes)) }
     val knownIds = remember(library.history, library.favorites) {
         (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
@@ -295,7 +300,7 @@ fun HomeScreen(
             }
         }
 
-        homeCatalogSections(shownDiscover, shownFeed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
+        homeCatalogSections(shownDiscover, discover.tracks.size.coerceAtMost(50), shownFeed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
     }
     }
 }
@@ -972,6 +977,7 @@ private const val ROWS_PER_COLUMN = 4
 
 private fun LazyListScope.homeCatalogSections(
     discover: DiscoverUiState,
+    chartTitleCount: Int,
     feed: com.luc4n3x.levyra.desktop.app.state.HomeFeedState,
     actions: TrackActions,
     artistPortraits: Map<String, String>,
@@ -1099,7 +1105,7 @@ private fun LazyListScope.homeCatalogSections(
                 ExpressiveSectionHeader(
                     LevyraIcons.Chart,
                     SectionTints.Amber,
-                    shared.chartMarketTitle(discover.tracks.size.coerceAtMost(50), country),
+                    shared.chartMarketTitle(chartTitleCount, country),
                     subtitles.chartMarket
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {

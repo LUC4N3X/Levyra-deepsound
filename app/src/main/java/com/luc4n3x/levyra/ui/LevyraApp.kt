@@ -9598,7 +9598,7 @@ private fun HomeScreen(
                             ?.let { ChartMarketDirectory.displayName(it, state.languageCode) }
                             .orEmpty()
                     }
-                    val chartCount = state.charts.size.takeIf { it > 0 }?.coerceAtMost(50) ?: 50
+                    val chartCount = renderSnapshot.chartTitleCount.takeIf { it > 0 } ?: 50
                     HomeSectionLead(compactHome) {
                         HomeSectionInset {
                             ChartMarketHeader(
@@ -9933,7 +9933,7 @@ private fun StudioHomeScreen(
                     countryLabel = state.chartRegions.firstOrNull { it.id == state.selectedChartId }
                         ?.let { region -> "${region.emoji} ${ChartMarketDirectory.displayName(region, state.languageCode)}" }.orEmpty(),
                     charts = if (state.interfaceSettings.showCharts) state.charts else emptyList(),
-                    chartsTitle = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), state.chartRegions.firstOrNull { it.id == state.selectedChartId }?.let { ChartMarketDirectory.displayName(it, state.languageCode) }.orEmpty()),
+                    chartsTitle = strings.chartMarketTitle(renderSnapshot.chartTitleCount, state.chartRegions.firstOrNull { it.id == state.selectedChartId }?.let { ChartMarketDirectory.displayName(it, state.languageCode) }.orEmpty()),
                     listener = HomeListener(state.userName, state.profilePhotoPath, state.profilePhotoVersion, accountAvatarUrl),
                     resonanceTracks = if (state.interfaceSettings.showResonance) resonanceTracks else emptyList(),
                     resonanceComments = state.homeResonanceComments
@@ -11538,7 +11538,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                 StudioChartSection(
                     style = homeStyle,
                     spec = styleSpec,
-                    title = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), marketName),
+                    title = strings.chartMarketTitle(renderSnapshot.chartTitleCount, marketName),
                     tracks = state.charts,
                     currentId = state.currentTrack?.id,
                     isPlaying = state.isPlaying,
@@ -11561,7 +11561,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                         .orEmpty()
                 }
                 MxChartSection(
-                    title = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), marketName),
+                    title = strings.chartMarketTitle(renderSnapshot.chartTitleCount, marketName),
                     tracks = state.charts,
                     currentId = state.currentTrack?.id,
                     isPlaying = state.isPlaying,
@@ -11583,7 +11583,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                             ?.let { ChartMarketDirectory.displayName(it, state.languageCode) }
                             .orEmpty()
                     }
-                    val chartCount = state.charts.size.takeIf { it > 0 }?.coerceAtMost(50) ?: 50
+                    val chartCount = renderSnapshot.chartTitleCount.takeIf { it > 0 } ?: 50
                     HomeSectionLead(compactHome) {
                         HomeSectionInset {
                             ChartMarketHeader(

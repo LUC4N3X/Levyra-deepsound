@@ -238,6 +238,8 @@ Hard limits and traps found in Levyra Compose code.
 - Blocked songs reach Home through `ArtistExclusions.blockedTrackKeys`, added only to
   the Home snapshot. Put in the root state, they would make `excludesTrack` answer
   yes in the song sheet and show the artist as excluded.
+  Home charts drop blocked songs but keep excluded artists, and the title count reads
+  `HomeRenderSnapshot.chartTitleCount`, or a Top 50 turns into a Top 49.
   Rows with a source of their own (feed skin shelves, community previews, new and
   trending videos) do not pass through that snapshot and filter with the same
   `ArtistExclusions`.
