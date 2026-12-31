@@ -26,6 +26,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
+import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.ui.i18n.searchDiscographyCopy
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -429,14 +430,14 @@ internal fun monoWithoutYoutube(text: String): String =
     text.split(" • ", " · ").map(String::trim).filter { it.isNotBlank() && !it.contains("youtube", ignoreCase = true) }.joinToString(" • ")
 
 @Composable
-internal fun rememberNewMusicVideos(code: String): List<YoutubeMusicHomeItem> {
+internal fun rememberNewMusicVideos(code: String, exclusions: ArtistExclusions): List<YoutubeMusicHomeItem> {
     val videosHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-new-videos")
     val videosState by videosHome.state.collectAsStateWithLifecycle()
     LaunchedEffect(code, LocalMusicRegionId.current) { videosHome.load(code, browseId = EXPLORE_BROWSE_ID) }
-    return remember(videosState.shelves, code) {
+    return remember(videosState.shelves, code, exclusions) {
         val items = monoExploreNewVideos(videosState.shelves, Int.MAX_VALUE)
         val byTrack = items.associateBy { it.track?.id }
-        com.luc4n3x.levyra.domain.LocalMusicVideoFilter.localFirst(items.mapNotNull { it.track }, code).mapNotNull { byTrack[it.id] }.take(MonoRailMax)
+        com.luc4n3x.levyra.domain.LocalMusicVideoFilter.localFirst(exclusions.filterTracks(items.mapNotNull { it.track }), code).mapNotNull { byTrack[it.id] }.take(MonoRailMax)
     }
 }
 
@@ -955,7 +956,7 @@ private fun MonoHomeContent(
         onPauseOrDispose { }
     }
     val albumShelf = newThisWeek.albums
-    val newVideos = rememberNewMusicVideos(strings.code)
+    val newVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
     val videosHome = viewModel<YouTubeMusicHomeViewModel>(key = "mono-new-videos")
     val glowColor = MonoDesign.accent
     val revealed = remember { mutableSetOf<String>() }

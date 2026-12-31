@@ -1416,7 +1416,7 @@ private fun AtelierHomeContent(
     val collections = remember(data.collections) { data.collections.distinctBy { it.id } }
     val curatedPlaylists = rememberCuratedPlaylistShelves(strings.code)
     val curatedShelves = curatedPlaylists
-    val newVideos = rememberNewMusicVideos(strings.code)
+    val newVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
     val curatedTitle = remember(strings.code) { com.luc4n3x.levyra.ui.i18n.LevyraMonoHomeStrings.forCode(strings.code).mixedForYou }
     val forgotten = remember(data.forgottenFavorites) { data.forgottenFavorites.distinctBy(Track::id).take(20) }
     val fanSleeves = remember(orbit, recents) { (orbit + recents).distinctBy(Track::id).take(AtelierFanMax) }

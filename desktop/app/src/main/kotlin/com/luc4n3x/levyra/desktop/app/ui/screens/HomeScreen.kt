@@ -147,6 +147,8 @@ fun HomeScreen(
     }
     val suggestedTracks = remember(discover.tracks, exclusions) { discover.tracks.filterNot(exclusions::excludes) }
     val favorites = remember(library.favorites, exclusions) { library.favorites.filterNot(exclusions::blocks) }
+    val shownDiscover = remember(discover, exclusions) { discover.copy(freshCurrents = discover.freshCurrents.filterNot(exclusions::excludes)) }
+    val shownFeed = remember(feed, exclusions) { feed.copy(videos = feed.videos.filterNot(exclusions::excludes)) }
     val knownIds = remember(library.history, library.favorites) {
         (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
     }
@@ -293,7 +295,7 @@ fun HomeScreen(
             }
         }
 
-        homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
+        homeCatalogSections(shownDiscover, shownFeed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
     }
     }
 }

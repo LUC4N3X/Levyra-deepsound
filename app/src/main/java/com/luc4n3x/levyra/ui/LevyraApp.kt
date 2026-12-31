@@ -8850,8 +8850,8 @@ private fun HomeScreen(
         )
     }
     val rawOtherSections = homeDerivedState.otherSections
-    val officialHomeVideos = rememberNewMusicVideos(strings.code)
-    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos)
+    val officialHomeVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
+    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
         lastHomeVideoTracks.value
@@ -10076,8 +10076,8 @@ private fun rememberStudioHomeVideo(
     rawOtherSections: List<com.luc4n3x.levyra.domain.HomeSection>,
     strings: LevyraStrings
 ): Pair<List<Track>, List<IndexedValue<com.luc4n3x.levyra.domain.HomeSection>>> {
-    val officialHomeVideos = rememberNewMusicVideos(strings.code)
-    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos)
+    val officialHomeVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
+    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
         lastHomeVideoTracks.value
