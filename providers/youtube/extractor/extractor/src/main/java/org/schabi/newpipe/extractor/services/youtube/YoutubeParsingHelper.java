@@ -1208,6 +1208,7 @@ YoutubeParsingHelper {
         clientVersion = null;
         clientVersionResolvedAtMs = 0L;
         clientVersionExtracted = false;
+        youtubeMusicClientVersion = null;
         CLIENT_VERSION_REFRESH_RUNNING.set(false);
     }
 
@@ -1258,8 +1259,8 @@ YoutubeParsingHelper {
         headers.put("Content-Type", singletonList("application/json"));
 
         final Response response = getDownloader().post(url, headers, json);
-        // Ensure to have a valid response
-        return response.responseBody().length() > 500 && response.responseCode() == 200;
+        final boolean refused = response.responseCode() == 403;
+        return refused || response.responseBody().length() > 500 && response.responseCode() == 200;
     }
 
     public static String getYoutubeMusicClientVersion()

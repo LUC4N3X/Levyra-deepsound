@@ -389,3 +389,7 @@ Verified lessons from resolver, catalog and provider work.
   `WEB_REMIX` page and continuation (checked live 2026-12-31), then throws
   `AntiBotException`. Whether that host also answers a refused network was not
   observed. A foreign `Origin` header gets the same 403 page on demand.
+- A 403 on the music client version probe says nothing about the version, so the
+  built-in one is used. Before, a cold start on a refused host failed with
+  `RegexException` before the search was sent. A 2023 version still got 200 on
+  2026-12-31, so keeping the built-in one for the session is safe.

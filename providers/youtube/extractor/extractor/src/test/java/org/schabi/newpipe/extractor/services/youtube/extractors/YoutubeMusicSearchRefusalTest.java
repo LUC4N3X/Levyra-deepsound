@@ -16,6 +16,7 @@ import org.schabi.newpipe.extractor.exceptions.AntiBotException;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.localization.Localization;
 import org.schabi.newpipe.extractor.search.filter.FilterItem;
+import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper;
 import org.schabi.newpipe.extractor.services.youtube.linkHandler.YoutubeSearchQueryHandlerFactory;
 
 import javax.annotation.Nonnull;
@@ -43,10 +44,12 @@ class YoutubeMusicSearchRefusalTest {
         previousDownloader = NewPipe.getDownloader();
         previousLocalization = NewPipe.getPreferredLocalization();
         previousCountry = NewPipe.getPreferredContentCountry();
+        YoutubeParsingHelper.resetClientVersion();
     }
 
     @AfterEach
     void tearDown() {
+        YoutubeParsingHelper.resetClientVersion();
         NewPipe.init(previousDownloader, previousLocalization, previousCountry);
     }
 
@@ -141,16 +144,19 @@ class YoutubeMusicSearchRefusalTest {
 
         @Override
         public Response execute(@Nonnull final Request request) {
-            if (!request.url().contains("/youtubei/v1/search")) {
-                return new Response(200, "OK", Collections.emptyMap(),
-                        "x".repeat(501), null, request.url());
+            final boolean search = request.url().contains("/youtubei/v1/search");
+            if (search) {
+                searches.add(request);
             }
-            searches.add(request);
             if (refusingHosts.contains(URI.create(request.url()).getHost())) {
                 return new Response(403, "Forbidden",
                         Map.of("Content-Type", List.of("text/html; charset=UTF-8")),
                         "<html><head><title>Sorry...</title></head><body>automated queries",
                         null, request.url());
+            }
+            if (!search) {
+                return new Response(200, "OK", Collections.emptyMap(),
+                        "x".repeat(501), null, request.url());
             }
             final String body = request.url().contains("ctoken=")
                     ? "{\"continuationContents\":{\"musicShelfContinuation\":{"
