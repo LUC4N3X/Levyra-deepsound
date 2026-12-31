@@ -1,11 +1,15 @@
 package com.luc4n3x.levyra.player
 
+import com.luc4n3x.levyra.data.PlaybackAttribution
 import com.luc4n3x.levyra.data.PlaybackAudioStrategy
 import com.luc4n3x.levyra.data.PlaybackResolution
 import com.luc4n3x.levyra.data.PlaybackResolutionLog
 import com.luc4n3x.levyra.data.PlaybackStrategyAttempt
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
 import com.luc4n3x.levyra.data.PlaybackStrategyPlan
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -132,20 +136,43 @@ class PlaybackDiagnosticsTest {
     }
 
     @Test
-    fun reportKeepsTheStrategiesOfEachSearchResultApart() {
+    fun reportListsEveryStrategyTriedOnEachSearchResult() = runBlocking {
         val log = PlaybackResolutionLog()
         val order = listOf(PlaybackAudioStrategy.SEARCH)
         val id = log.begin("audio", PlaybackStrategyPlan(order, order, emptyMap()))
-        log.record(id, "SEARCH", PlaybackStrategyAttempt("unfinished"))
-        log.record(id, "SEARCH#1:DIRECT", PlaybackStrategyAttempt("Forbidden", 90L))
-        log.record(id, "SEARCH#2:DIRECT", PlaybackStrategyAttempt("success", 310L, "VISIONOS"))
-        log.record(id, "SEARCH", PlaybackStrategyAttempt("success", 640L, "VISIONOS"))
+        val strategies = listOf(
+            PlaybackAudioStrategy.PERSISTED,
+            PlaybackAudioStrategy.REEL_AUDIO,
+            PlaybackAudioStrategy.DIRECT
+        )
+        val attributed = mutableListOf<String?>()
+        suspend fun searchResult(number: Int, playable: PlaybackAudioStrategy?): String? {
+            val errors = mutableListOf<String>()
+            return log.resolveSearchResult(number, strategies, errors, { "VISIONOS" }) { strategy ->
+                attributed += currentCoroutineContext()[PlaybackAttribution]?.strategy
+                if (strategy != playable && strategy != PlaybackAudioStrategy.PERSISTED) errors += "HTTP 403 $signedUrl"
+                "stream".takeIf { strategy == playable }
+            }
+        }
 
-        val rows = hostileSnapshot().copy(resolutions = log.recent()).safeReport().lines().map { it.trim() }
+        val resolved = withContext(PlaybackAttribution(id, "SEARCH")) {
+            searchResult(1, playable = null) ?: searchResult(2, playable = PlaybackAudioStrategy.REEL_AUDIO)
+        }
 
-        assertTrue("$id.1: SEARCH success 640ms VISIONOS" in rows)
-        assertTrue("$id.2: SEARCH#1:DIRECT Forbidden 90ms" in rows)
-        assertTrue("$id.3: SEARCH#2:DIRECT success 310ms VISIONOS" in rows)
+        val report = hostileSnapshot().copy(resolutions = log.recent()).safeReport()
+        val rows = report.lines().filter { it.trim().startsWith("$id.") && "SEARCH#" in it }
+            .map { it.trim().substringAfter(": ").replace(Regex("\\d+ms"), "ms") }
+        val expected = listOf(
+            "SEARCH#1:PERSISTED no_usable_saved_source ms",
+            "SEARCH#1:REEL_AUDIO Forbidden ms",
+            "SEARCH#1:DIRECT Forbidden ms",
+            "SEARCH#2:PERSISTED no_usable_saved_source ms",
+            "SEARCH#2:REEL_AUDIO success ms VISIONOS"
+        )
+        assertEquals("stream", resolved)
+        assertEquals(expected, rows)
+        assertEquals(expected.map { it.substringBefore(' ') }, attributed)
+        assertFalse(report.contains(signedUrl))
     }
 
     @Test

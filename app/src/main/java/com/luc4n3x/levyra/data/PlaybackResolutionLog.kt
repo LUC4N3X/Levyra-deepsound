@@ -3,6 +3,9 @@ package com.luc4n3x.levyra.data
 import java.util.UUID
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -11,6 +14,7 @@ private const val RESOLUTION_ID_CHARS = 8
 
 internal const val RESOLUTION_MODE_AUDIO = "audio"
 internal const val RESOLUTION_MODE_VIDEO = "video"
+internal const val NO_SAVED_SOURCE = "no_usable_saved_source"
 
 internal class PlaybackAttribution(
     val resolutionId: String,
@@ -65,6 +69,9 @@ internal fun <T> demotedStrategies(before: List<T>, after: List<T>): List<T> =
         before.drop(index + 1).any { after.indexOf(it) in 0 until position }
     }
 
+internal fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
+    synchronized(errors) { errors.toList() }.drop(index).lastOrNull()
+
 internal class PlaybackResolutionLog {
     private val resolutions = ArrayDeque<PlaybackResolution>()
 
@@ -90,6 +97,32 @@ internal class PlaybackResolutionLog {
         if (index < 0) return
         val resolution = resolutions[index]
         resolutions[index] = resolution.copy(attempts = resolution.attempts + (strategy to attempt))
+    }
+
+    suspend fun <T : Any> resolveSearchResult(
+        resultNumber: Int,
+        strategies: List<PlaybackAudioStrategy>,
+        errors: MutableList<String>,
+        clientOf: (T) -> String,
+        attempt: suspend (PlaybackAudioStrategy) -> T?
+    ): T? {
+        val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
+        for (strategy in strategies) {
+            currentCoroutineContext().ensureActive()
+            val label = "${PlaybackAudioStrategy.SEARCH.name}#$resultNumber:${strategy.name}"
+            val startedAt = System.nanoTime()
+            val errorsBefore = errors.size
+            record(resolutionId, label, PlaybackStrategyAttempt("unfinished"))
+            val resolved = withContext(PlaybackAttribution(resolutionId, label)) { attempt(strategy) }
+            val latencyMs = (System.nanoTime() - startedAt) / 1_000_000L
+            if (resolved != null) {
+                record(resolutionId, label, PlaybackStrategyAttempt("success", latencyMs, clientOf(resolved)))
+                return resolved
+            }
+            val failureKind = playbackStrategyFailureKind(strategy.name, lastErrorSince(errors, errorsBefore))
+            record(resolutionId, label, PlaybackStrategyAttempt(failureKind?.name ?: NO_SAVED_SOURCE, latencyMs))
+        }
+        return null
     }
 
     @Synchronized

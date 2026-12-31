@@ -1905,9 +1905,6 @@ class PlaybackResolver private constructor(private val context: Context) {
         return null
     }
 
-    private fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
-        synchronized(errors) { errors.toList() }.drop(index).lastOrNull()
-
     private suspend fun resolveAudioCandidateByPolicy(
         candidate: Track,
         candidateNumber: Int,
@@ -1916,31 +1913,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         expectedGeneration: Long
     ): Track? {
         if (PlaybackSourceIdentity.sourceVideoId(candidate).isBlank()) return null
-        val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         val strategies = planAudioStrategies(audioQuality, hasYoutubeIdentity = true).order
             .filterNot { it == PlaybackAudioStrategy.SEARCH }
-        for (strategy in strategies) {
-            currentCoroutineContext().ensureActive()
-            val label = "${PlaybackAudioStrategy.SEARCH.name}#$candidateNumber:${strategy.name}"
-            val startedAt = System.nanoTime()
-            val errorsBefore = errors.size
-            resolutionLog.record(resolutionId, label, PlaybackStrategyAttempt("unfinished"))
-            val resolved = withContext(PlaybackAttribution(resolutionId, label)) {
-                attemptAudioStrategy(strategy, candidate, audioQuality, errors, expectedGeneration)
-            }
-            val outcome = if (resolved != null) {
-                "success"
-            } else {
-                playbackStrategyFailureKind(strategy.name, lastErrorSince(errors, errorsBefore))?.name ?: NO_SAVED_SOURCE
-            }
-            resolutionLog.record(
-                resolutionId,
-                label,
-                PlaybackStrategyAttempt(outcome, elapsedMs(startedAt), resolved?.resolvedClient().orEmpty())
-            )
-            if (resolved != null) return resolved
+        return resolutionLog.resolveSearchResult(candidateNumber, strategies, errors, { it.resolvedClient() }) { strategy ->
+            attemptAudioStrategy(strategy, candidate, audioQuality, errors, expectedGeneration)
         }
-        return null
     }
 
     private suspend fun attemptAudioStrategy(
@@ -5261,7 +5238,6 @@ class PlaybackBlockedException(
 
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
 private const val ANDROID_REEL_LABEL = "Android Reel"
-private const val NO_SAVED_SOURCE = "no_usable_saved_source"
 
 private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
 
