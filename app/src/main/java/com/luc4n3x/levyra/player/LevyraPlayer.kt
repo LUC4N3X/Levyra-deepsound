@@ -93,6 +93,13 @@ internal fun isRecoverablePlaybackErrorCode(errorCode: Int): Boolean =
         errorCode in 3001..3004 ||
         errorCode in 4001..4005
 
+internal fun isAudioFallbackErrorCode(errorCode: Int): Boolean =
+    errorCode == PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK ||
+        errorCode in PlaybackException.ERROR_CODE_DECODER_INIT_FAILED..PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED
+
+internal fun serviceRecoveryAllowsVideo(errorCode: Int, deferredVideoMode: Boolean?): Boolean =
+    deferredVideoMode ?: !isAudioFallbackErrorCode(errorCode)
+
 internal fun isRecoverableLiveRadioErrorCode(errorCode: Int): Boolean =
     errorCode != PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK && errorCode !in 6000..7999
 
@@ -302,6 +309,13 @@ class LevyraPlayer(context: Context) {
                         return
                     }
                     if (isRecoverablePlaybackFailure(track, error, message) && startStreamRecovery(connected, track, message)) return
+                    if (
+                        loadedVideoMode &&
+                        isAudioFallbackErrorCode(error.errorCode) &&
+                        startStreamRecovery(connected, track, message, asAudio = true)
+                    ) {
+                        return
+                    }
                     failLoadedStream(connected, message)
                 }
             })
@@ -341,9 +355,18 @@ class LevyraPlayer(context: Context) {
         }
     }
 
-    private fun startStreamRecovery(active: Player, track: Track, message: String): Boolean {
-        if (recoveryInFlight || recoveryAttempts >= 3) return false
+    private fun startStreamRecovery(
+        active: Player,
+        track: Track,
+        message: String,
+        asAudio: Boolean = false
+    ): Boolean {
+        if (!asAudio && (recoveryInFlight || recoveryAttempts >= 3)) return false
         val callback = onRecoverableStreamError ?: return false
+        if (asAudio) {
+            loadedVideoMode = false
+            recoveryAttempts = 0
+        }
         recoveryInFlight = true
         recoveringLiveRadioId = track.id.takeIf { track.isLiveRadio() }
         recoveryAttempts++
@@ -354,8 +377,9 @@ class LevyraPlayer(context: Context) {
         videoFrameWatchdogJob = null
         cancelLiveRadioStallWatchdog()
         Timber.i(
-            "stream recovery start attempt=%d playWhenReady=%s positionMs=%d",
+            "stream recovery start attempt=%d asAudio=%s playWhenReady=%s positionMs=%d",
             recoveryAttempts,
+            asAudio,
             playWhenReadyBeforeError,
             active.currentPosition
         )
@@ -573,8 +597,9 @@ class LevyraPlayer(context: Context) {
         onError?.invoke(message)
     }
 
-    fun deferRecoveryToService() {
+    fun deferRecoveryToService(videoMode: Boolean) {
         recoveryInFlight = false
+        PlaybackService.deferRecovery(videoMode)
         Timber.i(
             "stream recovery deferred to service playWhenReady=%s",
             controller?.playWhenReady

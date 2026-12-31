@@ -161,6 +161,28 @@ class LevyraPlayerTest {
     }
 
     @Test
+    fun onlyDecoderAndUnexpectedErrorsLetAVideoContinueAsAudio() {
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODER_INIT_FAILED))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DRM_UNSPECIFIED))
+    }
+
+    @Test
+    fun serviceRecoveryKeepsTheModeThePlayerScreenLeftOff() {
+        val network = PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+        val decoder = PlaybackException.ERROR_CODE_DECODING_FAILED
+
+        assertFalse(serviceRecoveryAllowsVideo(network, deferredVideoMode = false))
+        assertTrue(serviceRecoveryAllowsVideo(decoder, deferredVideoMode = true))
+        assertTrue(serviceRecoveryAllowsVideo(network, deferredVideoMode = null))
+        assertFalse(serviceRecoveryAllowsVideo(decoder, deferredVideoMode = null))
+    }
+
+    @Test
     fun liveRadioRecoversBehindLiveWindowAndAudioErrorsButNotDrm() {
         assertTrue(isRecoverableLiveRadioErrorCode(PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW))
         assertTrue(isRecoverableLiveRadioErrorCode(PlaybackException.ERROR_CODE_UNSPECIFIED))

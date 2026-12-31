@@ -3051,29 +3051,21 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val transitionId = ++streamTransitionId
         modeSwitchJob?.cancel()
         streamRecoveryJob?.cancel()
-        resolver.reportPlaybackFailure(failedTrack, videoMode, errorMessage)
-        _state.update { it.copy(isResolving = true, isPlaying = playWhenReady, playerError = null) }
+        val leavesVideo = _state.value.isVideoMode && !videoMode
+        if (!leavesVideo) resolver.reportPlaybackFailure(failedTrack, videoMode, errorMessage)
+        _state.update {
+            it.withExplicitPlaybackMode(videoMode).copy(isResolving = true, isPlaying = playWhenReady, playerError = null)
+        }
         streamRecoveryJob = viewModelScope.launch {
             try {
-                if (streamCanFallBackToCopy(failedTrack, videoMode) && preferredLocalAudio.fallsBackToCopy(failedTrack)) {
+                if (!leavesVideo && streamCanFallBackToCopy(failedTrack, videoMode) && preferredLocalAudio.fallsBackToCopy(failedTrack)) {
                     if (transitionId == streamTransitionId) restartFromOtherSource(failedTrack, positionMs, playWhenReady)
                     return@launch
                 }
-                val selectedSource = if (videoMode) {
-                    videoController.recoveryVideoSource(failedTrack, errorMessage)
-                } else {
-                    youtubePlayableTrack(failedTrack)
-                }
-                val baseTrack = selectedSource?.forModeResolution()
-                    ?: failedTrack.forModeResolution()
-                val resolved = if (_state.value.isSamplesOpen && failedTrack.id.startsWith(SPOTIFY_CLIP_ID_PREFIX)) {
-                    originalSpotifySample(failedTrack)
-                } else {
-                    preserveNativeSampleClip(failedTrack, withContext(Dispatchers.IO) { providerRouter.resolve(baseTrack, videoMode) })
-                }
+                val resolved = resolveRecoveryTrack(failedTrack, videoMode, leavesVideo, errorMessage)
                 if (!isActive || transitionId != streamTransitionId) return@launch
                 val switchedUpload = videoMode && youtubeVideoId(failedTrack.videoUrl) != youtubeVideoId(resolved.videoUrl)
-                val startPositionMs = if (switchedUpload) modeSwitchPositionMs(positionMs, resolved.durationMs) else positionMs
+                val startPositionMs = if (switchedUpload || leavesVideo) modeSwitchPositionMs(positionMs, resolved.durationMs) else positionMs
                 val currentIndex = queueEngine.state.value.currentIndex
                 if (currentIndex >= 0) queueEngine.updateTrackAt(currentIndex, resolved)
                 repository.replace(resolved)
@@ -3115,8 +3107,13 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch
                 if (playWhenReady && isTransientNetworkFailure(error)) {
-                    player.deferRecoveryToService()
+                    player.deferRecoveryToService(videoMode)
                     _state.update { it.copy(isResolving = false, isPlaying = player.isPlaying, playerError = null) }
+                    return@launch
+                }
+                if (videoMode) {
+                    Timber.w(error, "Video recovery failed; continuing as audio")
+                    recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady, errorMessage)
                     return@launch
                 }
                 val message = cleanPlaybackError(error)
@@ -3125,6 +3122,26 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 skipAfterUnrecoverableError(failedTrack)
             }
         }
+    }
+
+    private suspend fun resolveRecoveryTrack(
+        failedTrack: Track,
+        videoMode: Boolean,
+        leavesVideo: Boolean,
+        errorMessage: String
+    ): Track {
+        if (_state.value.isSamplesOpen && failedTrack.id.startsWith(SPOTIFY_CLIP_ID_PREFIX)) {
+            return originalSpotifySample(failedTrack)
+        }
+        val source = when {
+            videoMode -> videoController.recoveryVideoSource(failedTrack, errorMessage)
+            leavesVideo -> audioModeSource(failedTrack)
+            else -> youtubePlayableTrack(failedTrack)
+        } ?: failedTrack
+        return preserveNativeSampleClip(
+            failedTrack,
+            withContext(Dispatchers.IO) { providerRouter.resolve(source.forModeResolution(), videoMode) }
+        )
     }
 
     private fun audioModeSource(track: Track): Track? =

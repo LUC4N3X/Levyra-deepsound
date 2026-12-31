@@ -613,6 +613,9 @@ class PlaybackService : MediaLibraryService() {
         private var uiRecoveryAvailable = false
 
         @Volatile
+        private var deferredRecoveryVideoMode: Boolean? = null
+
+        @Volatile
         var sleepTimerPauses = 0
             private set
 
@@ -621,6 +624,10 @@ class PlaybackService : MediaLibraryService() {
             if (available) return
             val service = activeService ?: return
             service.serviceScope.launch { activePlayer?.let(service::takeOverLiveRadioReconnect) }
+        }
+
+        fun deferRecovery(videoMode: Boolean) {
+            deferredRecoveryVideoMode = videoMode
         }
 
         suspend fun stopForAppExit() {
@@ -5092,6 +5099,7 @@ class PlaybackService : MediaLibraryService() {
         val plan = serviceRecoveryPlan() ?: return
         RuntimeHooks.player(RuntimeSignal.PLAYER_RECOVERY)
         serviceRecoveryRequest = plan.request
+        deferredRecoveryVideoMode = null
         serviceRecoveryJob = serviceScope.launch {
             runServiceRecovery(error, plan)
         }
@@ -5204,7 +5212,8 @@ class PlaybackService : MediaLibraryService() {
             preferFreshResolution = !plan.localPlayback && (copyReady || hasInternetCapableNetwork()),
             activeRecovery = true,
             request = plan.request,
-            copyReady = copyReady
+            copyReady = copyReady,
+            allowVideo = serviceRecoveryAllowsVideo(error.errorCode, deferredRecoveryVideoMode)
         )
         if (!restored && stopServiceRecoveryPausedByUser()) return true
         if (restored) {
@@ -5339,7 +5348,8 @@ class PlaybackService : MediaLibraryService() {
         preferFreshResolution: Boolean,
         activeRecovery: Boolean,
         request: PlaybackRecoveryRequest,
-        copyReady: Boolean = false
+        copyReady: Boolean = false,
+        allowVideo: Boolean = true
     ): Boolean {
         val player = mediaSession?.player ?: return false
         if (!isRecoveryRequestCurrent(request)) return false
@@ -5348,7 +5358,7 @@ class PlaybackService : MediaLibraryService() {
         val currentItem = player.currentMediaItem
         val queueSnapshot = queueEngine.state.value
         val queueTrack = queueSnapshot.currentTrack
-        val videoMode = currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) ?: false
+        val videoMode = allowVideo && currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
         var resolvedTrack: Track? = null
         val mediaItem = when {
             queueTrack != null && isLocalPlaybackTrack(queueTrack) -> {
@@ -5373,10 +5383,11 @@ class PlaybackService : MediaLibraryService() {
                     resolvedTrack = resolved
                     LevyraMediaItemFactory.build(resolved, videoMode)
                 } else {
-                    currentItem
+                    if (allowVideo) currentItem else currentItem?.withoutVideo()
                 }
             }
-            else -> currentItem ?: queueTrack
+            currentItem != null -> if (allowVideo) currentItem else currentItem.withoutVideo()
+            else -> queueTrack
                 ?.takeIf { it.streamUrl.isNotBlank() }
                 ?.let { LevyraMediaItemFactory.build(it, videoMode) }
         } ?: return false
@@ -5402,6 +5413,19 @@ class PlaybackService : MediaLibraryService() {
         player.play()
         updatePlaybackProtection(player)
         return true
+    }
+
+    private fun MediaItem.withoutVideo(): MediaItem {
+        val audioExtras = Bundle(mediaMetadata.extras ?: Bundle.EMPTY).apply {
+            putBoolean(EXTRA_VIDEO_MODE, false)
+            remove(EXTRA_VIDEO_URL)
+            remove(EXTRA_VIDEO_CACHE_KEY)
+            remove(EXTRA_VIDEO_MIME_TYPE)
+        }
+        return buildUpon()
+            .setSubtitleConfigurations(emptyList())
+            .setMediaMetadata(mediaMetadata.buildUpon().setExtras(audioExtras).build())
+            .build()
     }
 
     private fun isRecoveryRestoreStale(
