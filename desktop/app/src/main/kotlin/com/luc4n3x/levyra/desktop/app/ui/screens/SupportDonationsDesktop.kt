@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,11 +29,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -45,20 +48,32 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.DonationGoalRepository
+import com.luc4n3x.levyra.data.donation.DonationPrompt
 import com.luc4n3x.levyra.data.donation.DonationUpdatePrompt
 import com.luc4n3x.levyra.desktop.app.AppInfo
+import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
+import com.luc4n3x.levyra.desktop.app.generated.resources.Res
+import com.luc4n3x.levyra.desktop.app.generated.resources.new_year_hero
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.NewYearAnswers
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationUpdateBadge
+import com.luc4n3x.levyra.ui.i18n.supportNewYearAnswers
+import com.luc4n3x.levyra.ui.i18n.supportNewYearCopy
 import com.luc4n3x.levyra.ui.support.DonationGoalBar
 import com.luc4n3x.levyra.ui.support.DonationGoalRing
 import com.luc4n3x.levyra.ui.support.DonationHeart
+import com.luc4n3x.levyra.ui.support.NewYearAnswerButtons
+import com.luc4n3x.levyra.ui.support.NewYearHero
+import org.jetbrains.compose.resources.painterResource
 
 private class DesktopDonationChannel(val name: String, val url: String, val accent: Color)
 
@@ -134,81 +149,107 @@ private fun DesktopSupportDonationDialog(
     goal: DonationGoal?,
     badge: String? = null,
     laterLabel: String? = null,
+    newYearAnswers: NewYearAnswers? = null,
+    animated: Boolean = true,
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
     val scheme = MaterialTheme.colorScheme
     val linkFailure = remember(languageTag) { LevyraStrings.forCode(languageTag).cannotOpenExternalLink }
     var linkFailed by remember { mutableStateOf(false) }
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    val newYear = newYearAnswers != null
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            dismissOnBackPress = !newYear,
+            dismissOnClickOutside = !newYear,
+            usePlatformDefaultWidth = false
+        )
+    ) {
         Surface(
             shape = DesktopDonationDialogShape,
             color = scheme.surfaceContainerHigh,
             modifier = Modifier.width(440.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(28.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                if (badge != null) {
+            Column {
+                Column(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState())
+                        .padding(28.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (badge != null) {
+                        Text(
+                            text = badge,
+                            color = DonationHeart,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(DonationHeart.copy(alpha = 0.14f))
+                                .padding(horizontal = 14.dp, vertical = 6.dp)
+                        )
+                        Spacer(Modifier.height(18.dp))
+                    }
+                    if (newYear) {
+                        NewYearHero(animated = animated) {
+                            Image(
+                                painter = painterResource(Res.drawable.new_year_hero),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop
+                            )
+                        }
+                        Spacer(Modifier.height(20.dp))
+                    } else if (goal != null) {
+                        DonationGoalRing(goal, languageTag, copy)
+                        Spacer(Modifier.height(20.dp))
+                    }
                     Text(
-                        text = badge,
-                        color = DonationHeart,
-                        style = MaterialTheme.typography.labelLarge,
+                        text = copy.title,
+                        color = scheme.onSurface,
+                        style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(DonationHeart.copy(alpha = 0.14f))
-                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                        modifier = Modifier.semantics { heading() }
                     )
-                    Spacer(Modifier.height(18.dp))
-                }
-                if (goal != null) {
-                    DonationGoalRing(goal, languageTag, copy)
-                    Spacer(Modifier.height(20.dp))
-                }
-                Text(
-                    text = copy.title,
-                    color = scheme.onSurface,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = copy.body,
-                    color = scheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(Modifier.height(22.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    desktopDonationChannels.forEach { channel ->
-                        DesktopDonationChannelRow(channel, copy.oneTime) {
-                            linkFailed = runCatching { uriHandler.openUri(channel.url) }.isFailure
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = copy.body,
+                        color = scheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center
+                    )
+                    if (newYear && goal != null) {
+                        DonationGoalBar(goal, languageTag, copy, Modifier.padding(top = 18.dp))
+                    }
+                    Spacer(Modifier.height(22.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        desktopDonationChannels.forEach { channel ->
+                            DesktopDonationChannelRow(channel, copy.oneTime) {
+                                linkFailed = runCatching { uriHandler.openUri(channel.url) }.isFailure
+                            }
+                        }
+                    }
+                    if (linkFailed) {
+                        Spacer(Modifier.height(14.dp))
+                        Text(
+                            text = linkFailure,
+                            color = scheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                        )
+                    }
+                    if (laterLabel != null) {
+                        Spacer(Modifier.height(8.dp))
+                        TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(laterLabel, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
                         }
                     }
                 }
-                if (linkFailed) {
-                    Spacer(Modifier.height(14.dp))
-                    Text(
-                        text = linkFailure,
-                        color = scheme.error,
-                        style = MaterialTheme.typography.bodySmall,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-                    )
-                }
-                if (laterLabel != null) {
-                    Spacer(Modifier.height(8.dp))
-                    TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(laterLabel, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                    }
-                }
+                if (newYearAnswers != null) NewYearAnswerButtons(newYearAnswers, Modifier.padding(horizontal = 28.dp), onDismiss)
             }
         }
     }
@@ -253,32 +294,53 @@ internal fun DesktopDonationUpdatePrompt(
     languageTag: String,
     repository: DonationGoalRepository,
     seenVersion: String,
-    onSeen: (String) -> Unit
+    newYearSeen: Boolean,
+    animated: Boolean,
+    onSeen: (version: String, newYearAnswered: Boolean) -> Unit
 ) {
     val current = remember { AppInfo.version() }
-    var visible by remember {
-        mutableStateOf(
-            !current.endsWith(DEVELOPMENT_VERSION_SUFFIX) &&
-                DonationUpdatePrompt.shouldShow(seenVersion, current, existingUser = true)
-        )
+    val prompt = remember {
+        if (current.endsWith(DEVELOPMENT_VERSION_SUFFIX)) DonationPrompt.NONE
+        else DonationUpdatePrompt.choose(seenVersion, current, existingUser = true, newYearSeen = newYearSeen)
     }
+    var visible by remember { mutableStateOf(prompt != DonationPrompt.NONE) }
     LaunchedEffect(current) {
-        if (seenVersion != current) withContext(Dispatchers.IO) { onSeen(current) }
+        if (seenVersion != current && prompt != DonationPrompt.NEW_YEAR) {
+            withContext(Dispatchers.IO) { saveDonationPrompt { onSeen(current, false) } }
+        }
     }
+    val scope = rememberCoroutineScope()
     if (!visible) return
     LaunchedEffect(repository) { repository.keepFresh() }
     val goal by repository.goal.collectAsState()
-    val copy = remember(languageTag) { supportDonationCopy(languageTag) }
+    val newYear = prompt == DonationPrompt.NEW_YEAR
+    val copy = remember(languageTag, newYear) {
+        if (newYear) supportNewYearCopy(languageTag) else supportDonationCopy(languageTag)
+    }
     val badge = remember(languageTag, current) { supportDonationUpdateBadge(languageTag, current) }
     val later = remember(languageTag) { LevyraStrings.forCode(languageTag).later }
+    val answers = remember(languageTag, newYear) { if (newYear) supportNewYearAnswers(languageTag) else null }
     DesktopSupportDonationDialog(
         copy = copy,
         languageTag = languageTag,
         goal = goal,
         badge = badge,
-        laterLabel = later,
-        onDismiss = { visible = false }
+        laterLabel = later.takeUnless { newYear },
+        newYearAnswers = answers,
+        animated = animated,
+        onDismiss = {
+            visible = false
+            if (newYear) scope.launch(Dispatchers.IO) { saveDonationPrompt { onSeen(current, true) } }
+        }
     )
+}
+
+private fun saveDonationPrompt(save: () -> Unit) {
+    try {
+        save()
+    } catch (error: IOException) {
+        DesktopDiagnostics.background("donation prompt save", error)
+    }
 }
 
 private const val DEVELOPMENT_VERSION_SUFFIX = "-dev"

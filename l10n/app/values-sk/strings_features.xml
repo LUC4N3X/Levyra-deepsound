@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Zadarmo, bez reklám a sledovania. Dar pomáha, aby to tak zostalo.</string>
     <string name="support_donation_title">Podporte Levyra</string>
     <string name="support_donation_update_badge">Aktualizované na %1$s</string>
+    <string name="support_new_year_ask">Ak sa vám aplikácia páči a záleží vám na nej, prispejte prosím aj vy. Na sume nezáleží, dôležité je, aby každý z vás niečo dal.</string>
+    <string name="support_new_year_body">Ďakujem, že počúvate hudbu s Levyrou. Vyvíja ju jediný človek, bez reklám a sledovania. Jej prevádzka niečo stojí a dary mi veľmi pomáhajú.</string>
+    <string name="support_new_year_decline">Nechcem prispieť</string>
+    <string name="support_new_year_donated">Dar odoslaný</string>
+    <string name="support_new_year_title">Šťastný nový rok</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Miễn phí, không quảng cáo, không theo dõi. Một khoản ủng hộ giúp giữ nguyên như vậy.</string>
     <string name="support_donation_title">Ủng hộ Levyra</string>
     <string name="support_donation_update_badge">Đã cập nhật lên %1$s</string>
+    <string name="support_new_year_ask">Nếu bạn thích ứng dụng và quan tâm đến nó, hãy góp một chút. Số tiền không quan trọng, quan trọng là mỗi người đều góp một phần.</string>
+    <string name="support_new_year_body">Cảm ơn bạn đã nghe nhạc cùng Levyra. Ứng dụng do một người duy nhất làm ra, không quảng cáo và không theo dõi. Duy trì ứng dụng tốn chi phí, và các khoản ủng hộ giúp tôi rất nhiều.</string>
+    <string name="support_new_year_decline">Tôi không muốn ủng hộ</string>
+    <string name="support_new_year_donated">Tôi đã ủng hộ</string>
+    <string name="support_new_year_title">Chúc mừng năm mới</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

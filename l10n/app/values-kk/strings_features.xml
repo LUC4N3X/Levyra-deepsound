@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Тегін, жарнамасыз және бақылаусыз. Қайырымдылық оны солай сақтайды.</string>
     <string name="support_donation_title">Levyra-ны қолдау</string>
     <string name="support_donation_update_badge">%1$s нұсқасына жаңартылды</string>
+    <string name="support_new_year_ask">Қолданба ұнаса және сіз үшін маңызды болса, сіз де бірдеңе беріңіз. Сома маңызды емес, маңыздысы әрқайсыңыздың үлес қосқаныңыз.</string>
+    <string name="support_new_year_body">Музыканы Levyra арқылы тыңдағаныңызға рақмет. Оны бір адам жасайды, жарнамасыз және бақылаусыз. Оны жалғастыру шығынды қажет етеді, қайырымдылық маған көп көмектеседі.</string>
+    <string name="support_new_year_decline">Қайырымдылық жасағым келмейді</string>
+    <string name="support_new_year_donated">Қайырымдылық жасадым</string>
+    <string name="support_new_year_title">Жаңа жылыңызбен</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Tasuta, ilma reklaami ja jälgimiseta. Annetus hoiab selle nii.</string>
     <string name="support_donation_title">Toeta Levyrat</string>
     <string name="support_donation_update_badge">Uuendatud versioonile %1$s</string>
+    <string name="support_new_year_ask">Kui rakendus sulle meeldib ja sa hoolid sellest, anneta palun midagi ka sina. Summa pole tähtis, tähtis on, et igaüks teist midagi annaks.</string>
+    <string name="support_new_year_body">Aitäh, et kuulad muusikat Levyraga. Seda teeb üks inimene, ilma reklaami ja jälgimiseta. Selle töös hoidmine maksab raha ja annetused aitavad mind palju.</string>
+    <string name="support_new_year_decline">Ma ei soovi annetada</string>
+    <string name="support_new_year_donated">Annetasin</string>
+    <string name="support_new_year_title">Head uut aastat</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SAADAOLEVAD VÄLJUNDID</string>
     <string name="system_player_bluetooth">Bluetooth</string>

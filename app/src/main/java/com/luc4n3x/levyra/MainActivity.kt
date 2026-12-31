@@ -294,11 +294,13 @@ class MainActivity : ComponentActivity() {
                 MusicNewsReaderOverlay(activityUiState.languageCode, fluidPulse.contentReady, pipMode.value)
             }
         }
-        SupportPromptGates(
-            eligible = !LocalLevyraTvMode.current && !termsRequired && !activityUiState.showOnboarding &&
-                !pipMode.value && !activityUiState.showSettings,
-            languageCode = activityUiState.languageCode
-        )
+        CompositionLocalProvider(LocalAnimationsEnabled provides activityUiState.animationsEnabled) {
+            SupportPromptGates(
+                eligible = !LocalLevyraTvMode.current && !termsRequired && !activityUiState.showOnboarding &&
+                    !pipMode.value && !activityUiState.showSettings,
+                languageCode = activityUiState.languageCode
+            )
+        }
         if (
             BuildConfig.UPSTREAM_UPDATES_ENABLED &&
             !termsRequired &&

@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">ฟรี ไม่มีโฆษณา ไม่มีการติดตาม การบริจาคช่วยให้เป็นแบบนี้ต่อไป</string>
     <string name="support_donation_title">สนับสนุน Levyra</string>
     <string name="support_donation_update_badge">อัปเดตเป็น %1$s แล้ว</string>
+    <string name="support_new_year_ask">ถ้าคุณชอบแอปนี้และอยากให้อยู่ต่อ ช่วยบริจาคด้วยนะ จำนวนเงินไม่สำคัญ สำคัญที่ทุกคนช่วยกันคนละเล็กละน้อย</string>
+    <string name="support_new_year_body">ขอบคุณที่ฟังเพลงกับ Levyra แอปนี้ทำโดยคนเพียงคนเดียว ไม่มีโฆษณาและไม่มีการติดตาม การดูแลแอปต่อไปมีค่าใช้จ่าย และเงินบริจาคช่วยได้มาก</string>
+    <string name="support_new_year_decline">ไม่ต้องการบริจาค</string>
+    <string name="support_new_year_donated">บริจาคแล้ว</string>
+    <string name="support_new_year_title">สวัสดีปีใหม่</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

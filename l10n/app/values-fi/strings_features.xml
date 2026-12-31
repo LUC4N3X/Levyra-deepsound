@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Ilmainen, ilman mainoksia ja seurantaa. Lahjoitus pitää sen sellaisena.</string>
     <string name="support_donation_title">Tue Levyraa</string>
     <string name="support_donation_update_badge">Päivitetty versioon %1$s</string>
+    <string name="support_new_year_ask">Jos pidät sovelluksesta ja se on sinulle tärkeä, lahjoita sinäkin jotain. Summalla ei ole väliä, tärkeintä on, että jokainen teistä antaa jotain.</string>
+    <string name="support_new_year_body">Kiitos, että kuuntelet musiikkia Levyralla. Sitä tekee yksi ihminen, ilman mainoksia ja seurantaa. Sen ylläpito maksaa, ja lahjoituksista on minulle paljon apua.</string>
+    <string name="support_new_year_decline">En halua lahjoittaa</string>
+    <string name="support_new_year_donated">Lahjoitin</string>
+    <string name="support_new_year_title">Hyvää uutta vuotta</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">KÄYTETTÄVISSÄ OLEVAT LÄHDÖT</string>
     <string name="system_player_bluetooth">Bluetooth</string>

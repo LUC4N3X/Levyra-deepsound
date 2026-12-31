@@ -163,6 +163,7 @@ data class DesktopSettings(
     val onboardingStep: String = "",
     val termsAcceptedVersion: Int = 0,
     val donationPromptVersion: String = "",
+    val newYearDonationSeen: Boolean = false,
     val volume: Int = 80,
     val autoplayRadio: Boolean = true,
     val resumeOnStartup: Boolean = true,

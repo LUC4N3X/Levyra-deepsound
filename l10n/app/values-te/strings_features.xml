@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">ఉచితం, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. విరాళం దానిని అలాగే ఉంచుతుంది.</string>
     <string name="support_donation_title">మద్దతు Levyra</string>
     <string name="support_donation_update_badge">%1$sకి అప్‌డేట్ అయింది</string>
+    <string name="support_new_year_ask">యాప్ మీకు నచ్చి, దానిపై మీకు అభిమానం ఉంటే, మీరు కూడా ఏదైనా ఇవ్వండి. ఎంత ఇచ్చారన్నది ముఖ్యం కాదు, మీలో ప్రతి ఒక్కరూ ఏదో ఒకటి ఇవ్వడం ముఖ్యం.</string>
+    <string name="support_new_year_body">Levyraతో సంగీతం వింటున్నందుకు ధన్యవాదాలు. దీన్ని ఒకే వ్యక్తి తయారు చేస్తున్నారు, ప్రకటనలు, ట్రాకింగ్ లేకుండా. దీన్ని కొనసాగించడానికి ఖర్చు అవుతుంది, విరాళాలు నాకు చాలా సహాయపడతాయి.</string>
+    <string name="support_new_year_decline">విరాళం ఇవ్వాలని లేదు</string>
+    <string name="support_new_year_donated">విరాళం ఇచ్చాను</string>
+    <string name="support_new_year_title">నూతన సంవత్సర శుభాకాంక్షలు</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">అందుబాటులో ఉన్న అవుట్‌పుట్‌లు</string>
     <string name="system_player_bluetooth">Bluetooth</string>

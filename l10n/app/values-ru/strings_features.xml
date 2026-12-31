@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Бесплатно, без рекламы и слежки. Донат помогает так и оставаться.</string>
     <string name="support_donation_title">Поддержать Levyra</string>
     <string name="support_donation_update_badge">Обновлено до %1$s</string>
+    <string name="support_new_year_ask">Если приложение вам нравится и вы им дорожите, поддержите его и вы. Сумма не важна, важно, чтобы каждый из вас дал хоть что-то.</string>
+    <string name="support_new_year_body">Спасибо, что слушаете музыку с Levyra. Приложение делает один человек, без рекламы и слежки. На его поддержку уходят деньги, и донаты мне очень помогают.</string>
+    <string name="support_new_year_decline">Не хочу донатить</string>
+    <string name="support_new_year_donated">Донат отправлен</string>
+    <string name="support_new_year_title">С Новым годом</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

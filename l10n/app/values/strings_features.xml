@@ -1140,6 +1140,11 @@
     <string name="support_donation_subtitle">Free, no ads, no tracking. A donation keeps it that way.</string>
     <string name="support_donation_title">Support Levyra</string>
     <string name="support_donation_update_badge">Updated to %1$s</string>
+    <string name="support_new_year_ask">If you like the app and care about it, please give something too. The amount isn’t important. What counts is that each of you gives something.</string>
+    <string name="support_new_year_body">Thank you for listening with Levyra. It’s made by one person, with no ads or tracking. Keeping it going costs money, and donations help me a lot.</string>
+    <string name="support_new_year_decline">I don’t want to donate</string>
+    <string name="support_new_year_donated">I’ve donated</string>
+    <string name="support_new_year_title">Happy New Year</string>
 
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>

@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">חינם, בלי פרסומות ובלי מעקב. תרומה שומרת על זה כך.</string>
     <string name="support_donation_title">תמכו ב-Levyra</string>
     <string name="support_donation_update_badge">עודכן לגרסה %1$s</string>
+    <string name="support_new_year_ask">אם אתם אוהבים את האפליקציה והיא חשובה לכם, תרמו משהו גם אתם. הסכום לא חשוב, חשוב שכל אחד מכם ייתן משהו.</string>
+    <string name="support_new_year_body">תודה שאתם מאזינים עם Levyra. בונה אותה אדם אחד, בלי פרסומות ובלי מעקב. להמשיך אותה עולה כסף, והתרומות עוזרות לי מאוד.</string>
+    <string name="support_new_year_decline">לא רוצה לתרום</string>
+    <string name="support_new_year_donated">תרמתי</string>
+    <string name="support_new_year_title">שנה אזרחית טובה</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

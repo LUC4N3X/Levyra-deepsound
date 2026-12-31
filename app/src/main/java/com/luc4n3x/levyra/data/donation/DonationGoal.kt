@@ -69,9 +69,26 @@ fun formatDonationPercent(goal: DonationGoal, languageTag: String): String {
     return format.format(floor(goal.raisedUsd / goal.goalUsd * 100.0) / 100.0)
 }
 
+enum class DonationPrompt { NONE, SUPPORT, NEW_YEAR }
+
 object DonationUpdatePrompt {
-    fun shouldShow(seenVersion: String, currentVersion: String, existingUser: Boolean): Boolean =
-        currentVersion.isNotBlank() && seenVersion != currentVersion && (seenVersion.isNotBlank() || existingUser)
+    private const val NEW_YEAR_LAST_DAY = "2027-01-31"
+
+    fun choose(
+        seenVersion: String,
+        currentVersion: String,
+        existingUser: Boolean,
+        newYearSeen: Boolean,
+        nowMs: Long = System.currentTimeMillis()
+    ): DonationPrompt {
+        val updated = currentVersion.isNotBlank() && seenVersion != currentVersion &&
+            (seenVersion.isNotBlank() || existingUser)
+        return when {
+            !updated -> DonationPrompt.NONE
+            !newYearSeen && donationGoalUtcDate(nowMs) <= NEW_YEAR_LAST_DAY -> DonationPrompt.NEW_YEAR
+            else -> DonationPrompt.SUPPORT
+        }
+    }
 }
 
 fun formatDonationUsd(amount: Double, languageTag: String): String {
