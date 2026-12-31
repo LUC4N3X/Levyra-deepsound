@@ -416,6 +416,7 @@ class HomeRenderSnapshotTest {
         assertFalse(blocked.id in quickPickIds)
         assertEquals(listOf(allowed.id), shown.state.charts.map { it.id })
         assertEquals(2, shown.chartTitleCount)
+        assertFalse(sameHomeRenderSnapshot(shown, buildHomeRenderSnapshot(state.copy(charts = listOf(allowed)).withBlockedTracks(contentTrackKeys(blocked).toSet()))))
         assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
         assertSame(state, state.withBlockedTracks(emptySet()))
     }

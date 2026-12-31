@@ -835,6 +835,7 @@ private fun frozenResonanceComments(
 internal fun sameHomeRenderSnapshot(previous: HomeRenderSnapshot, current: HomeRenderSnapshot): Boolean {
     return previous.orbitPending == current.orbitPending &&
         previous.sourceKey == current.sourceKey &&
+        previous.chartTitleCount == current.chartTitleCount &&
         homeProjection(previous.state) == homeProjection(current.state) &&
         previous.derived == current.derived
 }
