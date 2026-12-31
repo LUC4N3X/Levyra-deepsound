@@ -9,6 +9,7 @@ from unittest import mock
 from scripts.ai_quality_gate import (
     build_commands,
     classify_changes,
+    collect_patch,
     forbidden_path_findings,
     gradle_wrapper,
     LEVYRA_APP_PATH,
@@ -144,6 +145,37 @@ class AiQualityGateTest(unittest.TestCase):
             git("add", ".")
             app.write_text("a\nb\n", encoding="utf-8")
             self.assertEqual(1, len(growth()))
+
+    def test_a_file_moved_into_a_lower_layer_keeps_its_imports_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = root / "app/src/main/java/com/luc4n3x/levyra"
+            (package / "ui").mkdir(parents=True)
+            (package / "player").mkdir(parents=True)
+            body = "".join(f"val line{n} = {n}\n" for n in range(20))
+            (package / "ui/Helper.kt").write_text(
+                "package com.luc4n3x.levyra.ui\n\nimport com.luc4n3x.levyra.viewmodel.LevyraViewModel\n\n" + body,
+                encoding="utf-8",
+            )
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ("git", "-c", "user.name=gate", "-c", "user.email=gate@example.invalid", *args),
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            git("init", "-q")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            git("mv", "app/src/main/java/com/luc4n3x/levyra/ui/Helper.kt", "app/src/main/java/com/luc4n3x/levyra/player/Helper.kt")
+
+            with mock.patch("scripts.ai_quality_gate.ROOT", root):
+                staged = scan_patch(collect_patch(base))
+                git("commit", "-qm", "move")
+                committed = scan_patch(collect_patch(base))
+            self.assertEqual(1, len(staged))
+            self.assertEqual(1, len(committed))
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"

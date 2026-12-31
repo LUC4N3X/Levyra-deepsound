@@ -240,9 +240,9 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
 def collect_patch(base_commit: str) -> str:
     patches: list[str] = []
     for argv in (
-        ("git", "diff", "--unified=0", f"{base_commit}...HEAD"),
-        ("git", "diff", "--unified=0", "--cached"),
-        ("git", "diff", "--unified=0"),
+        ("git", "diff", "--unified=0", "--no-renames", f"{base_commit}...HEAD"),
+        ("git", "diff", "--unified=0", "--no-renames", "--cached"),
+        ("git", "diff", "--unified=0", "--no-renames"),
     ):
         result = run_capture(argv)
         if result.returncode != 0:
