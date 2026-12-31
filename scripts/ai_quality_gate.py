@@ -332,8 +332,8 @@ def levyra_app_growth_findings(numstat: str) -> list[str]:
         growth = int(added) - int(deleted)
         if growth > 0:
             findings.append(
-                f"{path} grew by {growth} lines; put new UI in its own file and move at least "
-                f"{growth} lines out of LevyraApp.kt in the same change"
+                f"{path} grew by {growth} line(s); put new UI in its own file and move at least "
+                f"{growth} line(s) out of LevyraApp.kt in the same change"
             )
     return findings
 

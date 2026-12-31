@@ -101,7 +101,7 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertEqual([], levyra_app_growth_findings(f"5\t5\t{path}\n"))
         findings = levyra_app_growth_findings(f"6\t5\t{path}\n")
         self.assertEqual(1, len(findings))
-        self.assertIn("move at least 1 lines out", findings[0])
+        self.assertIn("move at least 1 line(s) out", findings[0])
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"
