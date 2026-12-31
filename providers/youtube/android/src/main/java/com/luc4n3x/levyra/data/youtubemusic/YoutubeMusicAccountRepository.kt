@@ -4,8 +4,10 @@ import android.content.Context
 import com.luc4n3x.levyra.data.PlaylistStore
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.data.YoutubeMusicPlaylistPageParser
+import com.luc4n3x.levyra.data.network.YoutubeRegionProfile
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.HomeSection
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeFeed
 import kotlinx.coroutines.CancellationException
@@ -122,7 +124,7 @@ internal class YoutubeMusicAccountRepository(context: Context) {
         continuation: String,
         browseId: String = "FEmusic_home"
     ): YoutubeMusicHomeFeed = withContext(Dispatchers.IO) {
-        parser.parseHomeFeed(client.browse(session, browseId, language, continuation, params))
+        parser.parseHomeFeed(client.browse(session, browseId, language, continuation, params, youtubeMusicHomeCountry(language)))
     }
 
     suspend fun libraryShelf(session: YoutubeMusicSession, language: String): YoutubeMusicLibraryShelf = coroutineScope {
@@ -175,6 +177,13 @@ internal class YoutubeMusicAccountRepository(context: Context) {
     }
 
 }
+
+internal fun youtubeMusicHomeCountry(language: String): String =
+    if (LevyraMusicRegion.selectedId == LevyraMusicRegion.AUTO) {
+        YoutubeRegionProfile.US_GL
+    } else {
+        YoutubeRegionProfile.effectiveLocale(language).gl
+    }
 
 internal fun youtubeMusicShelfPlaylists(entries: List<YoutubeMusicLibraryEntry>): List<YoutubeMusicLibraryEntry> =
     entries
