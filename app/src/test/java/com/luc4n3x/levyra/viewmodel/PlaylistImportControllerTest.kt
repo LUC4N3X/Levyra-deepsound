@@ -3,11 +3,13 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.playlistimport.CatalogCandidate
 import com.luc4n3x.levyra.data.playlistimport.PlaylistCandidateProvider
 import com.luc4n3x.levyra.data.playlistimport.PlaylistImportInput
+import com.luc4n3x.levyra.data.playlistimport.PlaylistImportPhase
 import com.luc4n3x.levyra.data.playlistimport.PlaylistImportSessionStore
 import com.luc4n3x.levyra.data.playlistimport.PlaylistImportSourceAdapter
 import com.luc4n3x.levyra.data.playlistimport.PlaylistReadProgress
 import com.luc4n3x.levyra.data.playlistimport.PlaylistSourceResult
 import com.luc4n3x.levyra.domain.Playlist
+import com.luc4n3x.levyra.domain.PlaylistImportFailureKind
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.nexus.playlistimport.CandidateKind
 import com.luc4n3x.levyra.nexus.playlistimport.CandidateOrigin
@@ -18,6 +20,7 @@ import com.luc4n3x.levyra.nexus.playlistimport.MatchCandidate
 import com.luc4n3x.levyra.nexus.playlistimport.ParsedPlaylist
 import com.luc4n3x.levyra.nexus.playlistimport.PlaylistImportCompleteness
 import com.luc4n3x.levyra.nexus.playlistimport.PlaylistImportSource
+import java.io.File
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -33,7 +37,6 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -153,10 +156,13 @@ class PlaylistImportControllerTest {
         await { it.step == PlaylistImportStep.INPUT }
         act { resume(sessionId) }
         val resumed = await { it.step == PlaylistImportStep.REVIEW }
-        assertNotNull(resumed.committedPlaylistId)
+        assertNull(resumed.committedPlaylistId)
         assertFalse(resumed.targetLocked)
         act { loadTargetOptions() }
         await { it.targetOptions.isNotEmpty() }
+        act { close() }
+        act { open() }
+        assertEquals(PlaylistImportStep.REVIEW, controller.state.value.step)
         act { finish() }
     }
 
@@ -187,6 +193,28 @@ class PlaylistImportControllerTest {
         act { confirm() }
         await { it.step == PlaylistImportStep.SUMMARY }
         assertEquals(gateway.commits.single().first, savedId)
+        act { finish() }
+    }
+
+    @Test
+    fun `a session that cannot be saved does not create a playlist`() {
+        act { open() }
+        val sessionId = requireNotNull(importToReview(PLAYLIST_A).sessionId)
+        runBlocking {
+            withTimeout(TIMEOUT_MS) {
+                while (store.load(sessionId)?.phase != PlaylistImportPhase.REVIEW) delay(10)
+            }
+        }
+        val blocked = File(folder.root, "sessions/$sessionId.tmp")
+        assertTrue(blocked.mkdirs())
+        act { confirm() }
+        val failed = await { it.step == PlaylistImportStep.REVIEW && it.failure != null }
+        assertEquals(PlaylistImportFailureKind.STORAGE, failed.failure)
+        assertTrue(gateway.commits.isEmpty())
+        assertTrue(blocked.delete())
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(1, gateway.commits.size)
         act { finish() }
     }
 

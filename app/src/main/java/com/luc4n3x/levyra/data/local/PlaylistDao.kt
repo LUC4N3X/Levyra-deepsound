@@ -233,13 +233,6 @@ abstract class PlaylistDao {
         return changed
     }
 
-    /** Riscrive l'intero ordine di una playlist (usato dopo un riordino o rimozione). */
-    @Transaction
-    open suspend fun replaceTracks(playlistId: String, tracks: List<PlaylistTrackEntity>) {
-        writeTracksKeepingAlbums(playlistId, tracks)
-        touch(playlistId, System.currentTimeMillis())
-    }
-
     @Transaction
     open suspend fun applyStudioEdit(
         playlistId: String,
