@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.domain.contentTrackKeys
 import com.luc4n3x.levyra.data.LevyraStartupCatalog
 import com.luc4n3x.levyra.domain.ArtistExclusions
+import com.luc4n3x.levyra.domain.DownloadedTrack
 import com.luc4n3x.levyra.domain.ExcludedArtist
 import com.luc4n3x.levyra.domain.FollowedArtist
 import com.luc4n3x.levyra.domain.HomeSection
@@ -394,5 +396,82 @@ class HomeRenderSnapshotTest {
             accentStart = 0,
             accentEnd = 0
         )
+    }
+
+    @Test
+    fun blockedTrackLeavesHomeAndItsCharts() {
+        val blocked = track("aaaaaaaaaaa").copy(artist = "Same Artist")
+        val allowed = track("bbbbbbbbbbb").copy(artist = "Same Artist")
+        val state = LevyraUiState(
+            charts = listOf(blocked, allowed),
+            homeSections = listOf(HomeSection("Quick picks", listOf(blocked, allowed))),
+            quickPickSeeds = listOf(blocked, allowed),
+            recentListens = listOf(blocked, allowed)
+        )
+
+        val shown = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+
+        val quickPickIds = shown.derived.quickPicks?.tracks.orEmpty().map { it.id }
+        assertEquals(allowed.id, quickPickIds.first())
+        assertFalse(blocked.id in quickPickIds)
+        assertEquals(listOf(allowed.id), shown.state.charts.map { it.id })
+        assertEquals(2, shown.chartTitleCount)
+        assertFalse(sameHomeRenderSnapshot(shown, buildHomeRenderSnapshot(state.copy(charts = listOf(allowed)).withBlockedTracks(contentTrackKeys(blocked).toSet()))))
+        assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
+        assertSame(state, state.withBlockedTracks(emptySet()))
+    }
+
+    @Test
+    fun blockedTrackLeavesTheOfflineHome() {
+        val blocked = track("aaaaaaaaaaa").copy(title = "Blocked")
+        val allowed = track("bbbbbbbbbbb").copy(title = "Allowed")
+        val state = LevyraUiState(
+            isDeviceOffline = true,
+            favorites = listOf(blocked, allowed),
+            mostPlayedTracks = listOf(blocked, allowed),
+            downloads = listOf(blocked, allowed).mapIndexed { index, track ->
+                DownloadedTrack(index.toLong(), track.id, track.title, track.artist, "", 1L, "a.m4a", "content://levyra/$index", "audio/mp4", true, 1L)
+            }
+        )
+
+        val shown = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+
+        assertEquals(listOf(allowed.id), shown.derived.offlineContent.favorites.map { it.id })
+        assertEquals(listOf(allowed.id), shown.derived.offlineContent.downloads.map { it.id })
+        assertEquals(listOf(allowed.id), shown.state.mostPlayedTracks.map { it.id })
+        assertEquals(2, buildHomeRenderSnapshot(state).derived.offlineContent.downloads.size)
+    }
+
+    @Test
+    fun blockedChartSongsAndFavoritesStayOutOfHomeCollections() {
+        val chart = (1..12).map { track("chart%06d".format(it)).copy(artist = "Chart Artist $it", title = "Chart Song $it") }
+        val favorites = (1..12).map { track("liked%06d".format(it)).copy(artist = "Liked Artist $it", title = "Liked Song $it") }
+        val state = LevyraUiState(charts = chart, favorites = favorites)
+        val blocked = listOf(chart.first(), favorites.first())
+        fun collectionIds(state: LevyraUiState) =
+            buildHomeRenderSnapshot(state).derived.editorialCollections.flatMap { it.tracks }.mapTo(HashSet()) { it.id }
+
+        val before = collectionIds(state)
+        val after = collectionIds(state.withBlockedTracks(blocked.flatMap(::contentTrackKeys).toSet()))
+
+        assertTrue(before.containsAll(blocked.map { it.id }))
+        assertTrue(after.isNotEmpty() && blocked.none { it.id in after })
+    }
+
+    @Test
+    fun unblockedTrackReturnsWhileHomeContentIsFrozen() {
+        val blocked = track("aaaaaaaaaaa")
+        val allowed = track("bbbbbbbbbbb")
+        val state = LevyraUiState(homeSections = listOf(HomeSection("Editorial", listOf(blocked, allowed))), recentListens = listOf(blocked, allowed))
+        val hidden = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+        val refreshed = state.copy(homeSections = listOf(HomeSection("Editorial", listOf(track("ccccccccccc")))))
+
+        val stillHidden = buildStableHomeRenderSnapshot(refreshed.withBlockedTracks(contentTrackKeys(blocked).toSet()), hidden, freezeContent = true)
+        val restored = buildStableHomeRenderSnapshot(refreshed, stillHidden, freezeContent = true)
+
+        assertEquals(listOf(allowed.id), stillHidden.state.recentListens.map { it.id })
+        assertSame(hidden.derived, stillHidden.derived)
+        assertEquals(listOf(blocked.id, allowed.id), restored.state.recentListens.map { it.id })
+        assertEquals(listOf(blocked.id, allowed.id), restored.state.homeSections.single().tracks.map { it.id })
     }
 }

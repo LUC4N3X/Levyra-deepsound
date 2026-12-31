@@ -132,12 +132,12 @@ internal fun PrismCompactShelf(items: List<StudioShelfItem>, isPlaying: Boolean,
 }
 
 @Composable
-internal fun PrismCollectionCard(title: String, subtitle: String, artwork: Track?, onOpen: () -> Unit, modifier: Modifier) {
+internal fun PrismCollectionCard(title: String, subtitle: String, artwork: Track?, onOpen: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier) {
     val ivory = LevyraIsIvory
     val content = if (ivory) IvoryDesign.onInk else LevyraText
     Row(
         modifier.fillMaxWidth().clip(PrismDesign.cut(PrismDesign.surfaceCorner)).background(if (ivory) IvoryDesign.ink else LevyraPanel)
-            .levyraPressable(onClick = onOpen, onClickLabel = title, role = Role.Button).padding(16.dp),
+            .levyraPressable(onClick = onOpen, onLongClick = onLongClick, onClickLabel = title, role = Role.Button).padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {

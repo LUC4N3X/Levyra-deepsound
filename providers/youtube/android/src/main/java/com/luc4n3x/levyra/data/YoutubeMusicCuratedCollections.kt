@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.data
 
 import android.content.Context
 import com.luc4n3x.levyra.domain.ExploreCategory
-import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
@@ -141,6 +141,7 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
         withContext(Dispatchers.IO) { read(cacheKey(collection, languageCode)) }
 
     suspend fun refresh(collection: CuratedCollection, languageCode: String): List<CuratedCollectionCard>? = withContext(Dispatchers.IO) {
+        val revision = LevyraMusicRegion.revision
         val key = cacheKey(collection, languageCode)
         val cards = try {
             when (collection) {
@@ -152,6 +153,9 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
         } catch (error: Exception) {
             Timber.w(error, "Curated collection refresh failed")
             return@withContext null
+        }
+        if (revision != LevyraMusicRegion.revision) {
+            return@withContext if (key == cacheKey(collection, languageCode)) refresh(collection, languageCode) else null
         }
         if (cards.isEmpty()) return@withContext null
         write(key, CuratedCollectionSnapshot(System.currentTimeMillis(), cards))
@@ -168,7 +172,7 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
     }
 
     private fun cacheKey(collection: CuratedCollection, languageCode: String): String =
-        collection.cacheName + "-" + LevyraLanguageCatalog.normalize(languageCode).replace(Regex("[^A-Za-z0-9-]"), "_")
+        collection.cacheName + "-" + LevyraMusicRegion.cacheScope(languageCode).replace(Regex("[^A-Za-z0-9-]"), "_")
 
     private fun read(key: String): CuratedCollectionSnapshot? {
         memory[key]?.let { return it }
@@ -200,5 +204,5 @@ internal class YoutubeMusicCuratedCollectionRepository(context: Context, private
 }
 
 internal const val CURATED_COLLECTION_TTL_MS = 24L * 60L * 60L * 1000L
-private const val CURATED_COLLECTION_SCHEMA = 2
+private const val CURATED_COLLECTION_SCHEMA = 3
 private const val CURATED_COLLECTION_MAX_CARDS = 24

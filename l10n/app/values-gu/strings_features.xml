@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">આપમેળે</string>
     <string name="tv_mode_always">હંમેશાં</string>
     <string name="tv_mode_never">ક્યારેય નહીં</string>
+    <string name="home_playlist_hide">હોમ પરથી છુપાવો</string>
+    <string name="home_playlist_hidden">હોમ પરથી છુપાવેલ</string>
+    <string name="home_playlist_show">હોમ પર બતાવો</string>
 </resources>

@@ -62,6 +62,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ThumbDown
 import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.DeleteOutline
 import com.luc4n3x.levyra.data.hqaudio.AlternativeTrackMatcher
@@ -94,6 +95,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
+import com.luc4n3x.levyra.ui.components.LevyraUndoPill
+import com.luc4n3x.levyra.ui.components.undoPillTimeoutMs
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -369,9 +372,10 @@ private fun LevyraNowPlayingContent(
     var showRelay by remember { mutableStateOf(false) }
     val relayState by viewModel.relayViewModel.relayState.collectAsStateWithLifecycle()
     var dislikeUndoTrack by remember { mutableStateOf<Track?>(null) }
+    val undoTimeoutMs = undoPillTimeoutMs()
     LaunchedEffect(dislikeUndoTrack) {
         if (dislikeUndoTrack != null) {
-            delay(DislikeUndoVisibleMs)
+            delay(undoTimeoutMs)
             dislikeUndoTrack = null
         }
     }
@@ -1866,8 +1870,11 @@ private fun LevyraNowPlayingContent(
         }
 
         dislikeUndoTrack?.let { disliked ->
-            PlayerDislikeUndoPill(
-                copy = trackDislikeCopy(strings.code),
+            val dislikeCopy = trackDislikeCopy(strings.code)
+            LevyraUndoPill(
+                icon = Icons.Rounded.ThumbDown,
+                message = dislikeCopy.skipped,
+                undoLabel = dislikeCopy.undo,
                 onUndo = {
                     dislikeUndoTrack = null
                     if (state.recommendationFeedback.isExplicitlyAvoided(disliked)) {

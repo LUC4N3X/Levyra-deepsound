@@ -126,12 +126,12 @@ internal fun NocturneHomeHeader(
 }
 
 @Composable
-internal fun NocturneCollectionCard(title: String, subtitle: String, artwork: Track?, onOpen: () -> Unit, modifier: Modifier) {
+internal fun NocturneCollectionCard(title: String, subtitle: String, artwork: Track?, onOpen: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier) {
     val p = Nocturne78Palette
     Row(
         modifier.fillMaxWidth().clip(RoundedCornerShape(Nocturne78Design.cardCorner)).background(p.panel)
             .border(1.dp, p.outline, RoundedCornerShape(Nocturne78Design.cardCorner))
-            .levyraPressable(onClick = onOpen, onClickLabel = title, role = Role.Button).padding(16.dp),
+            .levyraPressable(onClick = onOpen, onLongClick = onLongClick, onClickLabel = title, role = Role.Button).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {

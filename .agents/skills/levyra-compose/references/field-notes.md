@@ -218,3 +218,28 @@ Hard limits and traps found in Levyra Compose code.
   or a slow old one publishes last and the row loses its check. Mockito leaves the
   continuation out of `arguments` for suspend functions, so a double that has to
   suspend reads it from `rawArguments` (`PlaylistReloadOrderTest`).
+- A playlist hidden from Home is stored by `PlaylistHit.catalogId`, never by title
+  or by browse id, because the same list arrives as `VL…` from one feed and as `PL…`
+  from another. Every new Home rail has to filter with `withoutHiddenPlaylists`,
+  read `LocalHiddenHomePlaylistIds`, and pass `homePlaylistLongClick(item)` to its
+  card. A rail that skips the filter brings the hidden list back in that skin only.
+- Editorial collections share that hidden list through `homeCollectionKey`, which drops
+  the trailing position from ids such as `editorial-<hash>-<index>`, because the index
+  moves on every refresh. Their cards use `CollectionQuickActions.homeCollection`.
+- A frozen Home restarts from `HomeRenderSnapshot.unfiltered`. Freezing from the already
+  filtered `state` lost unblocked songs until the next refresh. `toHomeRenderState`
+  reuses the previous filtered list when its source is the same instance, otherwise each
+  player tick rebuilds the derived content.
+- A Home load that depends on the content country needs `LocalMusicRegionId` in its
+  `LaunchedEffect` keys and the region in its cache key. Keyed on the language
+  alone, changing the country kept the old rows until the app restarted.
+  `LevyraMusicRegion.cacheScope` returns the plain language when the country is that
+  language's default, so the editorial picks compare the raw region instead.
+- Blocked songs reach Home through `ArtistExclusions.blockedTrackKeys`, added only to
+  the Home snapshot. Put in the root state, they would make `excludesTrack` answer
+  yes in the song sheet and show the artist as excluded.
+  Home charts drop blocked songs but keep excluded artists, and the title count reads
+  `HomeRenderSnapshot.chartTitleCount`, or a Top 50 turns into a Top 49.
+  Rows with a source of their own (feed skin shelves, community previews, new and
+  trending videos) do not pass through that snapshot and filter with the same
+  `ArtistExclusions`.

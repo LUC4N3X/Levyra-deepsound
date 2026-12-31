@@ -432,6 +432,19 @@ object LevyraIcons {
         }
     }
 
+    val EyeOff: ImageVector by lazy {
+        strokeIcon("LevyraEyeOff") {
+            moveTo(3f, 12f)
+            curveTo(5f, 8f, 8.2f, 6f, 12f, 6f)
+            curveTo(15.8f, 6f, 19f, 8f, 21f, 12f)
+            curveTo(19f, 16f, 15.8f, 18f, 12f, 18f)
+            curveTo(8.2f, 18f, 5f, 16f, 3f, 12f)
+            close()
+            moveTo(5f, 19.5f)
+            lineTo(19f, 4.5f)
+        }
+    }
+
     val Globe: ImageVector by lazy {
         strokeIcon("LevyraGlobe") {
             circle(12f, 12f, 8.5f)

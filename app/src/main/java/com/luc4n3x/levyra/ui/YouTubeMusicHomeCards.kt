@@ -95,7 +95,9 @@ private fun YouTubeMusicCommunityCard(
     ) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = CommunityCardHeaderMinHeight)
-                .levyraPressable(onClick = { actions.open(item) }, role = Role.Button, pressedScale = LevyraPressScale.Surface),
+                .levyraPressable(
+                    onClick = { actions.open(item) }, role = Role.Button, pressedScale = LevyraPressScale.Surface, onLongClick = homePlaylistLongClick(item)
+                ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             YouTubeMusicMosaic(item.thumbnailUrl, tracks.take(4), 100.dp)

@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automatiskt</string>
     <string name="tv_mode_always">Alltid</string>
     <string name="tv_mode_never">Aldrig</string>
+    <string name="home_playlist_hide">Dölj från Hem</string>
+    <string name="home_playlist_hidden">Dolt från Hem</string>
+    <string name="home_playlist_show">Visa på Hem</string>
 </resources>

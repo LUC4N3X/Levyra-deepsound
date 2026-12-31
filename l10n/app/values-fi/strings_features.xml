@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automaattinen</string>
     <string name="tv_mode_always">Aina</string>
     <string name="tv_mode_never">Ei koskaan</string>
+    <string name="home_playlist_hide">Piilota etusivulta</string>
+    <string name="home_playlist_hidden">Piilotettu etusivulta</string>
+    <string name="home_playlist_show">Näytä etusivulla</string>
 </resources>

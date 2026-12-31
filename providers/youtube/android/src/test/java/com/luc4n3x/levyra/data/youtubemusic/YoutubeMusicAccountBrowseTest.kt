@@ -1,11 +1,31 @@
 package com.luc4n3x.levyra.data.youtubemusic
 
 import com.luc4n3x.levyra.data.YoutubeMusicPlaylistPageParser
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import org.json.JSONObject
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class YoutubeMusicAccountBrowseTest {
+    @After
+    fun resetRegion() = LevyraMusicRegion.apply(LevyraMusicRegion.AUTO)
+
+    @Test
+    fun signedInHomeAsksForTheChosenCountryAndKeepsTheDefaultWithoutOne() {
+        assertEquals("en" to "US", homeRequestLocale(LevyraMusicRegion.AUTO))
+        assertEquals("en" to "IT", homeRequestLocale("it"))
+        assertEquals("en" to "FR", homeRequestLocale("fr"))
+    }
+
+    private fun homeRequestLocale(regionId: String): Pair<String, String> {
+        LevyraMusicRegion.apply(regionId)
+        val client = YoutubeMusicAccountClient()
+            .browsePayload("FEmusic_home", "en", "", "", youtubeMusicHomeCountry("en"))
+            .getJSONObject("context").getJSONObject("client")
+        return client.getString("hl") to client.getString("gl")
+    }
+
     @Test
     fun readsAuthenticatedTwoColumnSecondaryTrackShelf() {
         val root = JSONObject("""{

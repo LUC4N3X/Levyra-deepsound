@@ -80,11 +80,12 @@ import com.luc4n3x.levyra.desktop.app.ui.components.levyraLogoPainter
 import androidx.compose.foundation.lazy.LazyListScope
 import com.luc4n3x.levyra.ui.i18n.HomeSectionSubtitles
 import com.luc4n3x.levyra.desktop.app.state.DailyPick
+import com.luc4n3x.levyra.desktop.app.ui.HomePlaylistMenu
+import com.luc4n3x.levyra.desktop.app.ui.withoutPlaylists
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.theme.ArtworkPalette
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
-import com.luc4n3x.levyra.desktop.core.catalog.artistCreditMatches
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.ui.i18n.LevyraMonoHomeStrings
@@ -104,6 +105,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 @Composable
 fun HomeScreen(
     library: LibraryData,
+    blockedTracks: Set<String>,
     discover: DiscoverUiState,
     soundtrack: SoundtrackUiState,
     artistPortraits: Map<String, String>,
@@ -125,6 +127,7 @@ fun HomeScreen(
     discoveryDeck: com.luc4n3x.levyra.desktop.app.state.DiscoveryDeckState,
     onOpenForYou: () -> Unit,
     onOpenCollection: (com.luc4n3x.levyra.desktop.core.model.CollectionRef) -> Unit,
+    onHidePlaylist: (com.luc4n3x.levyra.desktop.core.model.CollectionRef) -> Unit,
     onOpenTracks: (com.luc4n3x.levyra.desktop.core.model.CollectionRef, List<Track>) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -133,34 +136,40 @@ fun HomeScreen(
     val shared = remember(code) { SharedStrings.forCode(code) }
     val subtitles = remember(code) { homeSectionSubtitles(code) }
 
-    val historyTracks = remember(library.history) {
-        library.history.sortedByDescending { it.playedAt }.map { it.track }.distinctBy(::trackIdentity)
+    val exclusions = remember(library.excludedArtists, blockedTracks) {
+        HomeExclusions(library.excludedArtists.values.toSet(), blockedTracks)
     }
-    val excluded = library.excludedArtists.values
-    val suggestedTracks = remember(discover.tracks, library.excludedArtists) {
-        discover.tracks.filterNot { track -> excluded.any { artistCreditMatches(track.artist, it) } }
+    val historyTracks = remember(library.history, exclusions) {
+        library.history.sortedByDescending { it.playedAt }.map { it.track }.filterNot(exclusions::blocks).distinctBy(::trackIdentity)
     }
+    val curatedShelves = remember(feed.curatedShelves, library.hiddenHomePlaylists) {
+        feed.curatedShelves.withoutPlaylists(library.hiddenHomePlaylists.mapTo(HashSet()) { it.id })
+    }
+    val suggestedTracks = remember(discover.tracks, exclusions) { discover.tracks.filterNot(exclusions::excludes) }
+    val favorites = remember(library.favorites, exclusions) { library.favorites.filterNot(exclusions::blocks) }
+    val shownDiscover = remember(discover, exclusions) { exclusions.visible(discover) }
+    val shownFeed = remember(feed, exclusions) { feed.copy(videos = feed.videos.filterNot(exclusions::excludes)) }
     val knownIds = remember(library.history, library.favorites) {
         (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
     }
-    val orbitTracks = remember(currentTrack, historyTracks, library.favorites, suggestedTracks) {
-        (listOfNotNull(currentTrack) + historyTracks + library.favorites + suggestedTracks)
+    val orbitTracks = remember(currentTrack, historyTracks, favorites, suggestedTracks, exclusions) {
+        (listOfNotNull(currentTrack?.takeUnless(exclusions::blocks)) + historyTracks + favorites + suggestedTracks)
             .filter { it.title.isNotBlank() && it.artist.isNotBlank() }
             .distinctBy(::trackIdentity)
             .take(ORBIT_LIMIT)
     }
-    val quickPicks = remember(library.favorites, historyTracks, suggestedTracks, orbitTracks) {
-        (orbitTracks + library.favorites + historyTracks + suggestedTracks.take(20)).distinctBy(::trackIdentity).take(QUICK_PICKS_LIMIT)
+    val quickPicks = remember(favorites, historyTracks, suggestedTracks, orbitTracks) {
+        (orbitTracks + favorites + historyTracks + suggestedTracks.take(20)).distinctBy(::trackIdentity).take(QUICK_PICKS_LIMIT)
     }
-    val dailyFallback = remember(discover.genres, knownIds, library.excludedArtists) {
+    val dailyFallback = remember(discover.genres, knownIds, exclusions) {
         discover.genres.flatMap { it.tracks }
-            .filterNot { track -> track.id in knownIds || excluded.any { artistCreditMatches(track.artist, it) } }
+            .filterNot { it.id in knownIds || exclusions.excludes(it) }
             .distinctBy(::trackIdentity)
             .shuffled(Random(LocalDate.now().toEpochDay()))
             .take(DAILY_LIMIT)
     }
-    val dailyPicks = remember(feed.daily, dailyFallback, library.excludedArtists) {
-        feed.daily.filterNot { pick -> excluded.any { artistCreditMatches(pick.track.artist, it) || artistCreditMatches(pick.seed.artist, it) } }.ifEmpty { dailyFallback.map { DailyPick(it, it) } }
+    val dailyPicks = remember(feed.daily, dailyFallback, exclusions) {
+        feed.daily.filterNot { exclusions.excludes(it.track) || exclusions.excludes(it.seed) }.ifEmpty { dailyFallback.map { DailyPick(it, it) } }
     }
     val dailyTracks = remember(dailyPicks) { dailyPicks.map { it.track } }
     val trendingArtists = remember(suggestedTracks) {
@@ -187,7 +196,7 @@ fun HomeScreen(
         item(key = HOME_HERO_KEY) {
             Box(Modifier.heroScrollAway(homeListState, HOME_HERO_KEY)) {
                 HomeSoundtrack(
-                    soundtrack, quickPicks, library.excludedArtists, currentTrack, isPlaying, displayName,
+                    soundtrack, quickPicks, exclusions, currentTrack, isPlaying, displayName,
                     actions, onTogglePlayback, onOpenMoods, onOpenPodcast
                 )
             }
@@ -228,7 +237,7 @@ fun HomeScreen(
             )
         }
 
-        if (feed.curatedShelves.isEmpty()) {
+        if (curatedShelves.isEmpty()) {
             item(key = "curated-empty-shelf") {
                 val copy = remember(code) { LevyraMonoHomeStrings.forCode(code) }
                 ExpressiveSectionHeader(
@@ -239,7 +248,7 @@ fun HomeScreen(
                 ) { SectionShowAll(shared.showAll, onOpenCuratedAll) }
             }
         }
-        feed.curatedShelves.forEachIndexed { index, shelf ->
+        curatedShelves.forEachIndexed { index, shelf ->
             item(key = "curated-$index-${shelf.title}") {
                 val copy = remember(code) { LevyraMonoHomeStrings.forCode(code) }
                 val curatedTitle = if (index == 0) copy.mixedForYou else shelf.title
@@ -259,9 +268,13 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(gap)
                         ) {
                             items(shelf.playlists, key = { "curated-${it.id}" }) { playlist ->
-                                CuratedCard(playlist.title, playlist.subtitle, playlist.artworkUrl, Modifier.width(cardWidth)) {
-                                    onOpenCollection(playlist.toCollectionRef())
-                                }
+                                CuratedCard(
+                                    playlist.title,
+                                    playlist.subtitle,
+                                    playlist.artworkUrl,
+                                    Modifier.animateItem().width(cardWidth),
+                                    onHide = { onHidePlaylist(playlist.toCollectionRef()) }
+                                ) { onOpenCollection(playlist.toCollectionRef()) }
                             }
                         }
                     }
@@ -282,7 +295,7 @@ fun HomeScreen(
             }
         }
 
-        homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
+        homeCatalogSections(shownDiscover, discover.tracks.size.coerceAtMost(50), shownFeed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
     }
     }
 }
@@ -295,7 +308,7 @@ internal val HomeHeaderGap = 12.dp
 private fun HomeSoundtrack(
     soundtrack: SoundtrackUiState,
     quickPicks: List<Track>,
-    excludedArtists: Map<String, String>,
+    exclusions: HomeExclusions,
     currentTrack: Track?,
     isPlaying: Boolean,
     displayName: String,
@@ -307,14 +320,9 @@ private fun HomeSoundtrack(
     val strings = LocalStrings.current
     val code = strings.languageCode
     val shared = remember(code) { SharedStrings.forCode(code) }
-    val excluded = excludedArtists.values
-    val soundtrackTracks = remember(soundtrack.tracks, excludedArtists) {
-        soundtrack.tracks.filterNot { track -> excluded.any { artistCreditMatches(track.artist, it) } }
-    }
-    val soundtrackQueue = remember(soundtrackTracks, quickPicks, excludedArtists) {
-        soundtrackTracks.ifEmpty {
-            quickPicks.filterNot { track -> excluded.any { artistCreditMatches(track.artist, it) } }
-        }.distinctBy(::trackIdentity)
+    val soundtrackTracks = remember(soundtrack.tracks, exclusions) { soundtrack.tracks.filterNot(exclusions::excludes) }
+    val soundtrackQueue = remember(soundtrackTracks, quickPicks, exclusions) {
+        soundtrackTracks.ifEmpty { quickPicks.filterNot(exclusions::excludes) }.distinctBy(::trackIdentity)
     }
     val leadArtists = remember(soundtrackQueue) {
         soundtrackQueue.map { soundtrackPrimaryArtist(it.artist) }
@@ -753,7 +761,14 @@ private fun PosterCard(track: Track, rank: Int? = null, reason: String? = null, 
 }
 
 @Composable
-internal fun CuratedCard(title: String, subtitle: String, artworkUrl: String, modifier: Modifier = Modifier.width(CuratedSize), onClick: () -> Unit) {
+internal fun CuratedCard(
+    title: String,
+    subtitle: String,
+    artworkUrl: String,
+    modifier: Modifier = Modifier.width(CuratedSize),
+    onHide: () -> Unit,
+    onClick: () -> Unit
+) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val lift by animateHoverLift(hovered)
@@ -779,6 +794,7 @@ internal fun CuratedCard(title: String, subtitle: String, artworkUrl: String, mo
                 },
                 cornerRadius = 28.dp
             )
+            HomePlaylistMenu(revealed = hovered, onHide = onHide, modifier = Modifier.align(Alignment.TopEnd).padding(10.dp))
         }
         Spacer(Modifier.height(4.dp))
         Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -956,6 +972,7 @@ private const val ROWS_PER_COLUMN = 4
 
 private fun LazyListScope.homeCatalogSections(
     discover: DiscoverUiState,
+    chartTitleCount: Int,
     feed: com.luc4n3x.levyra.desktop.app.state.HomeFeedState,
     actions: TrackActions,
     artistPortraits: Map<String, String>,
@@ -1083,7 +1100,7 @@ private fun LazyListScope.homeCatalogSections(
                 ExpressiveSectionHeader(
                     LevyraIcons.Chart,
                     SectionTints.Amber,
-                    shared.chartMarketTitle(discover.tracks.size.coerceAtMost(50), country),
+                    shared.chartMarketTitle(chartTitleCount, country),
                     subtitles.chartMarket
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {

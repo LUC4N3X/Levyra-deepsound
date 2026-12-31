@@ -104,6 +104,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
+import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.domain.withPlaylistTrackSort
@@ -182,6 +183,14 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     val playerVisible = !playback.queue.isEmpty || relay.activeDeviceId != null
     val favoriteIds = remember(library.favorites) {
         library.favorites.mapTo(HashSet<String>()) { it.id }
+    }
+
+    val hidePlaylist: (CollectionRef) -> Unit = { playlist ->
+        val saved = model.setHomePlaylistHidden(playlist, hidden = true)
+        scope.launch {
+            saved.join()
+            snackbarState.offerHomePlaylistUndo(playlist, settings.language.tag) { model.setHomePlaylistHidden(playlist, hidden = false) }
+        }
     }
 
     LaunchedEffect(model) {
@@ -367,6 +376,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                             when (shown) {
                                                 Destination.HOME -> HomeScreen(
                                                     library = library,
+                                                    blockedTracks = model.contentFilterStore.rules.collectAsState().value.blockedTrackKeys,
                                                     discover = discover,
                                                     soundtrack = soundtrack,
                                                     artistPortraits = artistPortraits,
@@ -374,6 +384,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     onRequestListeners = model.catalogController::requestArtistListeners,
                                                     feed = homeFeed,
                                                     onOpenCollection = model::openCollection,
+                                                    onHidePlaylist = hidePlaylist,
                                                     onOpenTracks = model::openTrackList,
                                                     currentTrack = playback.current,
                                                     isPlaying = playback.isPlaying,
@@ -429,8 +440,10 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     CuratedPlaylistsScreen(
                                                         shelves = homeFeed.curatedShelves,
                                                         page = curatedPage,
+                                                        hiddenIds = remember(library.hiddenHomePlaylists) { library.hiddenHomePlaylists.mapTo(HashSet()) { it.id } },
                                                         onSelectCategory = model.homeFeedController::selectCuratedCategory,
                                                         onOpen = model::openCollection,
+                                                        onHide = hidePlaylist,
                                                         onBack = model::back
                                                     )
                                                 }
@@ -677,6 +690,8 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     relayController = model.relayController,
                                                     donationGoal = model.donationGoal,
                                                     contentFilter = model.contentFilterStore,
+                                                    hiddenHomePlaylists = library.hiddenHomePlaylists,
+                                                    onShowHomePlaylist = { model.setHomePlaylistHidden(it, hidden = false) },
                                                     settings = settings,
                                                     dataDirectory = model.paths.root.toString(),
                                                     vlcStatus = vlcStatus,

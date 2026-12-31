@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automatique</string>
     <string name="tv_mode_always">Toujours</string>
     <string name="tv_mode_never">Jamais</string>
+    <string name="home_playlist_hide">Masquer de l’accueil</string>
+    <string name="home_playlist_hidden">Masqué de l’accueil</string>
+    <string name="home_playlist_show">Afficher sur l’accueil</string>
 </resources>

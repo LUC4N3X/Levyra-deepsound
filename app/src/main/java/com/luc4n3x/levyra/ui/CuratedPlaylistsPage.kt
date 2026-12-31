@@ -47,6 +47,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
+import com.luc4n3x.levyra.domain.withoutHiddenPlaylists
 import com.luc4n3x.levyra.ui.components.levyraShimmer
 import com.luc4n3x.levyra.ui.i18n.LevyraMonoHomeStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
@@ -146,9 +147,11 @@ private fun rememberCuratedPageData(): CuratedPageData {
     val collectionsModel = viewModel<DefaultCuratedCollectionsViewModel>(key = "default-curated-collections")
     val collectionsLoading by collectionsModel.loading.collectAsStateWithLifecycle()
     val loading = collectionsLoading && collections.size < 2
-    return remember(curated, collections, browse, loading, copy) {
-        val groups = glacierCuratedGroups(curated, collections, copy.rotationOverline)
-        CuratedPageData(copy.mixedForYou, groups + listOfNotNull(browse?.shelf?.let { curatedBrowseDistinct(it, groups) }), loading, browse?.browse)
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    return remember(curated, collections, browse, loading, copy, hiddenIds) {
+        val groups = glacierCuratedGroups(curated, collections, copy.rotationOverline).withoutHiddenPlaylists(hiddenIds)
+        val browseShelf = browse?.shelf?.let { curatedBrowseDistinct(it, groups).withoutHiddenPlaylists(hiddenIds) }
+        CuratedPageData(copy.mixedForYou, groups + listOfNotNull(browseShelf), loading, browse?.browse)
     }
 }
 

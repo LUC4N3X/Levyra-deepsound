@@ -90,6 +90,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import com.luc4n3x.levyra.domain.HiddenHomePlaylist
 import com.luc4n3x.levyra.domain.HomeCompositionMode
 import com.luc4n3x.levyra.domain.HomeDensity
 import com.luc4n3x.levyra.domain.HomeMotion
@@ -108,6 +109,7 @@ import com.luc4n3x.levyra.ui.homestudio.HomeRestoreAction
 import com.luc4n3x.levyra.ui.homestudio.HomeRestoreDialog
 import com.luc4n3x.levyra.ui.homestudio.HomeSectionEditorEffects
 import com.luc4n3x.levyra.ui.homestudio.HomeStudioSkinTokens
+import com.luc4n3x.levyra.ui.homestudio.hiddenHomePlaylistItems
 import com.luc4n3x.levyra.ui.homestudio.homeBlockEnabled
 import com.luc4n3x.levyra.ui.homestudio.homeEditorDefaultBlocks
 import com.luc4n3x.levyra.ui.homestudio.homePreviewTones
@@ -117,6 +119,7 @@ import com.luc4n3x.levyra.ui.i18n.HomeStudioCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraHomeCompositionStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 import com.luc4n3x.levyra.ui.i18n.homeStudioCopy
 import com.luc4n3x.levyra.ui.i18n.homeVideoShelfTitle
 import com.luc4n3x.levyra.ui.i18n.speedDialCopy
@@ -207,6 +210,8 @@ internal fun HomeStudioOverlay(
     interfaceSettings: LevyraInterfaceSettings,
     onUpdate: (LevyraHomeStudioSettings) -> Unit,
     onInterfaceSettings: (LevyraInterfaceSettings) -> Unit,
+    hiddenPlaylists: List<HiddenHomePlaylist>,
+    onShowPlaylist: (String) -> Unit,
     onClose: () -> Unit
 ) {
     val strings = LocalLevyraStrings.current
@@ -295,6 +300,13 @@ internal fun HomeStudioOverlay(
                     onResetOrder = { pendingRestore = HomeRestoreAction.ResetOrder }
                 )
             }
+            hiddenHomePlaylistItems(
+                playlists = hiddenPlaylists,
+                title = strings.hiddenPlaylists,
+                showLabel = homePlaylistCopy(strings.code).show,
+                tokens = studioTokens,
+                onShow = onShowPlaylist
+            )
             if (showsStyleEditor) {
                 homeStudioAppearanceItems(style, copy) { previewStyle = it }
                 item(key = "studio-sections-label", contentType = "studio-label") {

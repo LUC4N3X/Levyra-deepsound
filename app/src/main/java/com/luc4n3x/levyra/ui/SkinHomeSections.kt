@@ -241,7 +241,7 @@ internal fun SkinCollectionsShelf(title: String, collections: List<StudioCollect
 @Composable
 private fun PrismCollectionFanCard(collection: StudioCollection, tracks: List<Track>, onOpen: (String) -> Unit) {
     Column(
-        Modifier.width(210.dp).levyraPressable(onClick = { onOpen(collection.id) }, onClickLabel = collection.title, role = Role.Button),
+        Modifier.width(210.dp).levyraPressable(onClick = { onOpen(collection.id) }, onLongClick = collection.onLongClick, onClickLabel = collection.title, role = Role.Button),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Box(Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
@@ -264,7 +264,7 @@ private fun PrismCollectionFanCard(collection: StudioCollection, tracks: List<Tr
 private fun TorqueCollectionCard(collection: StudioCollection, tracks: List<Track>, onOpen: (String) -> Unit) {
     Box(
         Modifier.size(204.dp).background(LevyraPanel)
-            .levyraPressable(onClick = { onOpen(collection.id) }, onClickLabel = collection.title, role = Role.Button)
+            .levyraPressable(onClick = { onOpen(collection.id) }, onLongClick = collection.onLongClick, onClickLabel = collection.title, role = Role.Button)
     ) {
         Column(Modifier.fillMaxSize()) {
             tracks.chunked(2).forEach { row ->

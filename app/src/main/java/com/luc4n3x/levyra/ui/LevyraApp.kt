@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.domain.withoutHiddenCollections
 import com.luc4n3x.levyra.ui.automix.AutoMixStudioHost
 import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
@@ -2073,6 +2074,9 @@ fun LevyraApp(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val musicRegionId by viewModel.musicRegionId.collectAsStateWithLifecycle()
     val homeComposition by viewModel.homeComposition.collectAsStateWithLifecycle()
+    val hiddenHomePlaylists by viewModel.hiddenHomePlaylists.collectAsStateWithLifecycle()
+    val hiddenHomePlaylistIds = remember(hiddenHomePlaylists) { hiddenHomePlaylists.mapTo(HashSet()) { it.id } }
+    var hiddenHomePlaylistNotice by remember { mutableStateOf<PlaylistHit?>(null) }
     val preferredAudioLanguage by viewModel.preferredAudioLanguage.collectAsStateWithLifecycle()
     val miniPlayerStudio by viewModel.miniPlayerStudio.collectAsStateWithLifecycle()
     val customThemes by viewModel.customThemes.collectAsStateWithLifecycle()
@@ -2428,6 +2432,8 @@ fun LevyraApp(
         LocalLevyraVisualCapabilities provides visualCapabilities,
         LocalLevyraStrings provides currentStrings,
         LocalCollectionQuickActions provides remember { CollectionQuickActions { collectionQuickTarget = it } },
+        LocalHiddenHomePlaylistIds provides hiddenHomePlaylistIds,
+        LocalMusicRegionId provides musicRegionId,
         LocalLevyraHaptics provides rememberLevyraHaptics(state.interfaceSettings.hapticFeedback),
         LocalLayoutDirection provides layoutDirection,
         LocalNocturneNavigationHeight provides remember { mutableStateOf(64.dp) },
@@ -4091,6 +4097,8 @@ fun LevyraApp(
                     interfaceSettings = state.interfaceSettings,
                     onUpdate = viewModel::setHomeStudioSettings,
                     onInterfaceSettings = viewModel::setInterfaceSettings,
+                    hiddenPlaylists = hiddenHomePlaylists,
+                    onShowPlaylist = viewModel::showHomePlaylist,
                     onClose = viewModel::closeHomeStudio
                 )
                 }
@@ -4215,6 +4223,13 @@ fun LevyraApp(
                 )
             }
 
+            HiddenHomePlaylistNotice(
+                playlist = hiddenHomePlaylistNotice,
+                onUndo = viewModel::showHomePlaylist,
+                onDismiss = { hiddenHomePlaylistNotice = null },
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
+
             collectionQuickTarget?.let { target ->
                 CollectionQuickActionSheet(
                     target = target,
@@ -4224,7 +4239,11 @@ fun LevyraApp(
                         togglePinAlbum = viewModel::toggleSpeedDialAlbum,
                         openPlaylist = viewModel::openPlaylistHit,
                         playPlaylist = viewModel::playPlaylistHit,
-                        downloadPlaylist = viewModel::exportPlaylistHit
+                        downloadPlaylist = viewModel::exportPlaylistHit,
+                        hidePlaylistFromHome = { playlist ->
+                            viewModel.hideHomePlaylist(playlist)
+                            hiddenHomePlaylistNotice = playlist
+                        }
                     ),
                     speedDialPins = state.speedDialPins,
                     animationsEnabled = state.animationsEnabled,
@@ -8832,11 +8851,11 @@ private fun HomeScreen(
         )
     }
     val rawOtherSections = homeDerivedState.otherSections
-    val officialHomeVideos = rememberNewMusicVideos(strings.code)
-    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos)
+    val officialHomeVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
+    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
-        lastHomeVideoTracks.value
+        state.artistExclusions.filterTracks(lastHomeVideoTracks.value)
     } else {
         freshHomeVideoTracks
     }
@@ -8902,8 +8921,10 @@ private fun HomeScreen(
     val spotlightTracks = remember(spotlightCandidates) { spotlightCandidates.map { it.track } }
     val visiblePersonalTracks = homeDerivedState.personalOrbitDisplayTracks
     val curatedShelves = rememberDefaultCuratedShelves(state.selectedChartId)
-    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id) {
+    val hiddenHomePlaylistIds = LocalHiddenHomePlaylistIds.current
+    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id, hiddenHomePlaylistIds) {
         editorialCollections
+            .withoutHiddenCollections(hiddenHomePlaylistIds)
             .map { collection ->
                 val filteredTracks = collection.tracks.filterNot { it.id == spotlightCandidate?.track?.id }
                 collection.copy(tracks = filteredTracks)
@@ -9090,6 +9111,7 @@ private fun HomeScreen(
                                 loading = state.isResolving,
                                 onSelect = viewModel::openHomeChip,
                                 onSettings = viewModel::openSettings,
+                                onSearch = viewModel::openSearch,
                                 moodsSheet = { dismiss -> DefaultMoodsSheet(viewModel, dismiss) }
                             )
                         } else {
@@ -9576,7 +9598,7 @@ private fun HomeScreen(
                             ?.let { ChartMarketDirectory.displayName(it, state.languageCode) }
                             .orEmpty()
                     }
-                    val chartCount = state.charts.size.takeIf { it > 0 }?.coerceAtMost(50) ?: 50
+                    val chartCount = renderSnapshot.chartTitleCount.takeIf { it > 0 } ?: 50
                     HomeSectionLead(compactHome) {
                         HomeSectionInset {
                             ChartMarketHeader(
@@ -9911,7 +9933,7 @@ private fun StudioHomeScreen(
                     countryLabel = state.chartRegions.firstOrNull { it.id == state.selectedChartId }
                         ?.let { region -> "${region.emoji} ${ChartMarketDirectory.displayName(region, state.languageCode)}" }.orEmpty(),
                     charts = if (state.interfaceSettings.showCharts) state.charts else emptyList(),
-                    chartsTitle = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), state.chartRegions.firstOrNull { it.id == state.selectedChartId }?.let { ChartMarketDirectory.displayName(it, state.languageCode) }.orEmpty()),
+                    chartsTitle = strings.chartMarketTitle(renderSnapshot.chartTitleCount, state.chartRegions.firstOrNull { it.id == state.selectedChartId }?.let { ChartMarketDirectory.displayName(it, state.languageCode) }.orEmpty()),
                     listener = HomeListener(state.userName, state.profilePhotoPath, state.profilePhotoVersion, accountAvatarUrl),
                     resonanceTracks = if (state.interfaceSettings.showResonance) resonanceTracks else emptyList(),
                     resonanceComments = state.homeResonanceComments
@@ -9959,6 +9981,7 @@ private fun StudioHomeScreen(
                 homeRefreshing = homeRefreshing,
                 homePullState = homePullState,
                 onPullRefresh = onPullRefresh,
+                exclusions = state.artistExclusions,
                 composition = composedRequest,
                 pins = skinPinnedCards
             )
@@ -10056,11 +10079,11 @@ private fun rememberStudioHomeVideo(
     rawOtherSections: List<com.luc4n3x.levyra.domain.HomeSection>,
     strings: LevyraStrings
 ): Pair<List<Track>, List<IndexedValue<com.luc4n3x.levyra.domain.HomeSection>>> {
-    val officialHomeVideos = rememberNewMusicVideos(strings.code)
-    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos)
+    val officialHomeVideos = rememberNewMusicVideos(strings.code, state.artistExclusions)
+    val freshHomeVideoTracks = rememberHomeVideoTracks(strings.code, state.selectedChartId, officialHomeVideos, state.artistExclusions)
     val lastHomeVideoTracks = remember { mutableStateOf<List<Track>>(emptyList()) }
     val homeVideoTracks = if (freshHomeVideoTracks.isEmpty() && state.isLoadingCharts) {
-        lastHomeVideoTracks.value
+        state.artistExclusions.filterTracks(lastHomeVideoTracks.value)
     } else {
         freshHomeVideoTracks
     }
@@ -10115,8 +10138,10 @@ private fun rememberStudioSpotlight(
         }
     }
     val spotlightTracks = remember(spotlightCandidates) { spotlightCandidates.map { it.track } }
-    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id) {
+    val hiddenHomePlaylistIds = LocalHiddenHomePlaylistIds.current
+    val visibleEditorialCollections = remember(editorialCollections, spotlightCandidate?.track?.id, hiddenHomePlaylistIds) {
         editorialCollections
+            .withoutHiddenCollections(hiddenHomePlaylistIds)
             .map { collection ->
                 val filteredTracks = collection.tracks.filterNot { it.id == spotlightCandidate?.track?.id }
                 collection.copy(tracks = filteredTracks)
@@ -10895,11 +10920,14 @@ private fun LazyListScope.homeStudioSectionEditorialCollections(c: StudioHomeCon
                 item(key = "home-editorial-collections", contentType = "home-collections") {
                     HomeSectionLead(compactHome) {
                         if (homeStyle == HomeStyle.MaterialExpressive || LevyraIsPrism) {
-                            val fans = remember(visibleEditorialCollections, homeCollectionAccents, strings) {
+                            val quickActions = LocalCollectionQuickActions.current
+                            val fans = remember(visibleEditorialCollections, homeCollectionAccents, strings, quickActions) {
                                 visibleEditorialCollections.map { collection ->
+                                    val collectionTitle = homeCollectionTitle(strings, collection)
                                     StudioCollection(
                                         id = collection.id,
-                                        title = homeCollectionTitle(strings, collection),
+                                        title = collectionTitle,
+                                        onLongClick = quickActions?.homeCollection(collection.id, collectionTitle, collection.tracks) { selectedHomeCollectionId = it },
                                         subtitle = collection.tracks.map { it.artist }.distinct().take(2).joinToString(" · "),
                                         tracks = collection.tracks.take(3),
                                         accent = homeCollectionAccents[collection.id]?.first
@@ -11510,7 +11538,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                 StudioChartSection(
                     style = homeStyle,
                     spec = styleSpec,
-                    title = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), marketName),
+                    title = strings.chartMarketTitle(renderSnapshot.chartTitleCount, marketName),
                     tracks = state.charts,
                     currentId = state.currentTrack?.id,
                     isPlaying = state.isPlaying,
@@ -11533,7 +11561,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                         .orEmpty()
                 }
                 MxChartSection(
-                    title = strings.chartMarketTitle(state.charts.size.coerceAtMost(50), marketName),
+                    title = strings.chartMarketTitle(renderSnapshot.chartTitleCount, marketName),
                     tracks = state.charts,
                     currentId = state.currentTrack?.id,
                     isPlaying = state.isPlaying,
@@ -11555,7 +11583,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                             ?.let { ChartMarketDirectory.displayName(it, state.languageCode) }
                             .orEmpty()
                     }
-                    val chartCount = state.charts.size.takeIf { it > 0 }?.coerceAtMost(50) ?: 50
+                    val chartCount = renderSnapshot.chartTitleCount.takeIf { it > 0 } ?: 50
                     HomeSectionLead(compactHome) {
                         HomeSectionInset {
                             ChartMarketHeader(
@@ -12348,6 +12376,7 @@ private fun HomeEditorialCollectionsShelf(
     onOpen: (HomeEditorialCollection) -> Unit
 ) {
     val strings = LocalLevyraStrings.current
+    val quickActions = LocalCollectionQuickActions.current
     Column(verticalArrangement = Arrangement.spacedBy(homeHeaderContentGap())) {
         HomeSectionHeader(
             title = homeCollectionsTitle(strings),
@@ -12406,15 +12435,17 @@ private fun HomeEditorialCollectionsShelf(
                     val artworkTrack = collectionArtworks[collection.id]
                     val (accentStart, accentEnd) = accents[collection.id]
                         ?: exploreEditorialPalette(collection.id)
+                    val collectionTitle = homeCollectionTitle(strings, collection)
                     DiscoveryEditorialCard(
-                        title = homeCollectionTitle(strings, collection),
+                        title = collectionTitle,
                         subtitle = artistLine,
                         artwork = artworkTrack,
                         accentStart = accentStart,
                         accentEnd = accentEnd,
                         artworkShape = homeCollectionArtworkShape(collections.indexOf(collection)),
                         onOpen = { onOpen(collection) },
-                        modifier = Modifier
+                        onLongClick = quickActions?.homeCollection(collection.id, collectionTitle, collection.tracks) { onOpen(collection) },
+                        modifier = homePlaylistItemMotion()
                             .width(cardWidth)
                             .height(cardHeight)
                     )

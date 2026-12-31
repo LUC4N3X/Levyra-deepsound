@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">Automatike</string>
     <string name="tv_mode_always">Gjithmonë</string>
     <string name="tv_mode_never">Asnjëherë</string>
+    <string name="home_playlist_hide">Fshih nga Kreu</string>
+    <string name="home_playlist_hidden">Fshehur nga Kreu</string>
+    <string name="home_playlist_show">Shfaq në Kreu</string>
 </resources>

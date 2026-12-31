@@ -216,6 +216,7 @@ internal fun DiscoveryEditorialCard(
     subtitle: String,
     artwork: Track?,
     onOpen: () -> Unit,
+    onLongClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     accentStart: Color = Color(0xFF7C3AED),
     accentEnd: Color = Color(0xFF4C1D95),
@@ -224,11 +225,11 @@ internal fun DiscoveryEditorialCard(
     val colors = MaterialTheme.colorScheme
     val isLight = LevyraIsLight
     if (com.luc4n3x.levyra.ui.theme.LevyraIsPrism) {
-        PrismCollectionCard(title, subtitle, artwork, onOpen, modifier)
+        PrismCollectionCard(title, subtitle, artwork, onOpen, onLongClick, modifier)
         return
     }
     if (LevyraIsNocturne) {
-        NocturneCollectionCard(title, subtitle, artwork, onOpen, modifier)
+        NocturneCollectionCard(title, subtitle, artwork, onOpen, onLongClick, modifier)
         return
     }
     val tonal = remember(accentStart, isLight) {
@@ -255,6 +256,7 @@ internal fun DiscoveryEditorialCard(
             .background(contrastPalette.start)
             .levyraPressable(
                 onClick = onOpen,
+                onLongClick = onLongClick,
                 interactionSource = interaction,
                 role = Role.Button,
                 pressedScale = LevyraPressScale.Tile

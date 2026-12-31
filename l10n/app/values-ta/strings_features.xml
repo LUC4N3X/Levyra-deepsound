@@ -1429,4 +1429,7 @@
     <string name="tv_mode_auto">தானியங்கு</string>
     <string name="tv_mode_always">எப்போதும்</string>
     <string name="tv_mode_never">ஒருபோதும் இல்லை</string>
+    <string name="home_playlist_hide">முகப்பிலிருந்து மறை</string>
+    <string name="home_playlist_hidden">முகப்பிலிருந்து மறைக்கப்பட்டது</string>
+    <string name="home_playlist_show">முகப்பில் காட்டு</string>
 </resources>

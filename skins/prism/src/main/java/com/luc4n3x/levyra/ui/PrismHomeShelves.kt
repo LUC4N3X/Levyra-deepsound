@@ -135,7 +135,7 @@ internal fun PrismCuratedAndReleases(viewModel: HomeViewModel, inset: Dp, showRe
             }
             LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 items(tiles, key = { it.key }, contentType = { "prism-curated" }) { tile ->
-                    PrismCuratedTile(tile, Modifier.size(PrismCuratedWidth, PrismCuratedHeight)) { tile.playlist?.let(viewModel::openPlaylistHit) }
+                    PrismCuratedTile(tile, homePlaylistItemMotion().size(PrismCuratedWidth, PrismCuratedHeight)) { tile.playlist?.let(viewModel::openPlaylistHit) }
                 }
             }
         }
@@ -157,7 +157,7 @@ internal fun PrismCuratedTile(tile: YoutubeMusicHomeItem, modifier: Modifier, on
     val shape = PrismDesign.cut(22.dp)
     Box(
         modifier.clip(shape).background(LevyraBlack)
-            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+            .levyraPressable(onClick = onOpen, role = Role.Button, pressedScale = LevyraPressScale.Tile, onLongClick = homePlaylistLongClick(tile))
             .semantics(mergeDescendants = true) { contentDescription = tile.title }
     ) {
         PrismSplitArtwork(tile.thumbnailUrl, Modifier.fillMaxSize().clearAndSetSemantics { })

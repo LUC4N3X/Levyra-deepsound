@@ -132,7 +132,9 @@ internal fun QobuzHomeContent(
     val copy = remember(strings.code) { LevyraQobuzSkinStrings.forCode(strings.code) }
     val discover = viewModel<QobuzDiscoverViewModel>()
     val homeRadio = LocalHomeRadio.current
-    val feed by discover.state.collectAsStateWithLifecycle()
+    val loadedFeed by discover.state.collectAsStateWithLifecycle()
+    val hiddenIds = LocalHiddenHomePlaylistIds.current
+    val feed = remember(loadedFeed, hiddenIds) { loadedFeed.withoutHiddenPlaylists(hiddenIds) }
     val playlist by discover.playlist.collectAsStateWithLifecycle()
     val locale = remember(strings.code, extras.chartCountry) { QobuzStore.locale(strings.code, extras.chartCountry) }
     val feedActive = composition?.showsSkinFeed != false

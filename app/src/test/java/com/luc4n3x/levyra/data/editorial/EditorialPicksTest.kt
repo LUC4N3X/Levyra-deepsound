@@ -210,4 +210,16 @@ class EditorialPicksTest {
         assertEquals("abcd", Buffer().writeUtf8("abcd").asResponseBody(contentLength = -1L).bytesWithin(4)?.decodeToString())
         assertNull(Buffer().writeUtf8("abcde").asResponseBody(contentLength = -1L).bytesWithin(4))
     }
+
+    @Test
+    fun contentCountryWinsOverTheLanguage() {
+        fun territory(code: String, country: String, pick: EditorialPick) =
+            EditorialPickCatalog.sources(code, country).single { it.pick == pick }.territory
+        assertEquals(EditorialTerritory.IT, territory("en", "it", EditorialPick.Viral))
+        assertEquals(EditorialTerritory.GB, territory("hi", "gb", EditorialPick.Viral))
+        assertEquals(EditorialTerritory.US, territory("en", "us", EditorialPick.Happy))
+        assertEquals(EditorialTerritory.GB, territory("hi", "us", EditorialPick.Fresh))
+        assertEquals(EditorialTerritory.ES, territory("es", "mx", EditorialPick.Viral))
+        assertEquals(EditorialPickCatalog.sources("hi"), EditorialPickCatalog.sources("hi", ""))
+    }
 }

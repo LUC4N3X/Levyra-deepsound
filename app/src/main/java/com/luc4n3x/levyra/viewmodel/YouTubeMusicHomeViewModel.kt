@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.luc4n3x.levyra.data.YoutubeMusicMoodPlaylist
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.domain.LevyraMusicRegion
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicAccountRepository
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicMixes
 import com.luc4n3x.levyra.data.youtubemusic.isYoutubeMusicGeneratedMix
@@ -50,6 +51,16 @@ data class YouTubeMusicHomeUiState(
         }
 
     val canLoadMore: Boolean get() = continuation.isNotBlank() && pages < MAX_HOME_PAGES && !loading && !loadingMore
+
+    internal fun withMainFeed(feed: YoutubeMusicHomeFeed, sameSource: Boolean): YouTubeMusicHomeUiState = copy(
+        chips = feed.chips.ifEmpty { chips },
+        shelves = feed.shelves.ifEmpty { shelves },
+        discovery = if (sameSource || feed.shelves.isEmpty()) discovery else emptyList(),
+        continuation = feed.continuation,
+        pages = 1,
+        loading = false,
+        failed = feed.shelves.isEmpty() && shelves.isEmpty()
+    )
 }
 
 private const val MAX_HOME_PAGES = 6
@@ -72,13 +83,16 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     private var previewGeneration = 0L
     private var job: Job? = null
     private var generation = 0L
+    private var region: String? = LevyraMusicRegion.AUTO
+    private var shownRegion = LevyraMusicRegion.AUTO
 
     fun load(language: String, force: Boolean = false, browseId: String = HOME_BROWSE_ID) {
         val current = _state.value
-        val same = current.language == language && current.browseId == browseId
+        val samePage = current.language == language && current.browseId == browseId
+        val same = samePage && region == LevyraMusicRegion.selectedId
         if (!force && same && (current.loading || current.shelves.isNotEmpty())) return
         if (force) refreshGeneratedMixes()
-        fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, browseId = browseId)
+        fetch(language, current.selectedChip.takeIf { same }.orEmpty(), keepChips = same, keepShelves = samePage, browseId = browseId)
     }
 
     fun requestPreview(playlistId: String) {
@@ -124,7 +138,7 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
     fun selectChip(params: String) {
         val current = _state.value
         val next = if (current.selectedChip == params) "" else params
-        fetch(current.language, next, keepChips = true, browseId = current.browseId)
+        fetch(current.language, next, keepChips = true, keepShelves = next == current.selectedChip, browseId = current.browseId)
     }
 
     fun loadMore() {
@@ -148,33 +162,30 @@ class YouTubeMusicHomeViewModel(application: Application) : AndroidViewModel(app
         }
     }
 
-    private fun fetch(language: String, chip: String, keepChips: Boolean, browseId: String) {
+    private fun fetch(language: String, chip: String, keepChips: Boolean, keepShelves: Boolean, browseId: String) {
         job?.cancel()
         val requestGeneration = ++generation
+        val requestRegion = LevyraMusicRegion.selectedId
+        region = requestRegion
         _state.update { state ->
             YouTubeMusicHomeUiState(
                 language = language,
                 browseId = browseId,
                 chips = if (keepChips) state.chips else emptyList(),
                 selectedChip = chip,
-                shelves = if (keepChips && state.selectedChip == chip) state.shelves else emptyList(),
-                discovery = if (keepChips && state.selectedChip == chip) state.discovery else emptyList(),
+                shelves = if (keepShelves) state.shelves else emptyList(),
+                discovery = if (keepShelves) state.discovery else emptyList(),
                 loading = true
             )
         }
         job = viewModelScope.launch {
             val feed = request(language, chip, "", browseId)
-            _state.update { state ->
-                if (generation != requestGeneration) return@update state
-                state.copy(
-                    chips = feed.chips.ifEmpty { state.chips },
-                    shelves = feed.shelves.ifEmpty { state.shelves },
-                    continuation = feed.continuation,
-                    pages = 1,
-                    loading = false,
-                    failed = feed.shelves.isEmpty() && state.shelves.isEmpty()
-                )
-            }
+            if (generation != requestGeneration) return@launch
+            val sameSource = shownRegion == requestRegion
+            val sourceFailed = !sameSource && feed.shelves.isEmpty()
+            if (sourceFailed) region = null else shownRegion = requestRegion
+            _state.update { state -> state.withMainFeed(feed, sameSource) }
+            if (sourceFailed && _state.value.shelves.isNotEmpty()) return@launch
             if (chip.isBlank()) discoverySource(browseId)?.let { source -> appendDiscovery(language, requestGeneration, source) }
         }
     }
