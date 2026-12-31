@@ -4223,7 +4223,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val track = snapshot.currentTrack
         val activeStrategy = track?.let { resolver.activeStrategyFor(it, snapshot.isVideoMode) }.orEmpty()
         val activeResolution = track?.let { resolver.activeResolutionFor(it, snapshot.isVideoMode) }.orEmpty()
-        return reader.capture(track, activeStrategy, activeResolution, resolver.recentResolutions())
+        return reader.capture(track, snapshot.isVideoMode, activeStrategy, activeResolution, resolver.recentResolutions())
     }
 
     fun refreshPlaybackDiagnostics(): String {

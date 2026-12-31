@@ -304,11 +304,12 @@ internal class PlaybackDiagnosticsReader(context: Context) {
 
     suspend fun capture(
         fallbackTrack: Track? = null,
+        fallbackVideoMode: Boolean = false,
         activeStrategy: String = "",
         activeResolution: String = "",
         recentResolutions: List<PlaybackResolution> = emptyList()
     ): PlaybackDiagnosticSnapshot {
-        val playerState = withContext(Dispatchers.Main.immediate) { capturePlayerState(fallbackTrack) }
+        val playerState = withContext(Dispatchers.Main.immediate) { capturePlayerState(fallbackTrack, fallbackVideoMode) }
         val now = System.currentTimeMillis()
         return withContext(Dispatchers.IO) {
             val strategies = readStrategyHealth(playerState.videoMode, now)
@@ -353,7 +354,7 @@ internal class PlaybackDiagnosticsReader(context: Context) {
         }
     }
 
-    private fun capturePlayerState(fallbackTrack: Track?): PlayerDiagnosticState {
+    private fun capturePlayerState(fallbackTrack: Track?, fallbackVideoMode: Boolean): PlayerDiagnosticState {
         val player = PlaybackService.activePlayer
         val item = player?.currentMediaItem
         val extras = item?.mediaMetadata?.extras
@@ -361,7 +362,11 @@ internal class PlaybackDiagnosticsReader(context: Context) {
         val duration = player?.duration?.takeIf { it != C.TIME_UNSET && it >= 0L }
             ?: fallbackTrack?.durationMs?.coerceAtLeast(0L)
             ?: 0L
-        val videoMode = extras?.getBoolean(PlaybackService.EXTRA_VIDEO_MODE, false) ?: false
+        val videoMode = if (item == null) {
+            fallbackVideoMode
+        } else {
+            extras?.getBoolean(PlaybackService.EXTRA_VIDEO_MODE, false) == true
+        }
         val identity = fallbackTrack?.let { track ->
             val url = if (videoMode) track.videoStreamUrl.ifBlank { track.streamUrl } else track.streamUrl
             url.takeIf(String::isNotBlank)?.let(YoutubeStreamClientIdentityRegistry::find)

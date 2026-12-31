@@ -1844,7 +1844,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 resolutionLog.record(
                     resolutionId,
                     strategy.name,
-                    PlaybackStrategyAttempt("success", elapsedMs, resolved.resolvedClient())
+                    PlaybackStrategyAttempt(ATTEMPT_SUCCESS, elapsedMs, resolved.resolvedClient())
                 )
                 RuntimeHooks.resolver(
                     mode = RuntimeSignal.MODE_AUDIO,
@@ -2037,7 +2037,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             resolutionLog.record(
                 resolutionId,
                 strategy.name,
-                PlaybackStrategyAttempt("success", elapsedMs, resolved.resolvedClient())
+                PlaybackStrategyAttempt(ATTEMPT_SUCCESS, elapsedMs, resolved.resolvedClient())
             )
             RuntimeHooks.resolver(
                 mode = RuntimeSignal.MODE_VIDEO,
@@ -2726,10 +2726,12 @@ class PlaybackResolver private constructor(private val context: Context) {
     ): Track? {
         val candidates = findAlternativeAudioCandidates(track)
         if (candidates.isEmpty()) return null
+        val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         for (candidate in candidates) {
             val localErrors = Collections.synchronizedList(mutableListOf<String>())
             val resolved = runCatchingPreservingCancellation { resolveCandidate(candidate, localErrors) }.getOrNull()
             if (resolved != null && !isResolvedPlaybackFallbackDurationCompatible(track, resolved)) {
+                resolutionLog.rejectLastSuccess(resolutionId, "duration_mismatch")
                 errors += "Fallback ${candidate.id}: resolved duration ${resolved.durationMs}ms does not match ${track.durationMs}ms"
                 continue
             }
@@ -2763,6 +2765,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                     playbackManifest = resolved.playbackManifest
                 )
             }
+            if (resolved != null) resolutionLog.rejectLastSuccess(resolutionId, "not_playable")
             localErrors.firstOrNull()?.takeIf { it.isNotBlank() }?.let { errors += "Fallback ${candidate.id}: $it" }
         }
         return null

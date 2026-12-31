@@ -15,6 +15,7 @@ private const val RESOLUTION_ID_CHARS = 8
 internal const val RESOLUTION_MODE_AUDIO = "audio"
 internal const val RESOLUTION_MODE_VIDEO = "video"
 internal const val NO_SAVED_SOURCE = "no_usable_saved_source"
+internal const val ATTEMPT_SUCCESS = "success"
 
 internal class PlaybackAttribution(
     val resolutionId: String,
@@ -99,6 +100,13 @@ internal class PlaybackResolutionLog {
         resolutions[index] = resolution.copy(attempts = resolution.attempts + (strategy to attempt))
     }
 
+    @Synchronized
+    fun rejectLastSuccess(id: String, reason: String) {
+        val attempts = resolutions.firstOrNull { it.id == id }?.attempts ?: return
+        val (strategy, attempt) = attempts.entries.lastOrNull { it.value.outcome == ATTEMPT_SUCCESS } ?: return
+        record(id, strategy, attempt.copy(outcome = reason))
+    }
+
     suspend fun <T : Any> resolveSearchResult(
         resultNumber: Int,
         strategies: List<PlaybackAudioStrategy>,
@@ -116,7 +124,7 @@ internal class PlaybackResolutionLog {
             val resolved = withContext(PlaybackAttribution(resolutionId, label)) { attempt(strategy) }
             val latencyMs = (System.nanoTime() - startedAt) / 1_000_000L
             if (resolved != null) {
-                record(resolutionId, label, PlaybackStrategyAttempt("success", latencyMs, clientOf(resolved)))
+                record(resolutionId, label, PlaybackStrategyAttempt(ATTEMPT_SUCCESS, latencyMs, clientOf(resolved)))
                 return resolved
             }
             val failureKind = playbackStrategyFailureKind(strategy.name, lastErrorSince(errors, errorsBefore))

@@ -156,7 +156,10 @@ class PlaybackDiagnosticsTest {
         }
 
         val resolved = withContext(PlaybackAttribution(id, "SEARCH")) {
-            searchResult(1, playable = null) ?: searchResult(2, playable = PlaybackAudioStrategy.REEL_AUDIO)
+            searchResult(1, playable = null)
+            searchResult(2, playable = PlaybackAudioStrategy.DIRECT)
+            log.rejectLastSuccess(id, "duration_mismatch")
+            searchResult(3, playable = PlaybackAudioStrategy.REEL_AUDIO)
         }
 
         val report = hostileSnapshot().copy(resolutions = log.recent()).safeReport()
@@ -167,7 +170,10 @@ class PlaybackDiagnosticsTest {
             "SEARCH#1:REEL_AUDIO Forbidden ms",
             "SEARCH#1:DIRECT Forbidden ms",
             "SEARCH#2:PERSISTED no_usable_saved_source ms",
-            "SEARCH#2:REEL_AUDIO success ms VISIONOS"
+            "SEARCH#2:REEL_AUDIO Forbidden ms",
+            "SEARCH#2:DIRECT duration_mismatch ms VISIONOS",
+            "SEARCH#3:PERSISTED no_usable_saved_source ms",
+            "SEARCH#3:REEL_AUDIO success ms VISIONOS"
         )
         assertEquals("stream", resolved)
         assertEquals(expected, rows)
