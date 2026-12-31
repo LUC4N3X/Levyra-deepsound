@@ -112,7 +112,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -193,7 +195,8 @@ internal fun PlayerDeckSheet(
     onSelectReactiveAuraIntensity: (Int) -> Unit = {},
     showVolumeBarFor: (PlayerVisualMode) -> Boolean = { false },
     volumeBar: Boolean = true,
-    onVolumeBar: (Boolean) -> Unit = {}
+    onVolumeBar: (Boolean) -> Unit = {},
+    comments: Boolean = true
 ) {
     val strings = LocalLevyraStrings.current
     PlayerSheetFrame(
@@ -239,7 +242,9 @@ internal fun PlayerDeckSheet(
                 pageCount = { PlayerDeckOrder.size }
             )
             PlayerDeckStageTitle(PlayerDeckOrder[pagerState.currentPage], chrome, surfaces, animated)
-            PlayerDeckFan(pagerState, selected, track, artworkUrl, accent, chrome, surfaces, animated, volumeBar, onSelect)
+            CompositionLocalProvider(LocalPreviewCommentsShown provides comments) {
+                PlayerDeckFan(pagerState, selected, track, artworkUrl, accent, chrome, surfaces, animated, volumeBar, onSelect)
+            }
             Spacer(Modifier.height(LevyraPlayerDesign.SpaceSm))
             AnimatedVisibility(
                 visible = showBackgroundFor(PlayerDeckOrder[pagerState.currentPage]),
@@ -833,8 +838,11 @@ private fun PreviewTimes(ink: Color) {
     }
 }
 
+private val LocalPreviewCommentsShown = staticCompositionLocalOf { true }
+
 @Composable
 private fun PreviewComments(ink: Color) {
+    if (!LocalPreviewCommentsShown.current) return
     Row(
         modifier = Modifier.fillMaxWidth().height(9.dp),
         verticalAlignment = Alignment.CenterVertically

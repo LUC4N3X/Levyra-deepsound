@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">स्वचालित मोड बहाल करें</string>
     <string name="playback_buffer_start">शुरुआती बफ़र</string>
     <string name="playback_buffer_title">प्लेबैक बफ़र</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">प्लेयर स्क्रीन पर टिप्पणियों की लाइन दिखाएं</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

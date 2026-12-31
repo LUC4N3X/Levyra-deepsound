@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Gendan automatisk</string>
     <string name="playback_buffer_start">Startbuffer</string>
     <string name="playback_buffer_title">Afspilningsbuffer</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Vis kommentarlinjen på afspillerskærmen</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

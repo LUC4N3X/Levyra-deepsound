@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">स्वयंचलित पुनर्संचयित करा</string>
     <string name="playback_buffer_start">स्टार्टअप बफर</string>
     <string name="playback_buffer_title">प्लेबॅक बफर</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">प्लेअर स्क्रीनवर टिप्पण्यांची ओळ दाखवा</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">प्लेलिस्टमध्ये अल्बम जोडा</string>
     <string name="playlist_album_add_failed">अल्बम जोडू शकलो नाही</string>

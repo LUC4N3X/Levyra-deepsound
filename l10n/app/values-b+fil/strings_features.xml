@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Ibalik ang awtomatiko</string>
     <string name="playback_buffer_start">Panimulang buffer</string>
     <string name="playback_buffer_title">Buffer ng playback</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Ipakita ang linya ng mga komento sa screen ng player</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

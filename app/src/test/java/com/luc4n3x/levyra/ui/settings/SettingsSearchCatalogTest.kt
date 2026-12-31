@@ -65,6 +65,7 @@ class SettingsSearchCatalogTest {
         assertEquals("content.excluded_artists", topId("excluded artists"))
         assertEquals("smart_listening.bluetooth_resume", topId("bluetooth"))
         assertEquals("player.jam", topId("jam"))
+        assertEquals("player.comments", topId("comments"))
         assertEquals("ambient", index.search("ambient").first().categoryId)
         assertEquals("system.device_integration", topId("autostart"))
     }

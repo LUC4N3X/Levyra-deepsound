@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">恢復自動模式</string>
     <string name="playback_buffer_start">啟動緩衝</string>
     <string name="playback_buffer_title">播放緩衝區</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">在播放器畫面顯示留言列</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

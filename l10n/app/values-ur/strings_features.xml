@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">خودکار بحال کریں۔</string>
     <string name="playback_buffer_start">اسٹارٹ اپ بفر</string>
     <string name="playback_buffer_title">پلے بیک بفر</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">پلیئر اسکرین پر تبصروں کی لائن دکھائیں</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">پلے لسٹ میں البم شامل کریں۔</string>
     <string name="playlist_album_add_failed">البم شامل نہیں کیا جا سکا</string>

@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Gjenopprett automatisk</string>
     <string name="playback_buffer_start">Oppstartsbuffer</string>
     <string name="playback_buffer_title">Avspillingsbuffer</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Vis kommentarlinjen på spillerskjermen</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

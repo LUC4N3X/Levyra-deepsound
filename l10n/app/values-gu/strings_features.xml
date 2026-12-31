@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">સ્વચાલિત પુનઃસ્થાપિત કરો</string>
     <string name="playback_buffer_start">સ્ટાર્ટઅપ બફર</string>
     <string name="playback_buffer_title">પ્લેબેક બફર</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">પ્લેયર સ્ક્રીન પર ટિપ્પણીઓની લાઇન બતાવો</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">પ્લેલિસ્ટમાં આલ્બમ ઉમેરો</string>
     <string name="playlist_album_add_failed">આલ્બમ ઉમેરી શકાયું નથી</string>

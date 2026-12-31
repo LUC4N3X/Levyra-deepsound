@@ -264,6 +264,15 @@ class LevyraPreferencesDefaultsTest {
     }
 
     @Test
+    fun playerCommentsStayVisibleForOldBackupsAndRoundTripWhenHidden() {
+        assertTrue(LevyraInterfaceSettings().playerComments)
+        assertTrue(backupInterfaceSettingsFromJson(JSONObject()).playerComments)
+
+        val hidden = LevyraInterfaceSettings(playerComments = false)
+        assertFalse(backupInterfaceSettingsFromJson(backupInterfaceSettingsToJson(hidden)).playerComments)
+    }
+
+    @Test
     fun defaultPlayerVisualModeIsFlow() {
         assertEquals(PlayerVisualMode.Flow, LevyraInterfaceSettings().playerVisualMode)
         assertFalse(LevyraInterfaceSettings().motionArtworkWifiOnly)

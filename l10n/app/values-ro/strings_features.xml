@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Restabilește modul automat</string>
     <string name="playback_buffer_start">Tampon la pornire</string>
     <string name="playback_buffer_title">Memorie tampon pentru redare</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Afișează rândul de comentarii pe ecranul playerului</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

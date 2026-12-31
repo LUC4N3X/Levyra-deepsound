@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">שחזור מצב אוטומטי</string>
     <string name="playback_buffer_start">מאגר התחלה</string>
     <string name="playback_buffer_title">מאגר הפעלה</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">הצגת שורת התגובות במסך הנגן</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

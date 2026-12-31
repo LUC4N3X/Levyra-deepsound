@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Відновити автоматичний режим</string>
     <string name="playback_buffer_start">Початковий буфер</string>
     <string name="playback_buffer_title">Буфер відтворення</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Показувати рядок коментарів на екрані плеєра</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

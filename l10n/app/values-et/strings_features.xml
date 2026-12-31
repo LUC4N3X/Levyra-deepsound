@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Taasta automaatne</string>
     <string name="playback_buffer_start">Käivituspuhver</string>
     <string name="playback_buffer_title">Taasesituse puhver</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Näita kommentaaride rida mängija ekraanil</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

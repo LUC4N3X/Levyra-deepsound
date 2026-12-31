@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Palauta automaattinen</string>
     <string name="playback_buffer_start">Käynnistyspuskuri</string>
     <string name="playback_buffer_title">Toistopuskuri</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Näytä kommenttirivi soittimen näytöllä</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

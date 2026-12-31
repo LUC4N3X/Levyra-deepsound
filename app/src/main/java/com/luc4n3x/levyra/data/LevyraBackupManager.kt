@@ -2218,6 +2218,7 @@ internal fun backupInterfaceSettingsToJson(value: LevyraInterfaceSettings): JSON
     .put("reactiveAuraPreset", value.reactiveAuraPreset.name)
     .put("reactiveAuraIntensity", value.reactiveAuraIntensity)
     .put("playerVolumeBar", value.playerVolumeBar)
+    .put("playerComments", value.playerComments)
     .put("playerColorMode", value.playerColorMode.name)
     .put("playerColorAccent", value.playerColorAccent)
 
@@ -2314,6 +2315,7 @@ internal fun backupInterfaceSettingsFromJson(
             LevyraInterfaceSettings.DEFAULT_REACTIVE_AURA_INTENSITY
         ),
         playerVolumeBar = json.optBoolean("playerVolumeBar", true),
+        playerComments = json.optBoolean("playerComments", true),
         playerColorMode = PlayerColorMode.from(json.optString("playerColorMode")),
         playerColorAccent = json.optInt("playerColorAccent", PlayerColorMode.DEFAULT_ACCENT)
     ).normalized()

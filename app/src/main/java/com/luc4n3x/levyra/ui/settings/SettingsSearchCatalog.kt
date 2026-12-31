@@ -19,6 +19,7 @@ import com.luc4n3x.levyra.ui.i18n.floatingNav
 import com.luc4n3x.levyra.ui.i18n.floatingPlayerCopy
 import com.luc4n3x.levyra.ui.i18n.musicRegionCopy
 import com.luc4n3x.levyra.ui.i18n.parametricEqCopy
+import com.luc4n3x.levyra.ui.i18n.playerCommentsSubtitle
 import com.luc4n3x.levyra.ui.i18n.localModeCopy
 import com.luc4n3x.levyra.ui.i18n.preferLocalAudioCopy
 import com.luc4n3x.levyra.ui.i18n.smartOfflineCopy
@@ -158,6 +159,7 @@ private fun MutableList<SettingsSearchEntry>.playerEntries(
     entry("player.enhance_video_metadata", strings.enhanceVideoMetadata, strings.enhanceVideoMetadataSubtitle, "video metadata", categories.player)
     entry("audio.skip_silence", strings.skipSilence, strings.skipSilenceSubtitle, "silence skip", categories.audio)
     entry("player.keep_screen_on", strings.keepScreenOn, strings.keepScreenOnSubtitle, "keep screen awake display timeout sleep", categories.player)
+    entry("player.comments", strings.commentsLabel, playerCommentsSubtitle(strings.code), "comments line hide show clean player", categories.player)
     if (floatingPlayerAvailable) {
         val floatingPlayer = floatingPlayerCopy(strings.code)
         entry("player.floating_player", floatingPlayer.title, floatingPlayer.subtitle, "floating player overlay bubble popup other apps", categories.player)

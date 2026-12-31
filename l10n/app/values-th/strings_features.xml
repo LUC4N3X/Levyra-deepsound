@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">คืนค่าอัตโนมัติ</string>
     <string name="playback_buffer_start">บัฟเฟอร์เริ่มต้น</string>
     <string name="playback_buffer_title">บัฟเฟอร์การเล่น</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">แสดงแถวความคิดเห็นบนหน้าจอเครื่องเล่น</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

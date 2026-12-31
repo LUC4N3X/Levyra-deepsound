@@ -279,6 +279,7 @@ data class LevyraInterfaceSettings(
     val reactiveAuraPreset: ReactiveAuraPreset = ReactiveAuraPreset.Recommended,
     val reactiveAuraIntensity: Int = DEFAULT_REACTIVE_AURA_INTENSITY,
     val playerVolumeBar: Boolean = true,
+    val playerComments: Boolean = true,
     val playerColorMode: PlayerColorMode = PlayerColorMode.Dynamic,
     val playerColorAccent: Int = PlayerColorMode.DEFAULT_ACCENT,
     val librarySort: LibrarySort = LibrarySort.Recent,
