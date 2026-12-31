@@ -57,7 +57,7 @@ class PlaylistStore(context: Context) {
     }
 
     suspend fun loadAll(): List<Playlist> = withContext(Dispatchers.IO) {
-        runCatching {
+        runCatchingPreservingCancellation {
             val tagsByPlaylist = tagAssignments()
             dao.allPlaylists().map { entity ->
                 val content = content(entity.id)
@@ -143,7 +143,7 @@ class PlaylistStore(context: Context) {
     }
 
     suspend fun allTags(): List<PlaylistTag> = withContext(Dispatchers.IO) {
-        runCatching { tagsDao.allTags().map { it.toDomain() } }
+        runCatchingPreservingCancellation { tagsDao.allTags().map { it.toDomain() } }
             .onFailure { Timber.w(it, "Playlist tag load failed") }
             .getOrDefault(emptyList())
     }
@@ -312,16 +312,6 @@ class PlaylistStore(context: Context) {
                 if (previous?.coverMode == PlaylistCoverMode.CUSTOM.name) coverStore.delete(previous.coverUrl)
             }
         }
-    }
-
-    suspend fun addTrack(playlistId: String, track: Track) = withContext(Dispatchers.IO) {
-        val now = System.currentTimeMillis()
-        if (track.id.isBlank() || track.title.isBlank()) return@withContext
-        if (dao.tracksOf(playlistId).any { it.trackId == track.id }) return@withContext
-        val nextPos = dao.nextPosition(playlistId)
-        dao.insertTracks(listOf(track.toPlaylistTrackEntity(playlistId, nextPos, now)))
-        val cover = track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }
-        if (cover.isNotBlank()) dao.updateAutomaticCover(playlistId, cover, now) else dao.touch(playlistId, now)
     }
 
     suspend fun appendToStablePlaylist(playlistId: String, name: String, track: Track): Boolean = withContext(Dispatchers.IO) {

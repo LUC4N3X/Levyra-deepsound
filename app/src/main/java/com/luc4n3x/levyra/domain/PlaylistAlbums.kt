@@ -47,6 +47,13 @@ fun Playlist.containsAlbum(album: AlbumHit): Boolean {
     return identity.isNotBlank() && albums.any { it.identityKey == identity }
 }
 
+fun Playlist.containsTracks(wanted: List<Track>): Boolean {
+    val ids = wanted.map { it.id }.filter(String::isNotBlank)
+    return ids.isNotEmpty() && tracks.mapTo(hashSetOf()) { it.id }.containsAll(ids)
+}
+
+fun List<Playlist>.orderedLike(ids: List<String>): List<Playlist> = sortedBy { ids.indexOf(it.id) }
+
 fun mergePlaylistItems(tracks: List<Track>, albums: List<PlaylistAlbumEntry>): List<PlaylistItem> {
     if (albums.isEmpty()) return tracks.map(PlaylistItem::Song)
     val anchored = albums.sortedBy { it.trackOffset.coerceIn(0, tracks.size) }

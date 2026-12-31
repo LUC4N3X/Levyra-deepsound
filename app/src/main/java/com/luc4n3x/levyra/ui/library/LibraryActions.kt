@@ -10,8 +10,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.luc4n3x.levyra.ui.components.LevyraExpressiveIconButton
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -39,8 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -602,96 +598,6 @@ internal fun LibraryEmpty(
             )
         }
     }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-internal fun AddTracksToPlaylistDialog(
-    tracks: List<Track>,
-    playlists: List<Playlist>,
-    onDismiss: () -> Unit,
-    onAdd: (String) -> Unit,
-    onCreate: (String) -> Unit,
-    title: String? = null,
-    unavailablePlaylistIds: Set<String> = emptySet(),
-    unavailableLabel: String = ""
-) {
-    val strings = LocalLevyraStrings.current
-    var creating by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
-    var submitting by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title ?: "${strings.addToPlaylist} · ${strings.formatTrackCount(tracks.size)}") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                if (creating) {
-                    OutlinedTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
-                        label = { Text(strings.playlistName) }
-                    )
-                } else {
-                    TextButton(onClick = { creating = true }, enabled = !submitting) {
-                        Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null)
-                        Spacer(Modifier.width(7.dp))
-                        Text(strings.createNewPlaylist)
-                    }
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        items(playlists, key = { it.id }, contentType = { "LibraryActions-playlists" }) { playlist ->
-                            val unavailable = playlist.id in unavailablePlaylistIds
-                            Surface(
-                                color = Color.Transparent,
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth().combinedClickable(
-                                    enabled = !submitting && !unavailable,
-                                    onClick = {
-                                        submitting = true
-                                        onAdd(playlist.id)
-                                    }
-                                )
-                            ) {
-                                Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.AutoMirrored.Rounded.QueueMusic, contentDescription = null, tint = LevyraMuted)
-                                    Spacer(Modifier.width(10.dp))
-                                    Text(
-                                        playlist.name,
-                                        color = if (unavailable) LevyraMuted else LevyraText,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (unavailable && unavailableLabel.isNotBlank()) {
-                                        Spacer(Modifier.width(8.dp))
-                                        Text(unavailableLabel, color = LevyraMuted, fontSize = 12.sp, maxLines = 1)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            if (creating) {
-                TextButton(
-                    onClick = {
-                        if (name.isNotBlank() && !submitting) {
-                            submitting = true
-                            onCreate(name.trim())
-                        }
-                    },
-                    enabled = name.isNotBlank() && !submitting
-                ) { Text(strings.create) }
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(strings.close) } }
-    )
 }
 
 @Composable

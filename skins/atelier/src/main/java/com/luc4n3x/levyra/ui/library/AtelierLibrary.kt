@@ -548,14 +548,8 @@ private fun AtelierLibraryDialogs(
             tracks = addTracks(),
             playlists = playlists,
             onDismiss = onClearAddTracks,
-            onAdd = { playlistId ->
-                viewModel.addTracksToPlaylist(playlistId, addTracks())
-                onClearAddTracks()
-            },
-            onCreate = { name ->
-                viewModel.createPlaylistWithTracks(name, addTracks())
-                onClearAddTracks()
-            }
+            onAdd = { playlistId -> viewModel.addTracksToPlaylist(playlistId, addTracks()) },
+            onCreate = { name -> viewModel.createPlaylistWithTracks(name, addTracks()) }
         )
     }
     deletingPlaylist?.let { playlist ->

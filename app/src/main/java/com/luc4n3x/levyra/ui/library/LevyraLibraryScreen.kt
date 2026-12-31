@@ -1928,12 +1928,10 @@ private fun LevyraLibraryBrowseScreen(
             onDismiss = { addToPlaylistTracks = emptyList() },
             onAdd = { playlistId ->
                 viewModel.addTracksToPlaylist(playlistId, addToPlaylistTracks)
-                addToPlaylistTracks = emptyList()
                 selectedKeys = emptySet()
             },
             onCreate = { name ->
                 viewModel.createPlaylistWithTracks(name, addToPlaylistTracks)
-                addToPlaylistTracks = emptyList()
                 selectedKeys = emptySet()
             }
         )
@@ -2029,7 +2027,7 @@ internal fun LevyraPlaylistDetailScreen(
     var renameDialog by remember { mutableStateOf(false) }
     var tagEditorOpen by remember(playlist.id) { mutableStateOf(false) }
     var itemsToRemove by remember(playlist.id) { mutableStateOf<List<PlaylistItem>>(emptyList()) }
-    var addTracksDialog by remember { mutableStateOf(false) }
+    var addToPlaylistTracks by remember { mutableStateOf<List<Track>>(emptyList()) }
     var changeMatchTrack by remember(playlist.id) { mutableStateOf<Track?>(null) }
     var coverSource by remember(playlist.id) { mutableStateOf<android.net.Uri?>(null) }
     val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -2510,7 +2508,7 @@ internal fun LevyraPlaylistDetailScreen(
                     selectedKeys = clearPlaylistTrackSelection()
                     selectionMode = false
                 },
-                onAddToPlaylist = { addTracksDialog = true },
+                onAddToPlaylist = { addToPlaylistTracks = selectedTracks },
                 onDelete = { itemsToRemove = selectedItems },
                 deleteLabel = strings.remove,
                 onSelectAll = { selectedKeys = selectedKeys + selectAllPlaylistItemKeys(visibleItems) },
@@ -2614,22 +2612,20 @@ internal fun LevyraPlaylistDetailScreen(
         )
     }
 
-    if (addTracksDialog && selectedTracks.isNotEmpty()) {
+    if (addToPlaylistTracks.isNotEmpty()) {
         AddTracksToPlaylistDialog(
-            tracks = selectedTracks,
+            tracks = addToPlaylistTracks,
             playlists = state.playlists,
-            onDismiss = { addTracksDialog = false },
+            onDismiss = { addToPlaylistTracks = emptyList() },
             onAdd = { playlistId ->
-                viewModel.addTracksToPlaylist(playlistId, selectedTracks)
+                viewModel.addTracksToPlaylist(playlistId, addToPlaylistTracks)
                 selectedKeys = clearPlaylistTrackSelection()
                 selectionMode = false
-                addTracksDialog = false
             },
             onCreate = { name ->
-                viewModel.createPlaylistWithTracks(name, selectedTracks)
+                viewModel.createPlaylistWithTracks(name, addToPlaylistTracks)
                 selectedKeys = clearPlaylistTrackSelection()
                 selectionMode = false
-                addTracksDialog = false
             }
         )
     }

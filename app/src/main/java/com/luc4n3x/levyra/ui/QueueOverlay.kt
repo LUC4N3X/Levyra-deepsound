@@ -1534,12 +1534,10 @@ internal fun QueueOverlay(
             onDismiss = { addToPlaylistTracks = emptyList() },
             onAdd = { playlistId ->
                 onAddSelectedToPlaylist(playlistId, pendingTracks)
-                addToPlaylistTracks = emptyList()
                 selectedQueueKeys = emptySet()
             },
             onCreate = { name ->
                 onCreatePlaylistWithSelected(name, pendingTracks)
-                addToPlaylistTracks = emptyList()
                 selectedQueueKeys = emptySet()
             }
         )
@@ -1551,14 +1549,8 @@ internal fun QueueOverlay(
                 tracks = draft.tracks,
                 playlists = state.playlists,
                 onDismiss = onDismissQueuePlaylist,
-                onAdd = { playlistId ->
-                    onAddSelectedToPlaylist(playlistId, draft.tracks)
-                    onDismissQueuePlaylist()
-                },
-                onCreate = { name ->
-                    onCreatePlaylistWithSelected(name, draft.tracks)
-                    onDismissQueuePlaylist()
-                }
+                onAdd = { playlistId -> onAddSelectedToPlaylist(playlistId, draft.tracks) },
+                onCreate = { name -> onCreatePlaylistWithSelected(name, draft.tracks) }
             )
         }
     }

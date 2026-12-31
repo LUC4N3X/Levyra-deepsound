@@ -200,3 +200,21 @@ Hard limits and traps found in Levyra Compose code.
   the press on the first `MOVE`, and lists drop drags that have not passed the
   touch slop. A finger almost always produces a `MOVE`, `adb shell input tap`
   does not, so test with `input swipe x y x+3 y+3 80`.
+
+## Playlist picker (issue #1743, 2026-12)
+
+- `PlaylistDao.allPlaylists` sorts by `updatedAt DESC` and every add touches the
+  playlist, so a list that stays open while songs are added would move the row
+  just tapped to the top. `AddTracksToPlaylistDialog` keeps the order it had
+  when it opened through `orderedLike`, with playlists created meanwhile first.
+- The picker is a sheet in its own file, `ui/library/AddTracksToPlaylistDialog.kt`.
+  Skins get their look from `HomeStudioSkinTokens.current()`, so a new skin needs
+  no code there. The desktop dialog is `ui/screens/AddToPlaylistDialog.kt`.
+- A button pinned under a sheet list keeps its height when the keyboard opens. On
+  a phone in landscape it took all the room left and the list, with the focused
+  field inside, shrank to nothing. The picker hides the button while
+  `WindowInsets.isImeVisible`.
+- Every add reloads all playlists. `loadPlaylists` cancels the reload before it,
+  or a slow old one publishes last and the row loses its check. Mockito leaves the
+  continuation out of `arguments` for suspend functions, so a double that has to
+  suspend reads it from `rawArguments` (`PlaylistReloadOrderTest`).

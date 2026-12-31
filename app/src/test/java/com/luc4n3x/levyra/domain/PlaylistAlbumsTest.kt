@@ -23,6 +23,26 @@ class PlaylistAlbumsTest {
 
     private val identity: (Track) -> String = { it.id }
 
+    private fun playlist(id: String, vararg trackIds: String) =
+        Playlist(id, id, "", trackIds.map { track(it) }, 1L, 1L, albums = listOf(album("B", 0, "inAlbum")))
+
+    @Test
+    fun aSelectionIsPresentOnlyWhenEverySongIsAPlaylistEntry() {
+        val playlist = playlist("p", "a", "b")
+        assertTrue(playlist.containsTracks(listOf(track("a"))))
+        assertTrue(playlist.containsTracks(listOf(track("b"), track("a"))))
+        assertFalse(playlist.containsTracks(listOf(track("a"), track("missing"))))
+        assertFalse(playlist.containsTracks(listOf(track("inAlbum"))))
+        assertFalse(playlist.containsTracks(listOf(track(""))))
+    }
+
+    @Test
+    fun anOpenListKeepsItsOrderAndShowsNewPlaylistsFirst() {
+        val opened = listOf("one", "two", "three")
+        val refreshed = listOf(playlist("created"), playlist("three"), playlist("one"), playlist("two"))
+        assertEquals(listOf("created", "one", "two", "three"), refreshed.orderedLike(opened).map { it.id })
+    }
+
     @Test
     fun mixedPlaylistInterleavesAlbumsAtTheirOffsets() {
         val items = mergePlaylistItems(listOf(track("a", "e1"), track("c", "e2")), listOf(album("B", 1, "b1", "b2")))
