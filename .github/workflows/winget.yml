@@ -130,6 +130,7 @@ jobs:
             if ($found.Count -ne 1 -or $found[0].DisplayVersion -cne $version) {
               throw "Expected one Levyra $version registration, found '$($found.DisplayVersion -join ', ')'"
             }
+            if ($found[0].Publisher -cne 'LUC4N3X') { throw "Publisher $($found[0].Publisher) does not match the manifest" }
             if (-not (Test-Path -LiteralPath $executable)) { throw 'Levyra.exe is missing' }
             if ($digest -and (Get-DataDigest) -cne $digest) { throw "User data changed at $version" }
             Write-Host "Levyra $version registered at $($found[0].PSPath)"
@@ -152,10 +153,10 @@ jobs:
           Invoke-Winget uninstall $current
           Assert-Removed
 
-          Write-Host '--- manual MSI install, then winget upgrade'
+          Write-Host '--- manual MSI install, then winget installs the new version over it'
           Invoke-Msi $env:PREVIOUS_VERSION '/quiet'
           Assert-Installed $env:PREVIOUS_VERSION
-          Invoke-Winget upgrade $current
+          Invoke-Winget install $current
           Assert-Installed $env:VERSION
           Invoke-Winget uninstall $current
           Assert-Removed

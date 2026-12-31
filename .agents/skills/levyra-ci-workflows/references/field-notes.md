@@ -72,3 +72,6 @@
   one every day. Only a manual run passes `-RetryClosed`.
 - The `windows-latest` image ships WinGet 1.11.510, where `winget validate` fails on 1.28
   manifests with a schema header warning. The workflow installs the current WinGet first.
+- With `--manifest`, WinGet finds an installed app by `ProductCode` or Id, never by
+  `UpgradeCode`, so `winget upgrade --manifest` cannot see an older MSI version. The workflow
+  installs the new manifest over the old one; `winget upgrade` needs the published package.
