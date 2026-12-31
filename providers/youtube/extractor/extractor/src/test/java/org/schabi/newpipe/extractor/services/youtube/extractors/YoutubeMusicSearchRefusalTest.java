@@ -13,6 +13,7 @@ import org.schabi.newpipe.extractor.downloader.Downloader;
 import org.schabi.newpipe.extractor.downloader.Request;
 import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.AntiBotException;
+import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.localization.Localization;
 import org.schabi.newpipe.extractor.search.filter.FilterItem;
@@ -55,7 +56,7 @@ class YoutubeMusicSearchRefusalTest {
 
     @Test
     void aSearchRefusedByTheMusicHostIsAnsweredByTheFallbackHost() throws Exception {
-        final RefusingDownloader downloader = start(List.of(MUSIC_HOST));
+        final RefusingDownloader downloader = start(Map.of(MUSIC_HOST, 403));
         final YoutubeMusicSearchExtractor extractor = extractor();
 
         extractor.fetchPage();
@@ -69,7 +70,7 @@ class YoutubeMusicSearchRefusalTest {
 
     @Test
     void theNextPageAlsoReachesTheFallbackHost() throws Exception {
-        final RefusingDownloader downloader = start(List.of(MUSIC_HOST));
+        final RefusingDownloader downloader = start(Map.of(MUSIC_HOST, 403));
 
         final InfoItemsPage<InfoItem> page = extractor().getPageInternal(new Page(
                 "https://music.youtube.com/youtubei/v1/search?ctoken=next&continuation=next"));
@@ -82,7 +83,8 @@ class YoutubeMusicSearchRefusalTest {
 
     @Test
     void aSearchRefusedEverywhereIsReportedAsARefusal() {
-        final RefusingDownloader downloader = start(List.of(MUSIC_HOST, FALLBACK_HOST));
+        final RefusingDownloader downloader = start(
+                Map.of(MUSIC_HOST, 403, FALLBACK_HOST, 403));
 
         assertThrows(AntiBotException.class, () -> extractor().fetchPage());
 
@@ -90,8 +92,16 @@ class YoutubeMusicSearchRefusalTest {
     }
 
     @Test
+    void aFailedFallbackIsNotMistakenForTheLastPage() {
+        start(Map.of(MUSIC_HOST, 403, FALLBACK_HOST, 500));
+
+        assertThrows(ParsingException.class, () -> extractor().getPageInternal(new Page(
+                "https://music.youtube.com/youtubei/v1/search?ctoken=next&continuation=next")));
+    }
+
+    @Test
     void anAcceptedSearchIsSentOnce() throws Exception {
-        final RefusingDownloader downloader = start(List.of());
+        final RefusingDownloader downloader = start(Map.of());
 
         extractor().fetchPage();
 
@@ -99,8 +109,8 @@ class YoutubeMusicSearchRefusalTest {
     }
 
     @Nonnull
-    private static RefusingDownloader start(final List<String> refusingHosts) {
-        final RefusingDownloader downloader = new RefusingDownloader(refusingHosts);
+    private static RefusingDownloader start(final Map<String, Integer> failingHosts) {
+        final RefusingDownloader downloader = new RefusingDownloader(failingHosts);
         NewPipe.init(downloader, Localization.DEFAULT, ContentCountry.DEFAULT);
         return downloader;
     }
@@ -129,11 +139,11 @@ class YoutubeMusicSearchRefusalTest {
     }
 
     private static final class RefusingDownloader extends Downloader {
-        private final List<String> refusingHosts;
+        private final Map<String, Integer> failingHosts;
         private final List<Request> searches = new ArrayList<>();
 
-        private RefusingDownloader(final List<String> refusingHosts) {
-            this.refusingHosts = refusingHosts;
+        private RefusingDownloader(final Map<String, Integer> failingHosts) {
+            this.failingHosts = failingHosts;
         }
 
         private List<String> searchHosts() {
@@ -148,10 +158,19 @@ class YoutubeMusicSearchRefusalTest {
             if (search) {
                 searches.add(request);
             }
-            if (refusingHosts.contains(URI.create(request.url()).getHost())) {
-                return new Response(403, "Forbidden",
+            final int status = failingHosts.getOrDefault(
+                    URI.create(request.url()).getHost(), 200);
+            if (status == 403) {
+                return new Response(status, "Forbidden",
                         Map.of("Content-Type", List.of("text/html; charset=UTF-8")),
                         "<html><head><title>Sorry...</title></head><body>automated queries",
+                        null, request.url());
+            }
+            if (status != 200) {
+                return new Response(status, "Error",
+                        Map.of("Content-Type", List.of("application/json")),
+                        "{\"error\":{\"code\":" + status
+                                + ",\"message\":\"Internal error encountered.\"}}",
                         null, request.url());
             }
             if (!search) {

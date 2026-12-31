@@ -118,6 +118,10 @@ public class YoutubeMusicSearchExtractor extends YoutubeBaseSearchExtractor {
         if (response.responseCode() == 403) {
             throw new AntiBotException("YouTube Music refused the search (HTTP 403)");
         }
+        if (response.responseCode() != 200) {
+            throw new ParsingException(
+                    "YouTube Music search failed (HTTP " + response.responseCode() + ")");
+        }
 
         try {
             return JsonParser.object().from(getValidJsonResponseBody(response));
