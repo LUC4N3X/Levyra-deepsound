@@ -44,7 +44,7 @@ winget upgrade --id LUC4N3X.Levyra --exact
 
 ## macOS
 
-macOS packages start with the release after 3.2.13.
+macOS packages start with 3.3.0.
 
 1. Install [VLC](https://www.videolan.org/vlc/download-macosx.html) in Applications.
 2. Open the [latest Levyra release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest) and download the `arm64` DMG for Apple silicon or the `x64` DMG for Intel.

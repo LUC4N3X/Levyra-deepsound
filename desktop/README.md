@@ -400,7 +400,7 @@ cd desktop
 ./gradlew packageReleaseDmg
 ```
 
-Releases after 3.2.13 include the DMGs. Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
+Releases include the DMGs from 3.3.0 on. Download the `arm64` DMG for Apple silicon and the `x64` DMG for Intel, then drag
 Levyra to Applications. Install [VLC](https://www.videolan.org/vlc/download-macosx.html)
 for the same architecture in `/Applications`. The app is not notarized, so the first
 launch needs System Settings, Privacy & Security, Open Anyway.
