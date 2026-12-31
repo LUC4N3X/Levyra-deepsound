@@ -10,21 +10,29 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -33,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.formatDonationPercent
 import com.luc4n3x.levyra.data.donation.formatDonationUsd
+import com.luc4n3x.levyra.ui.i18n.NewYearAnswers
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationGoalProgress
 import com.luc4n3x.levyra.ui.i18n.supportDonationGoalSupporters
@@ -181,6 +191,47 @@ internal fun DonationGoalBar(
             color = DonationHeart,
             trackColor = DonationHeart.copy(alpha = 0.18f)
         )
+    }
+}
+
+@Composable
+internal fun NewYearHero(animated: Boolean, artwork: @Composable () -> Unit) {
+    val reveal = remember { Animatable(if (animated) 0f else 1f) }
+    LaunchedEffect(Unit) {
+        reveal.animateTo(1f, tween(durationMillis = 2_600, easing = LinearEasing))
+    }
+    Box(
+        modifier = Modifier
+            .widthIn(max = 420.dp)
+            .fillMaxWidth()
+            .aspectRatio(1.5f)
+            .donationConfetti({ reveal.value }, DonationHeart)
+            .clip(RoundedCornerShape(28.dp))
+            .graphicsLayer {
+                val zoom = 1.12f - 0.12f * FastOutSlowInEasing.transform(reveal.value)
+                scaleX = zoom
+                scaleY = zoom
+            },
+        propagateMinConstraints = true
+    ) {
+        artwork()
+    }
+}
+
+@Composable
+internal fun NewYearAnswerButtons(answers: NewYearAnswers, modifier: Modifier, onAnswer: () -> Unit) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Button(onClick = onAnswer, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(answers.donated, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        }
+        TextButton(onClick = onAnswer, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(answers.declined, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
     }
 }
 

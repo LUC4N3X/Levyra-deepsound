@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">मुफ़्त, बिना विज्ञापन और ट्रैकिंग के। एक दान इसे ऐसा ही बनाए रखता है।</string>
     <string name="support_donation_title">Levyra को सपोर्ट करें</string>
     <string name="support_donation_update_badge">%1$s पर अपडेट हुआ</string>
+    <string name="support_new_year_ask">अगर आपको ऐप पसंद है और आप इसकी परवाह करते हैं, तो आप भी कुछ दें। रकम मायने नहीं रखती, ज़रूरी यह है कि आप में से हर कोई कुछ न कुछ दे।</string>
+    <string name="support_new_year_body">Levyra के साथ संगीत सुनने के लिए धन्यवाद। इसे एक ही व्यक्ति बनाता है, बिना विज्ञापन और ट्रैकिंग के। इसे चलाए रखने में खर्च आता है और आपके दान से मुझे बहुत मदद मिलती है।</string>
+    <string name="support_new_year_decline">मुझे दान नहीं करना</string>
+    <string name="support_new_year_donated">मैंने दान कर दिया</string>
+    <string name="support_new_year_title">नया साल मुबारक</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

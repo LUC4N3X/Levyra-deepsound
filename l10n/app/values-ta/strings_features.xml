@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">இலவசம், விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை. ஒரு நன்கொடை அதை அப்படியே வைத்திருக்கும்.</string>
     <string name="support_donation_title">ஆதரவு Levyra</string>
     <string name="support_donation_update_badge">%1$s-க்கு புதுப்பிக்கப்பட்டது</string>
+    <string name="support_new_year_ask">இந்த ஆப் உங்களுக்குப் பிடித்திருந்தால், இது உங்களுக்கு முக்கியம் என்றால், நீங்களும் ஏதாவது கொடுங்கள். தொகை முக்கியமில்லை, உங்களில் ஒவ்வொருவரும் ஏதாவது கொடுப்பதே முக்கியம்.</string>
+    <string name="support_new_year_body">Levyra-வில் இசை கேட்பதற்கு நன்றி. இதை ஒரே ஒருவர் உருவாக்குகிறார், விளம்பரங்களும் கண்காணிப்பும் இல்லாமல். இதைத் தொடர செலவாகிறது, நன்கொடைகள் எனக்கு மிகவும் உதவுகின்றன.</string>
+    <string name="support_new_year_decline">நன்கொடை அளிக்க விரும்பவில்லை</string>
+    <string name="support_new_year_donated">நன்கொடை அளித்துவிட்டேன்</string>
+    <string name="support_new_year_title">இனிய புத்தாண்டு வாழ்த்துகள்</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">கிடைக்கும் வெளியீடுகள்</string>
     <string name="system_player_bluetooth">Bluetooth</string>

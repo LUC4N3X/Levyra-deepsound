@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Ingyenes, reklámok és követés nélkül. Egy adomány segít, hogy így maradjon.</string>
     <string name="support_donation_title">Támogasd a Levyrát</string>
     <string name="support_donation_update_badge">Frissítve: %1$s</string>
+    <string name="support_new_year_ask">Ha tetszik az alkalmazás és fontos neked, adj te is valamit. Az összeg nem számít, az a fontos, hogy mindenki adjon valamit.</string>
+    <string name="support_new_year_body">Köszönöm, hogy a Levyrával hallgatsz zenét. Egyetlen ember készíti, reklámok és követés nélkül. A fenntartása pénzbe kerül, és az adományok sokat segítenek nekem.</string>
+    <string name="support_new_year_decline">Nem szeretnék adományozni</string>
+    <string name="support_new_year_donated">Adományoztam</string>
+    <string name="support_new_year_title">Boldog új évet</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

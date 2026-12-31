@@ -26,10 +26,12 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.VolunteerActivism
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.SheetValue
@@ -47,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -59,12 +62,16 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.BuildConfig
+import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.data.donation.DONATION_GOAL_URL
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.DonationGoalRepository
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
+import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.NewYearAnswers
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationCopy
 import java.util.concurrent.TimeUnit
@@ -178,13 +185,21 @@ internal fun SupportDonationSheet(
     goal: DonationGoal?,
     badge: String? = null,
     laterLabel: String? = null,
+    newYearAnswers: NewYearAnswers? = null,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
     val failure = remember(languageCode) { LevyraStrings.forCode(languageCode).cannotOpenExternalLink }
     val scheme = MaterialTheme.colorScheme
+    val newYear = newYearAnswers != null
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetGesturesEnabled = !newYear,
+        dragHandle = if (newYear) null else { { BottomSheetDefaults.DragHandle() } },
+        properties = ModalBottomSheetProperties(
+            shouldDismissOnBackPress = !newYear,
+            shouldDismissOnClickOutside = !newYear
+        ),
         sheetState = rememberBottomSheetState(
             initialValue = SheetValue.Hidden,
             enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
@@ -192,10 +207,11 @@ internal fun SupportDonationSheet(
     ) {
         Column(
             modifier = Modifier
+                .weight(1f, fill = false)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
-                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                .padding(start = 24.dp, end = 24.dp, top = if (newYear) 24.dp else 0.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (badge != null) {
@@ -212,7 +228,16 @@ internal fun SupportDonationSheet(
                 )
                 Spacer(Modifier.height(18.dp))
             }
-            if (goal != null) {
+            if (newYear) {
+                NewYearHero(animated = LocalAnimationsEnabled.current) {
+                    AsyncImage(
+                        model = R.drawable.new_year_hero,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                Spacer(Modifier.height(20.dp))
+            } else if (goal != null) {
                 DonationGoalRing(goal, languageCode, copy)
                 Spacer(Modifier.height(20.dp))
             } else {
@@ -242,6 +267,9 @@ internal fun SupportDonationSheet(
                 lineHeight = 21.sp,
                 textAlign = TextAlign.Center
             )
+            if (newYear && goal != null) {
+                DonationGoalBar(goal, languageCode, copy, Modifier.padding(top = 18.dp))
+            }
             Spacer(Modifier.height(22.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 donationChannels.forEach { channel ->
@@ -257,6 +285,7 @@ internal fun SupportDonationSheet(
                 }
             }
         }
+        if (newYearAnswers != null) NewYearAnswerButtons(newYearAnswers, Modifier.padding(horizontal = 24.dp), onDismiss)
     }
 }
 

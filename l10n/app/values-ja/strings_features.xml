@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">無料・広告なし・トラッキングなし。寄付がこの形を支えます。</string>
     <string name="support_donation_title">Levyra を支援</string>
     <string name="support_donation_update_badge">%1$s にアップデートしました</string>
+    <string name="support_new_year_ask">アプリを気に入って大切に思ってくださるなら、ぜひ寄付をお願いします。金額は問いません。一人ひとりが少しずつ出してくださることが大事です。</string>
+    <string name="support_new_year_body">Levyra で音楽を聴いてくださり、ありがとうございます。広告もトラッキングもなしで、一人で開発しています。続けるには費用がかかり、皆さんの寄付にとても助けられています。</string>
+    <string name="support_new_year_decline">寄付しません</string>
+    <string name="support_new_year_donated">寄付しました</string>
+    <string name="support_new_year_title">明けましておめでとうございます</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">利用可能な出力先</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data.donation
 
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -90,12 +91,30 @@ class DonationGoalTest {
 
     @Test
     fun updatePromptShowsOnlyAfterAnUpdate() {
-        assertTrue(DonationUpdatePrompt.shouldShow(seenVersion = "", currentVersion = "4.0.0", existingUser = true))
-        assertTrue(DonationUpdatePrompt.shouldShow(seenVersion = "3.9.0", currentVersion = "4.0.0", existingUser = false))
-        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "", currentVersion = "4.0.0", existingUser = false))
-        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "4.0.0", currentVersion = "4.0.0", existingUser = true))
-        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "3.9.0", currentVersion = "", existingUser = true))
+        assertEquals(DonationPrompt.SUPPORT, promptAfter(seenVersion = "", existingUser = true))
+        assertEquals(DonationPrompt.SUPPORT, promptAfter(seenVersion = "3.9.0", existingUser = false))
+        assertEquals(DonationPrompt.NONE, promptAfter(seenVersion = "", existingUser = false))
+        assertEquals(DonationPrompt.NONE, promptAfter(seenVersion = "4.0.0", existingUser = true))
+        assertEquals(DonationPrompt.NONE, promptAfter(seenVersion = "3.9.0", currentVersion = "", existingUser = true))
     }
+
+    @Test
+    fun newYearGreetingReplacesOneUpdatePromptUntilTheEndOfJanuary() {
+        val lastMoment = Instant.parse("2027-01-31T23:59:59Z").toEpochMilli()
+        assertEquals(DonationPrompt.NEW_YEAR, promptAfter(seenVersion = "", newYearSeen = false, nowMs = lastMoment))
+        assertEquals(DonationPrompt.NEW_YEAR, promptAfter(seenVersion = "3.9.0", newYearSeen = false, nowMs = lastMoment))
+        assertEquals(DonationPrompt.NONE, promptAfter(seenVersion = "4.0.0", newYearSeen = false, nowMs = lastMoment))
+        assertEquals(DonationPrompt.SUPPORT, promptAfter(seenVersion = "3.9.0", newYearSeen = true, nowMs = lastMoment))
+        assertEquals(DonationPrompt.SUPPORT, promptAfter(seenVersion = "3.9.0", newYearSeen = false, nowMs = lastMoment + 1_000L))
+    }
+
+    private fun promptAfter(
+        seenVersion: String,
+        currentVersion: String = "4.0.0",
+        existingUser: Boolean = true,
+        newYearSeen: Boolean = true,
+        nowMs: Long = noonToday
+    ) = DonationUpdatePrompt.choose(seenVersion, currentVersion, existingUser, newYearSeen, nowMs)
 
     @Test
     fun blankUrlDisablesRepository() {

@@ -298,7 +298,16 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                         languageTag = strings.languageCode,
                         repository = model.donationGoal,
                         seenVersion = settings.donationPromptVersion,
-                        onSeen = { version -> model.updateSettings { it.copy(donationPromptVersion = version) } }
+                        newYearSeen = settings.newYearDonationSeen,
+                        animated = settings.animationsEnabled,
+                        onSeen = { version, newYearAnswered ->
+                            model.updateSettings {
+                                it.copy(
+                                    donationPromptVersion = version,
+                                    newYearDonationSeen = it.newYearDonationSeen || newYearAnswered
+                                )
+                            }
+                        }
                     )
                     BoxWithConstraints(
                         modifier = Modifier

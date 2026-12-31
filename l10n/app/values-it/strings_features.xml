@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Gratis, senza pubblicità né tracciamento. Una donazione la mantiene così.</string>
     <string name="support_donation_title">Sostieni Levyra</string>
     <string name="support_donation_update_badge">Aggiornato alla %1$s</string>
+    <string name="support_new_year_ask">Se l’app ti piace e ci tieni, dona qualcosa anche tu. La cifra non è importante, conta che ognuno di voi dia qualcosa.</string>
+    <string name="support_new_year_body">Grazie per aver ascoltato la tua musica con Levyra. La sviluppa una sola persona, senza pubblicità né tracciamento. Portarla avanti ha dei costi e le donazioni mi aiutano molto.</string>
+    <string name="support_new_year_decline">Non voglio donare</string>
+    <string name="support_new_year_donated">Ho donato</string>
+    <string name="support_new_year_title">Buon anno</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">USCITE DISPONIBILI</string>
     <string name="system_player_bluetooth">Bluetooth</string>

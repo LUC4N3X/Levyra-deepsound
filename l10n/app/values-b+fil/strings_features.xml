@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Libre, walang ads at walang tracking. Pinananatili itong ganito ng donasyon.</string>
     <string name="support_donation_title">Suportahan ang Levyra</string>
     <string name="support_donation_update_badge">Na-update sa %1$s</string>
+    <string name="support_new_year_ask">Kung gusto mo ang app at mahalaga ito sa iyo, magbigay ka rin sana ng kahit magkano. Hindi mahalaga ang halaga, ang mahalaga ay may maibigay ang bawat isa sa inyo.</string>
+    <string name="support_new_year_body">Salamat sa pakikinig gamit ang Levyra. Iisang tao lang ang gumagawa nito, walang ads at walang tracking. May gastos ang pagpapatuloy nito, at malaking tulong sa akin ang mga donasyon.</string>
+    <string name="support_new_year_decline">Ayaw kong mag-donate</string>
+    <string name="support_new_year_donated">Nakapag-donate na ako</string>
+    <string name="support_new_year_title">Manigong Bagong Taon</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

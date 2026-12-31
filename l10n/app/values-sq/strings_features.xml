@@ -1063,6 +1063,11 @@
     <string name="support_donation_subtitle">Falas, pa reklama dhe pa gjurmim. Një dhurim e mban kështu.</string>
     <string name="support_donation_title">Mbështet Levyra</string>
     <string name="support_donation_update_badge">U përditësua në %1$s</string>
+    <string name="support_new_year_ask">Nëse aplikacioni të pëlqen dhe ke merak për të, dhuro diçka edhe ti. Shuma nuk ka rëndësi, ka rëndësi që secili prej jush të japë diçka.</string>
+    <string name="support_new_year_body">Faleminderit që dëgjon muzikë me Levyra. E ndërton një person i vetëm, pa reklama dhe pa gjurmim. Mbajtja e tij ka kosto dhe dhurimet më ndihmojnë shumë.</string>
+    <string name="support_new_year_decline">Nuk dua të dhuroj</string>
+    <string name="support_new_year_donated">Dhurova</string>
+    <string name="support_new_year_title">Gëzuar Vitin e Ri</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
