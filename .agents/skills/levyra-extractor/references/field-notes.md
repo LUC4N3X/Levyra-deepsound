@@ -410,6 +410,9 @@ Verified lessons from resolver, catalog and provider work.
 - Wrap a strategy in `PlaybackResolutionLog.attempt`. An interrupted one then ends as
   `Timeout` or `cancelled`, not `unfinished`. The client rows come from the resilience
   trace, which keeps 80 events, so an older resolution can lose them.
+- Run a client through `PlaybackResilienceEngine.traced`. It writes the end of every
+  attempt, offline and cancelled ones included. Client penalties stay in the resolver
+  and still depend on a validated network.
 - `PlaybackAttribution` carries the resolution id and strategy in the coroutine
   context, so client attempts inherit it through the hedge. Work started in
   `resolveScope` does not inherit it: set it inside the launched block.

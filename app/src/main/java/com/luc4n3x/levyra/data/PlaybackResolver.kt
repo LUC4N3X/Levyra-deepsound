@@ -1999,28 +1999,8 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun Track.resolvedClient(): String =
         playbackManifest?.let { it.provenance?.clientName.orEmpty().ifBlank { it.provider } }.orEmpty()
 
-    private suspend fun tracedAttempt(profile: String, mode: String, resolve: suspend () -> Track): Track {
-        val attribution = currentCoroutineContext()[PlaybackAttribution]
-        val startedAt = System.nanoTime()
-        resilienceEngine.recordAttempt(profile, mode, attribution)
-        return try {
-            resolve().also {
-                resilienceEngine.recordSuccess(profile, mode, elapsedMs(startedAt), it.source, attribution)
-            }
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Throwable) {
-            resilienceEngine.recordFailure(
-                profile,
-                mode,
-                elapsedMs(startedAt),
-                error,
-                attribution,
-                includeMessage = false
-            )
-            throw error
-        }
-    }
+    private suspend fun tracedAttempt(profile: String, mode: String, resolve: suspend () -> Track): Track =
+        resilienceEngine.traced(profile, mode, Track::source, includeMessage = false, resolve)
 
     private suspend fun resolveVideoByCompatibilityPolicy(
         track: Track,
@@ -3823,62 +3803,60 @@ class PlaybackResolver private constructor(private val context: Context) {
         youtubeRateLimit.remainingMs(rateLimitScope).takeIf { it > 0L }?.let { remainingMs ->
             throw YoutubePlayerRequestException(429, "HTTP 429 cooldown ${remainingMs}ms", retryAfter = null)
         }
-        val attribution = currentCoroutineContext()[PlaybackAttribution]
-        resilienceEngine.recordAttempt(profile.label, mode, attribution)
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         val identityRetries = IdentityRetries()
         suspend fun resolveWithAcceptedIdentity() = identityRetries.run(::identityReplaced) {
             resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
         }
-        return try {
-            val firstAttempt = runCatchingPreservingCancellation { resolveWithAcceptedIdentity() }
-            val stream = firstAttempt.getOrElse { firstError ->
-                if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
-                diagnosticAttempt = 2
-                RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
-                resolveWithAcceptedIdentity()
+        return resilienceEngine.traced(profile.label, mode, DirectStream::source) {
+            try {
+                val firstAttempt = runCatchingPreservingCancellation { resolveWithAcceptedIdentity() }
+                val stream = firstAttempt.getOrElse { firstError ->
+                    if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
+                    diagnosticAttempt = 2
+                    RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
+                    resolveWithAcceptedIdentity()
+                }
+                rememberClientIdentity(stream.manifest)
+                playbackSecurity.resetFailureState()
+                youtubeRateLimit.onSuccess(rateLimitScope)
+                val latency = elapsedMs(startedAt)
+                recordClientSuccess(profile, latency)
+                RuntimeHooks.resolver(
+                    mode = diagnosticMode,
+                    strategy = -1,
+                    client = profiles.indexOf(profile),
+                    attempt = diagnosticAttempt,
+                    latencyMs = latency,
+                    outcome = RuntimeSignal.OUTCOME_SUCCESS,
+                    failure = -1,
+                    manifest = stream.manifest
+                )
+                stream
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                currentCoroutineContext().ensureActive()
+                noteRateLimit(error, rateLimitScope)
+                val latency = elapsedMs(startedAt)
+                val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
+                RuntimeHooks.resolver(
+                    mode = diagnosticMode,
+                    strategy = -1,
+                    client = profiles.indexOf(profile),
+                    attempt = diagnosticAttempt,
+                    latencyMs = latency,
+                    outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
+                    failure = failureKind.ordinal
+                )
+                if (hasValidatedInternet()) {
+                    recordClientFailure(profile, latency, error)
+                } else {
+                    clearTransientClientPenalties()
+                    Timber.d(error, "resolver skipped client penalty while offline")
+                }
+                throw error
             }
-            rememberClientIdentity(stream.manifest)
-            playbackSecurity.resetFailureState()
-            youtubeRateLimit.onSuccess(rateLimitScope)
-            val latency = elapsedMs(startedAt)
-            recordClientSuccess(profile, latency)
-            RuntimeHooks.resolver(
-                mode = diagnosticMode,
-                strategy = -1,
-                client = profiles.indexOf(profile),
-                attempt = diagnosticAttempt,
-                latencyMs = latency,
-                outcome = RuntimeSignal.OUTCOME_SUCCESS,
-                failure = -1,
-                manifest = stream.manifest
-            )
-            resilienceEngine.recordSuccess(profile.label, mode, latency, stream.source, attribution)
-            stream
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Throwable) {
-            currentCoroutineContext().ensureActive()
-            noteRateLimit(error, rateLimitScope)
-            val latency = elapsedMs(startedAt)
-            val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
-            RuntimeHooks.resolver(
-                mode = diagnosticMode,
-                strategy = -1,
-                client = profiles.indexOf(profile),
-                attempt = diagnosticAttempt,
-                latencyMs = latency,
-                outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
-                failure = failureKind.ordinal
-            )
-            if (hasValidatedInternet()) {
-                recordClientFailure(profile, latency, error)
-                resilienceEngine.recordFailure(profile.label, mode, latency, error, attribution)
-            } else {
-                clearTransientClientPenalties()
-                Timber.d(error, "resolver skipped client penalty while offline")
-            }
-            throw error
         }
     }
 

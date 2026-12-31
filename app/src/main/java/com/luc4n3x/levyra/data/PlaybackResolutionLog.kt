@@ -77,6 +77,9 @@ internal fun <T> demotedStrategies(before: List<T>, after: List<T>): List<T> =
 internal fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
     synchronized(errors) { errors.toList() }.drop(index).lastOrNull()
 
+internal fun interruptionOutcome(error: CancellationException): String =
+    if (error is TimeoutCancellationException) PlaybackFailureKind.Timeout.name else "cancelled"
+
 internal fun clientAttempts(events: List<PlaybackTraceEvent>, resolutionId: String): List<PlaybackTraceEvent> {
     val (started, finished) = events.filter { it.resolutionId == resolutionId }.partition { it.outcome == TRACE_ATTEMPT }
     val answered = finished.mapTo(mutableSetOf()) { it.strategy to it.profile }
@@ -124,8 +127,7 @@ internal class PlaybackResolutionLog {
         try {
             return withContext(PlaybackAttribution(id, label)) { block() }
         } catch (error: CancellationException) {
-            val outcome = if (error is TimeoutCancellationException) PlaybackFailureKind.Timeout.name else "cancelled"
-            record(id, label, PlaybackStrategyAttempt(outcome, (System.nanoTime() - startedAt) / 1_000_000L))
+            record(id, label, PlaybackStrategyAttempt(interruptionOutcome(error), (System.nanoTime() - startedAt) / 1_000_000L))
             throw error
         }
     }

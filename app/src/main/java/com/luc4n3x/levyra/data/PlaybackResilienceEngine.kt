@@ -1,6 +1,8 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.ArrayDeque
@@ -212,69 +214,47 @@ internal class PlaybackResilienceEngine(context: Context) {
         restore()
     }
 
-    fun recordAttempt(profile: String, mode: String, attribution: PlaybackAttribution?) {
-        append(
-            PlaybackTraceEvent(
-                atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = 0L,
-                outcome = TRACE_ATTEMPT,
-                detail = "",
-                resolutionId = attribution?.resolutionId.orEmpty(),
-                strategy = attribution?.strategy.orEmpty()
-            ),
-            persist = false
-        )
-    }
-
-    fun recordSuccess(
+    suspend fun <T> traced(
         profile: String,
         mode: String,
-        latencyMs: Long,
-        source: String,
-        attribution: PlaybackAttribution?
-    ) {
-        append(
-            PlaybackTraceEvent(
-                atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = latencyMs.coerceAtLeast(1L),
-                outcome = "success",
-                detail = sanitize(source),
-                resolutionId = attribution?.resolutionId.orEmpty(),
-                strategy = attribution?.strategy.orEmpty()
-            ),
-            persist = true
+        sourceOf: (T) -> String,
+        includeMessage: Boolean = true,
+        block: suspend () -> T
+    ): T {
+        val attribution = currentCoroutineContext()[PlaybackAttribution]
+        val attempt = PlaybackTraceEvent(
+            atMs = System.currentTimeMillis(),
+            phase = "resolve",
+            profile = profile,
+            mode = mode,
+            latencyMs = 0L,
+            outcome = TRACE_ATTEMPT,
+            detail = "",
+            resolutionId = attribution?.resolutionId.orEmpty(),
+            strategy = attribution?.strategy.orEmpty()
         )
-    }
-
-    fun recordFailure(
-        profile: String,
-        mode: String,
-        latencyMs: Long,
-        error: Throwable,
-        attribution: PlaybackAttribution?,
-        includeMessage: Boolean = true
-    ) {
-        val reason = error.message.orEmpty().ifBlank { error::class.java.simpleName }
-        append(
-            PlaybackTraceEvent(
+        append(attempt, persist = false)
+        val startedAt = System.nanoTime()
+        fun finish(outcome: String, detail: String, persist: Boolean) = append(
+            attempt.copy(
                 atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = latencyMs.coerceAtLeast(1L),
-                outcome = classifyPlaybackFailureReason(reason).name,
-                detail = sanitize(if (includeMessage) reason else error::class.java.simpleName),
-                resolutionId = attribution?.resolutionId.orEmpty(),
-                strategy = attribution?.strategy.orEmpty()
+                latencyMs = ((System.nanoTime() - startedAt) / 1_000_000L).coerceAtLeast(1L),
+                outcome = outcome,
+                detail = sanitize(detail)
             ),
-            persist = true
+            persist
         )
+        try {
+            return block().also { finish("success", sourceOf(it), persist = true) }
+        } catch (error: CancellationException) {
+            finish(interruptionOutcome(error), "", persist = false)
+            throw error
+        } catch (error: Throwable) {
+            val errorName = error::class.java.simpleName
+            val reason = error.message.orEmpty().ifBlank { errorName }
+            finish(classifyPlaybackFailureReason(reason).name, if (includeMessage) reason else errorName, persist = true)
+            throw error
+        }
     }
 
     fun recordPlayerFailure(trackId: String, videoMode: Boolean, reason: String) {
