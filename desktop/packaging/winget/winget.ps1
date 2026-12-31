@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Status', 'Manifest')][string]$Action,
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
+    [switch]$RetryClosed,
     [string]$OutputDirectory,
     [string]$DownloadDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'levyra-winget')
 )
@@ -37,7 +38,8 @@ function Test-GhPath([string]$path) {
 if ($Action -eq 'Status') {
     if (-not (Test-GhPath $upstreamPackage)) { return 'first-submission' }
     if (Test-GhPath "$upstreamPackage/$Version") { return 'published' }
-    $query = "repo:microsoft/winget-pkgs is:pr is:open in:title `"$identifier`" `"$Version`""
+    $state = if ($RetryClosed) { 'is:open ' }
+    $query = "repo:microsoft/winget-pkgs is:pr $($state)in:title `"$identifier`" `"$Version`""
     $pullRequests = Invoke-Gh api -X GET search/issues -f "q=$query" --jq .total_count
     if ([int]"$pullRequests" -gt 0) { return 'submitted' }
     return 'needed'

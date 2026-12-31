@@ -126,7 +126,7 @@ The manifest templates are in `packaging/winget`. To build the manifest of a pub
 winget validate --manifest manifest
 ```
 
-The `WinGet Package` workflow runs after each release, installs, upgrades and uninstalls the package on a clean Windows runner, then opens the update pull request on `microsoft/winget-pkgs`. It skips prereleases, versions already published or submitted, and everything until the package exists there. Submitting needs the `WINGET_TOKEN` repository secret, a classic GitHub token with the `public_repo` scope. Run the workflow by hand to get the tested manifest as an artifact.
+The `WinGet Package` workflow checks once a day for a stable release that is missing from `microsoft/winget-pkgs`. It installs, upgrades and uninstalls that package on a clean Windows runner, then opens the update pull request. It skips prereleases, versions already published or submitted, and everything until the package exists there. A run started by hand also retries a version whose pull request was closed without merging. Submitting needs the `WINGET_TOKEN` repository secret, a classic GitHub token with the `public_repo` scope. Run the workflow by hand to get the tested manifest as an artifact.
 
 Desktop releases are created with `--latest=false`, so the Android release remains the repository's Latest release.
 

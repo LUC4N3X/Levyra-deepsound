@@ -63,3 +63,10 @@
   chooser. A direct `issues/new?template=&title=...&body=...` link still opens
   a prefilled blank issue for non-members (checked 2026-12-10 on a repository
   with blank issues disabled), so the in-app crash report link keeps working.
+
+## Following a release from another workflow (PR #1760, 2026-12)
+
+- CodeFactor reports `workflow_run` as `dangerous-triggers`, and a release created with
+  `GITHUB_TOKEN` fires no `release` event. `winget.yml` therefore polls on `schedule`.
+- A scheduled publisher must count closed pull requests as already sent, or it reopens a rejected
+  one every day. Only a manual run passes `-RetryClosed`.

@@ -5,13 +5,8 @@ on:
     paths:
       - "desktop/packaging/winget/**"
       - ".github/workflows/winget.yml"
-  workflow_run:
-    workflows:
-      - Publish Release APK
-    types:
-      - completed
-    branches:
-      - main
+  schedule:
+    - cron: "23 5 * * *"
   workflow_dispatch:
     inputs:
       version:
@@ -55,10 +50,10 @@ jobs:
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "No stable version to package: '$version'" }
           $status = 'preview'
           if ($env:GITHUB_EVENT_NAME -ne 'pull_request') {
-            $status = ./desktop/packaging/winget/winget.ps1 -Action Status -Version $version
+            $status = ./desktop/packaging/winget/winget.ps1 -Action Status -Version $version -RetryClosed:($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch')
           }
           $submit = $status -eq 'needed' -and $env:GITHUB_REF -eq 'refs/heads/main'
-          $test = $submit -or $env:GITHUB_EVENT_NAME -ne 'workflow_run'
+          $test = $submit -or $env:GITHUB_EVENT_NAME -ne 'schedule'
           "version=$version" >> $env:GITHUB_OUTPUT
           "submit=$("$submit".ToLower())" >> $env:GITHUB_OUTPUT
           "test=$("$test".ToLower())" >> $env:GITHUB_OUTPUT
@@ -231,7 +226,7 @@ jobs:
             throw 'The WINGET_TOKEN secret is missing. It needs a classic token with the public_repo scope.'
           }
           foreach ($attempt in 1..3) {
-            $status = ./desktop/packaging/winget/winget.ps1 -Action Status -Version $env:VERSION
+            $status = ./desktop/packaging/winget/winget.ps1 -Action Status -Version $env:VERSION -RetryClosed:($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch')
             if ($status -ne 'needed') {
               Write-Host "::notice::Nothing to submit, winget-pkgs status: $status"
               exit 0
