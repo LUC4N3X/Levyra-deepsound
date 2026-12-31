@@ -236,6 +236,7 @@ internal data class PlaybackDiagnosticSnapshot(
 }
 
 private fun PlaybackResolution.diagnosticRows(): List<Pair<String, String>> = buildList {
+    add("$id.configured" to safeDiagnosticValue(configured.joinToString(" > ")))
     add("$id.order" to safeDiagnosticValue(order.joinToString(" > ")))
     if (demotions.isNotEmpty()) {
         add("$id.demoted" to safeDiagnosticValue(demotions.entries.joinToString(", ") { "${it.key} ${it.value}" }))
@@ -243,6 +244,10 @@ private fun PlaybackResolution.diagnosticRows(): List<Pair<String, String>> = bu
     attempts.entries.forEachIndexed { index, (strategy, attempt) ->
         val summary = "$strategy ${attempt.outcome} ${attempt.latencyMs}ms ${attempt.client}"
         add("$id.${index + 1}" to safeDiagnosticValue(summary))
+        clients.filter { it.strategy == strategy }.forEachIndexed { clientIndex, client ->
+            val clientSummary = "${client.profile} ${client.outcome} ${client.latencyMs}ms"
+            add("$id.${index + 1}.${clientIndex + 1}" to safeDiagnosticValue(clientSummary))
+        }
     }
 }
 

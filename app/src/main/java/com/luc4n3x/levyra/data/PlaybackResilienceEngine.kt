@@ -45,6 +45,8 @@ internal data class PlaybackRecoveryPlan(
     val refreshClientPolicy: Boolean = false
 )
 
+internal const val TRACE_ATTEMPT = "attempt"
+
 internal data class PlaybackTraceEvent(
     val atMs: Long,
     val phase: String,
@@ -218,7 +220,7 @@ internal class PlaybackResilienceEngine(context: Context) {
                 profile = profile,
                 mode = mode,
                 latencyMs = 0L,
-                outcome = "attempt",
+                outcome = TRACE_ATTEMPT,
                 detail = "",
                 resolutionId = attribution?.resolutionId.orEmpty(),
                 strategy = attribution?.strategy.orEmpty()
@@ -293,8 +295,10 @@ internal class PlaybackResilienceEngine(context: Context) {
     fun recoveryPlan(reason: String): PlaybackRecoveryPlan =
         playbackRecoveryPlanFor(classifyPlaybackFailureReason(reason))
 
+    fun recentEvents(): List<PlaybackTraceEvent> = synchronized(eventLock) { events.toList() }
+
     fun diagnostics(clientHealth: Map<String, JSONObject>): String {
-        val eventSnapshot = synchronized(eventLock) { events.toList() }
+        val eventSnapshot = recentEvents()
         val root = JSONObject()
             .put("schemaVersion", 1)
             .put("generatedAt", System.currentTimeMillis())

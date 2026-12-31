@@ -7,6 +7,7 @@ import com.luc4n3x.levyra.data.PlaybackResolutionLog
 import com.luc4n3x.levyra.data.PlaybackStrategyAttempt
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
 import com.luc4n3x.levyra.data.PlaybackStrategyPlan
+import com.luc4n3x.levyra.data.PlaybackTraceEvent
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -116,19 +117,26 @@ class PlaybackDiagnosticsTest {
         val resolution = PlaybackResolution(
             id = "9f3a2c1d",
             mode = "audio",
-            configured = listOf("REEL_AUDIO", "DIRECT"),
+            configured = listOf("REEL_AUDIO", "SEARCH", "DIRECT"),
             order = listOf("DIRECT", "REEL_AUDIO"),
             demotions = mapOf("REEL_AUDIO" to "quarantined"),
             attempts = mapOf(
                 "DIRECT" to PlaybackStrategyAttempt("success", 812L, "VISIONOS"),
                 "SEARCH" to PlaybackStrategyAttempt("Forbidden $signedUrl", 5L)
+            ),
+            clients = listOf(
+                PlaybackTraceEvent(1L, "resolve", "ANDROID_VR", "audio", 210L, "Forbidden", signedUrl, "9f3a2c1d", "DIRECT"),
+                PlaybackTraceEvent(2L, "resolve", "VISIONOS", "audio", 590L, "success", "", "9f3a2c1d", "DIRECT")
             )
         )
         val report = hostileSnapshot().copy(activeResolution = "9f3a2c1d", resolutions = listOf(resolution)).safeReport()
 
         assertTrue(report.contains("policy_audio_order: REEL_AUDIO > DIRECT"))
         assertTrue(report.contains("active_resolution: 9f3a2c1d"))
+        assertTrue(report.contains("9f3a2c1d.configured: REEL_AUDIO > SEARCH > DIRECT"))
         assertTrue(report.contains("9f3a2c1d.order: DIRECT > REEL_AUDIO"))
+        assertTrue(report.contains("9f3a2c1d.1.1: ANDROID_VR Forbidden 210ms"))
+        assertTrue(report.contains("9f3a2c1d.1.2: VISIONOS success 590ms"))
         assertTrue(report.contains("9f3a2c1d.demoted: REEL_AUDIO quarantined"))
         assertTrue(report.contains("9f3a2c1d.1: DIRECT success 812ms VISIONOS"))
         assertTrue(report.lines().any { it.trim() == "9f3a2c1d.2: [redacted]" })

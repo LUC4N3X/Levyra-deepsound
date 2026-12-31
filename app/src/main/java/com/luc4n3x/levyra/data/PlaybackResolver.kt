@@ -1253,7 +1253,10 @@ class PlaybackResolver private constructor(private val context: Context) {
     internal fun activeResolutionFor(track: Track, isVideoMode: Boolean): String =
         strategyOriginFor(track, isVideoMode)?.resolutionId.orEmpty()
 
-    internal fun recentResolutions(): List<PlaybackResolution> = resolutionLog.recent()
+    internal fun recentResolutions(): List<PlaybackResolution> {
+        val events = resilienceEngine.recentEvents()
+        return resolutionLog.recent().map { it.copy(clients = clientAttempts(events, it.id)) }
+    }
 
     fun playbackDiagnostics(): String {
         val health = clientHealth.mapValues { (_, value) ->
@@ -1833,8 +1836,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
             PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.start")
-            resolutionLog.record(resolutionId, strategy.name, PlaybackStrategyAttempt("unfinished"))
-            val resolved = withContext(PlaybackAttribution(resolutionId, strategy.name)) {
+            val resolved = resolutionLog.attempt(resolutionId, strategy.name) {
                 attemptAudioStrategy(strategy, track, audioQuality, errors, expectedGeneration)
             }
             val elapsedMs = System.currentTimeMillis() - startedAt
@@ -2067,20 +2069,20 @@ class PlaybackResolver private constructor(private val context: Context) {
             if (attemptIndex > 0) RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
-            resolutionLog.record(resolutionId, strategy.name, PlaybackStrategyAttempt("unfinished"))
-            val resolved = if (muxedOnlyFallback == null) {
-                attempt(strategy, errors)
-            } else {
-                val upgrade = attemptWithinUpgradeBudget(errors) { attempt(strategy, it) }
-                if (upgrade == null) {
-                    upgradeTimedOut = true
-                    val elapsedMs = System.currentTimeMillis() - startedAt
-                    recordVideoFailure(resolutionId, attemptIndex, strategy, elapsedMs, PlaybackFailureKind.Timeout)
-                    continue
+            val attempted = resolutionLog.attempt(resolutionId, strategy.name) {
+                if (muxedOnlyFallback == null) {
+                    Result.success(attempt(strategy, errors))
+                } else {
+                    attemptWithinUpgradeBudget(errors) { attempt(strategy, it) }
                 }
-                upgrade.getOrNull()
             }
             val elapsedMs = System.currentTimeMillis() - startedAt
+            if (attempted == null) {
+                upgradeTimedOut = true
+                recordVideoFailure(resolutionId, attemptIndex, strategy, elapsedMs, PlaybackFailureKind.Timeout)
+                continue
+            }
+            val resolved = attempted.getOrNull()
             if (resolved != null) {
                 val result = VideoStrategyAttempt(attemptIndex, strategy, resolved, elapsedMs)
                 if (resolved.hasReusableVideoPlaybackPayload()) return accept(result)

@@ -3,6 +3,8 @@ package com.luc4n3x.levyra.data
 import java.util.UUID
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -11,6 +13,7 @@ import org.json.JSONObject
 
 private const val MAX_RESOLUTIONS = 24
 private const val RESOLUTION_ID_CHARS = 8
+private const val UNFINISHED = "unfinished"
 
 internal const val RESOLUTION_MODE_AUDIO = "audio"
 internal const val RESOLUTION_MODE_VIDEO = "video"
@@ -42,7 +45,8 @@ internal data class PlaybackResolution(
     val configured: List<String>,
     val order: List<String>,
     val demotions: Map<String, String>,
-    val attempts: Map<String, PlaybackStrategyAttempt> = emptyMap()
+    val attempts: Map<String, PlaybackStrategyAttempt> = emptyMap(),
+    val clients: List<PlaybackTraceEvent> = emptyList()
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("id", id)
@@ -72,6 +76,12 @@ internal fun <T> demotedStrategies(before: List<T>, after: List<T>): List<T> =
 
 internal fun lastErrorSince(errors: MutableList<String>, index: Int): String? =
     synchronized(errors) { errors.toList() }.drop(index).lastOrNull()
+
+internal fun clientAttempts(events: List<PlaybackTraceEvent>, resolutionId: String): List<PlaybackTraceEvent> {
+    val (started, finished) = events.filter { it.resolutionId == resolutionId }.partition { it.outcome == TRACE_ATTEMPT }
+    val answered = finished.mapTo(mutableSetOf()) { it.strategy to it.profile }
+    return finished + started.filter { (it.strategy to it.profile) !in answered }.map { it.copy(outcome = UNFINISHED) }
+}
 
 internal class PlaybackResolutionLog {
     private val resolutions = ArrayDeque<PlaybackResolution>()
@@ -107,12 +117,24 @@ internal class PlaybackResolutionLog {
         record(id, strategy, attempt.copy(outcome = reason))
     }
 
+    suspend fun <T> attempt(id: String, label: String, block: suspend () -> T): T {
+        val startedAt = System.nanoTime()
+        record(id, label, PlaybackStrategyAttempt(UNFINISHED))
+        try {
+            return withContext(PlaybackAttribution(id, label)) { block() }
+        } catch (error: CancellationException) {
+            val outcome = if (error is TimeoutCancellationException) PlaybackFailureKind.Timeout.name else "cancelled"
+            record(id, label, PlaybackStrategyAttempt(outcome, (System.nanoTime() - startedAt) / 1_000_000L))
+            throw error
+        }
+    }
+
     suspend fun <T : Any> resolveSearchResult(
         resultNumber: Int,
         strategies: List<PlaybackAudioStrategy>,
         errors: MutableList<String>,
         clientOf: (T) -> String,
-        attempt: suspend (PlaybackAudioStrategy) -> T?
+        resolve: suspend (PlaybackAudioStrategy) -> T?
     ): T? {
         val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         for (strategy in strategies) {
@@ -120,8 +142,7 @@ internal class PlaybackResolutionLog {
             val label = "${PlaybackAudioStrategy.SEARCH.name}#$resultNumber:${strategy.name}"
             val startedAt = System.nanoTime()
             val errorsBefore = errors.size
-            record(resolutionId, label, PlaybackStrategyAttempt("unfinished"))
-            val resolved = withContext(PlaybackAttribution(resolutionId, label)) { attempt(strategy) }
+            val resolved = attempt(resolutionId, label) { resolve(strategy) }
             val latencyMs = (System.nanoTime() - startedAt) / 1_000_000L
             if (resolved != null) {
                 record(resolutionId, label, PlaybackStrategyAttempt(ATTEMPT_SUCCESS, latencyMs, clientOf(resolved)))

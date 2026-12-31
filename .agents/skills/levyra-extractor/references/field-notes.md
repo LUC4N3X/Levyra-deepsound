@@ -396,6 +396,9 @@ Verified lessons from resolver, catalog and provider work.
   as a new song.
 - `SEARCH` runs the other strategies on up to six results, one at a time. Each try
   gets its own row, `SEARCH#2:DIRECT`, numbered because a video id would leak the song.
+- Wrap a strategy in `PlaybackResolutionLog.attempt`. An interrupted one then ends as
+  `Timeout` or `cancelled`, not `unfinished`. The client rows come from the resilience
+  trace, which keeps 80 events, so an older resolution can lose them.
 - `PlaybackAttribution` carries the resolution id and strategy in the coroutine
   context, so client attempts inherit it through the hedge. Work started in
   `resolveScope` does not inherit it: set it inside the launched block.

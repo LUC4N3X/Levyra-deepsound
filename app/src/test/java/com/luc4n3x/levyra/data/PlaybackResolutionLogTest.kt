@@ -1,5 +1,11 @@
 package com.luc4n3x.levyra.data
 
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -29,6 +35,41 @@ class PlaybackResolutionLogTest {
         val attempts = log.recent().single().attempts
         assertEquals(listOf("STANDARD", "REEL"), attempts.keys.toList())
         assertEquals("success", attempts.getValue("STANDARD").outcome)
+    }
+
+    @Test
+    fun anInterruptedAttemptSaysWhetherTheDeadlineOrTheUserStoppedIt() = runBlocking {
+        val log = PlaybackResolutionLog()
+        val late = log.begin(RESOLUTION_MODE_VIDEO, plan)
+        withTimeoutOrNull(30L) { log.attempt(late, "STANDARD") { awaitCancellation() } }
+        val skipped = log.begin(RESOLUTION_MODE_VIDEO, plan)
+        val job = launch(start = CoroutineStart.UNDISPATCHED) {
+            log.attempt(skipped, "STANDARD") { awaitCancellation() }
+        }
+        assertEquals("unfinished", log.recent().first().attempts.getValue("STANDARD").outcome)
+        job.cancelAndJoin()
+
+        val (skippedAttempt, lateAttempt) = log.recent().map { it.attempts.getValue("STANDARD") }
+        assertEquals("cancelled", skippedAttempt.outcome)
+        assertEquals("Timeout", lateAttempt.outcome)
+        assertTrue(lateAttempt.latencyMs >= 20L)
+    }
+
+    @Test
+    fun clientsOfOtherResolutionsAreLeftOutAndSilentOnesStayUnfinished() {
+        fun event(profile: String, outcome: String, resolutionId: String = "a") =
+            PlaybackTraceEvent(0L, "resolve", profile, "audio", 5L, outcome, "", resolutionId, "DIRECT")
+        val events = listOf(
+            event("VISIONOS", "attempt"),
+            event("ANDROID_VR", "attempt"),
+            event("IOS", "success", resolutionId = "b"),
+            event("VISIONOS", "Forbidden")
+        )
+
+        assertEquals(
+            listOf("VISIONOS" to "Forbidden", "ANDROID_VR" to "unfinished"),
+            clientAttempts(events, "a").map { it.profile to it.outcome }
+        )
     }
 
     @Test
