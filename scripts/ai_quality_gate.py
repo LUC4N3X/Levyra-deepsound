@@ -65,8 +65,10 @@ ROOT_GRADLE_FILES = {
 ANDROID_SOURCE_PREFIXES = ("app/", "providers/youtube/player-analysis/", "skins/")
 ANDROID_PROVIDER_SOURCE = re.compile(r"^providers/[^/]+/android/")
 LEVYRA_APP_PATH = "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
-LOWER_LAYER_SOURCE_RE = re.compile(r"^app/src/main/java/com/luc4n3x/levyra/(?:data|domain|player)/")
-UPPER_LAYER_IMPORT_RE = re.compile(r"^import com\.luc4n3x\.levyra\.(?:viewmodel|ui(?!\.i18n\.))\.")
+LOWER_LAYER_SOURCE_RE = re.compile(
+    r"^(?:app|providers/[^/]+/android)/src/main/java/com/luc4n3x/levyra/(?:data|domain|player)/"
+)
+UPPER_LAYER_IMPORT_RE = re.compile(r"^import\s+com\.luc4n3x\.levyra\.(?:viewmodel|ui(?!\.i18n\.))\.")
 
 
 @dataclass(frozen=True)
@@ -326,23 +328,24 @@ def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
 
 
 def levyra_app_growth_findings(numstat: str) -> list[str]:
-    findings: list[str] = []
-    for row in numstat.splitlines():
-        added, deleted, path = row.split("\t", 2)
-        growth = int(added) - int(deleted)
-        if growth > 0:
-            findings.append(
-                f"{path} grew by {growth} line(s); put new UI in its own file and move at least "
-                f"{growth} line(s) out of LevyraApp.kt in the same change"
-            )
-    return findings
+    rows = (row.split("\t", 2) for row in numstat.splitlines())
+    growth = max((int(added) - int(deleted) for added, deleted, _ in rows), default=0)
+    if growth <= 0:
+        return []
+    return [
+        f"{LEVYRA_APP_PATH} grew by {growth} line(s); put new UI in its own file and move at least "
+        f"{growth} line(s) out of LevyraApp.kt in the same change"
+    ]
 
 
 def levyra_app_numstat(base_commit: str) -> str:
-    result = run_capture(("git", "diff", "--numstat", base_commit, "--", LEVYRA_APP_PATH))
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "git diff --numstat failed")
-    return result.stdout
+    outputs: list[str] = []
+    for snapshot in ((base_commit, "HEAD"), ("--cached", base_commit), (base_commit,)):
+        result = run_capture(("git", "diff", "--numstat", *snapshot, "--", LEVYRA_APP_PATH))
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr.strip() or "git diff --numstat failed")
+        outputs.append(result.stdout)
+    return "".join(outputs)
 
 
 def find_bash() -> str | None:

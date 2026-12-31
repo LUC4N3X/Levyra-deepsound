@@ -102,15 +102,22 @@ class AiQualityGateTest(unittest.TestCase):
         findings = levyra_app_growth_findings(f"6\t5\t{path}\n")
         self.assertEqual(1, len(findings))
         self.assertIn("move at least 1 line(s) out", findings[0])
+        self.assertEqual(1, len(levyra_app_growth_findings(f"6\t5\t{path}\n5\t5\t{path}\n7\t5\t{path}\n")))
+        self.assertIn("grew by 2 line(s)", levyra_app_growth_findings(f"6\t5\t{path}\n7\t5\t{path}\n")[0])
 
     def test_lower_layers_cannot_import_ui_or_view_models(self) -> None:
         root = "app/src/main/java/com/luc4n3x/levyra"
         view_model = ["import com.luc4n3x.levyra.viewmodel.LevyraViewModel"]
         screen = ["import com.luc4n3x.levyra.ui.home.HomeScreen"]
 
+        provider = "providers/youtube/android/src/main/java/com/luc4n3x/levyra"
+        spaced = ["import  com.luc4n3x.levyra.viewmodel.LevyraViewModel", "import\tcom.luc4n3x.levyra.ui.home.HomeScreen"]
+
         for layer in ("data", "domain", "player"):
             self.assertEqual(1, len(scan_added_lines(view_model, f"{root}/{layer}/Sample.kt")))
             self.assertEqual(1, len(scan_added_lines(screen, f"{root}/{layer}/Sample.kt")))
+            self.assertEqual(1, len(scan_added_lines(view_model, f"{provider}/{layer}/Sample.kt")))
+            self.assertEqual(2, len(scan_added_lines(spaced, f"{root}/{layer}/Sample.kt")))
         self.assertEqual([], scan_added_lines(view_model, f"{root}/ui/Sample.kt"))
         self.assertEqual(
             [], scan_added_lines(["import com.luc4n3x.levyra.ui.i18n.LevyraStrings"], f"{root}/data/Sample.kt")

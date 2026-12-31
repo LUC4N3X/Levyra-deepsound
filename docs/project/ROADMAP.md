@@ -231,15 +231,16 @@ runs the command.
 | Cold start | `adb shell am force-stop com.luc4n3x.levyra`, then `adb shell am start -W -n com.luc4n3x.levyra/.MainActivity`, median `TotalTime` of 10 runs on a physical device | Not measured yet | No slower than the first measurement |
 | Smooth scrolling | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, 7 swipe cycles on Home, then the same command without `reset`, on a physical device running `benchmarkRelease` | Not measured yet | Janky frames no higher than the first measurement |
 | A screen at rest stops drawing | `adb shell dumpsys gfxinfo com.luc4n3x.levyra reset`, wait 5 s, then read `Total frames rendered` | Not measured yet | 0 frames |
-| Android APK size | `gh release view --json assets --jq '.assets[] \| select(.name \| endswith(".apk")) \| .size'` | 63,153,377 bytes in 3.2.13 (54,615,091 in 3.2.8) | No larger than 63,153,377 bytes, or the pull request explains the growth |
+| Android APK size | `gh api repos/LUC4N3X/Levyra-deepsound/releases --jq '[.[] \| select(.draft == false and .prerelease == false) \| .assets[] \| select(.name \| endswith(".apk"))][0].size'` | 63,153,377 bytes in 3.2.13 (54,615,091 in 3.2.8) | No larger than 63,153,377 bytes, or the pull request explains the growth |
 | Windows installer size | The same command with `.msi` | 134,285,854 bytes in 3.2.13 | No larger than 134,285,854 bytes, or the pull request explains the growth |
 | Linux package size | The same command with `.deb` | 112,185,678 bytes in 3.2.13 | No larger than 112,185,678 bytes, or the pull request explains the growth |
 
 A green canary does not prove playback on a phone, and emulator times say nothing
 about a physical device.
 
-The size commands read the latest published release, so they give the baseline and
-not the size of a pull request. To measure a change, build the same artifact from
+The size commands read the newest published release that holds the file, because
+the desktop packages join a release after the APK. They give the baseline and not
+the size of a pull request. To measure a change, build the same artifact from
 the base and from the head with the same configuration and compare the two files.
 Update the size rows after each release.
 
