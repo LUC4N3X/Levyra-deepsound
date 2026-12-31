@@ -432,7 +432,7 @@ class PlaylistImportController(
         }
         session = if (targetId == null) base.copy(committedPlaylistId = playlistId) else base
         try {
-            persistNow()
+            saveSession()
             val tracks = selection.map(::trackFor)
             val name = base.targetPlaylistName
                 .takeIf { targetId != null && it.isNotBlank() }
@@ -673,6 +673,7 @@ class PlaylistImportController(
             return
         }
         session = loaded
+        val committedId = committedTarget(loaded)
         working = loaded.entries.toMutableList()
         synchronized(trackCache) {
             trackCache.clear()
@@ -687,11 +688,11 @@ class PlaylistImportController(
                 detectedSource = loaded.descriptor.source,
                 preference = loaded.preference,
                 playlistName = loaded.playlistName,
-                committedPlaylistId = loaded.committedPlaylistId,
+                committedPlaylistId = committedId,
                 targetPlaylistId = loaded.targetPlaylistId,
                 targetPlaylistName = loaded.targetPlaylistName.takeIf { it.isNotBlank() },
                 importDuplicates = loaded.importDuplicates,
-                targetLocked = committedTarget(loaded) != null,
+                targetLocked = committedId != null,
                 failure = null
             )
         }
@@ -726,6 +727,14 @@ class PlaylistImportController(
     }
 
     private suspend fun persistNow(phase: PlaylistImportPhase? = null) {
+        try {
+            saveSession(phase)
+        } catch (error: IOException) {
+            Timber.w(error, "Unable to persist playlist import session")
+        }
+    }
+
+    private suspend fun saveSession(phase: PlaylistImportPhase? = null) {
         val base = session ?: return
         val entries = working.toList()
         val selectedIds = entries.mapNotNullTo(HashSet()) { it.selected?.candidate?.id }
@@ -739,11 +748,7 @@ class PlaylistImportController(
             tracks = tracks
         )
         session = updated
-        try {
-            store.save(updated)
-        } catch (error: IOException) {
-            Timber.w(error, "Unable to persist playlist import session")
-        }
+        store.save(updated)
     }
 
     private fun summaryFor(

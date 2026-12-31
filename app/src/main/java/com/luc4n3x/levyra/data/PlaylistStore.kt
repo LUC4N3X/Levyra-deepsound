@@ -282,13 +282,8 @@ class PlaylistStore(context: Context) {
         val existing = playlistId?.let { dao.playlist(it) }
 
         if (existing != null) {
-            val existingRows = dao.tracksOf(id)
-            val rows = buildPlaylistRows(id, cleanTracks, existingRows, now)
-            database.withTransaction {
-                dao.replaceTracks(id, rows)
-                dao.rename(id, cleanName, now)
-                if (cover.isNotBlank()) dao.updateAutomaticCover(id, cover, now) else dao.touch(id, now)
-            }
+            addTracks(id, tracksMissingFrom(dao.tracksOf(id).map { it.trackId }, cleanTracks), skipDuplicates = false)
+            dao.rename(id, cleanName, now)
             val refreshed = dao.playlist(id) ?: existing
             val content = content(id)
             return@withContext refreshed.toPlaylist(content.tracks, emptyList(), content.albums)
@@ -493,6 +488,15 @@ class PlaylistStore(context: Context) {
 
 private fun validPlaylistTracks(tracks: List<Track>): List<Track> =
     tracks.filter { it.id.isNotBlank() && it.title.isNotBlank() }
+
+internal fun tracksMissingFrom(storedIds: List<String>, tracks: List<Track>): List<Track> {
+    val unmatched = storedIds.groupingBy { it }.eachCount().toMutableMap()
+    return tracks.filter { track ->
+        val left = unmatched[track.id] ?: 0
+        unmatched[track.id] = left - 1
+        left <= 0
+    }
+}
 
 private fun buildPlaylistRows(
     playlistId: String,
