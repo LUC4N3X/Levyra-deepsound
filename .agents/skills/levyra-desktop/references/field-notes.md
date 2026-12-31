@@ -214,3 +214,6 @@
 - In PowerShell, assign `$view.Execute()` of the Windows Installer COM object to `$null`. Its
   empty output otherwise joins the returned property, and `winget validate` accepts the leading space.
 - The MSI does not contain libVLC. The manifest declares `VideoLAN.VLC` as a dependency.
+- The desktop service table in `docs/site/privacy.md` must cover every source the desktop compiles.
+  Read the `include(...)` lists in both desktop build files, `providers/`, and the Java extractor,
+  which is where `api.pipepipe.dev` lives.

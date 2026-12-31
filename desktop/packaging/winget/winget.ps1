@@ -37,7 +37,7 @@ function Test-GhPath([string]$path) {
 if ($Action -eq 'Status') {
     if (-not (Test-GhPath $upstreamPackage)) { return 'first-submission' }
     if (Test-GhPath "$upstreamPackage/$Version") { return 'published' }
-    $query = "repo:microsoft/winget-pkgs is:pr in:title `"$identifier`" `"$Version`""
+    $query = "repo:microsoft/winget-pkgs is:pr is:open in:title `"$identifier`" `"$Version`""
     $pullRequests = Invoke-Gh api -X GET search/issues -f "q=$query" --jq .total_count
     if ([int]"$pullRequests" -gt 0) { return 'submitted' }
     return 'needed'

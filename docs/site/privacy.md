@@ -61,10 +61,17 @@ Each service receives your IP address, the request headers and the data listed h
 | Apple Music and iTunes, with a developer token from `am-mint.binimum.org` | Artwork, charts and motion artwork | Artist, album and track names |
 | LRCLIB | Lyrics | Track title, artist, album and duration |
 | SponsorBlock | Segment skipping, on by default | A short prefix of a hash of the video ID |
-| Wikipedia, Wikidata and MusicBrainz | Artist biographies | The artist name |
+| `api.pipepipe.dev` | Preparing YouTube playback | The identifier of YouTube's player and the stream values to decode |
+| Wikipedia and Wikidata | Artist biographies | The artist name |
+| MusicBrainz | Discovery by city or decade | The city or decade you browse |
+| Spotify | Monthly listeners on artist pages | The artist name |
+| Amazon Music | Editorial playlists | Your region, your time zone and the playlist requested |
+| Deezer, Qobuz, Tidal and fanart.tv | Artist pictures in Home | The artist being shown |
+| Image servers of the services above | Covers and artist pictures | The address of the picture |
 | radio-browser.info and radio stations | Radio | Your search and the station you play |
 | Music news sites | News feeds | The feed request |
 | GitHub | Update checks, downloads and editorial content | The app version during update checks |
+| Levyra's donation goal service on Cloudflare | While the donation goal is on screen | Only the request itself |
 
 Importing a Spotify library reads the export file you pick on your computer, then searches YouTube Music for those tracks. Unison shared listening works over your local network and sends the queue and playback state to the devices you connect.
 

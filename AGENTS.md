@@ -119,6 +119,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Commits, PRs, and replies carry no AI co-author or attribution and never name other music apps, reference repositories, or artists.
 - PR body: one summary line on what it adds and where to find it, one short paragraph on what changes for the user, then `Closes #N` last. Nothing else; report tests and unverified items to the owner in chat.
 - Bot review replies (Greptile, CodeRabbit): one English line per thread naming the commit and the fix, or the evidence that disproves the finding. No Codex review on PRs.
+- The local review before a push runs the Greptile CLI (`greptile review --branch origin/main`) and the CodeRabbit CLI. When CodeRabbit is out of credits, go on with Greptile alone without waiting.
 - Issue replies: thanks, the cause in one or two sentences, and the fixing PR.
 - `docs/RELEASE_NOTES.md` lists only what changed and was fixed: no untested-device caveats, no emoji, no decorative markers; keep `## Validation` with one or two factual lines.
 - Text for the owner or for publication gets one pass with `inkblood`, read in full each time.
