@@ -66,7 +66,7 @@ ANDROID_SOURCE_PREFIXES = ("app/", "providers/youtube/player-analysis/", "skins/
 ANDROID_PROVIDER_SOURCE = re.compile(r"^providers/[^/]+/android/")
 LEVYRA_APP_PATH = "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
 LOWER_LAYER_SOURCE_RE = re.compile(
-    r"^(?:app|providers/[^/]+/android)/src/main/java/com/luc4n3x/levyra/(?:data|domain|player)/"
+    r"^(?:app/src/(?:main|fdroid|upstream)|providers/[^/]+/android/src/main)/java/com/luc4n3x/levyra/(?:data|domain|player)/"
 )
 UPPER_LAYER_IMPORT_RE = re.compile(r"^import\s+com\.luc4n3x\.levyra\.(?:viewmodel|ui(?!\.i18n\.))\.")
 

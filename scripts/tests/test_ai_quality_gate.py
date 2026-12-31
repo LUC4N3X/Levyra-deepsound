@@ -192,6 +192,9 @@ class AiQualityGateTest(unittest.TestCase):
             self.assertEqual(1, len(scan_added_lines(view_model, f"{root}/{layer}/Sample.kt")))
             self.assertEqual(1, len(scan_added_lines(screen, f"{root}/{layer}/Sample.kt")))
             self.assertEqual(1, len(scan_added_lines(view_model, f"{provider}/{layer}/Sample.kt")))
+            for variant in ("fdroid", "upstream"):
+                path = f"app/src/{variant}/java/com/luc4n3x/levyra/{layer}/Sample.kt"
+                self.assertEqual(1, len(scan_added_lines(view_model, path)))
             self.assertEqual(2, len(scan_added_lines(spaced, f"{root}/{layer}/Sample.kt")))
         self.assertEqual([], scan_added_lines(view_model, f"{root}/ui/Sample.kt"))
         self.assertEqual(
