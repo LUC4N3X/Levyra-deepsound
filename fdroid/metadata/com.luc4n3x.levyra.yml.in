@@ -38,7 +38,7 @@ AllowedAPKSigningKeys:@FDROID_YAML_SPACE@
   90221b5db83ec605c349fb256efe6801a4b0f2e6ed5da19e18dba6fa1f23e97b
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags ^v[\d.]+$
+UpdateCheckMode: Tags ^fdroid-[\d.]+$
 UpdateCheckData:@FDROID_YAML_SPACE@
   gradle.properties|levyraVersionCode=(\d+)|.|levyraVersionName=(.+)
 CurrentVersion: @VERSION@
