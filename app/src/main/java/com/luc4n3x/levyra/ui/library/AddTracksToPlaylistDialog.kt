@@ -11,10 +11,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -142,7 +145,7 @@ private fun pickerLook(): PickerLook {
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun AddTracksToPlaylistDialog(
     tracks: List<Track>,
@@ -202,14 +205,16 @@ internal fun AddTracksToPlaylistDialog(
                 )
             }
         }
-        PickerButton(
-            label = LocalLevyraStrings.current.close,
-            look = look,
-            container = look.button,
-            content = LevyraText,
-            modifier = Modifier.padding(16.dp),
-            onClick = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
-        )
+        if (!WindowInsets.isImeVisible) {
+            PickerButton(
+                label = LocalLevyraStrings.current.close,
+                look = look,
+                container = look.button,
+                content = LevyraText,
+                modifier = Modifier.padding(16.dp),
+                onClick = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
+            )
+        }
     }
 }
 
