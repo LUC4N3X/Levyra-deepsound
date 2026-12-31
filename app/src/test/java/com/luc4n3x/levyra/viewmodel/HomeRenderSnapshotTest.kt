@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.domain.contentTrackKeys
 import com.luc4n3x.levyra.data.LevyraStartupCatalog
 import com.luc4n3x.levyra.domain.ArtistExclusions
+import com.luc4n3x.levyra.domain.DownloadedTrack
 import com.luc4n3x.levyra.domain.ExcludedArtist
 import com.luc4n3x.levyra.domain.FollowedArtist
 import com.luc4n3x.levyra.domain.HomeSection
@@ -417,6 +418,27 @@ class HomeRenderSnapshotTest {
         assertEquals(2, shown.chartTitleCount)
         assertEquals(listOf(allowed.id), shown.state.recentListens.map { it.id })
         assertSame(state, state.withBlockedTracks(emptySet()))
+    }
+
+    @Test
+    fun blockedTrackLeavesTheOfflineHome() {
+        val blocked = track("aaaaaaaaaaa").copy(title = "Blocked")
+        val allowed = track("bbbbbbbbbbb").copy(title = "Allowed")
+        val state = LevyraUiState(
+            isDeviceOffline = true,
+            favorites = listOf(blocked, allowed),
+            mostPlayedTracks = listOf(blocked, allowed),
+            downloads = listOf(blocked, allowed).mapIndexed { index, track ->
+                DownloadedTrack(index.toLong(), track.id, track.title, track.artist, "", 1L, "a.m4a", "content://levyra/$index", "audio/mp4", true, 1L)
+            }
+        )
+
+        val shown = buildHomeRenderSnapshot(state.withBlockedTracks(contentTrackKeys(blocked).toSet()))
+
+        assertEquals(listOf(allowed.id), shown.derived.offlineContent.favorites.map { it.id })
+        assertEquals(listOf(allowed.id), shown.derived.offlineContent.downloads.map { it.id })
+        assertEquals(listOf(allowed.id), shown.state.mostPlayedTracks.map { it.id })
+        assertEquals(2, buildHomeRenderSnapshot(state).derived.offlineContent.downloads.size)
     }
 
     @Test

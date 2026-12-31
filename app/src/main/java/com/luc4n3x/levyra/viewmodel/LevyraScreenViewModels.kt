@@ -938,9 +938,11 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
     val filteredTracks = visible({ it.tracks }, exclusions::filterTracks)
     val filteredForgotten = visible({ it.forgottenFavorites }, exclusions::filterTracks)
     val filteredFollowed = visible({ it.followedArtists }, exclusions::filterFollowedArtists)
-    val blockedOnly = ArtistExclusions(blockedTrackKeys = exclusions.blockedTrackKeys)
+    val blockedOnly = exclusions.blockedTracksOnly()
     val filteredRecents = visible({ it.recentListens }, blockedOnly::filterTracks)
     val filteredCharts = visible({ it.charts }, blockedOnly::filterTracks)
+    val filteredFavorites = visible({ it.favorites }, blockedOnly::filterTracks)
+    val filteredMostPlayed = visible({ it.mostPlayedTracks }, blockedOnly::filterTracks)
     val unchanged = filteredSections === homeSections &&
         filteredAlbums === homeAlbums &&
         filteredArtists === homeArtists &&
@@ -952,7 +954,9 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
         filteredForgotten === forgottenFavorites &&
         filteredFollowed === followedArtists &&
         filteredRecents === recentListens &&
-        filteredCharts === charts
+        filteredCharts === charts &&
+        filteredFavorites === favorites &&
+        filteredMostPlayed === mostPlayedTracks
     if (unchanged) return this
     return copy(
         homeSections = filteredSections,
@@ -966,7 +970,9 @@ private fun LevyraUiState.toHomeRenderState(previous: HomeRenderSnapshot? = null
         forgottenFavorites = filteredForgotten,
         followedArtists = filteredFollowed,
         recentListens = filteredRecents,
-        charts = filteredCharts
+        charts = filteredCharts,
+        favorites = filteredFavorites,
+        mostPlayedTracks = filteredMostPlayed
     )
 }
 
@@ -1137,7 +1143,8 @@ private fun buildHomeDerivedState(input: HomeDerivedInput): HomeDerivedState {
                 playlists = input.playlists,
                 favorites = input.favorites,
                 recentListens = input.recentListens,
-                artworkPool = input.recentListens + input.favorites + input.personalOrbitTracks + input.tracks
+                artworkPool = input.recentListens + input.favorites + input.personalOrbitTracks + input.tracks,
+                isBlocked = input.artistExclusions.blockedTracksOnly()::excludesTrack
             )
         } else {
             HomeOfflineContent.Empty

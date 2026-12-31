@@ -19,6 +19,8 @@ data class ArtistExclusions(
 ) {
     val isEmpty: Boolean get() = browseIds.isEmpty() && nameKeys.isEmpty() && blockedTrackKeys.isEmpty()
 
+    fun blockedTracksOnly(): ArtistExclusions = ArtistExclusions(blockedTrackKeys = blockedTrackKeys)
+
     fun excludesBrowseId(browseId: String): Boolean {
         if (browseIds.isEmpty()) return false
         val clean = browseId.trim()
