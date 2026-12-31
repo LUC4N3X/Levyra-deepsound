@@ -68,6 +68,25 @@ internal fun SupportDonationUpdateGate(
 
     if (!visible || !enabled) return
     val newYear = prompt == DonationPrompt.NEW_YEAR
+    val close = {
+        prompt = DonationPrompt.NONE
+        visible = false
+        onClosed()
+    }
+    DonationUpdateSheet(newYear, languageCode) {
+        if (newYear) {
+            scope.launch {
+                withContext(NonCancellable) { saveNewYearAnswer(preferences) }
+                close()
+            }
+        } else {
+            close()
+        }
+    }
+}
+
+@Composable
+private fun DonationUpdateSheet(newYear: Boolean, languageCode: String, onDismiss: () -> Unit) {
     val copy = remember(languageCode, newYear) {
         if (newYear) supportNewYearCopy(languageCode) else supportDonationCopy(languageCode)
     }
@@ -75,11 +94,6 @@ internal fun SupportDonationUpdateGate(
     val later = remember(languageCode) { LevyraStrings.forCode(languageCode).later }
     val answers = remember(languageCode, newYear) { if (newYear) supportNewYearAnswers(languageCode) else null }
     val goal = rememberDonationGoal()
-    val close = {
-        prompt = DonationPrompt.NONE
-        visible = false
-        onClosed()
-    }
     val layoutDirection = if (LevyraLanguageCatalog.isRtl(languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         SupportDonationSheet(
@@ -89,16 +103,7 @@ internal fun SupportDonationUpdateGate(
             badge = badge,
             laterLabel = later.takeUnless { newYear },
             newYearAnswers = answers,
-            onDismiss = {
-                if (newYear) {
-                    scope.launch {
-                        withContext(NonCancellable) { saveNewYearAnswer(preferences) }
-                        close()
-                    }
-                } else {
-                    close()
-                }
-            }
+            onDismiss = onDismiss
         )
     }
 }
