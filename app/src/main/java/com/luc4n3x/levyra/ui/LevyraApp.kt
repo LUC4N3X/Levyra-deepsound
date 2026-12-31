@@ -817,6 +817,7 @@ import com.luc4n3x.levyra.ui.storypost.StoryPostPlayer
 import com.luc4n3x.levyra.ui.settings.DeviceIntegrationSettingsPanel
 import com.luc4n3x.levyra.ui.settings.audioSourceSettingsItems
 import com.luc4n3x.levyra.ui.settings.FloatingPlayerSettingsPanel
+import com.luc4n3x.levyra.ui.settings.playerCommentsSettingItem
 import com.luc4n3x.levyra.ui.settings.DOWNLOADS_ADVANCED_SEARCH_IDS
 import com.luc4n3x.levyra.ui.settings.SETTINGS_CATEGORY_AUDIO
 import com.luc4n3x.levyra.ui.settings.settingsCategoryTitle
@@ -19412,6 +19413,7 @@ private fun SettingsOverlay(
                                     }
                                 )
                             }
+                            playerCommentsSettingItem(strings, interfaceSettings, onInterfaceSettings)
                             item { FloatingPlayerSettingsPanel() }
                             immersiveModeSettingsItems(interfaceSettings, strings, onInterfaceSettings)
                             standaloneItem { SettingsSectionLabel(strings.settingsHubCopy[SettingsHubText.Gestures]) }

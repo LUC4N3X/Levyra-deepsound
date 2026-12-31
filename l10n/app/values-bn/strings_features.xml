@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">স্বয়ংক্রিয়ে ফিরিয়ে নিন</string>
     <string name="playback_buffer_start">শুরুর বাফার</string>
     <string name="playback_buffer_title">প্লেব্যাক বাফার</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">প্লেয়ার স্ক্রিনে মন্তব্যের লাইন দেখান</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

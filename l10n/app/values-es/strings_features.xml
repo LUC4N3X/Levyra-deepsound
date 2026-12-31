@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Restaurar automático</string>
     <string name="playback_buffer_start">Búfer inicial</string>
     <string name="playback_buffer_title">Búfer de reproducción</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Muestra la línea de comentarios en la pantalla del reproductor</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Añadir álbum a la playlist</string>
     <string name="playlist_album_add_failed">No se pudo añadir el álbum</string>

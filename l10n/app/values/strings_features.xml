@@ -643,6 +643,9 @@
     <string name="playback_buffer_start">Startup buffer</string>
     <string name="playback_buffer_title">Playback buffer</string>
 
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Show the comments line on the player screen</string>
+
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

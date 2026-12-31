@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Pulihkan otomatis</string>
     <string name="playback_buffer_start">Buffer awal</string>
     <string name="playback_buffer_title">Buffer pemutaran</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Tampilkan baris komentar di layar pemutar</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

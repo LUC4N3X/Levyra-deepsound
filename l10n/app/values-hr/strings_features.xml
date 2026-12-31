@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Vrati automatsko</string>
     <string name="playback_buffer_start">Početni međuspremnik</string>
     <string name="playback_buffer_title">Međuspremnik reprodukcije</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Prikaži redak s komentarima na zaslonu playera</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

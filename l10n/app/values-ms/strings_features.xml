@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Pulihkan automatik</string>
     <string name="playback_buffer_start">Penimbal permulaan</string>
     <string name="playback_buffer_title">Penimbal main balik</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Tunjukkan baris komen pada skrin pemain</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

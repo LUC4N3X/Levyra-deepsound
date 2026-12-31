@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">자동 모드 복원</string>
     <string name="playback_buffer_start">시작 버퍼</string>
     <string name="playback_buffer_title">재생 버퍼</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">플레이어 화면에 댓글 줄 표시</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

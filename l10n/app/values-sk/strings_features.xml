@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Obnoviť automatické nastavenie</string>
     <string name="playback_buffer_start">Pamäť pri spustení</string>
     <string name="playback_buffer_title">Vyrovnávacia pamäť prehrávania</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Zobraziť riadok s komentármi na obrazovke prehrávača</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

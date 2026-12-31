@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Автоматтыға қайтару</string>
     <string name="playback_buffer_start">Бастапқы буфер</string>
     <string name="playback_buffer_title">Ойнату буфері</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Ойнатқыш экранында пікірлер жолын көрсету</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

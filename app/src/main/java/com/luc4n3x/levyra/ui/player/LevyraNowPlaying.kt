@@ -1155,7 +1155,8 @@ private fun LevyraNowPlayingContent(
                 strings,
                 viewModel,
                 hapticFeedback,
-                localMode
+                localMode,
+                state.interfaceSettings.playerComments
             ) {
                 val baseActions = playerDockActions(
                     icons = playerIcons,
@@ -1179,7 +1180,7 @@ private fun LevyraNowPlayingContent(
                     youTubeMusicPlayerExtraActions(
                         icons = playerIcons,
                         strings = strings,
-                        onComments = viewModel::openYoutubeComments,
+                        onComments = viewModel::openYoutubeComments.takeIf { state.interfaceSettings.playerComments },
                         onSave = onOpenPlaylistDialog?.let { open -> { open(activeTrack) } },
                         onShare = { shareTrack(playerContext, activeTrack, strings) },
                         onMix = {
@@ -1218,10 +1219,11 @@ private fun LevyraNowPlayingContent(
         val engagementContent: (@Composable (Track) -> Unit)? = commentsTeaser?.let { teaser ->
             { activeTrack -> if (activeTrack.id == teaser.trackId) PlayerCommentsTeaserCard(teaser, surfaces) }
         }
+        val playerEngagementContent = if (state.interfaceSettings.playerComments) engagementContent else null
 
         val controlsTailBlock: @Composable ColumnScope.(Track) -> Unit = { activeTrack ->
             if (!activeTrack.isLiveRadio()) {
-                engagementContent?.invoke(activeTrack)
+                playerEngagementContent?.invoke(activeTrack)
             }
             Spacer(modifier = Modifier.height(if (compactPlayer) LevyraPlayerDesign.SpaceXs else LevyraPlayerDesign.SpaceSm))
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -1254,8 +1256,8 @@ private fun LevyraNowPlayingContent(
             controls = controlsBlock,
             controlsWithoutMetadata = controlsTailBlock,
             engagement = { activeTrack ->
-                if (!activeTrack.isLiveRadio() && engagementContent != null) {
-                    engagementContent(activeTrack)
+                if (!activeTrack.isLiveRadio() && playerEngagementContent != null) {
+                    playerEngagementContent(activeTrack)
                     Spacer(modifier = Modifier.height(if (compactPlayer) LevyraPlayerDesign.SpaceXs else LevyraPlayerDesign.SpaceSm))
                 }
             },
@@ -1562,7 +1564,7 @@ private fun LevyraNowPlayingContent(
                 isPlaying = state.isPlaying,
                 isResolving = state.isResolving,
                 engagementAvailability = turntableEngagementAvailability(
-                    hasTeaser = commentsTeaser != null,
+                    hasTeaser = playerEngagementContent != null,
                     comments = state.youtubeEngagement.comments,
                     isResolving = state.isResolving
                 ),
@@ -2775,6 +2777,7 @@ private fun NowPlayingDeckSheet(
         showBackgroundFor = { mode -> deckPreviewLayout(mode).usesPlayerBackground() },
         showVolumeBarFor = { mode -> deckPreviewLayout(mode).offersVolumeBarToggle() },
         volumeBar = state.interfaceSettings.playerVolumeBar,
+        comments = state.interfaceSettings.playerComments,
         onVolumeBar = { visible ->
             viewModel.setPlayerVolumeBar(visible)
             hapticFeedback.perform(LevyraHapticAction.Confirm)

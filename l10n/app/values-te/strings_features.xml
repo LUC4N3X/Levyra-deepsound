@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">స్వయంచాలకంగా పునరుద్ధరించండి</string>
     <string name="playback_buffer_start">స్టార్టప్ బఫర్</string>
     <string name="playback_buffer_title">ప్లేబ్యాక్ బఫర్</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">ప్లేయర్ స్క్రీన్‌పై వ్యాఖ్యల లైన్‌ను చూపించు</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">ప్లేజాబితాకు ఆల్బమ్‌ని జోడించండి</string>
     <string name="playlist_album_add_failed">ఆల్బమ్‌ని జోడించడం సాధ్యపడలేదు</string>

@@ -131,12 +131,12 @@ private val YouTubeMusicPillShape = androidx.compose.foundation.shape.RoundedCor
 internal fun youTubeMusicPlayerExtraActions(
     icons: PlayerActionIcons,
     strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings,
-    onComments: () -> Unit,
+    onComments: (() -> Unit)?,
     onSave: (() -> Unit)?,
     onShare: () -> Unit,
     onMix: () -> Unit
 ): List<PlayerDockAction> = listOfNotNull(
-    PlayerDockAction(key = "comments", icon = Icons.AutoMirrored.Outlined.Comment, label = strings.commentsLabel, onClick = onComments),
+    onComments?.let { PlayerDockAction(key = "comments", icon = Icons.AutoMirrored.Outlined.Comment, label = strings.commentsLabel, onClick = it) },
     onSave?.let { PlayerDockAction(key = "save", icon = icons.addToPlaylist, label = strings.addToPlaylist, onClick = it) },
     PlayerDockAction(key = "share", icon = icons.share, label = strings.share, onClick = onShare),
     PlayerDockAction(key = "mix", icon = icons.startRadio, label = strings.startRadio, onClick = onMix)

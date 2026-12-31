@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">தானாக மீட்டமை</string>
     <string name="playback_buffer_start">தொடக்க இடையகம்</string>
     <string name="playback_buffer_title">பின்னணி தாங்கல்</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">பிளேயர் திரையில் கருத்துகள் வரியைக் காட்டு</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">பிளேலிஸ்ட்டில் ஆல்பத்தைச் சேர்க்கவும்</string>
     <string name="playlist_album_add_failed">ஆல்பத்தைச் சேர்க்க முடியவில்லை</string>

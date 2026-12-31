@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Khôi phục tự động</string>
     <string name="playback_buffer_start">Bộ đệm khởi động</string>
     <string name="playback_buffer_title">Bộ đệm phát</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Hiện dòng bình luận trên màn hình trình phát</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>

@@ -593,6 +593,8 @@
     <string name="playback_buffer_restore_automatic">Επαναφορά αυτόματης λειτουργίας</string>
     <string name="playback_buffer_start">Μνήμη εκκίνησης</string>
     <string name="playback_buffer_title">Προσωρινή μνήμη αναπαραγωγής</string>
+    <!-- PlayerComments -->
+    <string name="player_comments_subtitle">Εμφάνιση της γραμμής σχολίων στην οθόνη αναπαραγωγής</string>
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
