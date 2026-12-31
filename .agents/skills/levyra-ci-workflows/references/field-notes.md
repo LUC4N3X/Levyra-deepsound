@@ -89,3 +89,19 @@
   the baseline was never seeded. The required probe that fails is `iframe-api-demo`;
   `stable-music-video` passes. Per-probe results are in `observation.json` inside the
   run artifact, not in the log.
+
+## F-Droid pickup (2026-12)
+
+- The live fdroiddata recipe checks tags with `^fdroid-[\d.]+$` since 2026-12-25, when F-Droid
+  skipped 3.2.13, which never got a reference APK. `fdroid-<version>-r6` does not match and still
+  hosts the APK that `Binaries` downloads, so the release job adds a plain `fdroid-<version>`
+  tag after it has verified the published APK.
+- Read the live recipe before trusting our template. F-Droid maintainers edit it in their own
+  merge requests, and `https://gitlab.com/fdroid/fdroiddata/-/merge_requests/<id>/discussions.json`
+  shows the review without a login.
+- The first F-Droid job failed to find `org.jetbrains.kotlin.plugin.compose` on 3.2.13 and 3.3.0,
+  and the same source resolved on a later run. The cause is unknown. The job resolves plugins with
+  three attempts before it writes the signing key, so a real compile error is never retried.
+- `gh release create` answered 403 for 3.2.13 in a run where main had newer workflow files than the
+  release commit. The link is likely, not proven. Finish the F-Droid release before merging
+  workflow changes.
