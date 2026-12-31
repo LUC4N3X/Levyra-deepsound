@@ -179,6 +179,18 @@ class PlaylistImportControllerTest {
     }
 
     @Test
+    fun `the new playlist id is saved before the playlist is written`() {
+        var savedId: String? = null
+        gateway.beforeCommit = { savedId = store.load(store.resumable().single().id)?.committedPlaylistId }
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(gateway.commits.single().first, savedId)
+        act { finish() }
+    }
+
+    @Test
     fun `confirming with a selected target appends to it instead of creating a playlist`() {
         act { open() }
         importToReview(PLAYLIST_A)
@@ -574,10 +586,12 @@ class PlaylistImportControllerTest {
         var appendGate: CompletableDeferred<Unit>? = null
         var appendFailure: Exception? = null
         var commitFailure: Exception? = null
+        var beforeCommit: suspend () -> Unit = {}
 
         override fun languageCode(): String = "en"
 
         override suspend fun commit(name: String, tracks: List<Track>, playlistId: String): Playlist {
+            beforeCommit()
             commitGate?.await()
             commitFailure?.let { throw it }
             commits += playlistId to tracks.map { it.id }
