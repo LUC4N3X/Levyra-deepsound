@@ -61,7 +61,7 @@ Each service receives your IP address, the request headers and the data listed h
 | Apple Music and iTunes, with a developer token from `am-mint.binimum.org` | Artwork, charts and motion artwork | Artist, album and track names |
 | LRCLIB | Lyrics | Track title, artist, album and duration |
 | SponsorBlock | Segment skipping, on by default | A short prefix of a hash of the video ID |
-| `api.pipepipe.dev` | Preparing YouTube playback | The identifier of YouTube's player and the stream values to decode |
+| `api.pipepipe.dev` | At app start, when YouTube changes its player, and during YouTube playback | The identifier of YouTube's player and the stream values to decode |
 | Wikipedia and Wikidata | Artist biographies | The artist name |
 | MusicBrainz | Discovery by city or decade | The city or decade you browse |
 | Spotify | Monthly listeners on artist pages | The artist name |
@@ -73,7 +73,7 @@ Each service receives your IP address, the request headers and the data listed h
 | GitHub | Update checks, downloads and editorial content | The app version during update checks |
 | Levyra's donation goal service on Cloudflare | While the donation goal is on screen | Only the request itself |
 
-Importing a Spotify library reads the export file you pick on your computer, then searches YouTube Music for those tracks. Unison shared listening works over your local network and sends the queue and playback state to the devices you connect.
+Importing a Spotify library reads the export file you pick on your computer, then searches YouTube Music for those tracks. Relay links the desktop app with other devices on your local network. It starts the first time you open its panel, and from then on it runs whenever Levyra does. While it is set to visible, other devices on the network can find your computer. A device you have paired and trusted can control playback, move the listening session, and read your queue, playback state, local library and favorites, including local cover art.
 
 ## Android permissions
 
