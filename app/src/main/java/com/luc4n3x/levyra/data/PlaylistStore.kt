@@ -282,8 +282,10 @@ class PlaylistStore(context: Context) {
         val existing = playlistId?.let { dao.playlist(it) }
 
         if (existing != null) {
-            addTracks(id, tracksMissingFrom(dao.tracksOf(id).map { it.trackId }, cleanTracks), skipDuplicates = false)
-            dao.rename(id, cleanName, now)
+            database.withTransaction {
+                addTracks(id, tracksMissingFrom(dao.tracksOf(id).map { it.trackId }, cleanTracks), skipDuplicates = false)
+                dao.rename(id, cleanName, now)
+            }
             val refreshed = dao.playlist(id) ?: existing
             val content = content(id)
             return@withContext refreshed.toPlaylist(content.tracks, emptyList(), content.albums)
