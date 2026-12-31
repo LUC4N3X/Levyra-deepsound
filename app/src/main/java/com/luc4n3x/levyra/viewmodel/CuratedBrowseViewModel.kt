@@ -44,7 +44,7 @@ internal class CuratedBrowseViewModel(application: Application) : AndroidViewMod
         categoriesScope = scope
         categoriesJob = viewModelScope.launch {
             val loaded = try {
-                repository.moodCategories(language)
+                LevyraMusicRegion.loadWhile({ scope == LevyraMusicRegion.cacheScope(language) }) { repository.moodCategories(language) }.orEmpty()
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -67,13 +67,9 @@ internal class CuratedBrowseViewModel(application: Application) : AndroidViewMod
         _failed.update { it - key }
         viewModelScope.launch {
             try {
-                var revision: Int
-                var loaded: List<YoutubeMusicMoodPlaylist>
-                do {
-                    revision = LevyraMusicRegion.revision
-                    if (key != curatedBrowseKey(language, params)) return@launch
-                    loaded = repository.moodPlaylists(params, language, CURATED_BROWSE_FETCH_LIMIT)
-                } while (revision != LevyraMusicRegion.revision)
+                val loaded = LevyraMusicRegion.loadWhile({ key == curatedBrowseKey(language, params) }) {
+                    repository.moodPlaylists(params, language, CURATED_BROWSE_FETCH_LIMIT)
+                } ?: return@launch
                 if (loaded.isEmpty()) _failed.update { it + key } else _playlists.update { it + (key to loaded) }
             } catch (error: CancellationException) {
                 throw error

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import com.luc4n3x.levyra.ui.i18n.downloadProgressCopy
+import com.luc4n3x.levyra.ui.i18n.homePlaylistCopy
 
 internal class ComposedCard(
     val key: String,
@@ -245,14 +246,16 @@ private fun LazyListScope.composedCollections(content: ComposedHomeContent, kit:
     item(key = "composed-collections", contentType = "composed-cards") {
         val strings = LocalLevyraStrings.current
         val quickActions = LocalCollectionQuickActions.current
-        val collections = remember(data.collections, quickActions) {
+        val hideLabel = homePlaylistCopy(strings.code).hide
+        val collections = remember(data.collections, quickActions, hideLabel) {
             data.collections.map { collection ->
                 val cover = collection.tracks.firstOrNull()
                 ComposedCard(
                     "collection-${collection.id}", collection.title,
                     collection.tracks.map { it.artist }.distinct().take(2).joinToString(" · "),
                     cover?.largeThumbnailUrl?.ifBlank { cover.thumbnailUrl }.orEmpty(),
-                    onLongClick = quickActions?.homeCollection(collection.id, collection.title, collection.tracks, content.actions.openCollection)
+                    onLongClick = quickActions?.homeCollection(collection.id, collection.title, collection.tracks, content.actions.openCollection),
+                    longClickLabel = hideLabel
                 ) { content.actions.openCollection(collection.id) }
             }
         }
