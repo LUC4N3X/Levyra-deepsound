@@ -646,6 +646,23 @@ jobs:
         with:
           cache-disabled: true
 
+      - name: Resolve F-Droid Build Plugins
+        shell: bash
+        working-directory: fdroid-source
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew --no-configuration-cache help -PlevyraFdroidBuild=true; then
+              break
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "Gradle plugin resolution failed after 3 attempts." >&2
+              exit 1
+            fi
+            echo "Gradle plugin resolution failed, retrying after 60 seconds (${attempt}/3)."
+            sleep 60
+          done
+
       - name: Prepare Levyra Signing Key
         shell: bash
         working-directory: fdroid-source
@@ -784,6 +801,24 @@ jobs:
             cd fdroid-verification
             sha256sum --check "${FDROID_CHECKSUM_NAME}"
           )
+
+      - name: Publish F-Droid Version Tag
+        if: env.FDROID_TAG == format('fdroid-{0}-r6', env.VERSION)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION_TAG="fdroid-${VERSION}"
+          git fetch --tags --force "https://github.com/${GITHUB_REPOSITORY}.git"
+          if TAG_SHA="$(git rev-parse --verify --quiet "refs/tags/${VERSION_TAG}^{commit}")"; then
+            test "${TAG_SHA}" = "${FDROID_SOURCE_SHA}"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
+              -f ref="refs/tags/${VERSION_TAG}" \
+              -f sha="${FDROID_SOURCE_SHA}" \
+              --silent
+          fi
 
       - name: Render Canonical F-Droid Metadata
         shell: bash
