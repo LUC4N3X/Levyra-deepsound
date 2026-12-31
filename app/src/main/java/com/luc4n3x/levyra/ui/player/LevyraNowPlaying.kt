@@ -1568,6 +1568,7 @@ private fun LevyraNowPlayingContent(
                     comments = state.youtubeEngagement.comments,
                     isResolving = state.isResolving
                 ),
+                engagementReserved = state.interfaceSettings.playerComments,
                 shuffleOn = state.shuffleEnabled,
                 repeatMode = state.repeatMode,
                 playbackTick = viewModel.playbackTick,

@@ -259,6 +259,7 @@ internal fun PlayerTurntableDeck(
     isPlaying: Boolean,
     isResolving: Boolean,
     engagementAvailability: TurntableEngagementAvailability,
+    engagementReserved: Boolean,
     shuffleOn: Boolean,
     repeatMode: RepeatMode,
     playbackTick: StateFlow<PlayerPlaybackTick>,
@@ -339,8 +340,10 @@ internal fun PlayerTurntableDeck(
             onToggleFavorite = onToggleFavorite,
             modifier = headlineModifier.fillMaxWidth()
         )
-        Box(modifier = Modifier.fillMaxWidth().heightIn(min = LevyraPlayerDesign.MinimumTouchTarget)) {
-            if (engagementShown) slots.engagement(track)
+        if (engagementReserved) {
+            Box(modifier = Modifier.fillMaxWidth().heightIn(min = LevyraPlayerDesign.MinimumTouchTarget)) {
+                if (engagementShown) slots.engagement(track)
+            }
         }
         Spacer(Modifier.height(gap))
         TurntableTransport(
