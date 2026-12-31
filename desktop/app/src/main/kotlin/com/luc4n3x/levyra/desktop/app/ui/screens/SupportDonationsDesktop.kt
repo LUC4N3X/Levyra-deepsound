@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,6 +57,7 @@ import com.luc4n3x.levyra.data.donation.DonationGoalRepository
 import com.luc4n3x.levyra.data.donation.DonationPrompt
 import com.luc4n3x.levyra.data.donation.DonationUpdatePrompt
 import com.luc4n3x.levyra.desktop.app.AppInfo
+import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.app.generated.resources.Res
 import com.luc4n3x.levyra.desktop.app.generated.resources.new_year_hero
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
@@ -304,7 +306,7 @@ internal fun DesktopDonationUpdatePrompt(
     var visible by remember { mutableStateOf(prompt != DonationPrompt.NONE) }
     LaunchedEffect(current) {
         if (seenVersion != current && prompt != DonationPrompt.NEW_YEAR) {
-            withContext(Dispatchers.IO) { onSeen(current, false) }
+            withContext(Dispatchers.IO) { saveDonationPrompt { onSeen(current, false) } }
         }
     }
     val scope = rememberCoroutineScope()
@@ -328,9 +330,17 @@ internal fun DesktopDonationUpdatePrompt(
         animated = animated,
         onDismiss = {
             visible = false
-            if (newYear) scope.launch(Dispatchers.IO) { onSeen(current, true) }
+            if (newYear) scope.launch(Dispatchers.IO) { saveDonationPrompt { onSeen(current, true) } }
         }
     )
+}
+
+private fun saveDonationPrompt(save: () -> Unit) {
+    try {
+        save()
+    } catch (error: IOException) {
+        DesktopDiagnostics.background("donation prompt save", error)
+    }
 }
 
 private const val DEVELOPMENT_VERSION_SUFFIX = "-dev"
