@@ -19,12 +19,12 @@ object LevyraMusicRegion {
     }
 
     suspend fun <T : Any> loadWhile(isCurrent: () -> Boolean, load: suspend () -> T): T? {
-        while (isCurrent()) {
+        while (true) {
             val started = revision
+            if (!isCurrent()) return null
             val loaded = load()
             if (started == revision) return loaded
         }
-        return null
     }
 
     fun normalize(regionId: String?): String =

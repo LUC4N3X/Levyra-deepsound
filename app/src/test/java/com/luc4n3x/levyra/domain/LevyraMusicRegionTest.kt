@@ -39,5 +39,9 @@ class LevyraMusicRegionTest {
         LevyraMusicRegion.apply("it")
         assertEquals("it-2", LevyraMusicRegion.loadWhile(inItaly, switchingOnce("fr", "it")))
         assertNull(LevyraMusicRegion.loadWhile(inItaly, switchingOnce("fr")))
+
+        LevyraMusicRegion.apply("it")
+        val switchedRightAfterTheCheck = { inItaly().also { LevyraMusicRegion.apply("fr") } }
+        assertNull(LevyraMusicRegion.loadWhile(switchedRightAfterTheCheck) { LevyraMusicRegion.selectedId })
     }
 }
