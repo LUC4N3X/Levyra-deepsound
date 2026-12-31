@@ -83,3 +83,7 @@
   imported a view model. Both now have a check.
 - `pr-check.yml` does not run the `modules/nexus` tests. `desktop/core` compiles them
   into its own test source set, so they run in the desktop workflows.
+- The nightly YouTube canary workflow ends green even when `youtube_canary.py probe`
+  decides `blocked`, so run conclusions say nothing about YouTube. Read the decision
+  from the run log. All 100 runs from 2026-12-11 to 2026-12-31 decided `blocked` and
+  the baseline was never seeded.
