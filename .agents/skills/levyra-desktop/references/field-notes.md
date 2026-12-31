@@ -203,3 +203,14 @@
   desktop compiles too, such as `SmartOffline.kt`. There `Track` is the Android class and
   some helpers are missing, like the `reasonFor(track)` extension. Check that list before
   a shared file starts using another Android class, and pass a lambda instead.
+
+## WinGet package (2026-12)
+
+- The jpackage MSI installs per user without `ALLUSERS`, so Windows lists it under the machine
+  `ARP` view. The manifest has no `Scope`, because `winget upgrade` rejects an installer whose
+  scope differs from the installed one.
+- `ProductCode` changes with every version and `upgradeUuid` never does. `winget.ps1` reads both
+  from the released MSI, so never type them into the templates.
+- In PowerShell, assign `$view.Execute()` of the Windows Installer COM object to `$null`. Its
+  empty output otherwise joins the returned property, and `winget validate` accepts the leading space.
+- The MSI does not contain libVLC. The manifest declares `VideoLAN.VLC` as a dependency.
