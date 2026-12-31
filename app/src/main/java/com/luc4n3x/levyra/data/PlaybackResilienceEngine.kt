@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.ArrayDeque
@@ -45,6 +48,8 @@ internal data class PlaybackRecoveryPlan(
     val refreshClientPolicy: Boolean = false
 )
 
+internal const val TRACE_ATTEMPT = "attempt"
+
 internal data class PlaybackTraceEvent(
     val atMs: Long,
     val phase: String,
@@ -52,7 +57,9 @@ internal data class PlaybackTraceEvent(
     val mode: String,
     val latencyMs: Long,
     val outcome: String,
-    val detail: String
+    val detail: String,
+    val resolutionId: String = "",
+    val strategy: String = ""
 )
 
 private val playbackHttpStatusPattern = Regex(
@@ -60,6 +67,9 @@ private val playbackHttpStatusPattern = Regex(
     RegexOption.IGNORE_CASE
 )
 
+private val traceUrlPattern = Regex("""[a-zA-Z][a-zA-Z0-9+.-]*://[^\s]+""")
+private val traceSecretPattern = Regex("""(?i)(authorization|cookie|visitor|token|signature)=[^&\s]+""")
+private val traceWhitespacePattern = Regex("""\s+""")
 private val serverErrorHttpStatuses = setOf(500, 502, 503, 504)
 
 internal fun classifyPlaybackFailureReason(raw: String): PlaybackFailureKind {
@@ -208,50 +218,49 @@ internal class PlaybackResilienceEngine(context: Context) {
         restore()
     }
 
-    fun recordAttempt(profile: String, mode: String) {
-        append(
-            PlaybackTraceEvent(
-                atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = 0L,
-                outcome = "attempt",
-                detail = ""
-            ),
-            persist = false
+    suspend fun <T> traced(
+        profile: String,
+        mode: String,
+        sourceOf: (T) -> String,
+        includeMessage: Boolean = true,
+        block: suspend () -> T
+    ): T {
+        val attribution = currentCoroutineContext()[PlaybackAttribution]
+        val attempt = PlaybackTraceEvent(
+            atMs = System.currentTimeMillis(),
+            phase = "resolve",
+            profile = profile,
+            mode = mode,
+            latencyMs = 0L,
+            outcome = TRACE_ATTEMPT,
+            detail = "",
+            resolutionId = attribution?.resolutionId.orEmpty(),
+            strategy = attribution?.strategy.orEmpty()
         )
-    }
-
-    fun recordSuccess(profile: String, mode: String, latencyMs: Long, source: String) {
-        append(
-            PlaybackTraceEvent(
+        append(attempt, persist = false)
+        val startedAt = System.nanoTime()
+        fun finish(outcome: String, detail: String, persist: Boolean) = append(
+            attempt.copy(
                 atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = latencyMs.coerceAtLeast(1L),
-                outcome = "success",
-                detail = sanitize(source)
-            ),
-            persist = true
-        )
-    }
-
-    fun recordFailure(profile: String, mode: String, latencyMs: Long?, error: Throwable) {
-        val detail = error.message.orEmpty().ifBlank { error::class.java.simpleName }
-        append(
-            PlaybackTraceEvent(
-                atMs = System.currentTimeMillis(),
-                phase = "resolve",
-                profile = profile,
-                mode = mode,
-                latencyMs = latencyMs?.coerceAtLeast(1L) ?: 0L,
-                outcome = classifyPlaybackFailureReason(detail).name,
+                latencyMs = ((System.nanoTime() - startedAt) / 1_000_000L).coerceAtLeast(1L),
+                outcome = outcome,
                 detail = sanitize(detail)
             ),
-            persist = true
+            persist
         )
+        try {
+            return block().also { finish("success", sourceOf(it), persist = true) }
+        } catch (error: Throwable) {
+            val cause = runCatching { currentCoroutineContext().ensureActive() }.exceptionOrNull() ?: error
+            if (cause is CancellationException) {
+                finish(interruptionOutcome(cause), "", persist = false)
+            } else {
+                val errorName = error::class.java.simpleName
+                val reason = error.message.orEmpty().ifBlank { errorName }
+                finish(classifyPlaybackFailureReason(reason).name, if (includeMessage) reason else errorName, persist = true)
+            }
+            throw error
+        }
     }
 
     fun recordPlayerFailure(trackId: String, videoMode: Boolean, reason: String) {
@@ -272,8 +281,10 @@ internal class PlaybackResilienceEngine(context: Context) {
     fun recoveryPlan(reason: String): PlaybackRecoveryPlan =
         playbackRecoveryPlanFor(classifyPlaybackFailureReason(reason))
 
+    fun recentEvents(): List<PlaybackTraceEvent> = synchronized(eventLock) { events.toList() }
+
     fun diagnostics(clientHealth: Map<String, JSONObject>): String {
-        val eventSnapshot = synchronized(eventLock) { events.toList() }
+        val eventSnapshot = recentEvents()
         val root = JSONObject()
             .put("schemaVersion", 1)
             .put("generatedAt", System.currentTimeMillis())
@@ -290,11 +301,11 @@ internal class PlaybackResilienceEngine(context: Context) {
 
     private fun sanitize(value: String): String {
         return value
-            .replace(Regex("""[a-zA-Z][a-zA-Z0-9+.-]*://[^\s]+"""), "<redacted-url>")
-            .replace(Regex("""(?i)(authorization|cookie|visitor|token|signature)=[^&\s]+""")) { match ->
+            .replace(traceUrlPattern, "<redacted-url>")
+            .replace(traceSecretPattern) { match ->
                 "${match.groupValues[1]}=<redacted>"
             }
-            .replace(Regex("""\s+"""), " ")
+            .replace(traceWhitespacePattern, " ")
             .trim()
             .take(280)
     }
@@ -324,7 +335,9 @@ internal class PlaybackResilienceEngine(context: Context) {
                             mode = json.optString("mode"),
                             latencyMs = json.optLong("latencyMs"),
                             outcome = json.optString("outcome"),
-                            detail = json.optString("detail")
+                            detail = json.optString("detail"),
+                            resolutionId = json.optString("resolutionId"),
+                            strategy = json.optString("strategy")
                         )
                     )
                 }
@@ -363,6 +376,8 @@ internal class PlaybackResilienceEngine(context: Context) {
         .put("latencyMs", latencyMs)
         .put("outcome", outcome)
         .put("detail", detail)
+        .put("resolutionId", resolutionId)
+        .put("strategy", strategy)
 
     private companion object {
         const val PREFS_NAME = "levyra_playback_resilience"

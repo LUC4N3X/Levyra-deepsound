@@ -1,6 +1,16 @@
 package com.luc4n3x.levyra.player
 
+import com.luc4n3x.levyra.data.PlaybackAttribution
+import com.luc4n3x.levyra.data.PlaybackAudioStrategy
+import com.luc4n3x.levyra.data.PlaybackResolution
+import com.luc4n3x.levyra.data.PlaybackResolutionLog
+import com.luc4n3x.levyra.data.PlaybackStrategyAttempt
 import com.luc4n3x.levyra.data.PlaybackStrategyCircuit
+import com.luc4n3x.levyra.data.PlaybackStrategyPlan
+import com.luc4n3x.levyra.data.PlaybackTraceEvent
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -100,6 +110,93 @@ class PlaybackDiagnosticsTest {
         assertTrue(report.contains("ANDROID_VR"))
         assertTrue(report.contains("cache_bytes: 12345"))
         assertTrue(report.contains("duration_ms: 200000"))
+    }
+
+    @Test
+    fun reportSeparatesConfiguredOrderFromWhatEachResolutionTried() {
+        val resolution = PlaybackResolution(
+            id = "9f3a2c1d",
+            mode = "audio",
+            configured = listOf("REEL_AUDIO", "SEARCH", "DIRECT"),
+            order = listOf("DIRECT", "REEL_AUDIO"),
+            demotions = mapOf("REEL_AUDIO" to "quarantined"),
+            attempts = mapOf(
+                "DIRECT" to PlaybackStrategyAttempt("success", 812L, "VISIONOS"),
+                "SEARCH" to PlaybackStrategyAttempt("Forbidden $signedUrl", 5L)
+            ),
+            clients = listOf(
+                PlaybackTraceEvent(1L, "resolve", "ANDROID_VR", "audio", 210L, "Forbidden", signedUrl, "9f3a2c1d", "DIRECT"),
+                PlaybackTraceEvent(2L, "resolve", "VISIONOS", "audio", 590L, "success", "", "9f3a2c1d", "DIRECT")
+            )
+        )
+        val report = hostileSnapshot().copy(activeResolution = "9f3a2c1d", resolutions = listOf(resolution)).safeReport()
+
+        assertTrue(report.contains("policy_audio_order: REEL_AUDIO > DIRECT"))
+        assertTrue(report.contains("active_resolution: 9f3a2c1d"))
+        assertTrue(report.contains("9f3a2c1d.configured: REEL_AUDIO > SEARCH > DIRECT"))
+        assertTrue(report.contains("9f3a2c1d.order: DIRECT > REEL_AUDIO"))
+        assertTrue(report.contains("9f3a2c1d.1.1: ANDROID_VR Forbidden 210ms"))
+        assertTrue(report.contains("9f3a2c1d.1.2: VISIONOS success 590ms"))
+        assertTrue(report.contains("9f3a2c1d.demoted: REEL_AUDIO quarantined"))
+        assertTrue(report.contains("9f3a2c1d.1: DIRECT success 812ms VISIONOS"))
+        assertTrue(report.lines().any { it.trim() == "9f3a2c1d.2: [redacted]" })
+        assertFalse(report.contains(signedUrl))
+    }
+
+    @Test
+    fun reportListsEveryStrategyTriedOnEachSearchResult() = runBlocking {
+        val log = PlaybackResolutionLog()
+        val order = listOf(PlaybackAudioStrategy.SEARCH)
+        val id = log.begin("audio", PlaybackStrategyPlan(order, order, emptyMap()))
+        val strategies = listOf(
+            PlaybackAudioStrategy.PERSISTED,
+            PlaybackAudioStrategy.REEL_AUDIO,
+            PlaybackAudioStrategy.DIRECT
+        )
+        val attributed = mutableListOf<String?>()
+        suspend fun searchResult(number: Int, playable: PlaybackAudioStrategy?): String? {
+            val errors = mutableListOf<String>()
+            return log.resolveSearchResult(number, strategies, errors, { "VISIONOS" }) { strategy ->
+                attributed += currentCoroutineContext()[PlaybackAttribution]?.strategy
+                if (strategy != playable && strategy != PlaybackAudioStrategy.PERSISTED) errors += "HTTP 403 $signedUrl"
+                "stream".takeIf { strategy == playable }
+            }
+        }
+
+        val resolved = withContext(PlaybackAttribution(id, "SEARCH")) {
+            searchResult(1, playable = null)
+            searchResult(2, playable = PlaybackAudioStrategy.DIRECT)
+            log.rejectLastSuccess(id, "duration_mismatch")
+            searchResult(3, playable = PlaybackAudioStrategy.REEL_AUDIO)
+        }
+
+        val report = hostileSnapshot().copy(resolutions = log.recent()).safeReport()
+        val timing = Regex("\\d+ms")
+        val rows = report.lines().filter { it.trim().startsWith("$id.") && "SEARCH#" in it }
+            .map { it.trim().substringAfter(": ").replace(timing, "ms") }
+        val expected = listOf(
+            "SEARCH#1:PERSISTED no_usable_saved_source ms",
+            "SEARCH#1:REEL_AUDIO Forbidden ms",
+            "SEARCH#1:DIRECT Forbidden ms",
+            "SEARCH#2:PERSISTED no_usable_saved_source ms",
+            "SEARCH#2:REEL_AUDIO Forbidden ms",
+            "SEARCH#2:DIRECT duration_mismatch ms VISIONOS",
+            "SEARCH#3:PERSISTED no_usable_saved_source ms",
+            "SEARCH#3:REEL_AUDIO success ms VISIONOS"
+        )
+        assertEquals("stream", resolved)
+        assertEquals(expected, rows)
+        assertEquals(expected.map { it.substringBefore(' ') }, attributed)
+        assertFalse(report.contains(signedUrl))
+    }
+
+    @Test
+    fun resolutionOfThePlayingSongComesBeforeNewerPrefetches() {
+        fun resolution(id: String, mode: String) = PlaybackResolution(id, mode, emptyList(), emptyList(), emptyMap())
+        val recent = listOf("d", "c", "b", "a").map { resolution(it, "audio") } + resolution("v", "video")
+
+        assertEquals(listOf("a", "d", "c"), diagnosticResolutions(recent, videoMode = false, "a").map { it.id })
+        assertEquals(listOf("v"), diagnosticResolutions(recent, videoMode = true, "a").map { it.id })
     }
 
     @Test

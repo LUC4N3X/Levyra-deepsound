@@ -591,6 +591,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     )
     private val resilienceEngine = PlaybackResilienceEngine(context)
     private val strategyHealth = PlaybackStrategyHealthStore(context)
+    private val resolutionLog = PlaybackResolutionLog()
     private val strategyOriginByUrl = ConcurrentHashMap<String, PlaybackStrategyOrigin>()
     private val sourceMatchStore = PlaybackSourceMatchStore(LevyraDatabase.get(context).playbackSourceMatchDao())
     private val localMediaDao = LevyraDatabase.get(context).localMediaDao()
@@ -1218,12 +1219,13 @@ class PlaybackResolver private constructor(private val context: Context) {
         track: Track,
         mode: String,
         strategy: String,
+        resolutionId: String,
         expectedGeneration: Long
     ) {
         synchronized(streamCacheMutationLock) {
             if (resolverGeneration.get() != expectedGeneration) return
             if (strategyOriginByUrl.size >= MAX_STRATEGY_ORIGINS) strategyOriginByUrl.clear()
-            val origin = PlaybackStrategyOrigin(mode, strategy)
+            val origin = PlaybackStrategyOrigin(mode, strategy, resolutionId)
             listOf(track.streamUrl, track.videoStreamUrl)
                 .filter { it.isNotBlank() }
                 .forEach { strategyOriginByUrl[strategyOriginKey(mode, it)] = origin }
@@ -1248,6 +1250,14 @@ class PlaybackResolver private constructor(private val context: Context) {
         return strategyOriginFor(track, isVideoMode)?.strategy.orEmpty()
     }
 
+    internal fun activeResolutionFor(track: Track, isVideoMode: Boolean): String =
+        strategyOriginFor(track, isVideoMode)?.resolutionId.orEmpty()
+
+    internal fun recentResolutions(): List<PlaybackResolution> {
+        val events = resilienceEngine.recentEvents()
+        return resolutionLog.recent().map { it.copy(clients = clientAttempts(events, it.id)) }
+    }
+
     fun playbackDiagnostics(): String {
         val health = clientHealth.mapValues { (_, value) ->
             JSONObject()
@@ -1262,6 +1272,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val strategyHealthJson = JSONObject()
         strategyHealth.snapshot().forEach { (key, value) -> strategyHealthJson.put(key, value) }
         diagnostics.put("strategyHealth", strategyHealthJson)
+        diagnostics.put("resolutions", JSONArray(resolutionLog.recent().map { it.toJson() }))
         diagnostics.put("highQualityAudioMode", highQualityPlayback.mode.name)
         val highQualityProviders = JSONArray()
         highQualityPlayback.providerHealth().forEach { health ->
@@ -1540,7 +1551,9 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             val reel = if (preferredLanguage.isBlank()) {
                 runCatchingPreservingCancellation {
-                    resolveVideoWithAndroidReel(requestTrack.copy(streamUrl = "", videoStreamUrl = ""))
+                    tracedAttempt(ANDROID_REEL_LABEL, "offline") {
+                        resolveVideoWithAndroidReel(requestTrack.copy(streamUrl = "", videoStreamUrl = ""))
+                    }
                 }.onFailure { error ->
                     Timber.d(error, "Offline Android Reel primary unavailable")
                 }.getOrNull()
@@ -1814,21 +1827,27 @@ class PlaybackResolver private constructor(private val context: Context) {
         expectedGeneration: Long
     ): Track? {
         val hasYoutubeIdentity = PlaybackSourceIdentity.sourceVideoId(track).isNotBlank()
-        val applicableStrategies = orderedAudioStrategies(audioQuality).filter { strategy ->
-            hasYoutubeIdentity || !strategy.requiresYoutubeIdentity()
-        }
-        for ((attemptIndex, strategy) in applicableStrategies.withIndex()) {
+        val plan = planAudioStrategies(audioQuality, hasYoutubeIdentity)
+        val resolutionId = resolutionLog.begin(RESOLUTION_MODE_AUDIO, plan)
+        for ((attemptIndex, strategy) in plan.order.withIndex()) {
             currentCoroutineContext().ensureActive()
             RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
             if (attemptIndex > 0) RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
             PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.start")
-            val resolved = attemptAudioStrategy(strategy, track, audioQuality, errors, expectedGeneration)
+            val resolved = resolutionLog.attempt(resolutionId, strategy.name) {
+                attemptAudioStrategy(strategy, track, audioQuality, errors, expectedGeneration)
+            }
             val elapsedMs = System.currentTimeMillis() - startedAt
             PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.${if (resolved != null) "ok" else "fail"}")
             if (resolved != null) {
                 strategyHealth.recordSuccess(AUDIO_HEALTH_MODE, strategy.name, elapsedMs)
+                resolutionLog.record(
+                    resolutionId,
+                    strategy.name,
+                    PlaybackStrategyAttempt(ATTEMPT_SUCCESS, elapsedMs, resolved.resolvedClient())
+                )
                 RuntimeHooks.resolver(
                     mode = RuntimeSignal.MODE_AUDIO,
                     strategy = strategy.ordinal,
@@ -1839,7 +1858,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                     failure = -1,
                     manifest = resolved.playbackManifest
                 )
-                rememberStrategyOrigin(resolved, AUDIO_HEALTH_MODE, strategy.name, expectedGeneration)
+                rememberStrategyOrigin(resolved, AUDIO_HEALTH_MODE, strategy.name, resolutionId, expectedGeneration)
                 store(track, resolved, false, audioQuality, false, expectedGeneration)
                 val confidence = when (strategy) {
                     PlaybackAudioStrategy.REEL_MUXED,
@@ -1861,10 +1880,14 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
                 return resolved
             }
-            val failureReason = synchronized(errors) { errors.toList() }
-        .drop(errorsBefore)
-        .lastOrNull()
-            val failureKind = failureReason?.let(::classifyPlaybackFailureReason) ?: PlaybackFailureKind.Unknown
+            val failureReason = lastErrorSince(errors, errorsBefore)
+            val failureKind = playbackStrategyFailureKind(strategy.name, failureReason)
+            resolutionLog.record(
+                resolutionId,
+                strategy.name,
+                PlaybackStrategyAttempt(failureKind?.name ?: NO_SAVED_SOURCE, elapsedMs)
+            )
+            if (failureKind == null) continue
             strategyHealth.recordFailure(
                 AUDIO_HEALTH_MODE,
                 strategy.name,
@@ -1886,18 +1909,17 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     private suspend fun resolveAudioCandidateByPolicy(
         candidate: Track,
+        candidateNumber: Int,
         audioQuality: String,
         errors: MutableList<String>,
         expectedGeneration: Long
     ): Track? {
         if (PlaybackSourceIdentity.sourceVideoId(candidate).isBlank()) return null
-        val strategies = orderedAudioStrategies(audioQuality).filterNot { it == PlaybackAudioStrategy.SEARCH }
-        for (strategy in strategies) {
-            currentCoroutineContext().ensureActive()
+        val strategies = planAudioStrategies(audioQuality, hasYoutubeIdentity = true).order
+            .filterNot { it == PlaybackAudioStrategy.SEARCH }
+        return resolutionLog.resolveSearchResult(candidateNumber, strategies, errors, { it.resolvedClient() }) { strategy ->
             attemptAudioStrategy(strategy, candidate, audioQuality, errors, expectedGeneration)
-                ?.let { return it }
         }
-        return null
     }
 
     private suspend fun attemptAudioStrategy(
@@ -1908,13 +1930,13 @@ class PlaybackResolver private constructor(private val context: Context) {
         expectedGeneration: Long
     ): Track? = when (strategy) {
         PlaybackAudioStrategy.REEL_MUXED -> runCatchingPreservingCancellation {
-            resolveVideoWithAndroidReel(track)
+            tracedAttempt(ANDROID_REEL_LABEL, "audio") { resolveVideoWithAndroidReel(track) }
         }.onFailure { error ->
             errors += "Android Reel muxed: ${error.playbackDiagnostic()}"
         }.getOrNull()
 
         PlaybackAudioStrategy.REEL_AUDIO -> runCatchingPreservingCancellation {
-            resolveAudioWithAndroidReel(track, audioQuality)
+            tracedAttempt(ANDROID_REEL_LABEL, "audio") { resolveAudioWithAndroidReel(track, audioQuality) }
         }.onFailure { error ->
             errors += "Android Reel audio: ${error.playbackDiagnostic()}"
         }.getOrNull()
@@ -1935,26 +1957,50 @@ class PlaybackResolver private constructor(private val context: Context) {
             audioQuality = audioQuality
         )
 
-        PlaybackAudioStrategy.SEARCH -> resolveAudioWithSearchFallback(
-            track = track,
-            errors = errors,
-            preferMp4Audio = false,
-            audioQuality = audioQuality
-        ) { candidate, candidateErrors ->
-            resolveAudioCandidateByPolicy(candidate, audioQuality, candidateErrors, expectedGeneration)
+        PlaybackAudioStrategy.SEARCH -> {
+            var candidateNumber = 0
+            resolveAudioWithSearchFallback(
+                track = track,
+                errors = errors,
+                preferMp4Audio = false,
+                audioQuality = audioQuality
+            ) { candidate, candidateErrors ->
+                candidateNumber++
+                resolveAudioCandidateByPolicy(candidate, candidateNumber, audioQuality, candidateErrors, expectedGeneration)
+            }
         }
     }
 
-    private fun orderedAudioStrategies(audioQuality: String): List<PlaybackAudioStrategy> {
-        val healthyOrder = strategyHealth.order(
-            AUDIO_HEALTH_MODE,
-            orderAudioStrategiesForQuality(playbackPolicyStore.current().audioStrategies, normalizeAudioQuality(audioQuality)),
-            retryStaleDemotions = true
+    private fun planAudioStrategies(
+        audioQuality: String,
+        hasYoutubeIdentity: Boolean
+    ): PlaybackStrategyPlan<PlaybackAudioStrategy> {
+        val now = System.currentTimeMillis()
+        val configured = playbackPolicyStore.current().audioStrategies
+        val byQuality = orderAudioStrategiesForQuality(configured, normalizeAudioQuality(audioQuality))
+        val byHealth = strategyHealth.order(AUDIO_HEALTH_MODE, byQuality, now, retryStaleDemotions = true)
+        val byLanguage = if (selectedPreferredAudioLanguage.isBlank()) {
+            byHealth
+        } else {
+            byHealth.sortedBy { it == PlaybackAudioStrategy.REEL_MUXED }
+        }
+        val (applicable, skipped) = byLanguage.partition { hasYoutubeIdentity || !it.requiresYoutubeIdentity() }
+        val reasons = demotedStrategies(configured, byQuality).associateWith { "audio_quality" } +
+            strategyHealth.demotions(AUDIO_HEALTH_MODE, byQuality, byHealth, now) +
+            demotedStrategies(byHealth, byLanguage).associateWith { "audio_language" }
+        val demoted = demotedStrategies(configured, byLanguage)
+        return PlaybackStrategyPlan(
+            configured = configured,
+            order = applicable,
+            demotions = reasons.filterKeys { it in demoted } + skipped.associateWith { "no_video_id" }
         )
-        if (selectedPreferredAudioLanguage.isBlank()) return healthyOrder
-        return healthyOrder.filterNot { it == PlaybackAudioStrategy.REEL_MUXED } +
-            healthyOrder.filter { it == PlaybackAudioStrategy.REEL_MUXED }
     }
+
+    private fun Track.resolvedClient(): String =
+        playbackManifest?.let { it.provenance?.clientName.orEmpty().ifBlank { it.provider } }.orEmpty()
+
+    private suspend fun tracedAttempt(profile: String, mode: String, resolve: suspend () -> Track): Track =
+        resilienceEngine.traced(profile, mode, Track::source, includeMessage = false, resolve)
 
     private suspend fun resolveVideoByCompatibilityPolicy(
         track: Track,
@@ -1962,10 +2008,19 @@ class PlaybackResolver private constructor(private val context: Context) {
         errors: MutableList<String>,
         expectedGeneration: Long
     ): Track? {
-        val policy = playbackPolicyStore.current()
+        val now = System.currentTimeMillis()
+        val configured = playbackPolicyStore.current().videoStrategies
+        val order = strategyHealth.order(VIDEO_HEALTH_MODE, configured, now)
+        val demotions = strategyHealth.demotions(VIDEO_HEALTH_MODE, configured, order, now)
+        val resolutionId = resolutionLog.begin(RESOLUTION_MODE_VIDEO, PlaybackStrategyPlan(configured, order, demotions))
         suspend fun accept(attempt: VideoStrategyAttempt, remember: Boolean = true): Track {
             val (attemptIndex, strategy, resolved, elapsedMs) = attempt
             strategyHealth.recordSuccess(VIDEO_HEALTH_MODE, strategy.name, elapsedMs)
+            resolutionLog.record(
+                resolutionId,
+                strategy.name,
+                PlaybackStrategyAttempt(ATTEMPT_SUCCESS, elapsedMs, resolved.resolvedClient())
+            )
             RuntimeHooks.resolver(
                 mode = RuntimeSignal.MODE_VIDEO,
                 strategy = strategy.ordinal,
@@ -1976,113 +2031,142 @@ class PlaybackResolver private constructor(private val context: Context) {
                 failure = -1,
                 manifest = resolved.playbackManifest
             )
-            rememberStrategyOrigin(resolved, VIDEO_HEALTH_MODE, strategy.name, expectedGeneration)
+            rememberStrategyOrigin(resolved, VIDEO_HEALTH_MODE, strategy.name, resolutionId, expectedGeneration)
             if (!remember) return resolved
             store(track, resolved, true, audioQuality, expectedGeneration = expectedGeneration)
-            val confidence = when (strategy) {
-                PlaybackVideoStrategy.PERSISTED -> null
-                PlaybackVideoStrategy.STANDARD -> 92
-                PlaybackVideoStrategy.REEL -> 78
-            }
-            confidence?.let {
-                persistResolvedSource(
-                    original = track,
-                    resolved = resolved,
-                    isVideoMode = true,
-                    audioQuality = audioQuality,
-                    confidence = it,
-                    preferMp4Audio = false,
-                    expectedGeneration = expectedGeneration
-                )
-            }
+            persistVideoSource(track, resolved, strategy, audioQuality, expectedGeneration)
             return resolved
         }
-        suspend fun attempt(strategy: PlaybackVideoStrategy, attemptErrors: MutableList<String>): Track? = when (strategy) {
-            PlaybackVideoStrategy.PERSISTED -> restorePersistentSource(
-                track = track,
-                isVideoMode = true,
-                preferMp4Audio = false,
-                audioQuality = audioQuality,
-                errors = attemptErrors,
-                expectedGeneration = expectedGeneration
-            )
-
-            PlaybackVideoStrategy.STANDARD -> resolveStandardVideo(track, audioQuality, attemptErrors)
-            PlaybackVideoStrategy.REEL -> runCatchingPreservingCancellation {
-                resolveVideoWithAndroidReel(track)
-            }.onFailure { error ->
-                attemptErrors += "Android Reel: ${error.playbackDiagnostic()}"
-            }.getOrNull()
-        }
+        suspend fun attempt(strategy: PlaybackVideoStrategy, attemptErrors: MutableList<String>): Track? =
+            withContext(PlaybackAttribution(resolutionId, strategy.name)) {
+                attemptVideoStrategy(strategy, track, audioQuality, attemptErrors, expectedGeneration)
+            }
         var muxedOnlyFallback: VideoStrategyAttempt? = null
         var upgradeTimedOut = false
-        for ((attemptIndex, strategy) in strategyHealth.order(VIDEO_HEALTH_MODE, policy.videoStrategies).withIndex()) {
+        for ((attemptIndex, strategy) in order.withIndex()) {
             currentCoroutineContext().ensureActive()
             RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
             if (attemptIndex > 0) RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
-            val resolved = if (muxedOnlyFallback == null) {
-                attempt(strategy, errors)
-            } else {
-                val upgradeErrors = Collections.synchronizedList(mutableListOf<String>())
-                val upgrade = resolveScope.async { attempt(strategy, upgradeErrors) }
-                val finished = try {
-                    withTimeoutOrNull(VIDEO_LADDER_UPGRADE_BUDGET_MS) { upgrade.join() } != null
-                } finally {
-                    if (!upgrade.isCompleted) upgrade.cancel()
+            val attempted = resolutionLog.attempt(resolutionId, strategy.name) {
+                if (muxedOnlyFallback == null) {
+                    Result.success(attempt(strategy, errors))
+                } else {
+                    attemptWithinUpgradeBudget(errors) { attempt(strategy, it) }
                 }
-                if (!finished) {
-                    upgradeTimedOut = true
-                    val elapsedMs = System.currentTimeMillis() - startedAt
-                    strategyHealth.recordFailure(
-                        VIDEO_HEALTH_MODE,
-                        strategy.name,
-                        elapsedMs,
-                        PlaybackFailureKind.Timeout
-                    )
-                    RuntimeHooks.resolver(
-                        mode = RuntimeSignal.MODE_VIDEO,
-                        strategy = strategy.ordinal,
-                        client = -1,
-                        attempt = attemptIndex + 1,
-                        latencyMs = elapsedMs,
-                        outcome = RuntimeSignal.OUTCOME_TIMEOUT,
-                        failure = PlaybackFailureKind.Timeout.ordinal
-                    )
-                    continue
-                }
-                errors += synchronized(upgradeErrors) { upgradeErrors.toList() }
-                runCatchingPreservingCancellation { upgrade.await() }.getOrNull()
             }
             val elapsedMs = System.currentTimeMillis() - startedAt
+            if (attempted == null) {
+                upgradeTimedOut = true
+                recordVideoFailure(resolutionId, attemptIndex, strategy, elapsedMs, PlaybackFailureKind.Timeout)
+                continue
+            }
+            val resolved = attempted.getOrNull()
             if (resolved != null) {
                 val result = VideoStrategyAttempt(attemptIndex, strategy, resolved, elapsedMs)
                 if (resolved.hasReusableVideoPlaybackPayload()) return accept(result)
+                resolutionLog.record(
+                    resolutionId,
+                    strategy.name,
+                    PlaybackStrategyAttempt("muxed_only", elapsedMs, resolved.resolvedClient())
+                )
                 if (muxedOnlyFallback == null) muxedOnlyFallback = result
                 continue
             }
-            val failureReason = synchronized(errors) { errors.toList() }
-        .drop(errorsBefore)
-        .lastOrNull()
-            val failureKind = failureReason?.let(::classifyPlaybackFailureReason) ?: PlaybackFailureKind.Unknown
-            strategyHealth.recordFailure(
-                VIDEO_HEALTH_MODE,
-                strategy.name,
-                elapsedMs,
-                failureKind
-            )
-            RuntimeHooks.resolver(
-                mode = RuntimeSignal.MODE_VIDEO,
-                strategy = strategy.ordinal,
-                client = -1,
-                attempt = attemptIndex + 1,
-                latencyMs = elapsedMs,
-                outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
-                failure = failureKind.ordinal
-            )
+            val failureReason = lastErrorSince(errors, errorsBefore)
+            val failureKind = playbackStrategyFailureKind(strategy.name, failureReason)
+            recordVideoFailure(resolutionId, attemptIndex, strategy, elapsedMs, failureKind)
         }
         return muxedOnlyFallback?.let { accept(it, remember = !upgradeTimedOut) }
+    }
+
+    private suspend fun persistVideoSource(
+        track: Track,
+        resolved: Track,
+        strategy: PlaybackVideoStrategy,
+        audioQuality: String,
+        expectedGeneration: Long
+    ) {
+        val confidence = when (strategy) {
+            PlaybackVideoStrategy.PERSISTED -> return
+            PlaybackVideoStrategy.STANDARD -> 92
+            PlaybackVideoStrategy.REEL -> 78
+        }
+        persistResolvedSource(
+            original = track,
+            resolved = resolved,
+            isVideoMode = true,
+            audioQuality = audioQuality,
+            confidence = confidence,
+            preferMp4Audio = false,
+            expectedGeneration = expectedGeneration
+        )
+    }
+
+    private suspend fun attemptWithinUpgradeBudget(
+        errors: MutableList<String>,
+        attempt: suspend (MutableList<String>) -> Track?
+    ): Result<Track?>? {
+        val upgradeErrors = Collections.synchronizedList(mutableListOf<String>())
+        val upgrade = resolveScope.async { attempt(upgradeErrors) }
+        val finished = try {
+            withTimeoutOrNull(VIDEO_LADDER_UPGRADE_BUDGET_MS) { upgrade.join() } != null
+        } finally {
+            if (!upgrade.isCompleted) upgrade.cancel()
+        }
+        if (!finished) return null
+        errors += synchronized(upgradeErrors) { upgradeErrors.toList() }
+        return runCatchingPreservingCancellation { upgrade.await() }
+    }
+
+    private fun recordVideoFailure(
+        resolutionId: String,
+        attemptIndex: Int,
+        strategy: PlaybackVideoStrategy,
+        elapsedMs: Long,
+        failureKind: PlaybackFailureKind?
+    ) {
+        resolutionLog.record(
+            resolutionId,
+            strategy.name,
+            PlaybackStrategyAttempt(failureKind?.name ?: NO_SAVED_SOURCE, elapsedMs)
+        )
+        if (failureKind == null) return
+        strategyHealth.recordFailure(VIDEO_HEALTH_MODE, strategy.name, elapsedMs, failureKind)
+        RuntimeHooks.resolver(
+            mode = RuntimeSignal.MODE_VIDEO,
+            strategy = strategy.ordinal,
+            client = -1,
+            attempt = attemptIndex + 1,
+            latencyMs = elapsedMs,
+            outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
+            failure = failureKind.ordinal
+        )
+    }
+
+    private suspend fun attemptVideoStrategy(
+        strategy: PlaybackVideoStrategy,
+        track: Track,
+        audioQuality: String,
+        errors: MutableList<String>,
+        expectedGeneration: Long
+    ): Track? = when (strategy) {
+        PlaybackVideoStrategy.PERSISTED -> restorePersistentSource(
+            track = track,
+            isVideoMode = true,
+            preferMp4Audio = false,
+            audioQuality = audioQuality,
+            errors = errors,
+            expectedGeneration = expectedGeneration
+        )
+
+        PlaybackVideoStrategy.STANDARD -> resolveStandardVideo(track, audioQuality, errors)
+        PlaybackVideoStrategy.REEL -> runCatchingPreservingCancellation {
+            tracedAttempt(ANDROID_REEL_LABEL, "video") { resolveVideoWithAndroidReel(track) }
+        }.onFailure { error ->
+            errors += "Android Reel: ${error.playbackDiagnostic()}"
+        }.getOrNull()
     }
 
     private data class VideoStrategyAttempt(
@@ -2110,7 +2194,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             delay(LevyraResolverLatency.extractorHedgeDelayMs(isVideoMode = true, preferMp4Audio = false))
             if (winner.isCompleted) return@launch
             val result = runCatchingPreservingCancellation {
-                resolveVideoWithLevyraExtractor(track, audioQuality)
+                tracedAttempt(LEVYRA_EXTRACTOR_PROVIDER, "video") { resolveVideoWithLevyraExtractor(track, audioQuality) }
             }
             result.onSuccess { offer(it) }
                 .onFailure { error ->
@@ -2550,7 +2634,9 @@ class PlaybackResolver private constructor(private val context: Context) {
             val extractorJob = launch {
                 delay(LevyraResolverLatency.extractorHedgeDelayMs(isVideoMode = false, preferMp4Audio = false))
                 if (winner.isCompleted) return@launch
-                val resolved = runCatchingPreservingCancellation { resolveWithLevyraExtractor(track, false, audioQuality) }
+                val resolved = runCatchingPreservingCancellation {
+                    tracedAttempt(LEVYRA_EXTRACTOR_PROVIDER, "audio") { resolveWithLevyraExtractor(track, false, audioQuality) }
+                }
                 resolved.onSuccess { winner.complete(it) }
                     .onFailure { error ->
                         errors += "LevyraExtractor: ${error.playbackDiagnostic()}"
@@ -2582,7 +2668,9 @@ class PlaybackResolver private constructor(private val context: Context) {
         val extractorJob = launch {
             delay(LevyraResolverLatency.extractorHedgeDelayMs(isVideoMode = false, preferMp4Audio = true))
             if (winner.isCompleted) return@launch
-            val resolved = runCatchingPreservingCancellation { resolveWithLevyraExtractor(track, true, audioQuality) }
+            val resolved = runCatchingPreservingCancellation {
+                tracedAttempt(LEVYRA_EXTRACTOR_PROVIDER, "offline") { resolveWithLevyraExtractor(track, true, audioQuality) }
+            }
             resolved.onSuccess {
                 if (isAttestedOfflineAudio(it.streamUrl)) {
                     winner.complete(it)
@@ -2623,27 +2711,16 @@ class PlaybackResolver private constructor(private val context: Context) {
     ): Track? {
         val candidates = findAlternativeAudioCandidates(track)
         if (candidates.isEmpty()) return null
+        val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         for (candidate in candidates) {
             val localErrors = Collections.synchronizedList(mutableListOf<String>())
             val resolved = runCatchingPreservingCancellation { resolveCandidate(candidate, localErrors) }.getOrNull()
             if (resolved != null && !isResolvedPlaybackFallbackDurationCompatible(track, resolved)) {
+                resolutionLog.rejectLastSuccess(resolutionId, "duration_mismatch")
                 errors += "Fallback ${candidate.id}: resolved duration ${resolved.durationMs}ms does not match ${track.durationMs}ms"
                 continue
             }
-            if (
-                resolved != null &&
-                resolved.streamUrl.isNotBlank() &&
-                streamStillFresh(resolved.streamUrl) &&
-                isPlayableAudioUrl(resolved.streamUrl) &&
-                (
-                    !preferMp4Audio ||
-                        resolved.playbackManifest?.let(::supportsOfflineExport) == true ||
-                        (
-                            isMp4AudioUrl(resolved.streamUrl) &&
-                                YoutubeStreamCapability.servesCompleteStream(resolved.streamUrl)
-                            )
-                    )
-            ) {
+            if (resolved != null && isUsableSearchResult(resolved, preferMp4Audio)) {
                 return rebaseEditorialFallbackSource(track, resolved).copy(
                     artist = canonicalPlaybackFallbackArtist(track, candidate, resolved),
                     streamUrl = resolved.streamUrl,
@@ -2660,9 +2737,19 @@ class PlaybackResolver private constructor(private val context: Context) {
                     playbackManifest = resolved.playbackManifest
                 )
             }
+            if (resolved != null) resolutionLog.rejectLastSuccess(resolutionId, "not_playable")
             localErrors.firstOrNull()?.takeIf { it.isNotBlank() }?.let { errors += "Fallback ${candidate.id}: $it" }
         }
         return null
+    }
+
+    private suspend fun isUsableSearchResult(resolved: Track, preferMp4Audio: Boolean): Boolean {
+        val playable = resolved.streamUrl.isNotBlank() &&
+            streamStillFresh(resolved.streamUrl) &&
+            isPlayableAudioUrl(resolved.streamUrl)
+        if (!playable || !preferMp4Audio) return playable
+        return resolved.playbackManifest?.let(::supportsOfflineExport) == true ||
+            (isMp4AudioUrl(resolved.streamUrl) && YoutubeStreamCapability.servesCompleteStream(resolved.streamUrl))
     }
 
     private suspend fun restorePersistentSource(
@@ -2687,6 +2774,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             )
         }.onFailure { error ->
                 Timber.w(error, "persistent source match load failed")
+                errors += "Persistent source load: ${error.playbackDiagnostic()}"
             }
             .getOrNull() ?: return null
         val now = System.currentTimeMillis()
@@ -2699,23 +2787,17 @@ class PlaybackResolver private constructor(private val context: Context) {
         if (preferredAudioLanguage.isNotBlank() && manifest?.let(AudioLanguageIntelligence::isLanguageBlindFallback) == true) {
             return null
         }
-        if (manifest != null && manifest.isFresh(now) && manifestUrlsUsable(manifest, isVideoMode, preferMp4Audio)) {
-            val restored = track.applyManifest(
-                manifest = manifest,
-                sourceVideoUrl = stored.entity.sourceVideoUrl,
-                source = stored.entity.provider.ifBlank { "Persistent source match" }
+        val restored = track.withFreshSavedSource(stored, isVideoMode, preferMp4Audio, now)
+        if (restored != null) {
+            if (resolverGeneration.get() != expectedGeneration) return null
+            recordSourceMatchSuccess(
+                track,
+                isVideoMode,
+                audioQuality,
+                preferMp4Audio,
+                preferredAudioLanguage
             )
-            if (!isVideoMode || restored.hasVideoPlaybackPayload()) {
-                if (resolverGeneration.get() != expectedGeneration) return null
-                recordSourceMatchSuccess(
-                    track,
-                    isVideoMode,
-                    audioQuality,
-                    preferMp4Audio,
-                    preferredAudioLanguage
-                )
-                return restored
-            }
+            return restored
         }
         if (!allowNetworkRefresh) return null
         return refreshPersistentSourceMatch(
@@ -2728,6 +2810,21 @@ class PlaybackResolver private constructor(private val context: Context) {
             errors = errors,
             expectedGeneration = expectedGeneration
         )
+    }
+
+    private fun Track.withFreshSavedSource(
+        stored: StoredPlaybackSourceMatch,
+        isVideoMode: Boolean,
+        preferMp4Audio: Boolean,
+        nowMs: Long
+    ): Track? {
+        val manifest = stored.manifest ?: return null
+        if (!manifest.isFresh(nowMs) || !manifestUrlsUsable(manifest, isVideoMode, preferMp4Audio)) return null
+        return applyManifest(
+            manifest = manifest,
+            sourceVideoUrl = stored.entity.sourceVideoUrl,
+            source = stored.entity.provider.ifBlank { "Persistent source match" }
+        ).takeIf { !isVideoMode || it.hasVideoPlaybackPayload() }
     }
 
     private suspend fun refreshPersistentSourceMatch(
@@ -2752,6 +2849,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             videoStreamUrl = "",
             playbackManifest = null
         )
+        val errorsBefore = errors.size
         val refreshed = try {
             refreshExactPersistentSource(sourceTrack, isVideoMode, preferMp4Audio, audioQuality, errors)
         } catch (error: CancellationException) {
@@ -2761,6 +2859,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             null
         }
         if (refreshed == null) {
+            if (errors.size == errorsBefore) errors += "Persistent source $sourceVideoId: no usable stream"
             recordSourceMatchFailure(
                 track,
                 isVideoMode,
@@ -2791,27 +2890,29 @@ class PlaybackResolver private constructor(private val context: Context) {
         audioQuality: String,
         errors: MutableList<String>
     ): Track? {
-        val extractor = runCatchingPreservingCancellation {
-            if (isVideoMode) {
-                resolveVideoWithLevyraExtractor(sourceTrack, audioQuality)
+        if (!preferMp4Audio) {
+            val refreshed = if (isVideoMode) {
+                resolveStandardVideo(sourceTrack, audioQuality, errors)
             } else {
-                resolveWithLevyraExtractor(sourceTrack, preferMp4Audio, audioQuality)
+                resolveAudioFast(sourceTrack, errors, preferMp4Audio = false, audioQuality)
+            }
+            return refreshed?.takeIf { manifestUrlsUsable(it.playbackManifest, isVideoMode) }
+        }
+        val extractor = runCatchingPreservingCancellation {
+            tracedAttempt(LEVYRA_EXTRACTOR_PROVIDER, "offline") {
+                resolveWithLevyraExtractor(sourceTrack, preferMp4Audio = true, audioQuality)
             }
         }.onFailure { error ->
             errors += "Persistent LevyraExtractor: ${error.playbackDiagnostic()}"
         }.getOrNull()
-        if (extractor != null && manifestUrlsUsable(extractor.playbackManifest, isVideoMode, preferMp4Audio)) return extractor
+        if (extractor != null && manifestUrlsUsable(extractor.playbackManifest, isVideoMode, preferMp4Audio = true)) return extractor
         val direct = runCatchingPreservingCancellation {
-            if (preferMp4Audio) {
-                raceInnerTube(sourceTrack, errors, isVideoMode, true, audioQuality)
-            } else {
-                hedgedInnerTube(sourceTrack, errors, isVideoMode, audioQuality)
-            }
+            raceInnerTube(sourceTrack, errors, isVideoMode, preferMp4Audio = true, audioQuality)
         }.onFailure { error ->
             errors += "Persistent InnerTube: ${error.playbackDiagnostic()}"
         }.getOrNull() ?: return null
         val resolved = sourceTrack.withDirectStream(direct)
-        return resolved.takeIf { manifestUrlsUsable(it.playbackManifest, isVideoMode, preferMp4Audio) }
+        return resolved.takeIf { manifestUrlsUsable(it.playbackManifest, isVideoMode, preferMp4Audio = true) }
     }
 
     private fun manifestUrlsUsable(
@@ -3702,63 +3803,66 @@ class PlaybackResolver private constructor(private val context: Context) {
         youtubeRateLimit.remainingMs(rateLimitScope).takeIf { it > 0L }?.let { remainingMs ->
             throw YoutubePlayerRequestException(429, "HTTP 429 cooldown ${remainingMs}ms", retryAfter = null)
         }
-        resilienceEngine.recordAttempt(profile.label, mode)
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         val identityRetries = IdentityRetries()
         suspend fun resolveWithAcceptedIdentity() = identityRetries.run(::identityReplaced) {
             resolveWithInnerTubeOnce(track, profile, isVideoMode, preferMp4Audio, audioQuality)
         }
-        return try {
-            val firstAttempt = runCatchingPreservingCancellation { resolveWithAcceptedIdentity() }
-            val stream = firstAttempt.getOrElse { firstError ->
-                if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
-                diagnosticAttempt = 2
-                RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
-                resolveWithAcceptedIdentity()
+        return resilienceEngine.traced(profile.label, mode, DirectStream::source) {
+            try {
+                val firstAttempt = runCatchingPreservingCancellation { resolveWithAcceptedIdentity() }
+                val stream = firstAttempt.getOrElse { firstError ->
+                    if (!playbackSecurity.rotateIfNeeded(firstError)) throw firstError
+                    diagnosticAttempt = 2
+                    RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
+                    resolveWithAcceptedIdentity()
+                }
+                rememberClientIdentity(stream.manifest)
+                playbackSecurity.resetFailureState()
+                youtubeRateLimit.onSuccess(rateLimitScope)
+                val latency = elapsedMs(startedAt)
+                recordClientSuccess(profile, latency)
+                RuntimeHooks.resolver(
+                    mode = diagnosticMode,
+                    strategy = -1,
+                    client = profiles.indexOf(profile),
+                    attempt = diagnosticAttempt,
+                    latencyMs = latency,
+                    outcome = RuntimeSignal.OUTCOME_SUCCESS,
+                    failure = -1,
+                    manifest = stream.manifest
+                )
+                stream
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                currentCoroutineContext().ensureActive()
+                noteRateLimit(error, rateLimitScope)
+                val latency = elapsedMs(startedAt)
+                val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
+                RuntimeHooks.resolver(
+                    mode = diagnosticMode,
+                    strategy = -1,
+                    client = profiles.indexOf(profile),
+                    attempt = diagnosticAttempt,
+                    latencyMs = latency,
+                    outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
+                    failure = failureKind.ordinal
+                )
+                if (hasValidatedInternet()) {
+                    recordClientFailure(profile, latency, error)
+                } else {
+                    clearTransientClientPenalties()
+                    Timber.d(error, "resolver skipped client penalty while offline")
+                }
+                throw error
             }
-            rememberClientIdentity(stream.manifest)
-            playbackSecurity.resetFailureState()
-            youtubeRateLimit.onSuccess(rateLimitScope)
-            val latency = elapsedMs(startedAt)
-            recordClientSuccess(profile, latency)
-            RuntimeHooks.resolver(
-                mode = diagnosticMode,
-                strategy = -1,
-                client = profiles.indexOf(profile),
-                attempt = diagnosticAttempt,
-                latencyMs = latency,
-                outcome = RuntimeSignal.OUTCOME_SUCCESS,
-                failure = -1,
-                manifest = stream.manifest
-            )
-            resilienceEngine.recordSuccess(profile.label, mode, latency, stream.source)
-            stream
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Throwable) {
-            currentCoroutineContext().ensureActive()
-            if (error is YoutubePlayerRequestException && error.httpCode == 429 && rateLimitScope == activeNetworkKey()) {
-                youtubeRateLimit.onRateLimited(error.retryAfter, rateLimitScope)
-            }
-            val latency = elapsedMs(startedAt)
-            val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
-            RuntimeHooks.resolver(
-                mode = diagnosticMode,
-                strategy = -1,
-                client = profiles.indexOf(profile),
-                attempt = diagnosticAttempt,
-                latencyMs = latency,
-                outcome = if (failureKind == PlaybackFailureKind.Timeout) RuntimeSignal.OUTCOME_TIMEOUT else RuntimeSignal.OUTCOME_FAILURE,
-                failure = failureKind.ordinal
-            )
-            if (hasValidatedInternet()) {
-                recordClientFailure(profile, latency, error)
-                resilienceEngine.recordFailure(profile.label, mode, latency, error)
-            } else {
-                clearTransientClientPenalties()
-                Timber.d(error, "resolver skipped client penalty while offline")
-            }
-            throw error
+        }
+    }
+
+    private fun noteRateLimit(error: Throwable, scope: String) {
+        if (error is YoutubePlayerRequestException && error.httpCode == 429 && scope == activeNetworkKey()) {
+            youtubeRateLimit.onRateLimited(error.retryAfter, scope)
         }
     }
 
@@ -5128,6 +5232,7 @@ class PlaybackBlockedException(
 ) : IllegalStateException(message)
 
 private const val ANDROID_REEL_CLIENT_NAME = "ANDROID"
+private const val ANDROID_REEL_LABEL = "Android Reel"
 
 private const val DIRECT_VISITOR_CLIENT = "VISIONOS"
 
@@ -5237,7 +5342,8 @@ private class SabrDeliveryContext(
 
 private data class PlaybackStrategyOrigin(
     val mode: String,
-    val strategy: String
+    val strategy: String,
+    val resolutionId: String
 )
 
 private data class CachedStream(
