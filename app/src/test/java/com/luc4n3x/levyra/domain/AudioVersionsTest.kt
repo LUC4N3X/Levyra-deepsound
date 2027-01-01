@@ -66,9 +66,15 @@ class AudioVersionsTest {
 
         val found = audioVersionsOf(
             "Road", "Live", 200_000L,
-            listOf(upload("studio", "Live - Road"), upload("concert", "Live - Road (Live)")), now
+            listOf(
+                upload("studio", "Live - Road"),
+                upload("topic", "Road", channel = "Live"),
+                upload("concert", "Live - Road (Live)"),
+                upload("label", "Road (Live)", channel = "Live"),
+                upload("arena", "Live at Wembley - Road", channel = "Live")
+            ), now
         )
-        assertEquals(listOf("studio"), found.map { it.videoId })
+        assertEquals(setOf("studio", "topic"), found.map { it.videoId }.toSet())
     }
 
     @Test

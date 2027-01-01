@@ -68,6 +68,10 @@ class AudioVersionStore(
         unavailableSince[videoId] = nowMillis()
     }
 
+    fun clearUnavailable(track: Track) {
+        unavailableSince.remove(savedVideoId(track))
+    }
+
     private fun isAvailable(videoId: String): Boolean =
         unavailableSince[videoId]?.let { nowMillis() - it >= UNAVAILABLE_MS } ?: true
 

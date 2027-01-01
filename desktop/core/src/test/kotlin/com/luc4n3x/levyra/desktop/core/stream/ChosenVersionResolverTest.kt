@@ -10,6 +10,7 @@ import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -68,6 +69,18 @@ class ChosenVersionResolverTest {
         official.failure = IOException("offline")
         assertThrows(IOException::class.java) { resolve() }
         youtube.failure = null
+        assertEquals("youtube:olderCopy01", resolve().url)
+    }
+
+    @Test
+    fun anUploadSetAsideReturnsWhenTheOfficialOneFailsToo() {
+        versions.choose(song, "olderCopy01")
+        versions.markUnavailable("olderCopy01")
+        official.failure = CancellationException("skipped")
+        assertThrows(CancellationException::class.java) { resolve() }
+        assertNull(versions.choiceFor(song))
+        official.failure = IOException("offline")
+        assertThrows(IOException::class.java) { resolve() }
         assertEquals("youtube:olderCopy01", resolve().url)
     }
 

@@ -482,10 +482,12 @@ class PlaybackRecoveryTest {
             resolver.chosenVideoId = ""
             player.events.emit(PlayerEvent.Failed("Broken file"))
             runCurrent()
-            player.events.emit(PlayerEvent.Failed("Broken file"))
-            runCurrent()
             assertNull(versions.choiceFor(song))
             assertEquals("olderCopy01", versions.savedVideoId(song))
+            assertEquals(3, player.starts.size)
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertEquals("olderCopy01", versions.choiceFor(song)?.videoId)
             assertEquals(3, player.starts.size)
             assertNull(player.playingUrl)
         } finally { controller.shutdown() }

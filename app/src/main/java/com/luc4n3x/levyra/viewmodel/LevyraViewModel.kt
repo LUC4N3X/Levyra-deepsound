@@ -80,7 +80,7 @@ import com.luc4n3x.levyra.player.MotionGestureController
 import com.luc4n3x.levyra.domain.SmartAudioProfile
 import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
 import com.luc4n3x.levyra.data.AudioVersionChoices
-import com.luc4n3x.levyra.data.PlaybackFailureKind
+import com.luc4n3x.levyra.data.isOutagePlaybackFailure
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.classifyPlaybackFailureReason
 import com.luc4n3x.levyra.data.NewPipeRuntime
@@ -3045,10 +3045,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
         !videoMode && preferredLocalAudio.streamMayReplaceCopy(track) && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
 
-    private fun leavesUnplayableVersion(track: Track, errorMessage: String): Boolean {
-        val kind = classifyPlaybackFailureReason(errorMessage)
-        return kind != PlaybackFailureKind.Network && kind != PlaybackFailureKind.Timeout && AudioVersionChoices.setAsideUnplayable(track)
-    }
+    private fun leavesUnplayableVersion(track: Track, errorMessage: String): Boolean =
+        !isOutagePlaybackFailure(classifyPlaybackFailureReason(errorMessage)) && AudioVersionChoices.setAsideUnplayable(track)
 
     private fun recoverPlaybackStream(
         failedTrack: Track,

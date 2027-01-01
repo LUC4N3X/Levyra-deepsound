@@ -54,7 +54,7 @@ fun audioVersionsOf(
             sameLength(durationMs, upload.durationMs) &&
                 uploadWords.containsAll(titleWords) &&
                 artists.any(uploadWords::containsAll) &&
-                sameRecording(ownMarkers, alteredMarkers(upload.title, artistNames))
+                sameRecording(ownMarkers, alteredMarkers(withoutArtistCredit(upload.title, artistNames)))
         }
         .distinctBy { it.videoId }
         .map { upload ->
@@ -96,9 +96,11 @@ private fun sameRecording(own: Set<String>, upload: Set<String>): Boolean =
 
 private fun isUncensoredTitle(title: String): Boolean = UNCENSORED_PHRASES.any(phrasesIn(title)::contains)
 
-private fun alteredMarkers(title: String, artistNames: List<String> = emptyList()): Set<String> {
-    val text = artistNames.fold(phrasesIn(title)) { rest, name -> rest.replaceFirst(" $name ", " ") }
-    return ALTERED_PHRASES.filterTo(HashSet(), text::contains)
+private fun alteredMarkers(title: String): Set<String> = ALTERED_PHRASES.filterTo(HashSet(), phrasesIn(title)::contains)
+
+private fun withoutArtistCredit(title: String, artistNames: List<String>): String {
+    val parts = title.split(CREDIT_SEPARATOR, limit = 2)
+    return if (parts.size == 2 && artistNames.containsAll(MusicIdentityText.artistNames(parts[0]))) parts[1] else title
 }
 
 private fun phrasesIn(title: String): String = " ${MusicIdentityText.normalize(title)} "
@@ -123,4 +125,5 @@ private val ALTERED_PHRASES = CENSORED_PHRASES + phrases(
 
 private const val AUDIO_VERSION_LENGTH_TOLERANCE_MS = 5_000L
 private const val MAX_AUDIO_VERSIONS = 12
+private val CREDIT_SEPARATOR = Regex("\\s[-–—]\\s")
 private val ENGLISH_AGE = Regex("(\\d{1,3}) (year|month|week|day|hour|minute|second)s? ago")

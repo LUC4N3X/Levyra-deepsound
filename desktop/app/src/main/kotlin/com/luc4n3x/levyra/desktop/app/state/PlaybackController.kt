@@ -1826,6 +1826,7 @@ class PlaybackController(
             restartAfterStreamFailure(track)
             return
         }
+        audioVersions?.clearUnavailable(track)
         messageFlow.tryEmit(reason)
         skipAfterFailure(track)
     }
