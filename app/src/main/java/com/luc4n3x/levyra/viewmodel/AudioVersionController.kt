@@ -40,8 +40,9 @@ internal class AudioVersionController(
     )
 
     fun choose(track: Track, videoId: String): Boolean {
-        if (state.value.trackId != track.id || PlaybackSourceIdentity.sourceVideoId(track) == videoId) return false
-        AudioVersionChoices.choose(track, videoId)
-        return true
+        if (state.value.trackId != track.id) return false
+        val alreadyPlaying = PlaybackSourceIdentity.sourceVideoId(track) == videoId
+        if (!alreadyPlaying || AudioVersionChoices.savedVideoId(track) != videoId) AudioVersionChoices.choose(track, videoId)
+        return !alreadyPlaying
     }
 }

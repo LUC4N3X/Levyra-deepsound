@@ -30,6 +30,14 @@ internal object AudioVersionChoices {
 
     fun chosenVideoId(track: Track): String? = chosenKey(track)?.let { store?.get(it) }?.videoId
 
+    fun savedVideoId(track: Track): String {
+        val officialId = PlaybackSourceIdentity.catalogVideoId(track)
+        return store?.get(officialId)?.videoId ?: officialId
+    }
+
+    fun hasChanged(track: Track): Boolean =
+        !track.source.equals("Offline", ignoreCase = true) && store?.let { choices -> keysOf(track).any { choices.get(it) != null } } == true
+
     fun outdates(track: Track, savedAtMs: Long): Boolean {
         val choices = store ?: return false
         chosenKey(track)?.let { key -> return savedAtMs < (choices.chosenAt(key) ?: 0L) }

@@ -1,0 +1,46 @@
+package com.luc4n3x.levyra.desktop.app.state
+
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.AppPaths
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
+import kotlinx.coroutines.job
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class AudioVersionControllerTest {
+    @get:Rule val temporary = TemporaryFolder()
+    private val restarted = mutableListOf<Track>()
+    private val song = Track("official001", "Road", "North Wind", videoUrl = Track.watchUrlOf("official001"))
+
+    @Test
+    fun theOfficialUploadCanBePickedWhileTheOtherOneIsMissing() = runTest {
+        val store = store()
+        store.choose(song, "olderCopy01")
+        store.markUnavailable("olderCopy01")
+        pick(store, "official001")
+
+        assertEquals("official001", store().savedVideoId(song))
+        assertTrue(restarted.isEmpty())
+    }
+
+    @Test
+    fun aNewVersionIsSavedBeforeTheSongRestarts() = runTest {
+        pick(store(), "olderCopy01")
+
+        assertEquals("olderCopy01", store().savedVideoId(song))
+        assertEquals(listOf(song), restarted)
+    }
+
+    private suspend fun TestScope.pick(store: AudioVersionStore, videoId: String) {
+        val before = coroutineContext.job.children.toSet()
+        AudioVersionController(this, { emptyList() }, store, restarted::add).choose(song, videoId)
+        (coroutineContext.job.children.toSet() - before).forEach { it.join() }
+    }
+
+    private fun store() = AudioVersionStore.create(AppPaths(temporary.root.toPath()).prepare())
+}

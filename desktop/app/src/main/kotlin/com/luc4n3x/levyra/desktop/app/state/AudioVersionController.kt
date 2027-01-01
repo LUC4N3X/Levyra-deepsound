@@ -48,7 +48,8 @@ class AudioVersionController(
     )
 
     fun choose(track: Track, videoId: String) {
-        if (selectedVideoId(track) == videoId) return
+        val alreadyPlaying = selectedVideoId(track) == videoId
+        if (alreadyPlaying && choices.savedVideoId(track) == videoId) return
         scope.launch {
             try {
                 withContext(storage) { choices.choose(track, videoId) }
@@ -56,7 +57,7 @@ class AudioVersionController(
                 DesktopDiagnostics.background("audio version choice", error)
                 return@launch
             }
-            restart(track)
+            if (!alreadyPlaying) restart(track)
         }
     }
 

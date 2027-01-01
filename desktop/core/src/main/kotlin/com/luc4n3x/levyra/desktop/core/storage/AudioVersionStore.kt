@@ -29,6 +29,8 @@ class AudioVersionStore(
         return choices[officialId]?.takeIf { it.videoId != officialId && isAvailable(it.videoId) }
     }
 
+    fun savedVideoId(track: Track): String = officialVideoId(track).let { choices[it]?.videoId ?: it }
+
     fun hasChanged(track: Track): Boolean = officialVideoId(track) in choices
 
     fun outdates(track: Track, savedAt: Long): Boolean {

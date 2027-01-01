@@ -3039,7 +3039,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
-        !videoMode && preferredLocalAudio.streamMayReplaceCopy() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+        !videoMode && preferredLocalAudio.streamMayReplaceCopy(track) && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
 
     private fun recoverPlaybackStream(
         failedTrack: Track,
@@ -9190,6 +9190,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun selectAudioVersion(videoId: String) {
         val track = _state.value.currentTrack ?: return
         if (_state.value.isVideoMode || !offersAudioVersions(track) || !audioVersionController.choose(track, videoId)) return
+        preferredLocalAudio.forgetStreamFailure(track)
         PlaybackService.clearPreparedQueueNext()
         restartAt(track, player.positionMs, player.playWhenReady)
     }

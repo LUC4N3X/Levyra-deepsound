@@ -398,7 +398,9 @@ changes.
   outage must not count as a failed upload. Android rules out network errors
   first, and desktop waits for the official version to resolve.
 - A copy saved before the choice holds the old audio. Desktop marks it
-  `onlyAsFallback`, and Android skips it in `localDownloadedTrack`.
+  `onlyAsFallback`. Android skips it until the stream fails, then
+  `streamOrCopy` and `fallsBackToCopy` bring it back. Picking a version clears
+  that failure, or the old copy would play instead of the new pick.
 - Going back to the official version keeps a record with `firstChosenAt`. Copies
   saved between that time and the return hold the other audio, older ones are
   still right. Deleting the record would play the wrong download again.

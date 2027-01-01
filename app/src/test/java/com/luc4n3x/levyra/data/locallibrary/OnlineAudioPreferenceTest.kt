@@ -77,6 +77,9 @@ class OnlineAudioPreferenceTest {
         assertFalse("two" in failures)
         now = STREAM_FAILURE_WINDOW_MS
         assertFalse("one" in failures)
+        failures.note("one")
+        failures.forget("one")
+        assertFalse("one" in failures)
     }
 
     @Test

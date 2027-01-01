@@ -77,6 +77,28 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun theOfficialUploadCanBePickedWhileTheOtherOneIsMissing() {
+        AudioVersionChoices.choose(track(), OLDER)
+        AudioVersionChoices.markUnavailable(OLDER)
+        assertEquals(OLDER, AudioVersionChoices.savedVideoId(track()))
+
+        AudioVersionChoices.choose(track(), OFFICIAL)
+        AudioVersionChoices.use(VideoSourceChoiceStore(preferences))
+        assertEquals(OFFICIAL, AudioVersionChoices.savedVideoId(track()))
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+    }
+
+    @Test
+    fun onlySongsWithASavedChoiceMayReplaceTheirCopy() {
+        assertFalse(AudioVersionChoices.hasChanged(track()))
+        AudioVersionChoices.choose(track(), OLDER)
+
+        assertTrue(AudioVersionChoices.hasChanged(track()))
+        assertFalse(AudioVersionChoices.hasChanged(track().copy(source = "Offline")))
+        assertFalse(AudioVersionChoices.hasChanged(track(id = "otherSong01")))
+    }
+
+    @Test
     fun aStreamOfAnotherUploadIsDroppedOnlyWhenAVersionWasChosen() {
         val official = track().streaming(OFFICIAL)
         assertEquals(STREAM, official.withoutPreferredLocalStream().streamUrl)
