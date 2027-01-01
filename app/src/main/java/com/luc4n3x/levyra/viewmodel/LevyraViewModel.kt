@@ -126,6 +126,7 @@ import com.luc4n3x.levyra.domain.ArtistRelease
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.AlbumRecommendationSeed
 import com.luc4n3x.levyra.domain.AlbumDetail
+import com.luc4n3x.levyra.data.lookupWithin
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.ArtistHit
 import com.luc4n3x.levyra.domain.BatchDownload
@@ -278,6 +279,7 @@ import com.luc4n3x.levyra.player.advancedPrefetchAllowed
 import com.luc4n3x.levyra.player.advancedPrefetchNetworkAllowed
 import com.luc4n3x.levyra.player.advancedPrefetchBudgetBytes
 import com.luc4n3x.levyra.player.advancedPrefetchTrackLimit
+import com.luc4n3x.levyra.player.PlaybackPrefetchPlan
 import com.luc4n3x.levyra.player.PlaybackService
 import com.luc4n3x.levyra.player.PlaybackSleepTimerState
 import com.luc4n3x.levyra.player.PlaybackWarmup
@@ -812,6 +814,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         VideoSourceChoiceStore(
             application.applicationContext.getSharedPreferences(VideoSourceChoiceStore.PREFERENCES, android.content.Context.MODE_PRIVATE)
         ),
+        artistMusicVideos = artistRepository::officialMusicVideos,
         isLocalPlaybackTrack = { track -> isLocalPlaybackTrack(track) },
         audioModeOrigin = { audioModeOrigin }
     )
@@ -829,7 +832,13 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         youtubeEngagementGeneration,
         youtubeCommentsRepository
     )
-    private var prefetchJob: Job? = null
+    private val playbackSources = PlaybackSourceSelection(
+        knowsVideo = videoController::knowsVideoSource,
+        findVideo = videoController::preferredVideoPlaybackTrack,
+        findAudio = { track -> audioPlaybackTrack(withCatalogArtTrack(track)) },
+        stopCurrentPlayback = player::stop
+    )
+    private val queuePrefetch = QueuePrefetchSlot()
     private var advancedPrefetchJob: Job? = null
     private val _offlineTransfers = MutableStateFlow(OfflineTransferState())
     val offlineTransfers: StateFlow<OfflineTransferState> = _offlineTransfers.asStateFlow()
@@ -3201,11 +3210,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (!YoutubeMusicVideoType.isVideo(track.videoType)) return track
         if (track.audioVideoId.isNotBlank() || track.counterpartVideoId.isNotBlank()) return track
         val ownId = track.id.trim()
-        val playlist = runCatchingPreservingCancellation {
-            withTimeoutOrNull(CATALOG_ART_TRACK_LOOKUP_TIMEOUT_MS) {
-                repository.getWatchPlaylist(track, _state.value.languageCode, limit = 3)
-            }
-        }.getOrNull()
+        val playlist = lookupWithin(CATALOG_ART_TRACK_LOOKUP_TIMEOUT_MS) {
+            repository.getWatchPlaylist(track, _state.value.languageCode, limit = 3)
+        }
         val artTrackId = catalogArtTrackId(ownId, playlist) ?: return track
         return track.copy(counterpartVideoId = artTrackId)
     }
@@ -3528,7 +3535,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (value) {
             refreshQueuePrefetch()
         } else {
-            prefetchJob?.cancel()
+            queuePrefetch.cancel()
             PlaybackService.clearPreparedQueueNext()
         }
     }
@@ -7273,7 +7280,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val request = PlaybackResolveRequest(requestId, holdPaused, continuesListen)
         PlaybackStartTimeline.shared.begin(track.id, if (startPaused) "restore" else "play")
         playJob?.cancel()
-        cancelBackgroundWarmups(cancelList = true)
+        cancelBackgroundWarmups(cancelList = true, startingTrack = track)
         val localPlayback = isLocalPlaybackTrack(track)
         if (!localPlayback) resolver.warmNetwork()
         _state.update {
@@ -7375,12 +7382,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             if (isCurrentPlaybackRequest(requestId)) startDirectLocalPlayback(track, request)
             return
         }
-        val playableTrack = if (requestedVideoMode && !isYoutubeShortTrack(track) && !track.isStoryPost()) {
-            videoController.preferredVideoPlaybackTrack(track)
-        } else {
-            audioPlaybackTrack(withCatalogArtTrack(track))
-        }
-        val selectedTrack = playableTrack ?: track
+        val selectedTrack = playbackSources.forPlayback(track, requestedVideoMode)
         if (isUnavailableLocalTrack(track)) {
             if (!isCurrentPlaybackRequest(requestId)) return
             handleUnavailableLocalTrack(track)
@@ -8208,7 +8210,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun deleteCustomLyrics() = lyricsController.deleteCustom()
 
     private fun refreshQueuePrefetch() {
-        prefetchJob?.cancel()
+        queuePrefetch.cancel()
         PlaybackService.clearPreparedQueueNextIfStale()
         val current = _state.value.currentTrack
         if (current != null && !isLocalPlaybackTrack(current)) lyricsController.prefetchAround(current)
@@ -8257,7 +8259,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun prefetchNextTracks(playable: Track) {
-        prefetchJob?.cancel()
+        queuePrefetch.cancel()
         PlaybackService.clearPreparedQueueNextIfStale()
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         if (isLocalPlaybackTrack(playable) || !lyricsNetworkProfile().connected) return
@@ -8268,17 +8270,19 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val queueSnapshot = queueEngine.state.value
         val repeatsSingleTrack = queueSnapshot.repeatMode == RepeatMode.One
         val generation = queueSnapshot.generation
-        prefetchJob = viewModelScope.launch(Dispatchers.IO) {
+        queuePrefetch.launchIn(viewModelScope) { preparing ->
             withTimeoutOrNull(QUEUE_PREFETCH_START_DEFER_MS) { player.itemReady.first { it } }
-            val plan = adaptivePlaybackPolicy.current(_state.value.isVideoMode)
+            val videoMode = _state.value.isVideoMode
+            val plan = adaptivePlaybackPolicy.current(videoMode)
             val upcoming = if (repeatsSingleTrack) emptyList() else queueEngine.upcoming(plan.resolveCount)
             val candidates = upcoming
                 .filterNot { samePlayableTrack(it, playable) }
                 .distinctBy { playbackIdentity(it) }
             if (candidates.isEmpty()) {
                 radio.ensureRadioTail(force = false)
-                return@launch
+                return@launchIn
             }
+            if (videoMode) preparing.set(candidates.mapTo(HashSet(), ::playbackIdentity))
             val semaphore = Semaphore(plan.concurrency.coerceAtLeast(1))
             coroutineScope {
                 candidates.forEachIndexed { index, track ->
@@ -8286,21 +8290,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                         if (index > 0) delay(index * plan.staggerMs)
                         semaphore.withPermit {
                             if (!isActive || queueEngine.state.value.generation != generation) return@withPermit
-                            val resolved = resolveQueuePrefetchTrack(track, _state.value.isVideoMode)
+                            val resolved = resolveQueuePrefetchTrack(track, videoMode)
                             if (resolved != null && index < plan.primeCount && queueEngine.state.value.generation == generation) {
-                                if (_state.value.isVideoMode) {
-                                    runCatchingPreservingCancellation { playbackWarmup.primeVideo(resolved) }
-                                } else {
-                                    val tierBytes = queuePrefetchPrimeBytes(index, plan.primeBytes)
-                                    if (tierBytes > 0L) {
-                                        runCatchingPreservingCancellation {
-                                            playbackWarmup.prime(resolved, tierBytes)
-                                        }
-                                    }
-                                    if (index == 0 && !plan.lowRam && !plan.powerConstrained) {
-                                        PlaybackService.prepareQueueNext(resolved)
-                                    }
-                                }
+                                primePrefetchedTrack(resolved, index, plan, videoMode)
                             }
                         }
                     }
@@ -8310,16 +8302,24 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    private suspend fun primePrefetchedTrack(resolved: Track, index: Int, plan: PlaybackPrefetchPlan, videoMode: Boolean) {
+        if (videoMode) {
+            runCatchingPreservingCancellation { playbackWarmup.primeVideo(resolved) }
+            return
+        }
+        val tierBytes = queuePrefetchPrimeBytes(index, plan.primeBytes)
+        if (tierBytes > 0L) runCatchingPreservingCancellation { playbackWarmup.prime(resolved, tierBytes) }
+        if (index == 0 && !plan.lowRam && !plan.powerConstrained) PlaybackService.prepareQueueNext(resolved)
+    }
+
     private suspend fun resolveQueuePrefetchTrack(track: Track, videoMode: Boolean): Track? {
-        val youtube = if (videoMode) youtubePlayableTrack(track) else audioPlaybackTrack(track)
-        return if (youtube != null) {
-            resolver.prefetch(youtube, videoMode)
-        } else {
-            val match = runCatchingPreservingCancellation {
+        val source = playbackSources.forPrefetch(track, videoMode)
+            ?: track.takeIf { videoMode }
+            ?: runCatchingPreservingCancellation {
                 repository.searchSongMatch(track.title, track.artist, _state.value.languageCode)
             }.getOrNull()
-            match?.let { resolver.prefetch(it, videoMode) }
-        }
+            ?: return null
+        return resolver.prefetch(source, videoMode)
     }
 
     private data class AdvancedPrefetchKey(
@@ -8364,7 +8364,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (advancedPrefetchJob?.isActive == true && advancedPrefetchKey == key) return
         advancedPrefetchJob?.cancel()
         advancedPrefetchKey = key
-        val lightPrefetch = prefetchJob
+        val lightPrefetch = queuePrefetch.job
         advancedPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
             lightPrefetch?.join()
             delay(ADVANCED_PREFETCH_START_DELAY_MS)
@@ -8658,9 +8658,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    private fun cancelBackgroundWarmups(cancelList: Boolean = true) {
-        prefetchJob?.cancel()
-        prefetchJob = null
+    private fun cancelBackgroundWarmups(cancelList: Boolean = true, startingTrack: Track? = null) {
+        queuePrefetch.cancelUnlessPreparing(startingTrack?.takeIf { _state.value.isVideoMode }?.let(::playbackIdentity))
         cancelAdvancedQueuePrefetch()
         lyricsController.cancelPrefetch()
         PlaybackService.clearPreparedQueueNext()
@@ -8827,7 +8826,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         youtubeDislikeJob?.cancel()
         youtubeComments.cancelRequests()
         youtubeEngagementGeneration.incrementAndGet()
-        prefetchJob?.cancel()
+        queuePrefetch.cancel()
         motionArtwork.cancelResolution()
         lyricsController.cancelRequests()
         sponsorJob?.cancel()

@@ -144,6 +144,32 @@ class VideoSourceMatchingTest {
     }
 
     @Test
+    fun aFanUploadDoesNotEndTheSearchForTheOfficialVideo() {
+        val fanUpload = officialVideo.copy(id = "aaaaaaaaaaa", videoUrl = "", videoType = "MUSIC_VIDEO_TYPE_UGC", artistBrowseIds = emptyList())
+
+        assertEquals(listOf("aaaaaaaaaaa"), rankVideoPlaybackCandidates(unforgettable, listOf(fanUpload)).map { it.id })
+        assertFalse(findsOfficialVideo(unforgettable, listOf(fanUpload)))
+        assertTrue(findsOfficialVideo(unforgettable, listOf(fanUpload, officialVideo)))
+        assertEquals("CTFtOOh47oo", rankVideoPlaybackCandidates(unforgettable, listOf(fanUpload, officialVideo)).first().id)
+    }
+
+    @Test
+    fun aFanUploadIsNotKeptForTheSessionWhileASourceIsMissing() {
+        fun reusableUntil(officialFound: Boolean, othersAnswered: Boolean) = discoveredVideoSources(
+            ranked = listOf(officialVideo),
+            evidence = emptyMap(),
+            officialFound = officialFound,
+            watchAnswered = true,
+            otherSourcesAnswered = othersAnswered,
+            nowMs = 1L
+        ).reusableUntilMs
+
+        assertEquals(600_001L, reusableUntil(officialFound = false, othersAnswered = false))
+        assertEquals(Long.MAX_VALUE, reusableUntil(officialFound = false, othersAnswered = true))
+        assertEquals(Long.MAX_VALUE, reusableUntil(officialFound = true, othersAnswered = false))
+    }
+
+    @Test
     fun vevoChannelCountsAsOfficialOnlyWhenTheTitleIsClean() {
         val vevo = VideoUploadEvidence(
             videoId = "CTFtOOh47oo",

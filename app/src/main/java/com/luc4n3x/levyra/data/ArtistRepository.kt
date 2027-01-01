@@ -26,6 +26,7 @@ import com.luc4n3x.levyra.domain.isArtistShelfNameEligible
 import com.luc4n3x.levyra.domain.primaryArtistSegment
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.domain.isSingleLike
 import com.luc4n3x.levyra.domain.releaseTypeFromProviderLabel
@@ -47,6 +48,7 @@ import org.json.JSONObject
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+import java.util.Collections
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -400,6 +402,8 @@ internal fun extractOfficialMonthlyListeners(header: JSONObject?): String {
     ).map(::textFrom).firstOrNull { it.isNotBlank() }.orEmpty()
 }
 
+internal data class ArtistMusicVideos(val videos: List<Track> = emptyList(), val complete: Boolean = false)
+
 class ArtistRepository(private val music: YoutubeMusicRepository, private val context: Context? = null) {
     private val apiKey = BuildConfig.YOUTUBE_INNERTUBE_API_KEY
     private val clientVersion = "1.20260423.01.00"
@@ -407,6 +411,12 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     private val memory = ConcurrentHashMap<String, ArtistProfile>()
     private val fallbackProfiles = ArtistFallbackProfiles(MAX_FALLBACK_PROFILES)
     private val artistHitMemory = ConcurrentHashMap<String, ArtistHit>()
+    private val musicVideoMemory = Collections.synchronizedMap(
+        object : LinkedHashMap<String, ArtistMusicVideos>(MAX_MUSIC_VIDEO_ARTISTS, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ArtistMusicVideos>?): Boolean =
+                size > MAX_MUSIC_VIDEO_ARTISTS
+        }
+    )
     private val artistLore = ArtistLoreRepository(context)
     private val spotifyAudience = SpotifyArtistAudience(
         clientFactory = { LevyraHttpClientFactory.externalIntegrations() },
@@ -428,6 +438,8 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         const val MAX_ARTIST_VERIFICATIONS = 6
         const val MAX_OTHER_SCRIPT_ARTIST_CANDIDATES = 2
         const val MAX_FALLBACK_PROFILES = 24
+        const val MAX_MUSIC_VIDEO_ARTISTS = 16
+        const val MUSIC_VIDEO_LIST_TIMEOUT_MS = 3_000L
         const val AUDIENCE_PREFERENCES_NAME = "levyra_artist_audience_v1"
         const val AUDIENCE_TTL_MS = 24L * 60L * 60L * 1000L
         const val MAX_AUDIENCE_ENTRIES = 240
@@ -608,6 +620,34 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     suspend fun allSongs(songsBrowseId: String, artistName: String): List<Track> = withContext(Dispatchers.IO) {
         val browseId = songsBrowseId.trim().ifBlank { return@withContext emptyList() }
         fetchSongs(ArtistSectionPointer(browseId, ""), artistName, ARTIST_ALL_SONGS_LIMIT, ARTIST_ALL_SONGS_MAX_PAGES, strict = true)
+    }
+
+    internal suspend fun officialMusicVideos(browseId: String, artistName: String): ArtistMusicVideos =
+        officialMusicVideos(browseId, artistName) { id, params -> postBrowse(id, params) }
+
+    internal suspend fun officialMusicVideos(
+        browseId: String,
+        artistName: String,
+        browse: (browseId: String, params: String) -> JSONObject
+    ): ArtistMusicVideos = withContext(Dispatchers.IO) {
+        musicVideoMemory[browseId]?.let { return@withContext it }
+        val page = browse(browseId, "")
+        val pointer = findVideoPointer(page)
+        val list = pointer?.let { lookupWithin(MUSIC_VIDEO_LIST_TIMEOUT_MS) { browse(it.browseId, it.params) } }
+        val listAnswered = pointer == null || (list != null && list.length() > 0)
+        ArtistMusicVideos(officialVideosOf(list, page, browseId, artistName), complete = page.length() > 0 && listAnswered).also { found ->
+            if (found.videos.isNotEmpty() && found.complete) musicVideoMemory[browseId] = found
+        }
+    }
+
+    internal fun officialVideosOf(list: JSONObject?, page: JSONObject, browseId: String, artistName: String): List<Track> {
+        val rows = mutableListOf<JSONObject>()
+        collectByKey(list, "musicResponsiveListItemRenderer", rows)
+        val cards = listOfNotNull(list, page).flatMap { extractVideos(it, artistName) }
+        return (rows.mapNotNull { row -> music.parseMusicRenderer(row, artistName) } + cards)
+            .filter { video -> YoutubeMusicVideoType.isOfficialVideo(video.videoType) }
+            .distinctBy { it.id }
+            .map { video -> video.copy(artistBrowseIds = video.artistBrowseIds.ifEmpty { listOf(browseId) }) }
     }
 
     suspend fun artistHit(browseId: String, fallbackName: String): ArtistHit? = withContext(Dispatchers.IO) {
@@ -1630,8 +1670,11 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             .connectTimeout(connectTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
             .readTimeout(readTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
             .build()
-        return client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) JSONObject() else JSONObject(response.body.string())
+        val call = client.newCall(request)
+        return watchPlaybackCancellation(call::cancel).use {
+            call.execute().use { response ->
+                if (!response.isSuccessful) JSONObject() else JSONObject(response.body.string())
+            }
         }
     }
 
@@ -1690,7 +1733,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     }
 
     private fun durationOf(text: String): Long {
-        val match = Regex("\\b\\d{1,2}:\\d{2}(?::\\d{2})?\\b").find(text)?.value ?: return 0L
+        val match = DURATION_LABEL.find(text)?.value ?: return 0L
         val parts = match.split(":").mapNotNull { it.toLongOrNull() }
         return when (parts.size) {
             2 -> (parts[0] * 60L + parts[1]) * 1000L
@@ -1788,4 +1831,5 @@ internal fun artistSongViewCount(lines: List<String>, albumTitle: String?): Long
         ?: -1L
 
 private const val PLAIN_COUNT_FLOOR = 10_000L
+private val DURATION_LABEL = Regex("""\b\d{1,2}:\d{2}(?::\d{2})?\b""")
 private val GROUPED_DIGITS = Regex("""\d[.,\u00A0\u202F ]\d""")

@@ -33,12 +33,7 @@ class AdaptivePlaybackPolicy(context: Context) {
         val unmetered = capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
         val fastTransport = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true || capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
         val constrained = lowRam || powerSave || (!charging && battery <= 20)
-        val resolveCount = when {
-            videoMode -> 1
-            constrained -> 1
-            !unmetered -> 2
-            else -> 3
-        }
+        val resolveCount = queuePrefetchResolveCount(videoMode, constrained, unmetered)
         val primeCount = queuePrefetchPrimeDepth(
             resolveCount = resolveCount,
             videoMode = videoMode,

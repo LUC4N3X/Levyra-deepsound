@@ -296,13 +296,16 @@ class YoutubeMusicWatchRepository(private val context: Context? = null) {
             .toRequestBody(JSON_MEDIA_TYPE)
         val requestBuilder = innertubeRequestBuilder(url, body, mobile)
         GoogleApiKeyHeaders.applyTo(requestBuilder, context)
-        return client.newCall(requestBuilder.build()).execute().use { response ->
-            val body: okhttp3.ResponseBody? = response.body
-            val responseBody = body?.string().orEmpty()
-            if (!response.isSuccessful || responseBody.isBlank()) {
-                throw YoutubeMusicRequestException(endpoint, response.code, responseBody.take(512))
+        val call = client.newCall(requestBuilder.build())
+        return watchPlaybackCancellation(call::cancel).use {
+            call.execute().use { response ->
+                val body: okhttp3.ResponseBody? = response.body
+                val responseBody = body?.string().orEmpty()
+                if (!response.isSuccessful || responseBody.isBlank()) {
+                    throw YoutubeMusicRequestException(endpoint, response.code, responseBody.take(512))
+                }
+                JSONObject(responseBody)
             }
-            JSONObject(responseBody)
         }
     }
 

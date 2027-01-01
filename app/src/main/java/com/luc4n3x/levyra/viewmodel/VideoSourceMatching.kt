@@ -3,12 +3,66 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.VideoUploadEvidence
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withTimeoutOrNull
 
 internal data class VideoSourceDiscovery(
     val ranked: List<Track>,
-    val evidence: Map<String, VideoUploadEvidence>
+    val evidence: Map<String, VideoUploadEvidence>,
+    val allSourcesAnswered: Boolean,
+    val reusableUntilMs: Long = Long.MAX_VALUE
 )
 
+internal fun discoveredVideoSources(
+    ranked: List<Track>,
+    evidence: Map<String, VideoUploadEvidence>,
+    officialFound: Boolean,
+    watchAnswered: Boolean,
+    otherSourcesAnswered: Boolean,
+    nowMs: Long
+): VideoSourceDiscovery {
+    val allSourcesAnswered = watchAnswered && otherSourcesAnswered
+    return VideoSourceDiscovery(
+        ranked = ranked,
+        evidence = evidence,
+        allSourcesAnswered = allSourcesAnswered,
+        reusableUntilMs = when {
+            officialFound || allSourcesAnswered -> Long.MAX_VALUE
+            watchAnswered || ranked.isNotEmpty() -> nowMs + UNCONFIRMED_NO_VIDEO_TTL_MS
+            else -> 0L
+        }
+    )
+}
+
+internal suspend fun searchesAnswerBeforeArtistPage(watch: Job, searched: Deferred<Boolean>): Boolean {
+    withTimeoutOrNull(VIDEO_SEARCH_PATIENCE_MS) { watch.join() }
+    return withTimeoutOrNull(ARTIST_VIDEOS_START_DELAY_MS) { searched.await() } == true
+}
+
+internal suspend fun awaitUsefulVideoLookups(
+    trusted: Deferred<Boolean>,
+    searched: Deferred<Boolean>,
+    searchPatience: Job
+) {
+    val searchesFinishedFirst = select {
+        searched.onAwait { true }
+        trusted.onAwait { false }
+    }
+    when {
+        searchesFinishedFirst -> if (!searched.await()) trusted.join()
+        trusted.await() -> select {
+            searched.onJoin {}
+            searchPatience.onJoin {}
+        }
+        else -> searched.join()
+    }
+}
+
+internal const val VIDEO_SEARCH_PATIENCE_MS = 1_500L
+private const val ARTIST_VIDEOS_START_DELAY_MS = 600L
+private const val UNCONFIRMED_NO_VIDEO_TTL_MS = 10L * 60L * 1_000L
 internal const val VIDEO_OFFICIAL_CHANNEL_BONUS = 8_000
 internal const val VIDEO_LABEL_CHANNEL_BONUS = 3_000
 internal const val VIDEO_POPULARITY_LEADER_BONUS = 1_000
@@ -118,6 +172,13 @@ internal fun videoSourceOptions(seed: Track, discovery: VideoSourceDiscovery): L
             official = isOfficialVideoSource(seed, candidate, upload)
         )
     }
+
+internal fun findsOfficialVideo(
+    seed: Track,
+    candidates: List<Track>,
+    evidence: Map<String, VideoUploadEvidence> = emptyMap()
+): Boolean = rankVideoPlaybackCandidates(seed, candidates, evidence = evidence)
+    .any { isOfficialVideoSource(seed, it, evidence[videoCandidateId(it)]) }
 
 internal fun isOfficialVideoSource(seed: Track, candidate: Track, upload: VideoUploadEvidence?): Boolean {
     val titles = listOfNotNull(candidate.title, upload?.title)

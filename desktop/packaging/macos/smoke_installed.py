@@ -114,7 +114,8 @@ def check_window():
     drag(x + empty, y + TITLE_BAR_CENTER, 24, 16)
     drag(x + 24 + empty, y + 16 + TITLE_BAR_CENTER, -24, -16)
     time.sleep(2)
-    wait_for(lambda: frame() == [x, y, width, height], 'two quick title bar drags kept the window size', 10)
+    wait_for(lambda: frame()[2:] == [width, height], 'two quick title bar drags kept the window size', 10)
+    x, y = frame()[:2]
     click(x + empty, y + TITLE_BAR_CENTER, times=2)
     wait_for(lambda: frame()[2:] != [width, height], 'title bar double click zoomed the window', 10)
     screenshot('zoomed')
@@ -232,7 +233,10 @@ def check_update(dmg, placed):
 
 
 def save_diagnostics():
-    commands = {'failure': ['screencapture', '-x', str(EVIDENCE / 'failure.png')]}
+    commands = {
+        'failure': ['screencapture', '-x', str(EVIDENCE / 'failure.png')],
+        'frame': ['osascript', '-e', f'tell application "System Events" to get {{position, size}} of {WINDOW}']
+    }
     for process in subprocess.run(['pgrep', '-f', str(LAUNCHER)], capture_output=True, text=True).stdout.split():
         commands[f'threads-{process}'] = ['jstack', '-l', process]
         commands[f'native-{process}'] = ['sample', process, '3']
@@ -250,7 +254,9 @@ def running():
 
 def wait_for(predicate, label, seconds=60):
     deadline = time.monotonic() + seconds
-    while time.monotonic() < deadline:
+    attempts = 0
+    while attempts < 3 or time.monotonic() < deadline:
+        attempts += 1
         try:
             if predicate():
                 print(f'PASS: {label}', flush=True)

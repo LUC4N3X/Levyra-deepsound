@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data
 
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
@@ -13,11 +14,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -91,6 +94,58 @@ class PlaybackConcurrencyTest {
             assertTrue(worker.isCancelled)
         }
         assertTrue(cancellationObserved.get())
+    }
+
+    @Test
+    fun lookupTimeoutReleasesBlockedCall() = runBlocking {
+        val release = CountDownLatch(1)
+        val entered = AtomicBoolean(false)
+        val callCancelled = AtomicBoolean(false)
+
+        val found = withTimeout(15_000L) {
+            lookupWithin(1_000L) {
+                withContext(Dispatchers.IO) {
+                    watchPlaybackCancellation {
+                        callCancelled.set(true)
+                        release.countDown()
+                    }.use {
+                        entered.set(true)
+                        release.await(10L, TimeUnit.SECONDS)
+                        "late"
+                    }
+                }
+            }
+        }
+
+        assertNull(found)
+        assertTrue(entered.get())
+        assertTrue(callCancelled.get())
+    }
+
+    @Test
+    fun failedLookupCountsAsNothingFound() = runBlocking {
+        assertNull(lookupWithin<String>(1_000L) { throw IOException("network") })
+        assertEquals("video", lookupWithin(1_000L) { "video" })
+    }
+
+    @Test
+    fun slowLookupIsDroppedWithoutLosingTheFinishedOne() = runBlocking {
+        val finished = async { listOf("official") }
+        val stuck = async<List<String>> { awaitCancellation() }
+        finished.join()
+
+        assertEquals(listOf("official"), finished.resultsSoFar())
+        assertEquals(emptyList<String>(), stuck.resultsSoFar())
+        assertTrue(stuck.isCancelled)
+    }
+
+    @Test
+    fun aLookupThatWasAlreadyCancelledDoesNotAbortItsCaller() = runBlocking {
+        val dropped = async<List<String>> { awaitCancellation() }
+        dropped.cancelAndJoin()
+
+        assertFalse(dropped.hasAnswered)
+        assertEquals(emptyList<String>(), dropped.resultsSoFar())
     }
 
     @Test

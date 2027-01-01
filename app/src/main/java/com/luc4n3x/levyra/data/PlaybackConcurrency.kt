@@ -14,6 +14,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 private val playbackCancellationJob = ThreadLocal<Job?>()
 
@@ -36,6 +37,15 @@ internal suspend inline fun <T> runCatchingPreservingCancellation(
         Result.failure(error)
     }
 }
+
+internal suspend fun <T : Any> lookupWithin(timeoutMs: Long, lookup: suspend () -> T?): T? =
+    withTimeoutOrNull(timeoutMs) { runCatchingPreservingCancellation { lookup() }.getOrNull() }
+
+internal val Deferred<*>.hasAnswered: Boolean
+    get() = isCompleted && !isCancelled
+
+internal suspend fun <T> Deferred<List<T>>.resultsSoFar(): List<T> =
+    if (hasAnswered) await() else emptyList<T>().also { cancel() }
 
 internal class PlaybackSingleFlight<K : Any, V>(
     private val scope: CoroutineScope

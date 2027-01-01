@@ -1,13 +1,19 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.data.ArtistMusicVideos
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackResolver
+import com.luc4n3x.levyra.data.PlaybackSingleFlight
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.VideoSourceChoiceStore
 import com.luc4n3x.levyra.data.VideoUploadEvidence
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.data.YoutubeMusicWatchPlaylist
 import com.luc4n3x.levyra.data.YoutubeMusicWatchTrack
+import com.luc4n3x.levyra.data.hasAnswered
+import com.luc4n3x.levyra.data.lookupWithin
 import com.luc4n3x.levyra.data.preserveNativeSampleClip
+import com.luc4n3x.levyra.data.resultsSoFar
 import com.luc4n3x.levyra.domain.PlaybackStreamKind
 import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
@@ -32,13 +38,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.TimeSource
 
 internal class VideoModeController(
     private val scope: CoroutineScope,
@@ -50,6 +59,7 @@ internal class VideoModeController(
     private val repository: YoutubeMusicRepository,
     private val queueEngine: PersistentQueueEngine,
     val videoSourceChoices: VideoSourceChoiceStore,
+    private val artistMusicVideos: suspend (browseId: String, artistName: String) -> ArtistMusicVideos,
     private val isLocalPlaybackTrack: (Track) -> Boolean,
     private val audioModeOrigin: () -> Track?
 ) {
@@ -64,6 +74,7 @@ internal class VideoModeController(
             }
         }
     )
+    private val videoDiscoveries = PlaybackSingleFlight<String, VideoSourceDiscovery>(scope)
     private val videoRebufferPolicy = VideoRebufferPolicy()
     private var videoQualityTrackId: String? = null
 
@@ -246,6 +257,11 @@ internal class VideoModeController(
     suspend fun preferredVideoPlaybackTrack(track: Track): Track? =
         videoPlaybackSources(track).firstOrNull()
 
+    fun knowsVideoSource(track: Track): Boolean {
+        val key = videoSourceKey(track)
+        return knownDiscovery(key) != null || videoSourceChoices.get(key) != null
+    }
+
     fun videoSourceKey(track: Track): String =
         track.audioVideoId.trim()
             .takeIf(YOUTUBE_PLAYABLE_VIDEO_ID::matches)
@@ -256,20 +272,27 @@ internal class VideoModeController(
     fun videoSourceSeed(track: Track): Track =
         audioModeOrigin()?.takeIf { it.id == track.id } ?: track
 
-    private suspend fun videoSourceDiscovery(track: Track, key: String): VideoSourceDiscovery =
-        verifiedVideoIdentityCache[key]
-            ?: discoverVideoSources(track, PlaybackSourceIdentity.catalogVideoId(track)).also { found ->
-                if (found.ranked.isNotEmpty()) verifiedVideoIdentityCache[key] = found
+    private suspend fun videoSourceDiscovery(track: Track, key: String, allOptions: Boolean): VideoSourceDiscovery =
+        knownDiscovery(key)?.takeIf { it.allSourcesAnswered || !allOptions }
+            ?: videoDiscoveries.run(if (allOptions) "$key:all" else key) {
+                withContext(Dispatchers.IO) {
+                    discoverVideoSources(track, PlaybackSourceIdentity.catalogVideoId(track), allOptions)
+                }
+            }.also { found ->
+                if (found.reusableUntilMs > System.currentTimeMillis()) verifiedVideoIdentityCache[key] = found
             }
+
+    private fun knownDiscovery(key: String): VideoSourceDiscovery? =
+        verifiedVideoIdentityCache[key]?.takeIf { it.reusableUntilMs > System.currentTimeMillis() }
 
     private suspend fun videoPlaybackSources(track: Track, forceDiscovery: Boolean = false): List<Track> {
         val sourceId = PlaybackSourceIdentity.catalogVideoId(track)
         val key = videoSourceKey(track)
         val choice = videoSourceChoices.get(key)
-        val ranked = if (choice != null && !forceDiscovery && !verifiedVideoIdentityCache.containsKey(key)) {
+        val ranked = if (choice != null && !forceDiscovery && knownDiscovery(key) == null) {
             emptyList()
         } else {
-            videoSourceDiscovery(track, key).ranked
+            videoSourceDiscovery(track, key, allOptions = forceDiscovery).ranked
         }
         val chosen = choice?.let { selected ->
             ranked.firstOrNull { videoCandidateId(it) == selected.videoId }
@@ -285,51 +308,83 @@ internal class VideoModeController(
             .distinctBy { source -> youtubeVideoId(source.videoUrl) }
     }
 
-    private suspend fun discoverVideoSources(track: Track, sourceId: String): VideoSourceDiscovery {
+    private suspend fun discoverVideoSources(track: Track, sourceId: String, allOptions: Boolean): VideoSourceDiscovery {
         val languageCode = uiState.value.languageCode
         val queryTitle = videoSourceQueryTitle(track.title)
         val catalogQuery = "$queryTitle ${track.artist}".trim()
         val webQuery = "${track.artist} $queryTitle official video".trim()
+        val limitMs = if (allOptions) VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS else VIDEO_PLAYBACK_LOOKUP_TIMEOUT_MS
+        val startedAt = TimeSource.Monotonic.markNow()
         return coroutineScope {
-            val watch = async(Dispatchers.IO) {
-                withTimeoutOrNull(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
+            val watch = async {
+                lookupWithin(limitMs) {
                     repository.getWatchPlaylist(track, languageCode, limit = 3)
                 }
             }
-            val search = async(Dispatchers.IO) {
-                withTimeoutOrNull(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
+            val search = async {
+                lookupWithin(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
                     repository.searchMusicVideos(catalogQuery, VIDEO_SOURCE_SEARCH_LIMIT, languageCode)
                 }.orEmpty()
             }
-            val web = async(Dispatchers.IO) {
-                withTimeoutOrNull(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
+            val web = async {
+                lookupWithin(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
                     repository.searchYoutubeVideoEvidence(webQuery, VIDEO_SOURCE_SEARCH_LIMIT, languageCode)
                 }.orEmpty()
             }
-            val playlist = watch.await()
-            val primary = playlist?.tracks?.firstOrNull { it.videoId == sourceId }
-                ?: playlist?.tracks?.firstOrNull()
-            val watchCandidates = sequenceOf(primary, primary?.counterpart)
-                .filterNotNull()
-                .map { item -> item.asVideoCandidate(track) }
-                .toList()
-            val catalogCandidates = watchCandidates + search.await()
-            val evidence = web.await().associateBy { it.videoId }
+            val searched = async {
+                joinAll(search, web)
+                val uploads = web.await()
+                findsOfficialVideo(
+                    track,
+                    search.await() + uploads.map { it.asVideoCandidate(track) },
+                    evidence = uploads.associateBy { it.videoId }
+                )
+            }
+            val artistLookup = async {
+                if (!allOptions && searchesAnswerBeforeArtistPage(watch, searched)) return@async ArtistMusicVideos()
+                val watchNeeded = track.artistBrowseIds.isEmpty() || watch.isCompleted
+                artistVideoCandidates(track, if (watchNeeded) watch.await()?.trackFor(sourceId) else null)
+            }
+            val primary = watch.await()?.trackFor(sourceId)
+            val watchCandidates = listOfNotNull(primary, primary?.counterpart).map { item -> item.asVideoCandidate(track) }
+            val trusted = async {
+                findsOfficialVideo(track, watchCandidates) || findsOfficialVideo(track, artistLookup.await().videos)
+            }
+            val searchPatience = launch { delay(VIDEO_SEARCH_PATIENCE_MS) }
+            withTimeoutOrNull(limitMs - startedAt.elapsedNow().inWholeMilliseconds) {
+                if (allOptions) joinAll(searched, artistLookup) else awaitUsefulVideoLookups(trusted, searched, searchPatience)
+            }
+            val artist = if (artistLookup.hasAnswered) artistLookup.await() else ArtistMusicVideos()
+            listOf(searched, trusted, searchPatience, artistLookup).forEach { it.cancel() }
+            val searchResults = search.resultsSoFar()
+            val catalogCandidates = watchCandidates + searchResults + artist.videos
+            val evidence = web.resultsSoFar().associateBy { it.videoId }
             val catalogIds = catalogCandidates.mapTo(HashSet(), ::videoCandidateId)
             val webCandidates = evidence.values
                 .filter { it.videoId !in catalogIds }
                 .map { upload -> upload.asVideoCandidate(track) }
             val authoritativeIds = watchCandidates.map(::videoCandidateId).filter { it.isNotBlank() }.toSet()
-            VideoSourceDiscovery(
-                ranked = rankVideoPlaybackCandidates(
-                    track,
-                    catalogCandidates + webCandidates,
-                    authoritativeIds,
-                    evidence
-                ).take(MAX_VIDEO_SOURCE_OPTIONS),
-                evidence = evidence
+            val ranked = rankVideoPlaybackCandidates(track, catalogCandidates + webCandidates, authoritativeIds, evidence)
+            discoveredVideoSources(
+                ranked = ranked.take(MAX_VIDEO_SOURCE_OPTIONS),
+                evidence = evidence,
+                officialFound = ranked.any { isOfficialVideoSource(track, it, evidence[videoCandidateId(it)]) },
+                watchAnswered = primary != null,
+                otherSourcesAnswered = searchResults.isNotEmpty() && evidence.isNotEmpty() && artist.complete,
+                nowMs = System.currentTimeMillis()
             )
         }
+    }
+
+    private fun YoutubeMusicWatchPlaylist.trackFor(sourceId: String): YoutubeMusicWatchTrack? =
+        tracks.firstOrNull { it.videoId == sourceId } ?: tracks.firstOrNull()
+
+    private suspend fun artistVideoCandidates(track: Track, watchTrack: YoutubeMusicWatchTrack?): ArtistMusicVideos {
+        val artistId = track.artistBrowseIds.firstOrNull() ?: watchTrack?.artists?.firstOrNull()?.browseId
+        if (artistId.isNullOrBlank()) return ArtistMusicVideos(complete = true)
+        val artistName = watchTrack?.artists?.firstOrNull { it.browseId == artistId }?.name ?: track.artist
+        val found = lookupWithin(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) { artistMusicVideos(artistId, artistName) } ?: ArtistMusicVideos()
+        return found.copy(videos = rankVideoPlaybackCandidates(track, found.videos))
     }
 
     private fun VideoUploadEvidence.asVideoCandidate(seed: Track): Track = seed.copy(
@@ -368,7 +423,7 @@ internal class VideoModeController(
                     failure = error
                 }
             }
-            if (failure == null || attempted.size >= MAX_VIDEO_SOURCE_ATTEMPTS) break
+            if (attempted.size >= MAX_VIDEO_SOURCE_ATTEMPTS) break
         }
         throw failure ?: IllegalStateException("Nessuna sorgente YouTube riproducibile per ${track.title}")
     }
@@ -391,7 +446,7 @@ internal class VideoModeController(
         }
         videoSourceJob = scope.launch {
             val options = try {
-                videoSourceOptions(seed, videoSourceDiscovery(seed, key))
+                videoSourceOptions(seed, videoSourceDiscovery(seed, key, allOptions = true))
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 emptyList()
@@ -430,6 +485,7 @@ internal class VideoModeController(
 
     private companion object {
         private const val VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS = 9_000L
+        private const val VIDEO_PLAYBACK_LOOKUP_TIMEOUT_MS = 5_000L
         private const val VERIFIED_VIDEO_IDENTITY_CACHE_SIZE = 64
         private const val VIDEO_SOURCE_SEARCH_LIMIT = 10
         private const val MAX_VIDEO_SOURCE_OPTIONS = 8
