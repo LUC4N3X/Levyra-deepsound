@@ -12,6 +12,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.CALLS_REAL_METHODS
+import org.mockito.Mockito.mock
 
 class LevyraPlayerTest {
     @Test
@@ -208,6 +210,18 @@ class LevyraPlayerTest {
         assertFalse(playIntentAtRecoveryStart(recoveryInFlight = true, savedIntent = false, playWhenReady = false))
         assertTrue(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = false, playWhenReady = true))
         assertFalse(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = true, playWhenReady = false))
+    }
+
+    @Test
+    fun resumingDuringRecoveryReplacesAnEarlierPause() {
+        val player = mock(LevyraPlayer::class.java, CALLS_REAL_METHODS)
+
+        player.play(track(streamUrl = "https://example.com/audio"))
+        player.pause()
+        assertFalse(player.recoveryPlayIntent)
+
+        player.play(track(streamUrl = "https://example.com/audio"))
+        assertTrue(player.recoveryPlayIntent)
     }
 
     @Test

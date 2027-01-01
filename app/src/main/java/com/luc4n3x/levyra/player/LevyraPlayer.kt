@@ -293,7 +293,7 @@ class LevyraPlayer(context: Context) {
                 }
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                    if (recoveryInFlight) recoveryPlayIntent = playWhenReady
+                    recoveryPlayIntent = playWhenReady
                     updateLiveRadioStallWatchdog(connected)
                     if (!playWhenReady) {
                         videoFrameWatchdogJob?.cancel()
@@ -487,6 +487,7 @@ class LevyraPlayer(context: Context) {
 
     fun play(track: Track, videoMode: Boolean = false, startPositionMs: Long = 0L) {
         require(track.streamUrl.isNotBlank()) { "Stream URL assente per ${track.title}" }
+        recoveryPlayIntent = true
         invalidateDelayedVideoRecovery()
         val safeStartPositionMs = startPositionMs.coerceAtLeast(0L)
         val identity = streamIdentity(track, videoMode)
