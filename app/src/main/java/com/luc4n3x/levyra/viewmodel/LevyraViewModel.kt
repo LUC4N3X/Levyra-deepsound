@@ -3065,7 +3065,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 val resolved = resolveRecoveryTrack(failedTrack, videoMode, leavesVideo, errorMessage)
                 if (!isActive || transitionId != streamTransitionId) return@launch
-                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady && player.playWhenReady)
+                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady && !player.pausedDuringRecovery)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch
@@ -3140,7 +3140,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         if (videoMode) {
             Timber.w(error, "Video recovery failed; continuing as audio")
-            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady && player.playWhenReady, errorMessage)
+            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady && !player.pausedDuringRecovery, errorMessage)
             return
         }
         val message = cleanPlaybackError(error)

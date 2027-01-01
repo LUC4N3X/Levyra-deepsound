@@ -145,6 +145,8 @@ class LevyraPlayer(context: Context) {
     private var loadedTrack: Track? = null
     private var loadedStreamIdentity: String? = null
     private var loadedVideoMode = false
+    var pausedDuringRecovery = false
+        private set
     private var pendingPlayback: PendingPlayback? = null
     private var pendingStartPositionMs: Long? = null
     private var ignoreEndedFromManualStop = false
@@ -278,6 +280,7 @@ class LevyraPlayer(context: Context) {
                 }
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                    pausedDuringRecovery = recoveryInFlight && !playWhenReady
                     updateLiveRadioStallWatchdog(connected)
                     if (!playWhenReady) {
                         videoFrameWatchdogJob?.cancel()
@@ -350,6 +353,7 @@ class LevyraPlayer(context: Context) {
             recoveryAttempts = 0
         }
         recoveryInFlight = true
+        pausedDuringRecovery = false
         recoveringLiveRadioId = track.id.takeIf { track.isLiveRadio() }
         recoveryAttempts++
         val playWhenReadyBeforeError = active.playWhenReady
@@ -622,6 +626,7 @@ class LevyraPlayer(context: Context) {
     }
 
     fun pause() {
+        pausedDuringRecovery = recoveryInFlight
         videoFrameWatchdogJob?.cancel()
         videoFrameWatchdogJob = null
         val active = controller
@@ -738,6 +743,7 @@ class LevyraPlayer(context: Context) {
                 return@launch
             }
             recoveryInFlight = true
+            pausedDuringRecovery = false
             recoveryAttempts++
             callback(
                 track,
@@ -795,6 +801,7 @@ class LevyraPlayer(context: Context) {
             sponsorJob?.cancel()
             sponsorJob = null
             current.pause()
+            pausedDuringRecovery = false
             callback(
                 track,
                 current.currentPosition.coerceAtLeast(0L),
