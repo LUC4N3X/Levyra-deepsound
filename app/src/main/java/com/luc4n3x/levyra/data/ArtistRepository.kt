@@ -402,6 +402,8 @@ internal fun extractOfficialMonthlyListeners(header: JSONObject?): String {
     ).map(::textFrom).firstOrNull { it.isNotBlank() }.orEmpty()
 }
 
+internal data class ArtistMusicVideos(val videos: List<Track> = emptyList(), val complete: Boolean = false)
+
 class ArtistRepository(private val music: YoutubeMusicRepository, private val context: Context? = null) {
     private val apiKey = BuildConfig.YOUTUBE_INNERTUBE_API_KEY
     private val clientVersion = "1.20260423.01.00"
@@ -410,8 +412,8 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     private val fallbackProfiles = ArtistFallbackProfiles(MAX_FALLBACK_PROFILES)
     private val artistHitMemory = ConcurrentHashMap<String, ArtistHit>()
     private val musicVideoMemory = Collections.synchronizedMap(
-        object : LinkedHashMap<String, List<Track>>(MAX_MUSIC_VIDEO_ARTISTS, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Track>>?): Boolean =
+        object : LinkedHashMap<String, ArtistMusicVideos>(MAX_MUSIC_VIDEO_ARTISTS, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ArtistMusicVideos>?): Boolean =
                 size > MAX_MUSIC_VIDEO_ARTISTS
         }
     )
@@ -620,21 +622,21 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         fetchSongs(ArtistSectionPointer(browseId, ""), artistName, ARTIST_ALL_SONGS_LIMIT, ARTIST_ALL_SONGS_MAX_PAGES, strict = true)
     }
 
-    suspend fun officialMusicVideos(browseId: String, artistName: String): List<Track> =
+    internal suspend fun officialMusicVideos(browseId: String, artistName: String): ArtistMusicVideos =
         officialMusicVideos(browseId, artistName) { id, params -> postBrowse(id, params) }
 
     internal suspend fun officialMusicVideos(
         browseId: String,
         artistName: String,
         browse: (browseId: String, params: String) -> JSONObject
-    ): List<Track> = withContext(Dispatchers.IO) {
+    ): ArtistMusicVideos = withContext(Dispatchers.IO) {
         musicVideoMemory[browseId]?.let { return@withContext it }
         val page = browse(browseId, "")
         val pointer = findVideoPointer(page)
         val list = pointer?.let { lookupWithin(MUSIC_VIDEO_LIST_TIMEOUT_MS) { browse(it.browseId, it.params) } }
         val listAnswered = pointer == null || (list != null && list.length() > 0)
-        officialVideosOf(list, page, browseId, artistName).also { videos ->
-            if (videos.isNotEmpty() && listAnswered) musicVideoMemory[browseId] = videos
+        ArtistMusicVideos(officialVideosOf(list, page, browseId, artistName), complete = page.length() > 0 && listAnswered).also { found ->
+            if (found.videos.isNotEmpty() && found.complete) musicVideoMemory[browseId] = found
         }
     }
 

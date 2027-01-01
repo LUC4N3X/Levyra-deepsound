@@ -50,13 +50,20 @@ class ArtistOfficialVideosTest {
         val videos = suspend {
             repository.officialMusicVideos("UCexample", "Example Artist") { id, _ ->
                 if (id == "UCexample") page else answers.removeFirst()()
-            }.map { it.id }
+            }.let { found -> found.videos.map { it.id } to found.complete }
         }
 
-        assertEquals(listOf("5NPBIwQyPWE"), videos())
-        assertEquals(listOf("5NPBIwQyPWE"), videos())
-        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos())
-        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos())
+        assertEquals(listOf("5NPBIwQyPWE") to false, videos())
+        assertEquals(listOf("5NPBIwQyPWE") to false, videos())
+        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE") to true, videos())
+        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE") to true, videos())
+    }
+
+    @Test
+    fun `a refused artist page is not a complete answer`() = runBlocking {
+        val found = repository.officialMusicVideos("UCexample", "Example Artist") { _, _ -> JSONObject() }
+
+        assertEquals(ArtistMusicVideos(emptyList(), complete = false), found)
     }
 
     private fun watch(id: String, type: String) =
