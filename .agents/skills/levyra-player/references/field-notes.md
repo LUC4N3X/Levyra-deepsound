@@ -448,6 +448,8 @@ changes.
 - `withTimeoutOrNull` alone does not stop a blocking network call. Use
   `lookupWithin`, which binds the cancellation job that `watchPlaybackCancellation`
   listens to, or a 9 second limit can last as long as the client timeout.
+- `Deferred.isCompleted` is also true after a cancellation, and awaiting it then
+  cancels the caller. Collect partial lookups through `hasAnswered`.
 - A skip to the track being prepared keeps that prefetch alive until playback joins
   the same request. Cancelling it first throws the work away.
 - YouTube can refuse searches from one address with a 403 that arrives only after

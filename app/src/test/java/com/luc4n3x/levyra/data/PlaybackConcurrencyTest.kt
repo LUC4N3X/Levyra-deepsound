@@ -14,6 +14,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -133,6 +134,15 @@ class PlaybackConcurrencyTest {
         assertEquals(listOf("official"), finished.resultsSoFar())
         assertEquals(emptyList<String>(), stuck.resultsSoFar())
         assertTrue(stuck.isCancelled)
+    }
+
+    @Test
+    fun aLookupThatWasAlreadyCancelledDoesNotAbortItsCaller() = runBlocking {
+        val dropped = async<List<String>> { awaitCancellation() }
+        dropped.cancelAndJoin()
+
+        assertFalse(dropped.hasAnswered)
+        assertEquals(emptyList<String>(), dropped.resultsSoFar())
     }
 
     @Test

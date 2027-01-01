@@ -41,8 +41,11 @@ internal suspend inline fun <T> runCatchingPreservingCancellation(
 internal suspend fun <T : Any> lookupWithin(timeoutMs: Long, lookup: suspend () -> T?): T? =
     withTimeoutOrNull(timeoutMs) { runCatchingPreservingCancellation { lookup() }.getOrNull() }
 
+internal val Deferred<*>.hasAnswered: Boolean
+    get() = isCompleted && !isCancelled
+
 internal suspend fun <T> Deferred<List<T>>.resultsSoFar(): List<T> =
-    if (isCompleted) await() else emptyList<T>().also { cancel() }
+    if (hasAnswered) await() else emptyList<T>().also { cancel() }
 
 internal class PlaybackSingleFlight<K : Any, V>(
     private val scope: CoroutineScope

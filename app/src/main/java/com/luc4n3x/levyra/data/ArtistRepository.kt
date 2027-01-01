@@ -1729,7 +1729,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     }
 
     private fun durationOf(text: String): Long {
-        val match = Regex("\\b\\d{1,2}:\\d{2}(?::\\d{2})?\\b").find(text)?.value ?: return 0L
+        val match = DURATION_LABEL.find(text)?.value ?: return 0L
         val parts = match.split(":").mapNotNull { it.toLongOrNull() }
         return when (parts.size) {
             2 -> (parts[0] * 60L + parts[1]) * 1000L
@@ -1827,4 +1827,5 @@ internal fun artistSongViewCount(lines: List<String>, albumTitle: String?): Long
         ?: -1L
 
 private const val PLAIN_COUNT_FLOOR = 10_000L
+private val DURATION_LABEL = Regex("""\b\d{1,2}:\d{2}(?::\d{2})?\b""")
 private val GROUPED_DIGITS = Regex("""\d[.,\u00A0\u202F ]\d""")

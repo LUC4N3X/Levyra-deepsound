@@ -279,6 +279,7 @@ import com.luc4n3x.levyra.player.advancedPrefetchAllowed
 import com.luc4n3x.levyra.player.advancedPrefetchNetworkAllowed
 import com.luc4n3x.levyra.player.advancedPrefetchBudgetBytes
 import com.luc4n3x.levyra.player.advancedPrefetchTrackLimit
+import com.luc4n3x.levyra.player.PlaybackPrefetchPlan
 import com.luc4n3x.levyra.player.PlaybackService
 import com.luc4n3x.levyra.player.PlaybackSleepTimerState
 import com.luc4n3x.levyra.player.PlaybackWarmup
@@ -8291,19 +8292,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                             if (!isActive || queueEngine.state.value.generation != generation) return@withPermit
                             val resolved = resolveQueuePrefetchTrack(track, videoMode)
                             if (resolved != null && index < plan.primeCount && queueEngine.state.value.generation == generation) {
-                                if (videoMode) {
-                                    runCatchingPreservingCancellation { playbackWarmup.primeVideo(resolved) }
-                                } else {
-                                    val tierBytes = queuePrefetchPrimeBytes(index, plan.primeBytes)
-                                    if (tierBytes > 0L) {
-                                        runCatchingPreservingCancellation {
-                                            playbackWarmup.prime(resolved, tierBytes)
-                                        }
-                                    }
-                                    if (index == 0 && !plan.lowRam && !plan.powerConstrained) {
-                                        PlaybackService.prepareQueueNext(resolved)
-                                    }
-                                }
+                                primePrefetchedTrack(resolved, index, plan, videoMode)
                             }
                         }
                     }
@@ -8311,6 +8300,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
             radio.ensureRadioTail(force = false)
         }
+    }
+
+    private suspend fun primePrefetchedTrack(resolved: Track, index: Int, plan: PlaybackPrefetchPlan, videoMode: Boolean) {
+        if (videoMode) {
+            runCatchingPreservingCancellation { playbackWarmup.primeVideo(resolved) }
+            return
+        }
+        val tierBytes = queuePrefetchPrimeBytes(index, plan.primeBytes)
+        if (tierBytes > 0L) runCatchingPreservingCancellation { playbackWarmup.prime(resolved, tierBytes) }
+        if (index == 0 && !plan.lowRam && !plan.powerConstrained) PlaybackService.prepareQueueNext(resolved)
     }
 
     private suspend fun resolveQueuePrefetchTrack(track: Track, videoMode: Boolean): Track? {

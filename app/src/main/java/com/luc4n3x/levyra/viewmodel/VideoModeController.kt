@@ -9,6 +9,7 @@ import com.luc4n3x.levyra.data.VideoUploadEvidence
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.data.YoutubeMusicWatchPlaylist
 import com.luc4n3x.levyra.data.YoutubeMusicWatchTrack
+import com.luc4n3x.levyra.data.hasAnswered
 import com.luc4n3x.levyra.data.lookupWithin
 import com.luc4n3x.levyra.data.preserveNativeSampleClip
 import com.luc4n3x.levyra.data.resultsSoFar
@@ -353,7 +354,7 @@ internal class VideoModeController(
                 if (allOptions) joinAll(searched, artistVideos) else awaitUsefulVideoLookups(trusted, searched, searchPatience)
             }
             listOf(searched, trusted, searchPatience).forEach { it.cancel() }
-            val artistAnswered = artistVideos.isCompleted
+            val artistAnswered = artistVideos.hasAnswered
             val searchResults = search.resultsSoFar()
             val catalogCandidates = watchCandidates + searchResults + artistVideos.resultsSoFar()
             val evidence = web.resultsSoFar().associateBy { it.videoId }
@@ -420,7 +421,7 @@ internal class VideoModeController(
                     failure = error
                 }
             }
-            if (failure == null || attempted.size >= MAX_VIDEO_SOURCE_ATTEMPTS) break
+            if (attempted.size >= MAX_VIDEO_SOURCE_ATTEMPTS) break
         }
         throw failure ?: IllegalStateException("Nessuna sorgente YouTube riproducibile per ${track.title}")
     }
