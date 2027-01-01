@@ -26,7 +26,7 @@ Playback on Windows needs the 64-bit [VLC](https://www.videolan.org/vlc/) 3.0, s
 
 ### Windows Package Manager
 
-Levyra isn't in the Windows Package Manager community repository yet. Once Microsoft accepts the package, you can install it together with VLC and update it from a terminal.
+Levyra is in the Windows Package Manager community repository, so you can install it together with VLC and update it from a terminal.
 
 ```powershell
 winget install --id LUC4N3X.Levyra --exact
