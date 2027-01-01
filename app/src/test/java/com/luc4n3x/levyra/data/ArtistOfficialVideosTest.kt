@@ -1,9 +1,12 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.viewmodel.isOfficialVideoSource
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ArtistOfficialVideosTest {
@@ -37,6 +40,17 @@ class ArtistOfficialVideosTest {
 
         assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos.map { it.id })
         assertEquals(List(2) { listOf("UCexample") }, videos.map { it.artistBrowseIds })
+    }
+
+    @Test
+    fun `a page video counts as official only for the artist who owns the page`() {
+        val page = JSONObject("""{"contents":[${card("5NPBIwQyPWE", "Second Song", "OMV")}]}""")
+        val video = repository.officialVideosOf(null, page, "UCexample", "Example Artist").single()
+        fun isOfficialFor(artistId: String) =
+            isOfficialVideoSource(video.copy(id = "seed", artistBrowseIds = listOf(artistId)), video, upload = null)
+
+        assertTrue(isOfficialFor("UCexample"))
+        assertFalse(isOfficialFor("UCother"))
     }
 
     @Test
