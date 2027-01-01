@@ -137,6 +137,8 @@ changes.
   The service waits 6 s for the UI, but a lookup can take 30 s, so both can recover at once.
   The UI announces its mode when recovery starts, the service follows it, and
   `deferRecoveryToService` returns the mode that is really loaded for the screen to adopt.
+  The frame watchdog pauses the player itself, so `playWhenReady` is not the user's intent
+  during recovery. Use `recoveryPlayIntent`.
 
 ## AutoMix (#1305)
 

@@ -625,6 +625,7 @@ class LevyraPlayer(context: Context) {
     fun deferRecoveryToService(screenVideoMode: Boolean): Boolean {
         recoveryInFlight = false
         loadedVideoMode = PlaybackService.recoveryVideoMode(screenVideoMode)
+        controller?.takeIf { recoveryPlayIntent && !it.playWhenReady }?.play()
         Timber.i(
             "stream recovery deferred to service playWhenReady=%s",
             controller?.playWhenReady

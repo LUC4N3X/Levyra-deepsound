@@ -5380,8 +5380,8 @@ class PlaybackService : MediaLibraryService() {
             return false
         }
         if (allowVideo() != keepsVideo) {
-            Timber.i("Playback recovery restore skipped: the screen changed between video and audio")
-            return false
+            Timber.i("Playback recovery restore restarted: the screen changed between video and audio")
+            return restoreCurrentPlayback(positionMs, preferFreshResolution, activeRecovery, request, copyReady, allowVideo)
         }
         resolvedTrack?.let { queueEngine.updateTrackAt(queueEngine.state.value.currentIndex, it) }
         startRestoredItem(player, mediaItem, positionMs)

@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.player
 
 import androidx.media3.common.PlaybackException
+import androidx.media3.session.MediaController
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.TrackJson
 import com.luc4n3x.levyra.domain.Track
@@ -13,6 +14,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.CALLS_REAL_METHODS
+import org.mockito.Mockito.RETURNS_DEFAULTS
 import org.mockito.Mockito.mock
 
 class LevyraPlayerTest {
@@ -222,6 +224,31 @@ class LevyraPlayerTest {
 
         player.play(track(streamUrl = "https://example.com/audio"))
         assertTrue(player.recoveryPlayIntent)
+    }
+
+    @Test
+    fun handingRecoveryBackResumesAfterTheWatchdogPauseButNotAfterTheUser() {
+        val player = mock(LevyraPlayer::class.java, CALLS_REAL_METHODS)
+        player.play(track(streamUrl = "https://example.com/audio"))
+        player.controller = pausedController()
+
+        player.deferRecoveryToService(screenVideoMode = false)
+        assertTrue(player.playWhenReady)
+
+        player.pause()
+        player.deferRecoveryToService(screenVideoMode = false)
+        assertFalse(player.playWhenReady)
+    }
+
+    private fun pausedController(): MediaController {
+        var playing = false
+        return mock(MediaController::class.java) { call ->
+            when (call.method.name) {
+                "play" -> playing = true
+                "pause" -> playing = false
+            }
+            if (call.method.name == "getPlayWhenReady") playing else RETURNS_DEFAULTS.answer(call)
+        }
     }
 
     @Test
