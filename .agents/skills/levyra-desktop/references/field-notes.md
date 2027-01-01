@@ -223,6 +223,11 @@
   profile, closes it with `WM_CLOSE` once the title shows YouTube Music so the cookies reach disk,
   then reopens the same profile `--headless=new` with DevTools to read them. Verified live with Edge
   and Chrome on 2027-01-01: `account_menu` answered 200 with the captured cookie.
+- The headless reader listens on a loopback DevTools port for the second or two it lives. Other
+  Windows accounts on the same machine can reach loopback, and `--remote-debugging-pipe` needs
+  inherited handles that `ProcessBuilder` cannot pass, so keep the reader's lifetime minimal.
+- Each launch writes the browser PID and executable to `levyra-browser` in the profile, so the
+  startup sweep can stop a browser a crash left running before it deletes the locked profile.
 - Chromium keeps `Network/Cookies` exclusively locked on Windows while it runs, so the profile
   cannot be polled from disk during sign-in.
 - On Windows `ProcessHandle.info().commandLine()` is empty for processes Levyra did not start.
