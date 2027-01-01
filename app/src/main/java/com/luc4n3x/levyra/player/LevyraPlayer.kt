@@ -93,6 +93,26 @@ internal fun isRecoverablePlaybackErrorCode(errorCode: Int): Boolean =
         errorCode in 3001..3004 ||
         errorCode in 4001..4005
 
+internal fun isAudioFallbackErrorCode(errorCode: Int): Boolean =
+    errorCode == PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK ||
+        errorCode in PlaybackException.ERROR_CODE_DECODER_INIT_FAILED..PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED
+
+internal fun serviceRecoveryAllowsVideo(errorCode: Int, screenVideoMode: Boolean?): Boolean =
+    screenVideoMode ?: !isAudioFallbackErrorCode(errorCode)
+
+internal fun videoModeAfterHandoff(
+    screenVideoMode: Boolean,
+    serviceRecovering: Boolean,
+    playerFailed: Boolean,
+    loadedVideoMode: Boolean
+): Boolean = if (serviceRecovering || playerFailed) screenVideoMode else loadedVideoMode
+
+internal fun playIntentAtRecoveryStart(
+    recoveryInFlight: Boolean,
+    savedIntent: Boolean,
+    playWhenReady: Boolean
+): Boolean = if (recoveryInFlight) savedIntent else playWhenReady
+
 internal fun isRecoverableLiveRadioErrorCode(errorCode: Int): Boolean =
     errorCode != PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK && errorCode !in 6000..7999
 
@@ -138,6 +158,8 @@ class LevyraPlayer(context: Context) {
     private var loadedTrack: Track? = null
     private var loadedStreamIdentity: String? = null
     private var loadedVideoMode = false
+    var recoveryPlayIntent = false
+        private set
     private var pendingPlayback: PendingPlayback? = null
     private var pendingStartPositionMs: Long? = null
     private var ignoreEndedFromManualStop = false
@@ -271,6 +293,7 @@ class LevyraPlayer(context: Context) {
                 }
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                    recoveryPlayIntent = playWhenReady
                     updateLiveRadioStallWatchdog(connected)
                     if (!playWhenReady) {
                         videoFrameWatchdogJob?.cancel()
@@ -288,21 +311,10 @@ class LevyraPlayer(context: Context) {
                     val track = loadedTrack?.takeUnless { recoveryInFlight && it.id == recoveringLiveRadioId } ?: return
                     val message = cleanError(error)
                     if (isLocalPlayback(track) || track.isPersonalCollectionTrack()) {
-                        recoveryInFlight = false
-                        recoveryAttempts = 0
-                        sponsorJob?.cancel()
-                        sponsorJob = null
-                        clearLoadedState()
-                        connected.pause()
-                        onError?.invoke(message)
-                        if (track.isPersonalCollectionTrack()) {
-                            onPersonalCollectionError?.invoke(collectionDenial(error))
-                            if (isUnavailableRemoteResource(error)) onUnavailableRemoteTrack?.invoke(track)
-                        }
+                        failUnrecoverableSource(connected, track, error, message)
                         return
                     }
-                    if (isRecoverablePlaybackFailure(track, error, message) && startStreamRecovery(connected, track, message)) return
-                    failLoadedStream(connected, message)
+                    if (!recoverFailedStream(connected, track, error, message)) failLoadedStream(connected, message)
                 }
             })
             pendingPlayback?.let { pending ->
@@ -341,32 +353,68 @@ class LevyraPlayer(context: Context) {
         }
     }
 
-    private fun startStreamRecovery(active: Player, track: Track, message: String): Boolean {
-        if (recoveryInFlight || recoveryAttempts >= 3) return false
+    private fun startStreamRecovery(
+        active: Player,
+        track: Track,
+        message: String,
+        asAudio: Boolean = false
+    ): Boolean {
+        if (!asAudio && (recoveryInFlight || recoveryAttempts >= 3)) return false
         val callback = onRecoverableStreamError ?: return false
+        if (asAudio) {
+            loadedVideoMode = false
+            recoveryAttempts = 0
+        }
+        recoveryPlayIntent = playIntentAtRecoveryStart(recoveryInFlight, recoveryPlayIntent, active.playWhenReady)
         recoveryInFlight = true
         recoveringLiveRadioId = track.id.takeIf { track.isLiveRadio() }
         recoveryAttempts++
-        val playWhenReadyBeforeError = active.playWhenReady
         sponsorJob?.cancel()
         sponsorJob = null
         videoFrameWatchdogJob?.cancel()
         videoFrameWatchdogJob = null
         cancelLiveRadioStallWatchdog()
         Timber.i(
-            "stream recovery start attempt=%d playWhenReady=%s positionMs=%d",
+            "stream recovery start attempt=%d asAudio=%s playWhenReady=%s positionMs=%d",
             recoveryAttempts,
-            playWhenReadyBeforeError,
+            asAudio,
+            recoveryPlayIntent,
             active.currentPosition
         )
         callback(
             track,
             if (track.isLiveRadio()) 0L else active.currentPosition.coerceAtLeast(0L),
             loadedVideoMode,
-            playWhenReadyBeforeError,
+            recoveryPlayIntent,
             message
         )
         return true
+    }
+
+    private fun recoverFailedStream(
+        active: Player,
+        track: Track,
+        error: PlaybackException,
+        message: String
+    ): Boolean {
+        if (isRecoverablePlaybackFailure(track, error, message) && startStreamRecovery(active, track, message)) return true
+        return loadedVideoMode &&
+            isAudioFallbackErrorCode(error.errorCode) &&
+            startStreamRecovery(active, track, message, asAudio = true)
+    }
+
+    private fun failUnrecoverableSource(
+        active: Player,
+        track: Track,
+        error: PlaybackException,
+        message: String
+    ) {
+        recoveryInFlight = false
+        recoveryAttempts = 0
+        failLoadedStream(active, message)
+        if (!track.isPersonalCollectionTrack()) return
+        onPersonalCollectionError?.invoke(collectionDenial(error))
+        if (isUnavailableRemoteResource(error)) onUnavailableRemoteTrack?.invoke(track)
     }
 
     private fun failLoadedStream(active: Player, message: String) {
@@ -439,6 +487,7 @@ class LevyraPlayer(context: Context) {
 
     fun play(track: Track, videoMode: Boolean = false, startPositionMs: Long = 0L) {
         require(track.streamUrl.isNotBlank()) { "Stream URL assente per ${track.title}" }
+        recoveryPlayIntent = true
         invalidateDelayedVideoRecovery()
         val safeStartPositionMs = startPositionMs.coerceAtLeast(0L)
         val identity = streamIdentity(track, videoMode)
@@ -573,12 +622,15 @@ class LevyraPlayer(context: Context) {
         onError?.invoke(message)
     }
 
-    fun deferRecoveryToService() {
+    fun deferRecoveryToService(screenVideoMode: Boolean): Boolean {
         recoveryInFlight = false
+        loadedVideoMode = PlaybackService.recoveryVideoMode(screenVideoMode)
+        controller?.takeIf { recoveryPlayIntent && !it.playWhenReady }?.play()
         Timber.i(
             "stream recovery deferred to service playWhenReady=%s",
             controller?.playWhenReady
         )
+        return loadedVideoMode
     }
 
     fun claimCompletion(): Boolean {
@@ -588,6 +640,7 @@ class LevyraPlayer(context: Context) {
     }
 
     fun pause() {
+        recoveryPlayIntent = false
         videoFrameWatchdogJob?.cancel()
         videoFrameWatchdogJob = null
         val active = controller
@@ -697,6 +750,7 @@ class LevyraPlayer(context: Context) {
             return
         }
         val generation = playbackGeneration
+        recoveryPlayIntent = playWhenReady
         invalidVideoRecoveryJob?.cancel()
         invalidVideoRecoveryJob = scope.launch {
             delay(1L)
@@ -709,7 +763,7 @@ class LevyraPlayer(context: Context) {
                 track,
                 positionMs.coerceAtLeast(0L),
                 true,
-                playWhenReady,
+                recoveryPlayIntent,
                 INVALID_VIDEO_TRACK_ERROR
             )
         }
@@ -761,6 +815,7 @@ class LevyraPlayer(context: Context) {
             sponsorJob?.cancel()
             sponsorJob = null
             current.pause()
+            recoveryPlayIntent = playWhenReadyBeforeRecovery
             callback(
                 track,
                 current.currentPosition.coerceAtLeast(0L),

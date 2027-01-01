@@ -613,6 +613,9 @@ class PlaybackService : MediaLibraryService() {
         private var uiRecoveryAvailable = false
 
         @Volatile
+        private var recoveryScreenVideoMode: Boolean? = null
+
+        @Volatile
         var sleepTimerPauses = 0
             private set
 
@@ -621,6 +624,22 @@ class PlaybackService : MediaLibraryService() {
             if (available) return
             val service = activeService ?: return
             service.serviceScope.launch { activePlayer?.let(service::takeOverLiveRadioReconnect) }
+        }
+
+        fun announceScreenRecovery(videoMode: Boolean) {
+            recoveryScreenVideoMode = videoMode
+        }
+
+        fun recoveryVideoMode(screenVideoMode: Boolean): Boolean {
+            val service = activeService ?: return screenVideoMode
+            val player = service.mediaSession?.player ?: return screenVideoMode
+            val loadedItem = player.currentMediaItem ?: return screenVideoMode
+            return videoModeAfterHandoff(
+                screenVideoMode = screenVideoMode,
+                serviceRecovering = service.serviceRecoveryJob?.isActive == true,
+                playerFailed = player.playerError != null,
+                loadedVideoMode = loadedItem.mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
+            )
         }
 
         suspend fun stopForAppExit() {
@@ -5092,6 +5111,7 @@ class PlaybackService : MediaLibraryService() {
         val plan = serviceRecoveryPlan() ?: return
         RuntimeHooks.player(RuntimeSignal.PLAYER_RECOVERY)
         serviceRecoveryRequest = plan.request
+        recoveryScreenVideoMode = null
         serviceRecoveryJob = serviceScope.launch {
             runServiceRecovery(error, plan)
         }
@@ -5204,7 +5224,8 @@ class PlaybackService : MediaLibraryService() {
             preferFreshResolution = !plan.localPlayback && (copyReady || hasInternetCapableNetwork()),
             activeRecovery = true,
             request = plan.request,
-            copyReady = copyReady
+            copyReady = copyReady,
+            allowVideo = { serviceRecoveryAllowsVideo(error.errorCode, recoveryScreenVideoMode) }
         )
         if (!restored && stopServiceRecoveryPausedByUser()) return true
         if (restored) {
@@ -5339,53 +5360,73 @@ class PlaybackService : MediaLibraryService() {
         preferFreshResolution: Boolean,
         activeRecovery: Boolean,
         request: PlaybackRecoveryRequest,
-        copyReady: Boolean = false
+        copyReady: Boolean = false,
+        allowVideo: () -> Boolean = { true }
     ): Boolean {
         val player = mediaSession?.player ?: return false
         if (!isRecoveryRequestCurrent(request)) return false
         if (isLiveRadioMediaItem(player.currentMediaItem)) return false
         if (!playbackStateStore.getBoolean(KEY_PLAYBACK_EXPECTED, false)) return false
-        val currentItem = player.currentMediaItem
-        val queueSnapshot = queueEngine.state.value
-        val queueTrack = queueSnapshot.currentTrack
-        val videoMode = currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) ?: false
+        val keepsVideo = allowVideo()
+        val (mediaItem, resolvedTrack) = selectRecoveryItem(
+            currentItem = player.currentMediaItem?.let { if (keepsVideo) it else it.withoutVideo() },
+            queueTrack = queueEngine.state.value.currentTrack,
+            preferFreshResolution = preferFreshResolution,
+            copyReady = copyReady
+        ) ?: return false
+        if (isRejectedPreferredLocalStream(mediaItem.localConfiguration?.uri?.toString().orEmpty())) return false
+        if (isRecoveryRestoreStale(request, activeRecovery, player.playWhenReady)) {
+            Timber.i("Playback recovery restore skipped: playback changed during stream resolution")
+            return false
+        }
+        if (allowVideo() != keepsVideo) {
+            Timber.i("Playback recovery restore restarted: the screen changed between video and audio")
+            return restoreCurrentPlayback(positionMs, preferFreshResolution, activeRecovery, request, copyReady, allowVideo)
+        }
+        resolvedTrack?.let { queueEngine.updateTrackAt(queueEngine.state.value.currentIndex, it) }
+        startRestoredItem(player, mediaItem, positionMs)
+        return true
+    }
+
+    private suspend fun selectRecoveryItem(
+        currentItem: MediaItem?,
+        queueTrack: Track?,
+        preferFreshResolution: Boolean,
+        copyReady: Boolean
+    ): Pair<MediaItem, Track?>? {
+        val videoMode = currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
         var resolvedTrack: Track? = null
         val mediaItem = when {
-            queueTrack != null && isLocalPlaybackTrack(queueTrack) -> {
-                when {
-                    isLocalPlaybackUri(queueTrack.streamUrl) -> LevyraMediaItemFactory.build(queueTrack, false)
-                    isLocalMediaItem(currentItem) -> currentItem
-                    else -> downloadedQueueTrack(queueTrack)?.let { LevyraMediaItemFactory.build(it, false) }
-                }
-            }
+            queueTrack != null && isLocalPlaybackTrack(queueTrack) -> localRecoveryItem(queueTrack, currentItem)
             isLocalMediaItem(currentItem) -> currentItem
             preferFreshResolution && !copyReady && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
                 Timber.d("Background recovery replayed a complete cache entry")
                 LevyraMediaItemFactory.build(queueTrack, videoMode)
             }
             preferFreshResolution && queueTrack != null -> {
-                val resolved = withContext(Dispatchers.IO) {
-                    runCatching { resolveQueueTrack(queueTrack) }
-                        .onFailure { Timber.w(it, "Fresh background stream resolution failed") }
-                        .getOrNull()
-                }
-                if (resolved != null) {
-                    resolvedTrack = resolved
-                    LevyraMediaItemFactory.build(resolved, videoMode)
-                } else {
-                    currentItem
-                }
+                resolvedTrack = freshRecoveryTrack(queueTrack)
+                resolvedTrack?.let { LevyraMediaItemFactory.build(it, videoMode) } ?: currentItem
             }
             else -> currentItem ?: queueTrack
                 ?.takeIf { it.streamUrl.isNotBlank() }
                 ?.let { LevyraMediaItemFactory.build(it, videoMode) }
-        } ?: return false
-        if (isRejectedPreferredLocalStream(mediaItem.localConfiguration?.uri?.toString().orEmpty())) return false
-        if (isRecoveryRestoreStale(request, activeRecovery, player.playWhenReady)) {
-            Timber.i("Playback recovery restore skipped: playback changed during stream resolution")
-            return false
-        }
-        resolvedTrack?.let { queueEngine.updateTrackAt(queueEngine.state.value.currentIndex, it) }
+        } ?: return null
+        return mediaItem to resolvedTrack
+    }
+
+    private suspend fun localRecoveryItem(queueTrack: Track, currentItem: MediaItem?): MediaItem? = when {
+        isLocalPlaybackUri(queueTrack.streamUrl) -> LevyraMediaItemFactory.build(queueTrack, false)
+        isLocalMediaItem(currentItem) -> currentItem
+        else -> downloadedQueueTrack(queueTrack)?.let { LevyraMediaItemFactory.build(it, false) }
+    }
+
+    private suspend fun freshRecoveryTrack(queueTrack: Track): Track? = withContext(Dispatchers.IO) {
+        runCatching { resolveQueueTrack(queueTrack) }
+            .onFailure { Timber.w(it, "Fresh background stream resolution failed") }
+            .getOrNull()
+    }
+
+    private fun startRestoredItem(player: Player, mediaItem: MediaItem, positionMs: Long) {
         (player as? ExoPlayer)?.let { updatePlayerWakeMode(it, mediaItem) }
         acquirePlaybackWakeLock()
         player.setMediaItem(mediaItem, recoveryRestorePositionMs(player, positionMs))
@@ -5401,7 +5442,19 @@ class PlaybackService : MediaLibraryService() {
         player.prepare()
         player.play()
         updatePlaybackProtection(player)
-        return true
+    }
+
+    private fun MediaItem.withoutVideo(): MediaItem {
+        val audioExtras = Bundle(mediaMetadata.extras ?: Bundle.EMPTY).apply {
+            putBoolean(EXTRA_VIDEO_MODE, false)
+            remove(EXTRA_VIDEO_URL)
+            remove(EXTRA_VIDEO_CACHE_KEY)
+            remove(EXTRA_VIDEO_MIME_TYPE)
+        }
+        return buildUpon()
+            .setSubtitleConfigurations(emptyList())
+            .setMediaMetadata(mediaMetadata.buildUpon().setExtras(audioExtras).build())
+            .build()
     }
 
     private fun isRecoveryRestoreStale(

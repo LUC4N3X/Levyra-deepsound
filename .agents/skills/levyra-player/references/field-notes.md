@@ -130,6 +130,15 @@ changes.
   `VideoDecoderFallback.retryUnexpected` recognizes the video codec from the stack
   trace and prepares the player again once per track. The controller receives a
   `PlaybackException` rebuilt from a bundle, so this check works only in the service.
+- When a video cannot recover, `startStreamRecovery(asAudio = true)` moves the track to
+  audio through `recoverPlaybackStream` with `videoMode = false`. That path never calls
+  `rememberMusicVideoMode`, because the saved choice belongs to the user, and it does not
+  report the audio stream as failed. With no UI the service restores the item without video.
+  The service waits 6 s for the UI, but a lookup can take 30 s, so both can recover at once.
+  The UI announces its mode when recovery starts, the service follows it, and
+  `deferRecoveryToService` returns the mode that is really loaded for the screen to adopt.
+  The frame watchdog pauses the player itself, so `playWhenReady` is not the user's intent
+  during recovery. Use `recoveryPlayIntent`.
 
 ## AutoMix (#1305)
 
