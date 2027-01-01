@@ -10,8 +10,10 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.fail
 import org.junit.Test
 
@@ -130,6 +132,40 @@ class BrowserCookieImportTest {
         val chrome = import.profiles().single()
         assertEquals(BrowserKind.Chrome, chrome.kind)
         assertEquals(BrowserProfileStatus.ProtectedOnWindows, chrome.status)
+    }
+
+    @Test
+    fun installedChromiumOnWindowsSignsInThroughItsOwnWindow() = runBlocking {
+        val edge = Files.createDirectories(home.resolve("AppData/Local/Microsoft/Edge/Application")).resolve("msedge.exe")
+        Files.write(edge, byteArrayOf(0))
+        Files.write(Files.createDirectories(home.resolve("AppData/Local/Microsoft/Edge/User Data/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        Files.write(Files.createDirectories(home.resolve("AppData/Local/Google/Chrome/User Data/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val profiles = BrowserCookieImport(home, { null }, windows = true, keyringPassword = { null }).profiles()
+        assertEquals(listOf(BrowserKind.Edge, BrowserKind.Chrome), profiles.map { it.kind })
+        assertEquals(listOf(BrowserProfileStatus.SignInWindow, BrowserProfileStatus.ProtectedOnWindows), profiles.map { it.status })
+        assertEquals(edge, profiles.first().path)
+    }
+
+    @Test
+    fun devToolsCookiesBecomeTheSameHeader() {
+        val cookies = JSONArray(
+            """[
+                {"domain": ".youtube.com", "name": "SAPISID", "value": "sap", "path": "/", "expires": ${now + 3_600}.5, "session": false},
+                {"domain": "music.youtube.com", "name": "PREF", "value": "music", "path": "/", "expires": -1, "session": true},
+                {"domain": ".youtube.com", "name": "PREF", "value": "global", "path": "/", "expires": -1, "session": true},
+                {"domain": ".youtube.com", "name": "OLD", "value": "gone", "path": "/", "expires": ${now - 10}, "session": false},
+                {"domain": ".google.com", "name": "SID", "value": "google", "path": "/", "expires": -1, "session": true}
+            ]"""
+        )
+        assertEquals("PREF=music; SAPISID=sap", youtubeCookieHeader(devToolsCookies(cookies), now))
+    }
+
+    @Test
+    fun devToolsEndpointWaitsForTheWholePortFile() {
+        assertEquals("ws://127.0.0.1:53121/devtools/browser/4b1c", devToolsEndpoint("53121\n/devtools/browser/4b1c\n"))
+        assertNull(devToolsEndpoint("53121"))
+        assertNull(devToolsEndpoint("0\n/devtools/browser/4b1c"))
+        assertNull(devToolsEndpoint("53121\n/json/list"))
     }
 
     @Test

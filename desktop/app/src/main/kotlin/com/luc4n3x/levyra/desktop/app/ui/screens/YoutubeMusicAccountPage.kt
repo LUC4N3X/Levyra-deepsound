@@ -610,7 +610,7 @@ private fun BrowserImportDialog(
                             profile = profile,
                             copy = copy,
                             busy = busy == profile.id,
-                            enabled = busy == null && profile.status == BrowserProfileStatus.Ready,
+                            enabled = busy == null && profile.status != BrowserProfileStatus.ProtectedOnWindows,
                             error = errors.value[profile.id]
                         ) {
                             busy = profile.id
@@ -621,7 +621,14 @@ private fun BrowserImportDialog(
                                 } catch (error: CancellationException) {
                                     throw error
                                 } catch (error: BrowserImportException) {
-                                    copy[if (error.failure == BrowserImportFailure.NotSignedIn) YoutubeMusicLinkText.BrowserNotSignedIn else YoutubeMusicLinkText.BrowserFailed]
+                                    when (error.failure) {
+                                        BrowserImportFailure.WindowClosed -> {
+                                            busy = null
+                                            return@launch
+                                        }
+                                        BrowserImportFailure.NotSignedIn -> copy[YoutubeMusicLinkText.BrowserNotSignedIn]
+                                        else -> copy[YoutubeMusicLinkText.BrowserFailed]
+                                    }
                                 } catch (_: Exception) {
                                     copy[YoutubeMusicLinkText.BrowserFailed]
                                 }
@@ -649,8 +656,9 @@ private fun BrowserRow(
     onImport: () -> Unit
 ) {
     val tint = browserTint(profile.kind)
+    val usable = profile.status != BrowserProfileStatus.ProtectedOnWindows
     Row(
-        Modifier.fillMaxWidth().alpha(if (profile.status == BrowserProfileStatus.Ready) 1f else 0.55f)
+        Modifier.fillMaxWidth().alpha(if (usable) 1f else 0.55f)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -664,6 +672,7 @@ private fun BrowserRow(
                 when {
                     error != null -> error
                     profile.status == BrowserProfileStatus.ProtectedOnWindows -> copy[YoutubeMusicLinkText.BrowserProtected]
+                    profile.status == BrowserProfileStatus.SignInWindow -> copy[YoutubeMusicLinkText.BrowserWindow]
                     else -> profile.name
                 },
                 style = MaterialTheme.typography.bodySmall,
@@ -674,7 +683,7 @@ private fun BrowserRow(
         }
         if (busy) {
             CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-        } else if (profile.status == BrowserProfileStatus.Ready) {
+        } else if (usable) {
             Button(onClick = onImport, enabled = enabled) { Text(copy[YoutubeMusicLinkText.SignIn]) }
         }
     }

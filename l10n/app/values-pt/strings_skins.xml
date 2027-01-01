@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Este perfil não tem sessão iniciada no YouTube</string>
     <string name="youtube_music_link_browser_protected">No Windows, este navegador protege o seu acesso. Usa o Firefox ou o telemóvel.</string>
     <string name="youtube_music_link_browser_title">Escolha um navegador</string>
+    <string name="youtube_music_link_browser_window">Abre uma nova janela para iniciar sessão</string>
     <string name="youtube_music_link_camera_unavailable">A câmara não está disponível</string>
     <string name="youtube_music_link_cancel">Cancelar</string>
     <string name="youtube_music_link_close">Fechar</string>

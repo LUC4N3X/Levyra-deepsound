@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">یہ پروفائل YouTube میں سائن ان نہیں ہے۔</string>
     <string name="youtube_music_link_browser_protected">یہ براؤزر Windows پر اپنے سائن ان کی حفاظت کرتا ہے۔ فائر فاکس یا اپنا فون استعمال کریں۔</string>
     <string name="youtube_music_link_browser_title">ایک براؤزر کا انتخاب کریں۔</string>
+    <string name="youtube_music_link_browser_window">سائن ان کرنے کے لیے نئی ونڈو کھولتا ہے</string>
     <string name="youtube_music_link_camera_unavailable">کیمرہ دستیاب نہیں ہے۔</string>
     <string name="youtube_music_link_cancel">منسوخ کریں۔</string>
     <string name="youtube_music_link_close">بند</string>

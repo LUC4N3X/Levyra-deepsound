@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">此設定檔尚未登入 YouTube</string>
     <string name="youtube_music_link_browser_protected">此瀏覽器在 Windows 上會保護其登入資訊。請使用 Firefox 或手機。</string>
     <string name="youtube_music_link_browser_title">選擇瀏覽器</string>
+    <string name="youtube_music_link_browser_window">開啟新視窗來登入</string>
     <string name="youtube_music_link_camera_unavailable">無法使用相機</string>
     <string name="youtube_music_link_cancel">取消</string>
     <string name="youtube_music_link_close">關閉</string>

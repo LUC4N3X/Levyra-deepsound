@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Dit profiel is niet ingelogd bij YouTube</string>
     <string name="youtube_music_link_browser_protected">Deze browser beschermt zijn aanmelding op Windows. Gebruik Firefox of je telefoon.</string>
     <string name="youtube_music_link_browser_title">Kies een browser</string>
+    <string name="youtube_music_link_browser_window">Opent een nieuw venster om in te loggen</string>
     <string name="youtube_music_link_camera_unavailable">De camera is niet beschikbaar</string>
     <string name="youtube_music_link_cancel">Annuleren</string>
     <string name="youtube_music_link_close">Sluiten</string>

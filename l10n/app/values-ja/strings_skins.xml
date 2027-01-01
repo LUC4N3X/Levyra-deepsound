@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">このプロファイルは YouTube にログインしていません</string>
     <string name="youtube_music_link_browser_protected">このブラウザは Windows でログイン情報を保護しています。Firefox かスマートフォンを使ってください。</string>
     <string name="youtube_music_link_browser_title">ブラウザを選択</string>
+    <string name="youtube_music_link_browser_window">新しいウィンドウを開いてログインします</string>
     <string name="youtube_music_link_camera_unavailable">カメラを使用できません</string>
     <string name="youtube_music_link_cancel">キャンセル</string>
     <string name="youtube_music_link_close">閉じる</string>

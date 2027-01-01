@@ -131,6 +131,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Device checks run on the phone over wireless adb (`adb mdns services`), never USB, unless the owner moves them to the emulator; follow `levyra-release-check/references/field-notes.md`.
 - An update never changes existing users' settings, sound, profiles, or defaults: new behavior is opt-in and gets a legacy-path test with old data.
 - New UI goes in dedicated files, never in `LevyraApp.kt`; the quality gate rejects a change that makes that file longer. Skins have no "Levyra" in their names, no "inspired by" in descriptions, and every surface distinct per skin.
+- Keep the file layout tidy: new code goes in the package that already owns the feature, next to the file it extends, in as few files as possible; spikes, scratch scripts, and temporary tests stay outside the repository.
 - Every new string ships in all 46 languages, written by us and uploaded to Crowdin before merge (standing authorization; token in `CROWDIN_PERSONAL_TOKEN`, project in `CROWDIN_PROJECT_ID`), or the Crowdin sync overwrites it with English.
 - Service, website, API, streaming-provider, and APK analysis follows `levyra-android-reverse-engineering`: tag claims VERIFIED, OBSERVED, or HYPOTHESIS and never invent endpoints.
 - Do not spawn subagents or multi-agent panels unless the owner asks; review locally.

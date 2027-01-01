@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Profil ini belum masuk ke YouTube</string>
     <string name="youtube_music_link_browser_protected">Browser ini melindungi data masuknya di Windows. Gunakan Firefox atau ponselmu.</string>
     <string name="youtube_music_link_browser_title">Pilih browser</string>
+    <string name="youtube_music_link_browser_window">Membuka jendela baru untuk masuk</string>
     <string name="youtube_music_link_camera_unavailable">Kamera tidak tersedia</string>
     <string name="youtube_music_link_cancel">Batal</string>
     <string name="youtube_music_link_close">Tutup</string>

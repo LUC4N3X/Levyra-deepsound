@@ -217,3 +217,13 @@
 - The desktop service table in `docs/site/privacy.md` must cover every source the desktop compiles.
   Read the `include(...)` lists in both desktop build files, `providers/`, and the Java extractor,
   which is where `api.pipepipe.dev` lives.
+- YouTube Music sign-in on Windows: Google rejects the login ("This browser or app may not be
+  secure") in any browser started with `--remote-debugging-port`, even with nothing attached
+  to the page. `BrowserWindowSignIn.kt` therefore signs in through a plain window on a throwaway
+  profile, closes it with `WM_CLOSE` once the title shows YouTube Music so the cookies reach disk,
+  then reopens the same profile `--headless=new` with DevTools to read them. Verified live with Edge
+  and Chrome on 2027-01-01: `account_menu` answered 200 with the captured cookie.
+- Chromium keeps `Network/Cookies` exclusively locked on Windows while it runs, so the profile
+  cannot be polled from disk during sign-in.
+- On Windows `ProcessHandle.info().commandLine()` is empty for processes Levyra did not start.
+  Check leftover browser processes with `Get-CimInstance Win32_Process`.

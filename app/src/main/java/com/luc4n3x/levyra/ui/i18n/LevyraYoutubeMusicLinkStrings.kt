@@ -5,7 +5,7 @@ enum class YoutubeMusicLinkText {
     PhoneMethod, PhoneMethodDesc, BrowserMethod, BrowserMethodDesc,
     QrTitle, QrStep1, QrStep2, QrStep3, QrExpires, NewCode,
     Waiting, PhoneConnected, SigningIn, SignedInAs, Expired, NoNetwork, OpenFailed, InvalidCode, SignInFailed, FirewallHint,
-    BrowserTitle, BrowserBody, BrowserEmpty, BrowserProtected, BrowserNotSignedIn, BrowserFailed,
+    BrowserTitle, BrowserBody, BrowserEmpty, BrowserProtected, BrowserWindow, BrowserNotSignedIn, BrowserFailed,
     SignIn, Active, UseAccount, SignOut, SignOutBody, AddAccount, Close, Cancel, Retry,
     SignInComputer, SignInComputerDesc, ScanPrompt, Connecting, ConfirmTitle, ConfirmBody, SentTo, Unreachable, Refused, NotSignedIn,
     ScanInvalid, CameraUnavailable

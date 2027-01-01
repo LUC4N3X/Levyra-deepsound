@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">এই প্রোফাইলে YouTube-এ সাইন ইন করা নেই</string>
     <string name="youtube_music_link_browser_protected">এই ব্রাউজার Windows-এ নিজের সাইন-ইন সুরক্ষিত রাখে। Firefox বা আপনার ফোন ব্যবহার করুন।</string>
     <string name="youtube_music_link_browser_title">ব্রাউজার বেছে নিন</string>
+    <string name="youtube_music_link_browser_window">সাইন ইন করতে একটি নতুন উইন্ডো খোলে</string>
     <string name="youtube_music_link_camera_unavailable">ক্যামেরা উপলব্ধ নয়</string>
     <string name="youtube_music_link_cancel">বাতিল</string>
     <string name="youtube_music_link_close">বন্ধ করুন</string>

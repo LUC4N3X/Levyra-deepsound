@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">이 프로필은 YouTube에 로그인되어 있지 않습니다</string>
     <string name="youtube_music_link_browser_protected">이 브라우저는 Windows에서 로그인 정보를 보호합니다. Firefox나 휴대전화를 사용하세요.</string>
     <string name="youtube_music_link_browser_title">브라우저 선택</string>
+    <string name="youtube_music_link_browser_window">새 창을 열어 로그인합니다</string>
     <string name="youtube_music_link_camera_unavailable">카메라를 사용할 수 없습니다</string>
     <string name="youtube_music_link_cancel">취소</string>
     <string name="youtube_music_link_close">닫기</string>

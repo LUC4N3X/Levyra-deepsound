@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">У цьому профілі не виконано вхід у YouTube</string>
     <string name="youtube_music_link_browser_protected">Цей браузер захищає свій вхід у Windows. Скористайтеся Firefox або телефоном.</string>
     <string name="youtube_music_link_browser_title">Виберіть браузер</string>
+    <string name="youtube_music_link_browser_window">Відкриває нове вікно для входу</string>
     <string name="youtube_music_link_camera_unavailable">Камера недоступна</string>
     <string name="youtube_music_link_cancel">Скасувати</string>
     <string name="youtube_music_link_close">Закрити</string>

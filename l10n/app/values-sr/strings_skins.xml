@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Ovaj profil nije prijavljen na YouTube</string>
     <string name="youtube_music_link_browser_protected">Ovaj pregledač na Windows-u štiti svoju prijavu. Koristi Firefox ili telefon.</string>
     <string name="youtube_music_link_browser_title">Izaberi pregledač</string>
+    <string name="youtube_music_link_browser_window">Otvara novi prozor za prijavu</string>
     <string name="youtube_music_link_camera_unavailable">Kamera nije dostupna</string>
     <string name="youtube_music_link_cancel">Otkaži</string>
     <string name="youtube_music_link_close">Zatvori</string>

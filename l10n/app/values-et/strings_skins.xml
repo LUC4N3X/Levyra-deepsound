@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">See profiil pole YouTube\'i sisse logitud</string>
     <string name="youtube_music_link_browser_protected">See brauser kaitseb Windowsis oma sisselogimist. Kasuta Firefoxi või telefoni.</string>
     <string name="youtube_music_link_browser_title">Vali brauser</string>
+    <string name="youtube_music_link_browser_window">Avab sisselogimiseks uue akna</string>
     <string name="youtube_music_link_camera_unavailable">Kaamera pole saadaval</string>
     <string name="youtube_music_link_cancel">Tühista</string>
     <string name="youtube_music_link_close">Sulge</string>
