@@ -26,7 +26,7 @@ interface LocalMediaDao {
     suspend fun byIdentityKey(identityKey: String): LocalMediaEntity?
 
     @Query(
-        "SELECT id, contentUri, title, artist, album, albumArtist, durationMs, bitrate, levyraTrackId " +
+        "SELECT id, contentUri, title, artist, album, albumArtist, durationMs, bitrate, levyraTrackId, dateAddedMs " +
             "FROM local_media WHERE available = 1"
     )
     suspend fun availableMatchRows(): List<LocalMediaMatchRow>
@@ -80,5 +80,6 @@ data class LocalMediaMatchRow(
     val albumArtist: String,
     val durationMs: Long,
     val bitrate: Int,
-    val levyraTrackId: String
+    val levyraTrackId: String,
+    val dateAddedMs: Long
 )

@@ -8,7 +8,7 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 
 @Serializable
-data class AudioVersionChoice(val videoId: String, val chosenAt: Long)
+data class AudioVersionChoice(val videoId: String, val chosenAt: Long, val firstChosenAt: Long = chosenAt)
 
 class AudioVersionStore(
     private val store: JsonFileStore<Map<String, AudioVersionChoice>>,
@@ -24,27 +24,36 @@ class AudioVersionStore(
     fun officialVideoId(track: Track): String =
         if (track.isOffline || track.live) "" else youtubeVideoIdFromUrl(track.videoUrl)
 
-    fun choiceFor(track: Track): AudioVersionChoice? = choices[officialVideoId(track)]?.takeIf { isAvailable(it.videoId) }
+    fun choiceFor(track: Track): AudioVersionChoice? {
+        val officialId = officialVideoId(track)
+        return choices[officialId]?.takeIf { it.videoId != officialId && isAvailable(it.videoId) }
+    }
 
-    fun outdates(track: Track, savedAt: Long): Boolean = choiceFor(track)?.let { savedAt < it.chosenAt } == true
+    fun hasChanged(track: Track): Boolean = officialVideoId(track) in choices
+
+    fun outdates(track: Track, savedAt: Long): Boolean {
+        choiceFor(track)?.let { return savedAt < it.chosenAt }
+        val officialId = officialVideoId(track)
+        val official = choices[officialId]?.takeIf { it.videoId == officialId } ?: return false
+        return savedAt in official.firstChosenAt until official.chosenAt
+    }
 
     @Synchronized
     fun choose(track: Track, videoId: String) {
         val officialId = officialVideoId(track)
         if (officialId.isEmpty()) return
         unavailableSince.remove(videoId)
-        val others = choices - officialId
-        val updated = if (videoId == officialId) {
-            others
-        } else {
-            val kept = others.entries.sortedByDescending { it.value.chosenAt }.take(MAX_CHOICES - 1).associate { it.toPair() }
-            kept + (officialId to AudioVersionChoice(videoId, nowMillis()))
-        }
+        val previous = choices[officialId]
+        if (videoId == officialId && previous == null) return
+        val now = nowMillis()
+        val kept = (choices - officialId).entries.sortedByDescending { it.value.chosenAt }.take(MAX_CHOICES - 1).associate { it.toPair() }
+        val updated = kept + (officialId to AudioVersionChoice(videoId, now, previous?.firstChosenAt ?: now))
         store.write(updated)
         choices = updated
     }
 
     fun markUnavailable(videoId: String) {
+        unavailableSince.keys.removeIf(::isAvailable)
         unavailableSince[videoId] = nowMillis()
     }
 

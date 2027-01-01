@@ -7,12 +7,16 @@ import com.luc4n3x.levyra.domain.AudioVersionFinder
 import com.luc4n3x.levyra.domain.AudioVersionRequest
 import com.luc4n3x.levyra.domain.AudioVersionUiState
 import com.luc4n3x.levyra.domain.AudioVersionUpload
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class AudioVersionController(
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
     searchUploads: suspend (query: String) -> List<AudioVersionUpload>,
     private val choices: AudioVersionStore,
     private val restart: (Track) -> Unit
@@ -27,6 +31,7 @@ class AudioVersionController(
             emptyList()
         }
     }
+    private val storage = Dispatchers.IO.limitedParallelism(1)
     val state: StateFlow<AudioVersionUiState> = finder.state
 
     fun offers(track: Track): Boolean = choices.offers(track)
@@ -44,8 +49,15 @@ class AudioVersionController(
 
     fun choose(track: Track, videoId: String) {
         if (selectedVideoId(track) == videoId) return
-        choices.choose(track, videoId)
-        restart(track)
+        scope.launch {
+            try {
+                withContext(storage) { choices.choose(track, videoId) }
+            } catch (error: IOException) {
+                DesktopDiagnostics.background("audio version choice", error)
+                return@launch
+            }
+            restart(track)
+        }
     }
 
     private fun selectedVideoId(track: Track): String = choices.choiceFor(track)?.videoId ?: choices.officialVideoId(track)

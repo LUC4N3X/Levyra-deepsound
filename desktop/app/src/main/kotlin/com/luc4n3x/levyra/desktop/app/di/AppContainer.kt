@@ -134,7 +134,7 @@ class AppContainer {
         findLibraryFile = { track ->
             if (!settingsStore.current.preferLocalAudio) null
             else withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) }
-                ?.copy(onlyAsFallback = audioVersionStore.choiceFor(track) != null)
+                ?.let { it.copy(onlyAsFallback = audioVersionStore.choiceFor(track) != null || audioVersionStore.outdates(track, it.savedAtMs)) }
         },
         findDownload = { track ->
             withContext(Dispatchers.IO) { downloadStore.completedTrack(track)?.let(::resolveLocalSource) }

@@ -718,7 +718,8 @@ class PlaybackController(
 
     fun restartCurrent(track: Track) {
         val current = internalState.value
-        if (current.current?.id == track.id) startCurrent(current.positionMs, samePlay = true)
+        if (current.current?.id != track.id) return
+        if (current.playbackRequested) startCurrent(current.positionMs, samePlay = true) else recoveryPending = true
     }
 
     private fun startCurrent(startAtMs: Long, recovering: Boolean = false, samePlay: Boolean = recovering) {
@@ -805,7 +806,7 @@ class PlaybackController(
 
     private suspend fun findSavedCopy(track: Track, settings: DesktopSettings, brokenCopyUrl: String = ""): LocalMediaSource? {
         if (track.isOffline || track.live) return null
-        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio || audioVersions?.choiceFor(track) != null) {
+        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio || audioVersions?.hasChanged(track) == true) {
             findDownload(track)?.takeIf { it.url != brokenCopyUrl }
         } else {
             null

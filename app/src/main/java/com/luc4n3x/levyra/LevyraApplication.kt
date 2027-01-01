@@ -45,7 +45,6 @@ class LevyraApplication : Application() {
             preloadLevyraPreferences(this)
             val preferences = LevyraPreferences(this)
             com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.initialize(this)
-            AudioVersionChoices.initialize(this)
             LevyraMusicRegion.apply(preferences.musicRegionId())
             val startupLanguage = preferences.languageCode()
             startupScope.launch(Dispatchers.IO) {
@@ -55,6 +54,7 @@ class LevyraApplication : Application() {
                 }
             }
         }
+        startupSection("Levyra.audioVersions") { AudioVersionChoices.initialize(this) }
         LevyraArtworkStartupMetrics.beginSession()
         startupSection("Levyra.network") {
             runCatching { LevyraNetworkController.applyStoredConfiguration(this) }

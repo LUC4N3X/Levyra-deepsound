@@ -442,6 +442,27 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun pickingAVersionWhilePausedWaitsForPlay() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(42_000))
+            runCurrent()
+            controller.pause()
+            controller.restartCurrent(track("one"))
+            runCurrent()
+            assertEquals(PlaybackStatus.PAUSED, controller.state.value.status)
+            assertEquals(1, player.starts.size)
+            controller.play()
+            runCurrent()
+            assertEquals("https://audio.example/one" to 42_000L, player.starts.last())
+            assertEquals(2, player.starts.size)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun aBrokenLibraryCopyLeavesTheDownloadAsFallback() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }

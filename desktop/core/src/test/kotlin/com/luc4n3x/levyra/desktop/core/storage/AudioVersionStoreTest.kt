@@ -63,6 +63,24 @@ class AudioVersionStoreTest {
     }
 
     @Test
+    fun goingBackToTheOfficialUploadOutdatesOnlyCopiesOfTheOtherOnes() {
+        listOf(OLDER to 5_000L, "thirdCopy01" to 6_000L, OFFICIAL to 7_000L).forEach { (upload, at) ->
+            now = at
+            store().choose(song(), upload)
+        }
+        val reopened = store()
+        assertTrue(reopened.hasChanged(song()))
+        assertEquals(listOf(false, true, true, false), listOf(4_999L, 5_000L, 6_500L, 7_000L).map { reopened.outdates(song(), it) })
+    }
+
+    @Test
+    fun pickingTheOfficialUploadFirstStoresNothing() {
+        val store = store()
+        store.choose(song(), OFFICIAL)
+        assertFalse(store.hasChanged(song()))
+    }
+
+    @Test
     fun onlyStreamedSongsOfferOtherVersions() {
         val store = store()
         assertTrue(store.offers(song()))

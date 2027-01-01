@@ -399,6 +399,9 @@ changes.
   first, and desktop waits for the official version to resolve.
 - A copy saved before the choice holds the old audio. Desktop marks it
   `onlyAsFallback`, and Android skips it in `localDownloadedTrack`.
+- Going back to the official version keeps a record with `firstChosenAt`. Copies
+  saved between that time and the return hold the other audio, older ones are
+  still right. Deleting the record would play the wrong download again.
 - Upload dates are parsed from English text, so the search must force English.
   Use the plain YouTube video filter, since the YouTube Music one leaves most
   listener uploads out.

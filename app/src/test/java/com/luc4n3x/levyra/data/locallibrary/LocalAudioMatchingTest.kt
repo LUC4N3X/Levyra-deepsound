@@ -303,6 +303,7 @@ class LocalAudioMatchingTest {
         albumArtist = albumArtist,
         durationMs = durationMs,
         bitrate = bitrate,
-        levyraTrackId = levyraTrackId
+        levyraTrackId = levyraTrackId,
+        dateAddedMs = 0L
     )
 }

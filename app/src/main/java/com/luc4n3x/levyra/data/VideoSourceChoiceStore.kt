@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.data
 
 import android.content.SharedPreferences
 
-internal data class VideoSourceChoice(val videoId: String, val videoType: String)
+internal data class VideoSourceChoice(val videoId: String, val videoType: String, val firstChosenAt: Long = 0L)
 
 internal class VideoSourceChoiceStore(
     private val preferences: SharedPreferences,
@@ -13,7 +13,8 @@ internal class VideoSourceChoiceStore(
         if (trackKey.isBlank()) return null
         val fields = preferences.getString(KEY_PREFIX + trackKey, null)?.split(SEPARATOR) ?: return null
         val videoId = fields.getOrNull(0)?.takeIf(VIDEO_ID::matches) ?: return null
-        return VideoSourceChoice(videoId, fields.getOrNull(1).orEmpty())
+        val firstChosenAt = fields.takeIf { it.size > 3 }?.get(2)?.toLongOrNull() ?: 0L
+        return VideoSourceChoice(videoId, fields.getOrNull(1).orEmpty(), firstChosenAt)
     }
 
     fun chosenAt(trackKey: String): Long? =
@@ -22,8 +23,9 @@ internal class VideoSourceChoiceStore(
     @Synchronized
     fun put(trackKey: String, choice: VideoSourceChoice) {
         if (trackKey.isBlank() || !VIDEO_ID.matches(choice.videoId)) return
-        val editor = preferences.edit()
-            .putString(KEY_PREFIX + trackKey, listOf(choice.videoId, choice.videoType, clock().toString()).joinToString(SEPARATOR))
+        val firstChosenAt = choice.firstChosenAt.takeIf { it > 0L }
+        val fields = listOfNotNull(choice.videoId, choice.videoType, firstChosenAt, clock())
+        val editor = preferences.edit().putString(KEY_PREFIX + trackKey, fields.joinToString(SEPARATOR))
         val stored = preferences.all.filterKeys { it.startsWith(KEY_PREFIX) && it != KEY_PREFIX + trackKey }
         val overflow = stored.size + 1 - capacity
         if (overflow > 0) {

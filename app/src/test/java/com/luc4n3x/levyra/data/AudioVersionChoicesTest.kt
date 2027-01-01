@@ -97,6 +97,37 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun goingBackToTheOfficialUploadOutdatesOnlyCopiesOfTheOtherOnes() {
+        listOf(OLDER to 5_000L, "thirdCopy01" to 6_000L, OFFICIAL to 7_000L).forEach { (upload, at) ->
+            now = at
+            AudioVersionChoices.choose(track(), upload)
+        }
+        AudioVersionChoices.use(VideoSourceChoiceStore(preferences))
+
+        assertEquals(
+            listOf(false, true, true, false),
+            listOf(4_999L, 5_000L, 6_500L, 7_000L).map { AudioVersionChoices.outdates(track(), savedAtMs = it) }
+        )
+    }
+
+    @Test
+    fun aSpotifySongCanGoBackToItsOfficialUpload() {
+        val song = track(id = "spotify:track:one").copy(videoUrl = "https://www.youtube.com/watch?v=$OFFICIAL")
+        AudioVersionChoices.choose(song, OLDER)
+        assertEquals(OLDER, AudioVersionChoices.chosenVideoId(song))
+        AudioVersionChoices.choose(song, OFFICIAL)
+
+        assertNull(AudioVersionChoices.chosenVideoId(song))
+    }
+
+    @Test
+    fun pickingTheOfficialUploadFirstStoresNothing() {
+        AudioVersionChoices.choose(track(), OFFICIAL)
+
+        assertTrue(preferences.all.isEmpty())
+    }
+
+    @Test
     fun downloadsAndMusicVideosKeepTheirOwnSource() {
         AudioVersionChoices.choose(track(), OLDER)
         val video = track().copy(

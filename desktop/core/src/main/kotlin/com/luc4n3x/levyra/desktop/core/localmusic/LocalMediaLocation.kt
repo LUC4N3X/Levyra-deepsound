@@ -14,6 +14,7 @@ data class LocalMediaSource(
     val sizeBytes: Long = 0L,
     val durationMs: Long = 0L,
     val sponsorSegments: List<SponsorSegment> = emptyList(),
+    val savedAtMs: Long = 0L,
     val onlyAsFallback: Boolean = false
 )
 

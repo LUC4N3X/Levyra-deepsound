@@ -1,15 +1,19 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import com.luc4n3x.levyra.data.locallibrary.RecentKeys
 import com.luc4n3x.levyra.domain.Track
 import java.util.concurrent.ConcurrentHashMap
 
 internal object AudioVersionChoices {
     private const val PREFERENCES = "levyra_audio_version_choices"
     private const val UNAVAILABLE_MS = 10L * 60L * 1000L
+    private const val MAX_DROPPED = 64
     private val youtubeId = Regex("[A-Za-z0-9_-]{11}")
     private val unavailableSince = ConcurrentHashMap<String, Long>()
-    private val dropped: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    @Volatile
+    private var dropped = RecentKeys(MAX_DROPPED)
 
     @Volatile
     private var store: VideoSourceChoiceStore? = null
@@ -21,27 +25,36 @@ internal object AudioVersionChoices {
     fun use(choices: VideoSourceChoiceStore?) {
         store = choices
         unavailableSince.clear()
-        dropped.clear()
+        dropped = RecentKeys(MAX_DROPPED)
     }
 
     fun chosenVideoId(track: Track): String? = chosenKey(track)?.let { store?.get(it) }?.videoId
 
-    fun outdates(track: Track, savedAtMs: Long): Boolean =
-        chosenKey(track)?.let { store?.chosenAt(it) }?.let { savedAtMs < it } == true
+    fun outdates(track: Track, savedAtMs: Long): Boolean {
+        val choices = store ?: return false
+        chosenKey(track)?.let { key -> return savedAtMs < (choices.chosenAt(key) ?: 0L) }
+        return keysOf(track).any { key ->
+            val official = choices.get(key)?.takeIf { isOfficial(track, key, it.videoId) } ?: return@any false
+            savedAtMs in official.firstChosenAt until (choices.chosenAt(key) ?: 0L)
+        }
+    }
 
     fun choose(track: Track, videoId: String) {
         val choices = store ?: return
         val keys = keysOf(track)
-        keys.mapNotNullTo(dropped) { choices.get(it)?.videoId }
+        val picksOfficial = videoId == PlaybackSourceIdentity.catalogVideoId(track)
         unavailableSince.remove(videoId)
-        if (videoId.isBlank() || videoId == PlaybackSourceIdentity.catalogVideoId(track)) {
-            keys.forEach(choices::remove)
-        } else {
-            keys.forEach { choices.put(it, VideoSourceChoice(videoId, "")) }
+        keys.forEach { key ->
+            val previous = choices.get(key)
+            if (previous != null) dropped += previous.videoId
+            if (picksOfficial && previous == null) return@forEach
+            val firstChosenAt = previous?.firstChosenAt?.takeIf { it > 0L } ?: choices.chosenAt(key) ?: 0L
+            choices.put(key, VideoSourceChoice(if (picksOfficial && youtubeId.matches(key)) key else videoId, "", firstChosenAt))
         }
     }
 
     fun markUnavailable(videoId: String) {
+        unavailableSince.keys.removeIf(::isAvailable)
         unavailableSince[videoId] = System.currentTimeMillis()
     }
 
@@ -55,8 +68,11 @@ internal object AudioVersionChoices {
     private fun chosenKey(track: Track): String? {
         val choices = store ?: return null
         if (track.source.equals("Offline", ignoreCase = true) || PlaybackSourceIdentity.playsSelectedVideo(track)) return null
-        return keysOf(track).firstOrNull { key -> choices.get(key)?.let { isAvailable(it.videoId) } == true }
+        return keysOf(track).firstOrNull { key -> choices.get(key)?.let { !isOfficial(track, key, it.videoId) && isAvailable(it.videoId) } == true }
     }
+
+    private fun isOfficial(track: Track, key: String, videoId: String): Boolean =
+        videoId == key || videoId == PlaybackSourceIdentity.catalogVideoId(track)
 
     private fun keysOf(track: Track): List<String> =
         listOf(PlaybackSourceIdentity.catalogVideoId(track), track.id.trim())

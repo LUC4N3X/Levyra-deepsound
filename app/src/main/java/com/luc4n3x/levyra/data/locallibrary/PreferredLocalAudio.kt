@@ -53,7 +53,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     private val generation = AtomicLong()
     private val libraryRefreshRequested = AtomicBoolean(false)
     private val observerRegistered = AtomicBoolean(false)
-    private val decisions = ConcurrentHashMap<String, List<String>>()
+    private val decisions = ConcurrentHashMap<String, Map<String, Long>>()
     private val unreadableUris: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val failedStreams = RecentStreamFailures(SystemClock::elapsedRealtime)
     private val requestedIds = ConcurrentHashMap<String, String>()
@@ -213,14 +213,16 @@ class PreferredLocalAudio private constructor(context: Context) {
         observeLibraryChanges()
         refreshLibraryOnce()
         val key = decisionKey(track)
-        val uris = decisions[key] ?: run {
+        val addedAtByUri = decisions[key] ?: run {
             val observed = generation.get()
-            val found = currentIndex().find(track).map { it.contentUri }
+            val found = currentIndex().find(track).associate { it.contentUri to it.dateAddedMs }
             if (decisions.size >= MAX_DECISIONS) decisions.clear()
             if (observed == generation.get()) decisions[key] = found
             found
         }
-        val playable = uris.firstOrNull { it !in rejectedLocalStreams && it !in unreadableUris && readable(it) } ?: return null
+        val playable = addedAtByUri.entries.firstOrNull { (uri, addedAtMs) ->
+            uri !in rejectedLocalStreams && uri !in unreadableUris && !copyIsOutdated(track, addedAtMs) && readable(uri)
+        }?.key ?: return null
         return track.withPreferredLocalStream(playable)
     }
 
