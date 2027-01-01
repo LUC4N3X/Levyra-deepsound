@@ -40,6 +40,15 @@ class VideoSourceMatchingTest {
         youtubeViewCount = views
     )
 
+    @Test
+    fun `only a complete answer may say that a song has no video`() {
+        val found = VideoSourceDiscovery(listOf(unforgettable), emptyMap(), allSourcesAnswered = false)
+
+        assertTrue(found.isConclusive)
+        assertTrue(found.copy(ranked = emptyList(), allSourcesAnswered = true).isConclusive)
+        assertFalse(found.copy(ranked = emptyList()).isConclusive)
+    }
+
     private val montana = listOf("UC4-6_ZDEUvmsdgVNmoqt26Q")
 
     private val unforgettable = track(

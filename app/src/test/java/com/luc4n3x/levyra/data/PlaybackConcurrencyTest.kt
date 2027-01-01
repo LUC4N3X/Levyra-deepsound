@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data
 
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
@@ -18,6 +19,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -91,6 +93,35 @@ class PlaybackConcurrencyTest {
             assertTrue(worker.isCancelled)
         }
         assertTrue(cancellationObserved.get())
+    }
+
+    @Test
+    fun lookupTimeoutReleasesBlockedCall() = runBlocking {
+        val release = CountDownLatch(1)
+        val callCancelled = AtomicBoolean(false)
+
+        val found = withTimeout(5_000L) {
+            lookupWithin(100L) {
+                withContext(Dispatchers.IO) {
+                    watchPlaybackCancellation {
+                        callCancelled.set(true)
+                        release.countDown()
+                    }.use {
+                        release.await(3L, TimeUnit.SECONDS)
+                        "late"
+                    }
+                }
+            }
+        }
+
+        assertNull(found)
+        assertTrue(callCancelled.get())
+    }
+
+    @Test
+    fun failedLookupCountsAsNothingFound() = runBlocking {
+        assertNull(lookupWithin<String>(1_000L) { throw IOException("network") })
+        assertEquals("video", lookupWithin(1_000L) { "video" })
     }
 
     @Test

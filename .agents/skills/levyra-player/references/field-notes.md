@@ -439,3 +439,18 @@ changes.
 - Titles are the only hint about the audio. In a live check of 16 Russian songs,
   12 had at least one usable upload. "без мата" marks a clean edit and "без РКН"
   an uncut one.
+
+## Skipping in video mode (issue #1769)
+
+- Resolver cache keys include the chosen video, so preparing the next track under
+  its audio id never helps video playback. Playback and prefetch both ask
+  `playbackSourceTrack`, which is the only place that picks the source.
+- `withTimeoutOrNull` alone does not stop a blocking network call. Use
+  `lookupWithin`, which binds the cancellation job that `watchPlaybackCancellation`
+  listens to, or a 9 second limit can last as long as the client timeout.
+- A skip to the track being prepared keeps that prefetch alive until playback joins
+  the same request. Cancelling it first throws the work away.
+- "No video for this song" is remembered only when the watch page and both searches
+  returned something. An empty search can be a hidden network failure.
+- Stop the old video before looking up an unknown one. With a known source the
+  lookup is instant and the early stop is not needed.

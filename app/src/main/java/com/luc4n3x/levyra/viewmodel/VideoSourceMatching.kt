@@ -6,8 +6,11 @@ import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
 
 internal data class VideoSourceDiscovery(
     val ranked: List<Track>,
-    val evidence: Map<String, VideoUploadEvidence>
-)
+    val evidence: Map<String, VideoUploadEvidence>,
+    val allSourcesAnswered: Boolean
+) {
+    val isConclusive: Boolean get() = ranked.isNotEmpty() || allSourcesAnswered
+}
 
 internal const val VIDEO_OFFICIAL_CHANNEL_BONUS = 8_000
 internal const val VIDEO_LABEL_CHANNEL_BONUS = 3_000

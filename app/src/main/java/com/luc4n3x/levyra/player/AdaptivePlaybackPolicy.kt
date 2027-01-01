@@ -34,8 +34,8 @@ class AdaptivePlaybackPolicy(context: Context) {
         val fastTransport = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true || capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
         val constrained = lowRam || powerSave || (!charging && battery <= 20)
         val resolveCount = when {
-            videoMode -> 1
             constrained -> 1
+            videoMode -> if (unmetered) 2 else 1
             !unmetered -> 2
             else -> 3
         }
