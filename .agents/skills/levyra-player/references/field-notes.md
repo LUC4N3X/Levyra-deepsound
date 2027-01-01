@@ -428,8 +428,9 @@ changes.
 - Spotify rows keep a choice under their own id. Their catalog match must still
   be resolved, or the picker disappears and the choice cannot be undone.
 - Both Android stream caches are checked when read, not only when written, since
-  a pick can make an entry wrong later. Refreshing an expired stream must ask for
-  the chosen upload by its own address and keep the song's saved address.
+  a pick can make an entry wrong later. Refreshing an expired stream of the chosen
+  upload keeps the song's own ids and address, since the chosen upload can be a
+  song with a choice of its own.
 - Upload dates are parsed from English text, so the search must force English.
   Use the plain YouTube video filter, since the YouTube Music one leaves most
   listener uploads out.

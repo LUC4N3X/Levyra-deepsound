@@ -226,14 +226,12 @@ internal fun cachedPlaybackFor(requested: Track, cached: Track): Track? = when {
 }
 
 internal fun savedSourceTrack(track: Track, sourceVideoId: String, sourceVideoUrl: String, isVideoMode: Boolean): Track {
-    val playsChosenVersion = !isVideoMode && sourceVideoId == AudioVersionChoices.chosenVideoId(track)
-    return track.copy(
+    val unresolved = track.copy(streamUrl = "", videoStreamUrl = "", playbackManifest = null)
+    if (sourceVideoId == AudioVersionChoices.chosenVideoId(track)) return unresolved
+    return unresolved.copy(
         id = sourceVideoId,
-        videoUrl = sourceVideoUrl.takeIf { it.isNotBlank() && !playsChosenVersion } ?: "https://www.youtube.com/watch?v=$sourceVideoId",
-        audioVideoId = if (isVideoMode) track.audioVideoId else sourceVideoId,
-        streamUrl = "",
-        videoStreamUrl = "",
-        playbackManifest = null
+        videoUrl = sourceVideoUrl.ifBlank { "https://www.youtube.com/watch?v=$sourceVideoId" },
+        audioVideoId = if (isVideoMode) track.audioVideoId else sourceVideoId
     )
 }
 
@@ -2881,7 +2879,6 @@ class PlaybackResolver private constructor(private val context: Context) {
         val sourceVideoId = stored.entity.sourceVideoId
             .takeIf(youtubeVideoIdRegex::matches)
             ?: return null
-        val playsChosenVersion = sourceVideoId == AudioVersionChoices.chosenVideoId(track)
         val sourceTrack = savedSourceTrack(track, sourceVideoId, stored.entity.sourceVideoUrl, isVideoMode)
         val errorsBefore = errors.size
         val refreshed = try {
@@ -2904,7 +2901,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             )
             return null
         }
-        val rebased = rebaseResolvedTrack(track, if (playsChosenVersion) refreshed.copy(videoUrl = track.videoUrl) else refreshed)
+        val rebased = rebaseResolvedTrack(track, refreshed)
         persistResolvedSource(
             track,
             rebased,

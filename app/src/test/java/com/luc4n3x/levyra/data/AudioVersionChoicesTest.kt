@@ -212,8 +212,10 @@ class AudioVersionChoicesTest {
         assertEquals(officialUrl, savedSourceTrack(matched, OFFICIAL, officialUrl, isVideoMode = false).videoUrl)
 
         AudioVersionChoices.choose(matched, OLDER)
+        AudioVersionChoices.choose(track(id = OLDER), "thirdCopy01")
         val refreshed = savedSourceTrack(matched, OLDER, officialUrl, isVideoMode = false)
         assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(refreshed))
+        assertEquals(officialUrl, refreshed.videoUrl)
     }
 
     @Test
