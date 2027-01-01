@@ -4,6 +4,7 @@ import android.content.Context
 import com.luc4n3x.levyra.data.locallibrary.RecentKeys
 import com.luc4n3x.levyra.domain.Track
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
 
 internal object AudioVersionChoices {
     private const val PREFERENCES = "levyra_audio_version_choices"
@@ -91,6 +92,15 @@ internal object AudioVersionChoices {
             unavailableSince.remove(videoId, missingSince)
             throw error
         }
+    }
+
+    suspend fun resolvingOfficial(track: Track, resolve: suspend () -> Track): Track = try {
+        resolve()
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (error: Throwable) {
+        unavailableSince.remove(savedVideoId(track))
+        throw error
     }
 
     fun allowsStream(track: Track): Boolean {

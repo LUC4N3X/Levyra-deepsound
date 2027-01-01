@@ -420,9 +420,9 @@ changes.
   fallback alone is not enough. Android calls `setAsideUnplayable` from both the
   service and the view model, which see the same error, so it has to answer the
   same way twice. Desktop sets the upload aside after the second failure.
-- The Android error says whether it is an outage. The desktop player gives no
-  reason, so desktop makes the upload available again when the official version
-  fails too.
+- An upload the player refused becomes available again when the official version
+  cannot be resolved either. The desktop player gives no reason for a failure, so
+  desktop also does it when the official version then fails to play.
 - Artist names can be words such as "Live". Skip them only in a credit before a
   dash, since "Road (Live)" on that artist's channel is still a concert.
 - Spotify rows keep a choice under their own id. Their catalog match must still

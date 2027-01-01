@@ -895,19 +895,25 @@ class PlaybackResolver private constructor(private val context: Context) {
             !normalizeAudioQuality(audioQuality).equals("Low", true) &&
             hasInternetCapableNetwork()
 
+    private fun playsAsProvided(track: Track, isVideoMode: Boolean, audioQuality: String): Boolean =
+        track.streamUrl.isNotBlank() &&
+            canReuseProvidedPlayback(track) &&
+            !isMuxedAudioFallback(track, isVideoMode, audioQuality) &&
+            !hasBlockedUrl(track) &&
+            hasPayloadFor(track, isVideoMode) &&
+            (!isVideoMode || track.hasReusableVideoPlaybackPayload()) &&
+            streamStillFresh(track.streamUrl)
+
+    private fun hasBlockedUrl(track: Track): Boolean =
+        isPlaybackUrlBlocked(track.streamUrl) || (track.videoStreamUrl.isNotBlank() && isPlaybackUrlBlocked(track.videoStreamUrl))
+
+    private fun hasPayloadFor(track: Track, isVideoMode: Boolean): Boolean =
+        if (isVideoMode) track.hasVideoPlaybackPayload() else isPlayableAudioUrl(track.streamUrl)
+
     private fun cached(track: Track, isVideoMode: Boolean, audioQuality: String): Track? {
-        if (track.streamUrl.isNotBlank()) {
-            val valid = canReuseProvidedPlayback(track) &&
-                !isMuxedAudioFallback(track, isVideoMode, audioQuality) &&
-                !isPlaybackUrlBlocked(track.streamUrl) &&
-                (track.videoStreamUrl.isBlank() || !isPlaybackUrlBlocked(track.videoStreamUrl)) &&
-                (isVideoMode || isPlayableAudioUrl(track.streamUrl)) &&
-                (!isVideoMode || track.hasReusableVideoPlaybackPayload()) &&
-                streamStillFresh(track.streamUrl)
-            if (valid) {
-                RuntimeHooks.cache(RuntimeSignal.CACHE_HIT)
-                return track
-            }
+        if (playsAsProvided(track, isVideoMode, audioQuality)) {
+            RuntimeHooks.cache(RuntimeSignal.CACHE_HIT)
+            return track
         }
         val key = cacheKey(track, isVideoMode, audioQuality)
         val hit = streamCache[key] ?: run {
@@ -918,20 +924,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             remove(key)
             return null
         }
-        if (!isFresh(hit.expiresAt) ||
-            isPlaybackUrlBlocked(hit.track.streamUrl) ||
-            (hit.track.videoStreamUrl.isNotBlank() && isPlaybackUrlBlocked(hit.track.videoStreamUrl))
-        ) {
-            remove(key)
-            RuntimeHooks.cache(RuntimeSignal.CACHE_EVICTION)
-            return null
-        }
-        if (!isVideoMode && !isPlayableAudioUrl(hit.track.streamUrl)) {
-            remove(key)
-            RuntimeHooks.cache(RuntimeSignal.CACHE_EVICTION)
-            return null
-        }
-        if (isVideoMode && !hit.track.hasVideoPlaybackPayload()) {
+        if (!isFresh(hit.expiresAt) || hasBlockedUrl(hit.track) || !hasPayloadFor(hit.track, isVideoMode)) {
             remove(key)
             RuntimeHooks.cache(RuntimeSignal.CACHE_EVICTION)
             return null
@@ -1452,7 +1445,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
 
     private suspend fun withOriginalVersionFallback(track: Track, budgetMs: Long, resolve: suspend () -> Track): Track {
-        val chosen = AudioVersionChoices.chosenVideoId(track) ?: return resolve()
+        val chosen = AudioVersionChoices.chosenVideoId(track) ?: return AudioVersionChoices.resolvingOfficial(track, resolve)
         return try {
             withinPlaybackResolveBudget(budgetMs, resolve)
         } catch (error: Throwable) {
@@ -3532,6 +3525,20 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
     }
 
+    private fun isStorable(requestedTrack: Track, resolvedTrack: Track, isVideoMode: Boolean): Boolean =
+        resolvedTrack.playbackManifest?.alternativeSource == null &&
+            resolvedTrack.streamUrl.isNotBlank() &&
+            streamStillFresh(resolvedTrack.streamUrl) &&
+            (isVideoMode || isPlayableAudioUrl(resolvedTrack.streamUrl)) &&
+            AudioVersionChoices.allowsStream(requestedTrack.copy(playbackManifest = resolvedTrack.playbackManifest))
+
+    private fun persistedStream(track: Track, expiresAt: Long): String = JSONObject()
+        .put("expiresAt", expiresAt)
+        .put("streamUrl", track.streamUrl)
+        .put("manifestJson", track.playbackManifest?.let(PlaybackManifestCodec::encode).orEmpty())
+        .put("track", TrackJson.toJson(track.copy(streamUrl = "", playbackManifest = null)))
+        .toString()
+
     private fun store(
         requestedTrack: Track,
         resolvedTrack: Track,
@@ -3540,26 +3547,13 @@ class PlaybackResolver private constructor(private val context: Context) {
         preferMp4Audio: Boolean = false,
         expectedGeneration: Long
     ) {
-        if (preferMp4Audio) return
-        if (resolvedTrack.playbackManifest?.alternativeSource != null) return
-        if (resolvedTrack.streamUrl.isBlank() || !streamStillFresh(resolvedTrack.streamUrl)) return
-        if (!isVideoMode && !isPlayableAudioUrl(resolvedTrack.streamUrl)) return
+        if (preferMp4Audio || !isStorable(requestedTrack, resolvedTrack, isVideoMode)) return
         val key = cacheKey(requestedTrack, isVideoMode, audioQuality)
-        if (!AudioVersionChoices.allowsStream(requestedTrack.copy(playbackManifest = resolvedTrack.playbackManifest))) return
         val expiresAt = resolvedTrack.playbackManifest?.expiresAtMs
             ?.takeIf { it > System.currentTimeMillis() }
             ?.let { minOf(it, expiresAtFor(resolvedTrack.streamUrl)) }
             ?: expiresAtFor(resolvedTrack.streamUrl)
-        val persistedValue = if (isVideoMode || resolvedTrack.videoStreamUrl.isNotBlank()) {
-            null
-        } else {
-            JSONObject()
-                .put("expiresAt", expiresAt)
-                .put("streamUrl", resolvedTrack.streamUrl)
-                .put("manifestJson", resolvedTrack.playbackManifest?.let(PlaybackManifestCodec::encode).orEmpty())
-                .put("track", TrackJson.toJson(resolvedTrack.copy(streamUrl = "", playbackManifest = null)))
-                .toString()
-        }
+        val persistedValue = if (isVideoMode || resolvedTrack.videoStreamUrl.isNotBlank()) null else persistedStream(resolvedTrack, expiresAt)
         synchronized(streamCacheMutationLock) {
             if (resolverGeneration.get() != expectedGeneration) return
             if (

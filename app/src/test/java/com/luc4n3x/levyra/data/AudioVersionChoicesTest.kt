@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.MemoryRadioPreferences
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -132,6 +133,20 @@ class AudioVersionChoicesTest {
         assertEquals(OLDER, AudioVersionChoices.savedVideoId(track()))
         assertFalse(AudioVersionChoices.setAsideUnplayable(track().streaming(OFFICIAL)))
         assertFalse(AudioVersionChoices.setAsideUnplayable(track()))
+    }
+
+    @Test
+    fun aRejectedUploadIsTriedAgainWhenTheOfficialOneCannotBeResolvedEither() = runBlocking {
+        AudioVersionChoices.choose(track(), OLDER)
+        assertTrue(AudioVersionChoices.setAsideUnplayable(track().streaming(OLDER)))
+        AudioVersionChoices.resolvingOfficial(track()) { track().streaming(OFFICIAL) }
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+
+        runCatching { AudioVersionChoices.resolvingOfficial(track()) { throw CancellationException("skipped") } }
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+
+        runCatching { AudioVersionChoices.resolvingOfficial(track()) { throw IOException("offline") } }
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(track()))
     }
 
     @Test
