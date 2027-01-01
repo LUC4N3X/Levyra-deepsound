@@ -3,6 +3,10 @@ package com.luc4n3x.levyra.desktop.app.state
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
+import java.nio.file.Files
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -33,6 +37,20 @@ class AudioVersionControllerTest {
 
         assertEquals("olderCopy01", store().savedVideoId(song))
         assertEquals(listOf(song to true), restarted)
+    }
+
+    @Test
+    fun aChoiceThatCannotBeSavedIsReported() = runTest {
+        val store = AudioVersionStore.create(AppPaths(temporary.root.toPath()).prepare())
+        Files.createDirectories(AppPaths(temporary.root.toPath()).audioVersionsFile.resolve("blocked"))
+        val controller = AudioVersionController(this, { emptyList() }, store, { track, changed -> restarted += track to changed })
+        val reported = async(start = CoroutineStart.UNDISPATCHED) { controller.saveFailures.first() }
+        controller.load(song)
+        controller.choose(song, "olderCopy01")
+        reported.await()
+
+        assertEquals("official001", store.savedVideoId(song))
+        assertEquals(emptyList<Pair<Track, Boolean>>(), restarted)
     }
 
     private suspend fun TestScope.pick(store: AudioVersionStore, videoId: String) {

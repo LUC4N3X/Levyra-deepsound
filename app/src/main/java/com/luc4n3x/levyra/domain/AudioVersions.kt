@@ -53,7 +53,7 @@ fun audioVersionsOf(
             sameLength(durationMs, upload.durationMs) &&
                 uploadWords.containsAll(titleWords) &&
                 artists.any(uploadWords::containsAll) &&
-                ownMarkers.containsAll(alteredMarkers(upload.title))
+                sameRecording(ownMarkers, alteredMarkers(upload.title))
         }
         .distinctBy { it.videoId }
         .map { upload ->
@@ -90,6 +90,9 @@ internal fun publishedAgeDays(englishText: String): Long? {
 private fun sameLength(expectedMs: Long, actualMs: Long): Boolean =
     expectedMs <= 0L || abs(expectedMs - actualMs) <= AUDIO_VERSION_LENGTH_TOLERANCE_MS
 
+private fun sameRecording(own: Set<String>, upload: Set<String>): Boolean =
+    own.containsAll(upload) && CENSORED_PHRASES.containsAll(own - upload)
+
 private fun isUncensoredTitle(title: String): Boolean = UNCENSORED_PHRASES.any(phrasesIn(title)::contains)
 
 private fun alteredMarkers(title: String): Set<String> {
@@ -107,12 +110,14 @@ private val UNCENSORED_PHRASES = phrases(
     "без цензуры", "без цензури", "без ркн", "uncensored", "senza censura", "sin censura", "sem censura", "non censuré", "unzensiert"
 )
 
-private val ALTERED_PHRASES = phrases(
+private val CENSORED_PHRASES = phrases("clean", "без мата", "без матов", "без мату", "норматив")
+
+private val ALTERED_PHRASES = CENSORED_PHRASES + phrases(
     "live", "remix", "acoustic", "instrumental", "karaoke", "cover", "nightcore", "slowed", "reverb",
     "s l o w e d", "sped up", "speed up", "spedup", "speedup", "bass boost", "bass boosted", "bassboost", "bassboosted", "bassbooster",
-    "8d", "type beat", "reaction", "parody", "clean", "mashup", "ai cover",
+    "8d", "type beat", "reaction", "parody", "mashup", "ai cover",
     "ремикс", "кавер", "караоке", "минус", "минусовка", "инструментал", "акустика", "концерт", "лайв",
-    "без мата", "без матов", "без мату", "норматив", "пародия", "разбор", "реакция", "нейросеть", "нейросети", "замедленная", "замедлено", "ускоренная", "ускорено"
+    "пародия", "разбор", "реакция", "нейросеть", "нейросети", "замедленная", "замедлено", "ускоренная", "ускорено"
 )
 
 private const val AUDIO_VERSION_LENGTH_TOLERANCE_MS = 5_000L

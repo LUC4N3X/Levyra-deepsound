@@ -382,7 +382,7 @@ private fun LevyraNowPlayingContent(
     var showTechnicalAudioInfo by remember(track?.id) { mutableStateOf(false) }
     var storySharePositionMs by androidx.compose.runtime.saveable.rememberSaveable(track?.id) { mutableStateOf<Long?>(null) }
     var showTrackCredits by remember(track?.id) { mutableStateOf(false) }
-    var showAudioVersions by remember(track?.id) { mutableStateOf(false) }
+    var showAudioVersions by remember(track?.id, state.isVideoMode) { mutableStateOf(false) }
     var creditWriters by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
     LaunchedEffect(track?.id, track?.composer, liveRadio) {
         val current = track

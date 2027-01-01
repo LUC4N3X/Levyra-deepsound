@@ -105,6 +105,8 @@ class AudioVersionChoicesTest {
 
         AudioVersionChoices.withoutChosen(OLDER) { track() }
         assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+        assertFalse(AudioVersionChoices.allowsStream(track().streaming(OLDER)))
+        assertTrue(AudioVersionChoices.allowsStream(track().streaming(OFFICIAL)))
     }
 
     @Test

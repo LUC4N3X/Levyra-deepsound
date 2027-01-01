@@ -57,7 +57,8 @@ class DownloadStoreTest {
                 bytesDownloaded = 4L,
                 totalBytes = 4L,
                 createdAt = 500L,
-                sponsorSegments = segments
+                sponsorSegments = segments,
+                chosenVideoId = "olderCopy01"
             )
         )
 
@@ -70,6 +71,8 @@ class DownloadStoreTest {
         assertEquals(file.toString(), record.playableTrack().offlinePath)
         assertEquals(segments, record.playableTrack().offlineSponsorSegments)
         assertTrue(record.playableTrack().asLibraryEntry().offlineSponsorSegments.isEmpty())
+        assertEquals("olderCopy01", record.playableTrack().offlineVideoId)
+        assertEquals("", record.playableTrack().asLibraryEntry().offlineVideoId)
     }
 
     @Test

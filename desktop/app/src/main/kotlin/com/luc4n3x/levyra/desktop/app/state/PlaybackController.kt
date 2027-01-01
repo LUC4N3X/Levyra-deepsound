@@ -1156,7 +1156,8 @@ class PlaybackController(
             sponsorSegments.set(savedSegments)
             return
         }
-        val videoId = playingVersionId.takeIf { it.isNotBlank() && !track.isOffline } ?: Track.videoIdOf(track.videoUrl)
+        val playedVersionId = if (track.isOffline) track.offlineVideoId else playingVersionId
+        val videoId = playedVersionId.ifBlank { Track.videoIdOf(track.videoUrl) }
         val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
         if (videoId.isBlank() || !playsYoutubeAudio) return
         sponsorSkipTracker.bind(track.id)

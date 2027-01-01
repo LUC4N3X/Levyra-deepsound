@@ -16,6 +16,7 @@ import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
+import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -111,6 +112,9 @@ class LevyraAppModel internal constructor(
         }
         scope.launch {
             playbackController.messages.collect { message -> noticeFlow.tryEmit(message) }
+        }
+        scope.launch {
+            audioVersionController.saveFailures.collect { noticeFlow.tryEmit(discoveryCopy(settingsStore.current.language.tag).saveFailed) }
         }
         scope.launch {
             playbackController.state.map { it.isPlaying }.distinctUntilChanged().collect { playing ->

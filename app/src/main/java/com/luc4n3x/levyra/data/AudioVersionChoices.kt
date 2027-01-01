@@ -91,7 +91,7 @@ internal object AudioVersionChoices {
     fun allowsStream(track: Track): Boolean {
         val servedId = track.playbackManifest?.sourceVideoId.orEmpty()
         val chosen = chosenVideoId(track)
-            ?: return servedId !in dropped || servedId == PlaybackSourceIdentity.catalogVideoId(track)
+            ?: return servedId == PlaybackSourceIdentity.catalogVideoId(track) || servedId !in dropped && isAvailable(servedId)
         return servedId == chosen && track.playbackManifest?.alternativeSource == null
     }
 

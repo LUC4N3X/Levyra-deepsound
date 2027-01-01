@@ -11,7 +11,10 @@ import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -32,7 +35,9 @@ class AudioVersionController(
         }
     }
     private val storage = Dispatchers.IO.limitedParallelism(1)
+    private val saveFailureFlow = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val state: StateFlow<AudioVersionUiState> = finder.state
+    val saveFailures: SharedFlow<Unit> = saveFailureFlow.asSharedFlow()
 
     fun offers(track: Track): Boolean = choices.offers(track)
 
@@ -56,6 +61,7 @@ class AudioVersionController(
                 withContext(storage) { choices.choose(track, videoId) }
             } catch (error: IOException) {
                 DesktopDiagnostics.background("audio version choice", error)
+                saveFailureFlow.tryEmit(Unit)
                 return@launch
             }
             restart(track, !alreadyChosen)

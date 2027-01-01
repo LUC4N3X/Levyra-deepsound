@@ -38,10 +38,25 @@ class AudioVersionsTest {
     fun aMarkerTheSongAlreadyHasDoesNotExcludeUploads() {
         val found = audioVersionsOf(
             "Дорога (Remix)", "Северный Ветер", 200_000L,
-            listOf(upload("same", "Северный Ветер - Дорога (Remix)"), upload("other", "Северный Ветер - Дорога (Remix) Live")), now
+            listOf(
+                upload("same", "Северный Ветер - Дорога (Remix)"),
+                upload("other", "Северный Ветер - Дорога (Remix) Live"),
+                upload("studio", "Северный Ветер - Дорога")
+            ),
+            now
         )
 
         assertEquals(listOf("same"), found.map { it.videoId })
+    }
+
+    @Test
+    fun aCensoredSongStillFindsItsFullUploads() {
+        val found = audioVersionsOf(
+            "Дорога (Clean)", "Северный Ветер", 200_000L,
+            listOf(upload("full", "Северный Ветер - Дорога"), upload("clean", "Северный Ветер - Дорога (Clean)")), now
+        )
+
+        assertEquals(setOf("full", "clean"), found.map { it.videoId }.toSet())
     }
 
     @Test

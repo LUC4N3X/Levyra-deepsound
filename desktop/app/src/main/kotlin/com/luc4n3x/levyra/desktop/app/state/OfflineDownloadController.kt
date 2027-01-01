@@ -446,6 +446,7 @@ class OfflineDownloadController(
                 mediaLabel = if (preserveSource) resolved.label else MP3_DOWNLOAD_LABEL,
                 streamIdentity = currentStreamIdentity,
                 sponsorSegments = sponsorSegments,
+                chosenVideoId = resolved.chosenVideoId,
                 error = ""
             )
         }
