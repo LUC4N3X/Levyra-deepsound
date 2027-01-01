@@ -87,18 +87,16 @@ class AudioVersionChoicesTest {
     }
 
     @Test
-    fun anEditorialSongThatBecomesItsFallbackFollowsTheChoiceOfThatUpload() {
+    fun anEditorialSongKeepsItsIdentityWhenItsFallbackHasAnotherChoice() {
         val editorial = track().copy(source = "Levyra Editorial Discovery")
+        val fallback = track(id = OLDER).streaming(OLDER)
+        assertEquals(OLDER, rebaseEditorialFallbackSource(editorial, fallback).audioVideoId)
+
         AudioVersionChoices.choose(track(id = OLDER), "thirdCopy01")
+        val played = rebaseEditorialFallbackSource(editorial, fallback).copy(videoUrl = fallback.videoUrl).streaming(OLDER)
 
-        val request = fallbackRequest(editorial, track(id = OLDER))
-        val played = PlaybackSourceIdentity.sourceVideoId(request)
-        val rebased = rebaseEditorialFallbackSource(editorial, request.streaming(played)).streaming(played)
-
-        assertEquals("thirdCopy01", played)
-        assertEquals(OLDER, PlaybackSourceIdentity.catalogVideoId(rebased))
-        assertEquals(played, PlaybackSourceIdentity.sourceVideoId(rebased))
-        assertTrue(AudioVersionChoices.allowsStream(rebased))
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(played))
+        assertTrue(AudioVersionChoices.allowsStream(played))
     }
 
     @Test
@@ -256,7 +254,7 @@ class AudioVersionChoicesTest {
         val refreshed = savedSourceTrack(track(), OLDER, "", isVideoMode = false)
 
         assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(refreshed))
-        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(fallbackRequest(track(), track(id = OLDER))))
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(AudioVersionChoices.standIn(track(id = OLDER))))
         assertEquals("thirdCopy01", PlaybackSourceIdentity.sourceVideoId(track(id = OLDER)))
     }
 
