@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.data
 
+import java.io.IOException
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -24,6 +26,26 @@ class ArtistOfficialVideosTest {
 
         assertEquals(listOf("5NPBIwQyPWE"), repository.officialVideosOf(null, page, "Example Artist").map { it.id })
         assertEquals(emptyList<String>(), repository.officialVideosOf(null, JSONObject(), "Example Artist").map { it.id })
+    }
+
+    @Test
+    fun `a failed full list keeps the page videos and is asked again`() = runBlocking {
+        val more = """{"browseEndpoint":{"browseId":"VLexample","params":"all"}}"""
+        val page = JSONObject(
+            """{"musicCarouselShelfRenderer":{"header":{"musicCarouselShelfBasicHeaderRenderer":{"title":{"runs":[{"text":"Videos"}]},"moreContentButton":{"buttonRenderer":{"navigationEndpoint":$more}}}},"contents":[${card("5NPBIwQyPWE", "Second Song", "OMV")}]}}"""
+        )
+        val list = JSONObject("""{"contents":[${row("dGR65RWwzg8", "First Song", "OMV")}]}""")
+        val answers = ArrayDeque<() -> JSONObject>(listOf({ throw IOException("refused") }, { JSONObject() }, { list }))
+        val videos = suspend {
+            repository.officialMusicVideos("UCexample", "Example Artist") { id, _ ->
+                if (id == "UCexample") page else answers.removeFirst()()
+            }.map { it.id }
+        }
+
+        assertEquals(listOf("5NPBIwQyPWE"), videos())
+        assertEquals(listOf("5NPBIwQyPWE"), videos())
+        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos())
+        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos())
     }
 
     private fun watch(id: String, type: String) =

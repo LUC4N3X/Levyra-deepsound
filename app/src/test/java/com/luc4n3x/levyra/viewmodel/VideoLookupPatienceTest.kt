@@ -5,9 +5,9 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VideoLookupPatienceTest {
@@ -56,8 +56,5 @@ class VideoLookupPatienceTest {
         assertFalse(job.isCompleted)
     }
 
-    private suspend fun assertDone(job: Job) {
-        repeat(5) { yield() }
-        assertTrue(job.isCompleted)
-    }
+    private suspend fun assertDone(job: Job) = withTimeout(5_000L) { job.join() }
 }

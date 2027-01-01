@@ -437,6 +437,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         const val MAX_OTHER_SCRIPT_ARTIST_CANDIDATES = 2
         const val MAX_FALLBACK_PROFILES = 24
         const val MAX_MUSIC_VIDEO_ARTISTS = 16
+        const val MUSIC_VIDEO_LIST_TIMEOUT_MS = 3_000L
         const val AUDIENCE_PREFERENCES_NAME = "levyra_artist_audience_v1"
         const val AUDIENCE_TTL_MS = 24L * 60L * 60L * 1000L
         const val MAX_AUDIENCE_ENTRIES = 240
@@ -619,12 +620,21 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         fetchSongs(ArtistSectionPointer(browseId, ""), artistName, ARTIST_ALL_SONGS_LIMIT, ARTIST_ALL_SONGS_MAX_PAGES, strict = true)
     }
 
-    suspend fun officialMusicVideos(browseId: String, artistName: String): List<Track> = withContext(Dispatchers.IO) {
+    suspend fun officialMusicVideos(browseId: String, artistName: String): List<Track> =
+        officialMusicVideos(browseId, artistName) { id, params -> postBrowse(id, params) }
+
+    internal suspend fun officialMusicVideos(
+        browseId: String,
+        artistName: String,
+        browse: (browseId: String, params: String) -> JSONObject
+    ): List<Track> = withContext(Dispatchers.IO) {
         musicVideoMemory[browseId]?.let { return@withContext it }
-        val page = postBrowse(browseId)
-        val listed = findVideoPointer(page)?.let { pointer -> postBrowse(pointer.browseId, pointer.params) }
-        officialVideosOf(listed, page, artistName).also { videos ->
-            if (videos.isNotEmpty()) musicVideoMemory[browseId] = videos
+        val page = browse(browseId, "")
+        val pointer = findVideoPointer(page)
+        val list = pointer?.let { lookupWithin(MUSIC_VIDEO_LIST_TIMEOUT_MS) { browse(it.browseId, it.params) } }
+        val listAnswered = pointer == null || (list != null && list.length() > 0)
+        officialVideosOf(list, page, artistName).also { videos ->
+            if (videos.isNotEmpty() && listAnswered) musicVideoMemory[browseId] = videos
         }
     }
 
