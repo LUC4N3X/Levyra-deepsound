@@ -69,6 +69,17 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun aStoredStreamOfUnknownOriginIsReusedOnlyForUnchangedSongs() {
+        val stored = track().copy(streamUrl = "https://audio.example/stored", playbackManifest = null)
+        assertTrue(AudioVersionChoices.allowsStream(stored))
+
+        AudioVersionChoices.choose(track(), OLDER)
+        AudioVersionChoices.choose(track(), OFFICIAL)
+        openStore()
+        assertFalse(AudioVersionChoices.allowsStream(stored))
+    }
+
+    @Test
     fun aMissingUploadReturnsToTheOfficialOneUntilItIsPickedAgain() {
         AudioVersionChoices.choose(track(), OLDER)
         AudioVersionChoices.markUnavailable(OLDER)
