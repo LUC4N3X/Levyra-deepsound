@@ -236,6 +236,15 @@ Every feature ships free for Android, Windows, Linux and macOS, with no ads or p
 - [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements behind the AutoEQ preset catalog.
 - [ByeDPI](https://github.com/hufrea/byedpi) and its Android wrapper [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) run the optional local YouTube compatibility mode.
 
+### Third-party services
+
+Thank you to the people who run these services. Levyra is not affiliated with any of them and does not run, host or control them. The FLAC audio comes from these third parties, never from the Levyra project. The [Legal](#legal) section has the details.
+
+- [loudl.top](https://loudl.top), [Arcod](https://arcod.xyz), odskyler and [flac.music.hi.cn](https://flac.music.hi.cn) supply lossless FLAC.
+- [JioSaavn](https://www.jiosaavn.com) supplies the 320 kbps matches.
+- The LyricsPlus mirrors, Binimum and lyrics.ovh add more lyrics sources. Binimum also provides the Apple Music token used for artwork.
+- [Return YouTube Dislike](https://returnyoutubedislikeapi.com) provides dislike counts.
+
 <details>
 <summary>Press & project badges</summary>
 
