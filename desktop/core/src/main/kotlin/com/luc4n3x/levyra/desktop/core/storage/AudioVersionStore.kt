@@ -34,10 +34,10 @@ class AudioVersionStore(
     fun hasChanged(track: Track): Boolean = officialVideoId(track) in choices
 
     fun outdates(track: Track, savedAt: Long): Boolean {
-        choiceFor(track)?.let { return savedAt < it.chosenAt }
+        choiceFor(track)?.let { return savedAt <= it.chosenAt }
         val officialId = officialVideoId(track)
         val official = choices[officialId]?.takeIf { it.videoId == officialId } ?: return false
-        return savedAt in official.firstChosenAt until official.chosenAt
+        return savedAt in official.firstChosenAt..official.chosenAt
     }
 
     @Synchronized
@@ -52,6 +52,14 @@ class AudioVersionStore(
         val updated = kept + (officialId to AudioVersionChoice(videoId, now, previous?.firstChosenAt ?: now))
         store.write(updated)
         choices = updated
+    }
+
+    fun noteDownloaded(track: Track, chosenVideoId: String) {
+        val savedId = savedVideoId(track)
+        if (!hasChanged(track) || chosenVideoId.ifBlank { officialVideoId(track) } == savedId) return
+        val missingSince = unavailableSince[savedId]
+        choose(track, savedId)
+        if (missingSince != null) unavailableSince[savedId] = missingSince
     }
 
     fun markUnavailable(videoId: String) {

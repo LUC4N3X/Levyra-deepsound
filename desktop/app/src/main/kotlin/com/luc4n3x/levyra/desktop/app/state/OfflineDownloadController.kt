@@ -264,6 +264,7 @@ class OfflineDownloadController(
             partialCleanup.join()
             withContext(Dispatchers.IO) {
                 writeResolvedDownload(id, enriched, resolved)
+                noteDownloadedVersion(enriched, resolved)
             }
         } catch (cancellation: CancellationException) {
             val current = jobs[id]
@@ -287,6 +288,14 @@ class OfflineDownloadController(
                     )
                 }
             }
+        }
+    }
+
+    private fun noteDownloadedVersion(track: Track, resolved: ResolvedAudio) {
+        try {
+            audioVersions?.noteDownloaded(track, resolved.chosenVideoId)
+        } catch (error: IOException) {
+            DesktopDiagnostics.background("downloaded audio version", error)
         }
     }
 

@@ -40,10 +40,10 @@ internal object AudioVersionChoices {
 
     fun outdates(track: Track, savedAtMs: Long): Boolean {
         val choices = store ?: return false
-        chosenKey(track)?.let { key -> return savedAtMs < (choices.chosenAt(key) ?: 0L) }
+        chosenKey(track)?.let { key -> return savedAtMs <= (choices.chosenAt(key) ?: 0L) }
         return keysOf(track).any { key ->
             val official = choices.get(key)?.takeIf { isOfficial(track, key, it.videoId) } ?: return@any false
-            savedAtMs in official.firstChosenAt until (choices.chosenAt(key) ?: 0L)
+            savedAtMs in official.firstChosenAt..(choices.chosenAt(key) ?: 0L)
         }
     }
 
@@ -59,6 +59,16 @@ internal object AudioVersionChoices {
             val firstChosenAt = previous?.firstChosenAt?.takeIf { it > 0L } ?: choices.chosenAt(key) ?: 0L
             choices.put(key, VideoSourceChoice(if (picksOfficial && youtubeId.matches(key)) key else videoId, "", firstChosenAt))
         }
+    }
+
+    fun noteDownloaded(track: Track, downloaded: Track) {
+        val servedId = downloaded.playbackManifest?.sourceVideoId ?: return
+        val savedId = savedVideoId(track)
+        val isOfficial = savedId == PlaybackSourceIdentity.catalogVideoId(track)
+        if (servedId == savedId || isOfficial && servedId !in dropped) return
+        val missingSince = unavailableSince[savedId]
+        choose(track, savedId)
+        if (missingSince != null) unavailableSince[savedId] = missingSince
     }
 
     fun markUnavailable(videoId: String) {

@@ -718,9 +718,10 @@ class PlaybackController(
         playerScope.cancel()
     }
 
-    fun restartCurrent(track: Track) {
+    fun restartCurrent(track: Track, versionChanged: Boolean = true) {
         val current = internalState.value
-        if (current.current?.id != track.id) return
+        val playsOlderCopy = playingLibraryTrackId == track.id && playingCopy?.onlyAsFallback == true
+        if (current.current?.id != track.id || !versionChanged && !playsOlderCopy) return
         if (current.playbackRequested) startCurrent(current.positionMs, samePlay = true) else recoveryPending = true
     }
 

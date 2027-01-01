@@ -49,8 +49,8 @@ class AudioVersionStoreTest {
         val store = store()
         assertFalse(store.outdates(song(), 0L))
         store.choose(song(), OLDER)
-        assertTrue(store.outdates(song(), now - 1))
-        assertFalse(store.outdates(song(), now))
+        assertTrue(store.outdates(song(), now))
+        assertFalse(store.outdates(song(), now + 1))
     }
 
     @Test
@@ -70,7 +70,24 @@ class AudioVersionStoreTest {
         }
         val reopened = store()
         assertTrue(reopened.hasChanged(song()))
-        assertEquals(listOf(false, true, true, false), listOf(4_999L, 5_000L, 6_500L, 7_000L).map { reopened.outdates(song(), it) })
+        assertEquals(listOf(false, true, true, false), listOf(4_999L, 5_000L, 7_000L, 7_001L).map { reopened.outdates(song(), it) })
+    }
+
+    @Test
+    fun aDownloadOfAnotherUploadDoesNotCountAsTheChosenOne() {
+        val store = store()
+        store.noteDownloaded(song(), OLDER)
+        assertFalse(store.hasChanged(song()))
+        store.choose(song(), OLDER)
+        now = 8_000L
+        store.noteDownloaded(song(), OLDER)
+        assertFalse(store.outdates(song(), 8_000L))
+        store.noteDownloaded(song(), "")
+        assertTrue(store.outdates(song(), 8_000L))
+        store.markUnavailable(OLDER)
+        store.noteDownloaded(song(), "")
+        assertNull(store.choiceFor(song()))
+        assertEquals(OLDER, store.savedVideoId(song()))
     }
 
     @Test

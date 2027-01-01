@@ -108,6 +108,28 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun aDownloadOfAnotherUploadDoesNotCountAsTheChosenOne() {
+        now = 5_000L
+        AudioVersionChoices.choose(track(), OLDER)
+        now = 8_000L
+        AudioVersionChoices.noteDownloaded(track(), track().streaming(OLDER))
+        assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 8_000L))
+        AudioVersionChoices.noteDownloaded(track(), track().streaming(OFFICIAL))
+        assertTrue(AudioVersionChoices.outdates(track(), savedAtMs = 8_000L))
+        assertEquals(OLDER, AudioVersionChoices.savedVideoId(track()))
+        AudioVersionChoices.markUnavailable(OLDER)
+        AudioVersionChoices.noteDownloaded(track(), track().streaming(OFFICIAL))
+        assertNull(AudioVersionChoices.chosenVideoId(track()))
+
+        AudioVersionChoices.choose(track(), OFFICIAL)
+        now = 9_000L
+        AudioVersionChoices.noteDownloaded(track(), track().streaming(OFFICIAL))
+        assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 9_000L))
+        AudioVersionChoices.noteDownloaded(track(), track().streaming(OLDER))
+        assertTrue(AudioVersionChoices.outdates(track(), savedAtMs = 9_000L))
+    }
+
+    @Test
     fun onlySongsWithASavedChoiceMayReplaceTheirCopy() {
         assertFalse(AudioVersionChoices.hasChanged(track()))
         AudioVersionChoices.choose(track(), OLDER)
@@ -133,8 +155,8 @@ class AudioVersionChoicesTest {
         now = 5_000L
         AudioVersionChoices.choose(track(), OLDER)
 
-        assertTrue(AudioVersionChoices.outdates(track(), savedAtMs = 4_999L))
-        assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 5_000L))
+        assertTrue(AudioVersionChoices.outdates(track(), savedAtMs = 5_000L))
+        assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 5_001L))
     }
 
     @Test
@@ -147,7 +169,7 @@ class AudioVersionChoicesTest {
 
         assertEquals(
             listOf(false, true, true, false),
-            listOf(4_999L, 5_000L, 6_500L, 7_000L).map { AudioVersionChoices.outdates(track(), savedAtMs = it) }
+            listOf(4_999L, 5_000L, 7_000L, 7_001L).map { AudioVersionChoices.outdates(track(), savedAtMs = it) }
         )
     }
 

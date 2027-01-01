@@ -410,6 +410,9 @@ changes.
   `onlyAsFallback`. Android skips it until the stream fails, then
   `streamOrCopy` and `fallsBackToCopy` bring it back. Picking a version clears
   that failure, or the old copy would play instead of the new pick.
+- A download can fall back to the official version or finish after the choice
+  changed. `noteDownloaded` then renews the choice date, so that file counts as
+  an older copy.
 - Going back to the official version keeps a record with `firstChosenAt`. Copies
   saved between that time and the return hold the other audio, older ones are
   still right. Deleting the record would play the wrong download again.

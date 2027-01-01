@@ -7,14 +7,13 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 class AudioVersionControllerTest {
     @get:Rule val temporary = TemporaryFolder()
-    private val restarted = mutableListOf<Track>()
+    private val restarted = mutableListOf<Pair<Track, Boolean>>()
     private val song = Track("official001", "Road", "North Wind", videoUrl = Track.watchUrlOf("official001"))
 
     @Test
@@ -25,7 +24,7 @@ class AudioVersionControllerTest {
         pick(store, "official001")
 
         assertEquals("official001", store().savedVideoId(song))
-        assertTrue(restarted.isEmpty())
+        assertEquals(listOf(song to false), restarted)
     }
 
     @Test
@@ -33,12 +32,12 @@ class AudioVersionControllerTest {
         pick(store(), "olderCopy01")
 
         assertEquals("olderCopy01", store().savedVideoId(song))
-        assertEquals(listOf(song), restarted)
+        assertEquals(listOf(song to true), restarted)
     }
 
     private suspend fun TestScope.pick(store: AudioVersionStore, videoId: String) {
         val before = coroutineContext.job.children.toSet()
-        AudioVersionController(this, { emptyList() }, store, restarted::add).choose(song, videoId)
+        AudioVersionController(this, { emptyList() }, store, { track, changed -> restarted += track to changed }).choose(song, videoId)
         (coroutineContext.job.children.toSet() - before).forEach { it.join() }
     }
 

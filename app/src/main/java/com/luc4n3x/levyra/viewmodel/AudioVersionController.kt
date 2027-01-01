@@ -4,6 +4,7 @@ import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.VideoUploadEvidence
 import com.luc4n3x.levyra.data.locallibrary.eligibleForPreferredLocalAudio
+import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.domain.AudioVersionFinder
 import com.luc4n3x.levyra.domain.AudioVersionRequest
@@ -41,8 +42,8 @@ internal class AudioVersionController(
 
     fun choose(track: Track, videoId: String): Boolean {
         if (state.value.trackId != track.id) return false
-        val alreadyPlaying = PlaybackSourceIdentity.sourceVideoId(track) == videoId
-        if (!alreadyPlaying || AudioVersionChoices.savedVideoId(track) != videoId) AudioVersionChoices.choose(track, videoId)
-        return !alreadyPlaying
+        val alreadyChosen = PlaybackSourceIdentity.sourceVideoId(track) == videoId
+        if (!alreadyChosen || AudioVersionChoices.savedVideoId(track) != videoId) AudioVersionChoices.choose(track, videoId)
+        return !alreadyChosen || AudioVersionChoices.hasChanged(track) && track.isPreferredLocalSubstitute()
     }
 }

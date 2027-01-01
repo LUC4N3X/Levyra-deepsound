@@ -19,7 +19,7 @@ class AudioVersionController(
     private val scope: CoroutineScope,
     searchUploads: suspend (query: String) -> List<AudioVersionUpload>,
     private val choices: AudioVersionStore,
-    private val restart: (Track) -> Unit
+    private val restart: (track: Track, versionChanged: Boolean) -> Unit
 ) {
     private val finder = AudioVersionFinder(scope) { query ->
         try {
@@ -48,8 +48,8 @@ class AudioVersionController(
     )
 
     fun choose(track: Track, videoId: String) {
-        val alreadyPlaying = selectedVideoId(track) == videoId
-        if (alreadyPlaying && choices.savedVideoId(track) == videoId) return
+        val alreadyChosen = selectedVideoId(track) == videoId
+        if (alreadyChosen && choices.savedVideoId(track) == videoId) return restart(track, false)
         scope.launch {
             try {
                 withContext(storage) { choices.choose(track, videoId) }
@@ -57,7 +57,7 @@ class AudioVersionController(
                 DesktopDiagnostics.background("audio version choice", error)
                 return@launch
             }
-            if (!alreadyPlaying) restart(track)
+            restart(track, !alreadyChosen)
         }
     }
 

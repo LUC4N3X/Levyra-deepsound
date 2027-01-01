@@ -390,6 +390,10 @@ class PlaybackRecoveryTest {
                     controller.playTrack(song)
                     runCurrent()
                     assertEquals(if (offline) outdated.url else "https://audio.example/official001", player.playingUrl)
+                    resolver.failure = null
+                    controller.restartCurrent(song, versionChanged = false)
+                    runCurrent()
+                    assertTrue(player.playingUrl.orEmpty().startsWith("https://audio.example/official001"))
                 } finally { controller.shutdown() }
             }
         }
@@ -440,6 +444,7 @@ class PlaybackRecoveryTest {
             player.events.emit(PlayerEvent.TimeChanged(42_000))
             runCurrent()
             controller.restartCurrent(track("two"))
+            controller.restartCurrent(track("one"), versionChanged = false)
             runCurrent()
             assertEquals(1, player.starts.size)
             controller.restartCurrent(track("one"))

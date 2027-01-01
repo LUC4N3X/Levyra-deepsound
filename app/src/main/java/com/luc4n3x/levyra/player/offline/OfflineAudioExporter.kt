@@ -17,6 +17,7 @@ import com.luc4n3x.levyra.data.LyricsMatcher
 import com.luc4n3x.levyra.data.LyricsRepository
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.hqaudio.FlacStreamInfo
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.SponsorBlockRepository
@@ -696,6 +697,7 @@ class OfflineAudioExporter(
                 withContext(NonCancellable) {
                     persistDownload(track, metadataTrack, fileName, stored.uri, embeddedFile.container,
                         embeddedFile.fileMetadataEmbedded, sponsorSegments)
+                    AudioVersionChoices.noteDownloaded(track, playable)
                 }
                 releaseOfflineCacheSeed(playable)
                 Timber.i("Offline export completed: %s", fileName)
@@ -745,6 +747,7 @@ class OfflineAudioExporter(
             val stored = storeFinishedAudio(downloaded.file, track, playable, downloaded.container)
             withContext(NonCancellable) {
                 persistDownload(track, playable, fileName, stored.uri, downloaded.container, embeddedMetadata = false)
+                AudioVersionChoices.noteDownloaded(track, playable)
             }
             reportProgress(100)
             OfflineExportResult(
@@ -1701,7 +1704,7 @@ class OfflineAudioExporter(
         if (!url.isHttps || !GooglevideoMediaNetwork.isGooglevideoHost(url.host) ||
             !LevyraPreferences(context).sponsorBlock()
         ) return ""
-        val videoId = PlaybackSourceIdentity.sourceVideoId(track)
+        val videoId = track.playbackManifest?.sourceVideoId.orEmpty().ifBlank { PlaybackSourceIdentity.sourceVideoId(track) }
         if (videoId.isBlank()) return ""
         return try {
             encodeOfflineSponsorSegments(offlineSponsorBlock.segments(videoId))
