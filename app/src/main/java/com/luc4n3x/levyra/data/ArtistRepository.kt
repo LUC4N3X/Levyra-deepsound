@@ -633,15 +633,17 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val pointer = findVideoPointer(page)
         val list = pointer?.let { lookupWithin(MUSIC_VIDEO_LIST_TIMEOUT_MS) { browse(it.browseId, it.params) } }
         val listAnswered = pointer == null || (list != null && list.length() > 0)
-        officialVideosOf(list, page, artistName).also { videos ->
+        officialVideosOf(list, page, browseId, artistName).also { videos ->
             if (videos.isNotEmpty() && listAnswered) musicVideoMemory[browseId] = videos
         }
     }
 
-    internal fun officialVideosOf(list: JSONObject?, page: JSONObject, artistName: String): List<Track> {
+    internal fun officialVideosOf(list: JSONObject?, page: JSONObject, browseId: String, artistName: String): List<Track> {
         val rows = mutableListOf<JSONObject>()
         collectByKey(list, "musicResponsiveListItemRenderer", rows)
-        return (rows.mapNotNull { row -> music.parseMusicRenderer(row, artistName) } + extractVideos(page, artistName))
+        val cards = listOfNotNull(list, page).flatMap { extractVideos(it, artistName) }
+            .map { video -> video.copy(artistBrowseIds = listOf(browseId)) }
+        return (rows.mapNotNull { row -> music.parseMusicRenderer(row, artistName) } + cards)
             .filter { video -> YoutubeMusicVideoType.isOfficialVideo(video.videoType) }
             .distinctBy { it.id }
     }

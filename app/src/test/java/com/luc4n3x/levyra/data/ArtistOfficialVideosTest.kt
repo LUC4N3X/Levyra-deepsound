@@ -14,7 +14,7 @@ class ArtistOfficialVideosTest {
         val list = JSONObject("""{"contents":[${row("dGR65RWwzg8", "First Song (Official Video)", "OMV")},${row("aaaaaaaaaaa", "Fan edit", "UGC")}]}""")
         val page = JSONObject("""{"contents":[${card("dGR65RWwzg8", "First Song", "OMV")},${card("5NPBIwQyPWE", "Second Song", "OMV")}]}""")
 
-        val videos = repository.officialVideosOf(list, page, "Example Artist")
+        val videos = repository.officialVideosOf(list, page, "UCexample", "Example Artist")
 
         assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos.map { it.id })
         assertEquals("First Song (Official Video)", videos.first().title)
@@ -24,8 +24,19 @@ class ArtistOfficialVideosTest {
     fun `an artist page without the full list still gives its videos`() {
         val page = JSONObject("""{"contents":[${card("5NPBIwQyPWE", "Second Song", "OMV")}]}""")
 
-        assertEquals(listOf("5NPBIwQyPWE"), repository.officialVideosOf(null, page, "Example Artist").map { it.id })
-        assertEquals(emptyList<String>(), repository.officialVideosOf(null, JSONObject(), "Example Artist").map { it.id })
+        assertEquals(listOf("5NPBIwQyPWE"), repository.officialVideosOf(null, page, "UCexample", "Example Artist").map { it.id })
+        assertEquals(emptyList<String>(), repository.officialVideosOf(null, JSONObject(), "UCexample", "Example Artist").map { it.id })
+    }
+
+    @Test
+    fun `videos shown as cards belong to the artist whose page lists them`() {
+        val list = JSONObject("""{"contents":[${card("dGR65RWwzg8", "First Song", "OMV")}]}""")
+        val page = JSONObject("""{"contents":[${card("5NPBIwQyPWE", "Second Song", "OMV")}]}""")
+
+        val videos = repository.officialVideosOf(list, page, "UCexample", "Example Artist")
+
+        assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos.map { it.id })
+        assertEquals(List(2) { listOf("UCexample") }, videos.map { it.artistBrowseIds })
     }
 
     @Test

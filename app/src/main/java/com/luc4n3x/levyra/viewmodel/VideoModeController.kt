@@ -340,7 +340,7 @@ internal class VideoModeController(
                 ).isNotEmpty()
             }
             val artistVideos = async {
-                if (searchesAnswerBeforeArtistPage(watch, searched)) return@async emptyList()
+                if (!allOptions && searchesAnswerBeforeArtistPage(watch, searched)) return@async emptyList()
                 val watchNeeded = track.artistBrowseIds.isEmpty() || watch.isCompleted
                 artistVideoCandidates(track, if (watchNeeded) watch.await()?.trackFor(sourceId) else null)
             }
