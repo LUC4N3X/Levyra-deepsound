@@ -102,7 +102,7 @@ internal fun isEditorialDiscoveryPlayback(track: Track): Boolean =
 
 internal fun rebaseEditorialFallbackSource(original: Track, resolved: Track): Track {
     if (!isEditorialDiscoveryPlayback(original)) return original
-    val resolvedId = PlaybackSourceIdentity.sourceVideoId(resolved)
+    val resolvedId = PlaybackSourceIdentity.catalogVideoId(resolved)
     if (resolvedId.isBlank()) return original
     return original.copy(
         audioVideoId = resolvedId,

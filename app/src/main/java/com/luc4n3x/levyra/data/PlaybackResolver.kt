@@ -228,10 +228,12 @@ internal fun cachedPlaybackFor(requested: Track, cached: Track): Track? = when {
 internal fun savedSourceTrack(track: Track, sourceVideoId: String, sourceVideoUrl: String, isVideoMode: Boolean): Track {
     val unresolved = track.copy(streamUrl = "", videoStreamUrl = "", playbackManifest = null)
     if (sourceVideoId == AudioVersionChoices.chosenVideoId(track)) return unresolved
-    return unresolved.copy(
-        id = sourceVideoId,
-        videoUrl = sourceVideoUrl.ifBlank { "https://www.youtube.com/watch?v=$sourceVideoId" },
-        audioVideoId = if (isVideoMode) track.audioVideoId else sourceVideoId
+    return AudioVersionChoices.standIn(
+        unresolved.copy(
+            id = sourceVideoId,
+            videoUrl = sourceVideoUrl.ifBlank { "https://www.youtube.com/watch?v=$sourceVideoId" },
+            audioVideoId = if (isVideoMode) track.audioVideoId else sourceVideoId
+        )
     )
 }
 
@@ -2752,7 +2754,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         for (candidate in candidates) {
             val localErrors = Collections.synchronizedList(mutableListOf<String>())
-            val resolved = runCatchingPreservingCancellation { resolveCandidate(candidate, localErrors) }.getOrNull()
+            val resolved = runCatchingPreservingCancellation { resolveCandidate(AudioVersionChoices.standIn(candidate), localErrors) }.getOrNull()
             if (resolved != null && !isResolvedPlaybackFallbackDurationCompatible(track, resolved)) {
                 resolutionLog.rejectLastSuccess(resolutionId, "duration_mismatch")
                 errors += "Fallback ${candidate.id}: resolved duration ${resolved.durationMs}ms does not match ${track.durationMs}ms"

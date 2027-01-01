@@ -430,7 +430,8 @@ changes.
 - Both Android stream caches are checked when read, not only when written, since
   a pick can make an entry wrong later. Refreshing an expired stream of the chosen
   upload keeps the song's own ids and address, since the chosen upload can be a
-  song with a choice of its own.
+  song with a choice of its own. Any other upload that replaces a song goes
+  through `AudioVersionChoices.standIn` for the same reason.
 - Upload dates are parsed from English text, so the search must force English.
   Use the plain YouTube video filter, since the YouTube Music one leaves most
   listener uploads out.

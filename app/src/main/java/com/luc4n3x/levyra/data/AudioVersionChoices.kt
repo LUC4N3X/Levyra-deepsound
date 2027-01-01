@@ -11,6 +11,7 @@ internal object AudioVersionChoices {
     private const val PREFERENCES = "levyra_audio_version_choices"
     private const val UNAVAILABLE_MS = 10L * 60L * 1000L
     private const val MAX_DROPPED = 64
+    private const val STAND_IN_SOURCE = "stand_in"
     private val youtubeId = Regex("[A-Za-z0-9_-]{11}")
     private val unavailableSince = ConcurrentHashMap<String, Long>()
 
@@ -31,6 +32,8 @@ internal object AudioVersionChoices {
     }
 
     fun chosenVideoId(track: Track): String? = chosenKey(track)?.let { store?.get(it) }?.videoId
+
+    fun standIn(track: Track): Track = track.copy(source = STAND_IN_SOURCE)
 
     fun savedVideoId(track: Track): String =
         keysOf(track).firstNotNullOfOrNull { store?.get(it)?.videoId } ?: PlaybackSourceIdentity.catalogVideoId(track)
@@ -114,7 +117,8 @@ internal object AudioVersionChoices {
 
     private fun chosenKey(track: Track): String? {
         val choices = store ?: return null
-        if (track.source.equals("Offline", ignoreCase = true) || PlaybackSourceIdentity.playsSelectedVideo(track)) return null
+        if (track.source == STAND_IN_SOURCE || track.source.equals("Offline", ignoreCase = true)) return null
+        if (PlaybackSourceIdentity.playsSelectedVideo(track)) return null
         return keysOf(track).firstOrNull { key -> choices.get(key)?.let { !isOfficial(track, key, it.videoId) && isAvailable(it.videoId) } == true }
     }
 

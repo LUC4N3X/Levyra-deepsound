@@ -219,6 +219,17 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun anUploadStandingInForAnotherSongIgnoresItsOwnChoice() {
+        AudioVersionChoices.choose(track(id = OLDER), "thirdCopy01")
+
+        val refreshed = savedSourceTrack(track(), OLDER, "", isVideoMode = false)
+
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(refreshed))
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(AudioVersionChoices.standIn(track(id = OLDER))))
+        assertEquals("thirdCopy01", PlaybackSourceIdentity.sourceVideoId(track(id = OLDER)))
+    }
+
+    @Test
     fun onlyCopiesSavedBeforeTheChoiceAreOutdated() {
         assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 0L))
         now = 5_000L
