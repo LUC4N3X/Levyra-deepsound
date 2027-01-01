@@ -1156,10 +1156,8 @@ class PlaybackController(
             sponsorSegments.set(savedSegments)
             return
         }
-        val playedVersionId = if (track.isOffline) track.offlineVideoId else playingVersionId
-        val videoId = playedVersionId.ifBlank { Track.videoIdOf(track.videoUrl) }
-        val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
-        if (videoId.isBlank() || !playsYoutubeAudio) return
+        val videoId = sponsorVideoId(track)
+        if (videoId.isBlank()) return
         sponsorSkipTracker.bind(track.id)
         sponsorJob = playerScope.launch {
             val segments = try {
@@ -1174,6 +1172,13 @@ class PlaybackController(
                 sponsorSegments.set(segments)
             }
         }
+    }
+
+    private fun sponsorVideoId(track: Track): String {
+        val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
+        if (!playsYoutubeAudio) return ""
+        val playedVersionId = if (track.isOffline) track.offlineVideoId else playingVersionId
+        return playedVersionId.ifBlank { Track.videoIdOf(track.videoUrl) }
     }
 
     private fun clearSponsorBlockWatch() {
