@@ -44,6 +44,7 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.TimeSource
 
 internal class VideoModeController(
     private val scope: CoroutineScope,
@@ -309,9 +310,11 @@ internal class VideoModeController(
         val queryTitle = videoSourceQueryTitle(track.title)
         val catalogQuery = "$queryTitle ${track.artist}".trim()
         val webQuery = "${track.artist} $queryTitle official video".trim()
+        val limitMs = if (allOptions) VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS else VIDEO_PLAYBACK_LOOKUP_TIMEOUT_MS
+        val startedAt = TimeSource.Monotonic.markNow()
         return coroutineScope {
             val watch = async {
-                lookupWithin(VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS) {
+                lookupWithin(limitMs) {
                     repository.getWatchPlaylist(track, languageCode, limit = 3)
                 }
             }
@@ -353,7 +356,7 @@ internal class VideoModeController(
                 rankVideoPlaybackCandidates(track, watchCandidates).isNotEmpty() || artistVideos.await().isNotEmpty()
             }
             val searchPatience = launch { delay(VIDEO_SEARCH_PATIENCE_MS) }
-            withTimeoutOrNull(if (allOptions) VIDEO_IDENTITY_LOOKUP_TIMEOUT_MS else VIDEO_PLAYBACK_LOOKUP_TIMEOUT_MS) {
+            withTimeoutOrNull(limitMs - startedAt.elapsedNow().inWholeMilliseconds) {
                 if (allOptions) joinAll(searched, artistVideos) else awaitUsefulVideoLookups(trusted, searched, searchPatience)
             }
             listOf(searched, trusted, searchPatience).forEach { it.cancel() }

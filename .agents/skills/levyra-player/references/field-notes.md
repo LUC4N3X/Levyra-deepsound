@@ -456,6 +456,7 @@ changes.
 - The artist page is the source to use then. Its Videos shelf and the full list behind
   it held the official video for 12 of 12 songs tried. It starts only when the searches
   have not answered in 0.6 seconds, and the list is kept for the artist's other songs.
+  Only its first page is read, up to 100 videos.
 - `music/get_queue` gives the type of many songs in one call but no paired video, and
   search suggestions offer wrong uploads.
 - The picker and the recovery from a broken video still wait for every source.
