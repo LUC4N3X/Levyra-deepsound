@@ -99,16 +99,18 @@ class PlaybackConcurrencyTest {
     @Test
     fun lookupTimeoutReleasesBlockedCall() = runBlocking {
         val release = CountDownLatch(1)
+        val entered = AtomicBoolean(false)
         val callCancelled = AtomicBoolean(false)
 
-        val found = withTimeout(5_000L) {
-            lookupWithin(100L) {
+        val found = withTimeout(15_000L) {
+            lookupWithin(1_000L) {
                 withContext(Dispatchers.IO) {
                     watchPlaybackCancellation {
                         callCancelled.set(true)
                         release.countDown()
                     }.use {
-                        release.await(3L, TimeUnit.SECONDS)
+                        entered.set(true)
+                        release.await(10L, TimeUnit.SECONDS)
                         "late"
                     }
                 }
@@ -116,6 +118,7 @@ class PlaybackConcurrencyTest {
         }
 
         assertNull(found)
+        assertTrue(entered.get())
         assertTrue(callCancelled.get())
     }
 

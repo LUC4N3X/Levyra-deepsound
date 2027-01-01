@@ -348,7 +348,7 @@ internal class VideoModeController(
             val primary = watch.await()?.trackFor(sourceId)
             val watchCandidates = listOfNotNull(primary, primary?.counterpart).map { item -> item.asVideoCandidate(track) }
             val trusted = async {
-                findsOfficialVideo(track, watchCandidates) || artistLookup.await().videos.isNotEmpty()
+                findsOfficialVideo(track, watchCandidates) || findsOfficialVideo(track, artistLookup.await().videos)
             }
             val searchPatience = launch { delay(VIDEO_SEARCH_PATIENCE_MS) }
             withTimeoutOrNull(limitMs - startedAt.elapsedNow().inWholeMilliseconds) {
