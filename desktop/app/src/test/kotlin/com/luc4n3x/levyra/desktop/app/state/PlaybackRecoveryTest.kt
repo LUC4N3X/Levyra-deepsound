@@ -377,6 +377,165 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aChosenVersionStreamsBeforeAnOlderCopyAndKeepsItAsFallback() = runTest {
+        val song = track("official001")
+        val outdated = savedCopy.copy(onlyAsFallback = true)
+        for (highestQuality in listOf(null, HighQualityAudioMode.PREFER_320)) {
+            for (offline in listOf(false, true)) {
+                val player = FakePlayer()
+                val resolver = FakeResolver().apply { if (offline) failure = java.io.IOException("offline") }
+                val controller = controller(backgroundScope, player, resolver, findDownload = { outdated },
+                    highestQuality = highestQuality, audioVersions = chosen(song))
+                try {
+                    controller.playTrack(song)
+                    runCurrent()
+                    assertEquals(if (offline) outdated.url else "https://audio.example/official001", player.playingUrl)
+                    resolver.failure = null
+                    controller.restartCurrent(song, versionChanged = false)
+                    runCurrent()
+                    assertTrue(player.playingUrl.orEmpty().startsWith("https://audio.example/official001"))
+                } finally { controller.shutdown() }
+            }
+        }
+    }
+
+    @Test fun aValidLibraryCopyBeatsAnOutdatedDownload() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val outdated = LocalMediaSource("file:///downloads/other.m4a", "AAC", onlyAsFallback = true)
+        val controller = controller(backgroundScope, player, resolver, findDownload = { outdated },
+            findLibraryFile = { savedCopy }, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(savedCopy.url, player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aCopyOfTheChosenVersionBeatsAnOlderOneOfHigherQuality() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val current = LocalMediaSource("file:///downloads/chosen.m4a", "AAC · 128 kbps")
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val controller = controller(backgroundScope, player, resolver, findDownload = { current },
+            findLibraryFile = { savedCopy.copy(onlyAsFallback = true) },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(current.url, player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aChosenVersionAsksForItsOwnSegments() = runTest {
+        val song = track("official001")
+        val requests = mutableListOf<String>()
+        val sponsorBlock = recordingSponsorBlock(requests)
+        runCatching { sponsorBlock.segmentsFor("olderCopy01") }
+        val resolver = FakeResolver().apply { chosenVideoId = "olderCopy01" }
+        val controller = controller(backgroundScope, FakePlayer(), resolver, sponsorBlock = sponsorBlock, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(2, requests.size)
+            assertEquals(requests.first(), requests.last())
+            resolver.chosenVideoId = ""
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(3, requests.size)
+            assertNotEquals(requests.first(), requests.last())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun pickingAVersionRestartsOnlyThePlayingSongWhereItWas() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(42_000))
+            runCurrent()
+            controller.restartCurrent(track("two"))
+            controller.restartCurrent(track("one"), versionChanged = false)
+            runCurrent()
+            assertEquals(1, player.starts.size)
+            controller.restartCurrent(track("one"))
+            runCurrent()
+            assertEquals("https://audio.example/one" to 42_000L, player.starts.last())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aChosenVersionThatCannotPlayGivesWayToTheOfficialOne() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val youtube = FakeResolver()
+        val official = FakeResolver()
+        val versions = chosen(song)
+        val controller = controller(backgroundScope, player, ChosenVersionResolver(youtube, official, versions), audioVersions = versions)
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertEquals("olderCopy01", versions.choiceFor(song)?.videoId)
+            assertEquals(2, youtube.resolved.size)
+            assertTrue(official.resolved.isEmpty())
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertNull(versions.choiceFor(song))
+            assertEquals("olderCopy01", versions.savedVideoId(song))
+            assertEquals(2, youtube.resolved.size)
+            assertEquals(listOf("official001"), official.resolved)
+            assertEquals(3, player.starts.size)
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertEquals("olderCopy01", versions.choiceFor(song)?.videoId)
+            assertEquals(3, player.starts.size)
+            assertNull(player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun pickingTheSameVersionAgainReplacesOnlyTheOfficialFallback() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val controller = controller(backgroundScope, player, resolver, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            resolver.chosenVideoId = "olderCopy01"
+            controller.restartCurrent(song, versionChanged = false)
+            runCurrent()
+            assertEquals(2, player.starts.size)
+            controller.restartCurrent(song, versionChanged = false)
+            runCurrent()
+            assertEquals(2, player.starts.size)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun pickingAVersionWhilePausedWaitsForPlay() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(42_000))
+            runCurrent()
+            controller.pause()
+            controller.restartCurrent(track("one"))
+            runCurrent()
+            assertEquals(PlaybackStatus.PAUSED, controller.state.value.status)
+            assertEquals(1, player.starts.size)
+            controller.play()
+            runCurrent()
+            assertEquals("https://audio.example/one" to 42_000L, player.starts.last())
+            assertEquals(2, player.starts.size)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun aBrokenLibraryCopyLeavesTheDownloadAsFallback() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
@@ -1271,7 +1430,7 @@ class PlaybackRecoveryTest {
     private fun controller(
         scope: kotlinx.coroutines.CoroutineScope,
         player: FakePlayer,
-        resolver: FakeResolver,
+        resolver: StreamResolver,
         paths: AppPaths = AppPaths(temporary.newFolder().toPath()).prepare(),
         findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
         preload: Boolean = false,
@@ -1280,6 +1439,7 @@ class PlaybackRecoveryTest {
         preferOnline: Boolean = false,
         highestQuality: HighQualityAudioMode? = null,
         sponsorBlock: SponsorBlockRepository? = null,
+        audioVersions: AudioVersionStore? = null,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
@@ -1288,8 +1448,12 @@ class PlaybackRecoveryTest {
             highestQuality?.let { mode -> update { it.copy(highestQualityAudio = true, highQualityAudioMode = mode.storageValue) } }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
+            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload,
+            audioVersions = audioVersions, elapsedMillis = elapsedMillis)
     }
+
+    private fun chosen(song: Track) =
+        AudioVersionStore.create(AppPaths(temporary.newFolder().toPath()).prepare()).apply { choose(song, "olderCopy01") }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
         val file = temporary.newFile("Levyra music.wav").toPath()
@@ -1315,6 +1479,7 @@ class PlaybackRecoveryTest {
         var label = "AAC"
         var durationMs: Long? = null
         var providerTrackId = ""
+        var chosenVideoId = ""
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
@@ -1322,7 +1487,7 @@ class PlaybackRecoveryTest {
             failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
             return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist,
-                sourceIdentity = if (track.id == providerTrackId) "provider:${track.id}" else "")
+                sourceIdentity = if (track.id == providerTrackId) "provider:${track.id}" else "", chosenVideoId = chosenVideoId)
         }
         override fun invalidate(track: Track) { invalidations++ }
     }

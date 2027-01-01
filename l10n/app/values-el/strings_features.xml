@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Απόκρυψη από την Αρχική</string>
     <string name="home_playlist_hidden">Κρυφό από την Αρχική</string>
     <string name="home_playlist_show">Εμφάνιση στην Αρχική</string>
+    <string name="audio_versions_title">Άλλες εκδόσεις ήχου</string>
+    <string name="audio_versions_explanation">Ορισμένα τραγούδια στο YouTube αντικαθίστανται από επεξεργασμένη έκδοση. Επιλέξτε άλλη μεταφόρτωση και το Levyra θα τη θυμάται για αυτό το τραγούδι.</string>
+    <string name="audio_versions_official">Επίσημη έκδοση</string>
+    <string name="audio_versions_uncensored">Χωρίς λογοκρισία</string>
+    <string name="audio_versions_empty">Δεν βρέθηκαν άλλες εκδόσεις αυτή τη στιγμή</string>
 </resources>

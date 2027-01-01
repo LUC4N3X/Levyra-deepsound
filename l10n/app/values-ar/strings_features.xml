@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">إخفاء من الرئيسية</string>
     <string name="home_playlist_hidden">مخفي من الرئيسية</string>
     <string name="home_playlist_show">إظهار في الرئيسية</string>
+    <string name="audio_versions_title">إصدارات صوتية أخرى</string>
+    <string name="audio_versions_explanation">تُستبدل بعض الأغاني على YouTube بنسخة معدّلة. اختر تسجيلًا آخر وسيتذكره Levyra لهذه الأغنية.</string>
+    <string name="audio_versions_official">الإصدار الرسمي</string>
+    <string name="audio_versions_uncensored">بدون رقابة</string>
+    <string name="audio_versions_empty">لم يُعثر على إصدارات أخرى الآن</string>
 </resources>

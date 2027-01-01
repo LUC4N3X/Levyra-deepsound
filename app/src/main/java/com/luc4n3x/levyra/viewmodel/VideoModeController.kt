@@ -250,7 +250,7 @@ internal class VideoModeController(
         track.audioVideoId.trim()
             .takeIf(YOUTUBE_PLAYABLE_VIDEO_ID::matches)
             .orEmpty()
-            .ifBlank { PlaybackSourceIdentity.sourceVideoId(track) }
+            .ifBlank { PlaybackSourceIdentity.catalogVideoId(track) }
             .ifBlank { playbackIdentity(track) }
 
     fun videoSourceSeed(track: Track): Track =
@@ -258,12 +258,12 @@ internal class VideoModeController(
 
     private suspend fun videoSourceDiscovery(track: Track, key: String): VideoSourceDiscovery =
         verifiedVideoIdentityCache[key]
-            ?: discoverVideoSources(track, PlaybackSourceIdentity.sourceVideoId(track)).also { found ->
+            ?: discoverVideoSources(track, PlaybackSourceIdentity.catalogVideoId(track)).also { found ->
                 if (found.ranked.isNotEmpty()) verifiedVideoIdentityCache[key] = found
             }
 
     private suspend fun videoPlaybackSources(track: Track, forceDiscovery: Boolean = false): List<Track> {
-        val sourceId = PlaybackSourceIdentity.sourceVideoId(track)
+        val sourceId = PlaybackSourceIdentity.catalogVideoId(track)
         val key = videoSourceKey(track)
         val choice = videoSourceChoices.get(key)
         val ranked = if (choice != null && !forceDiscovery && !verifiedVideoIdentityCache.containsKey(key)) {

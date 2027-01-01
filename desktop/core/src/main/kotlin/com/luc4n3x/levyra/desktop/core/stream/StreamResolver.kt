@@ -17,6 +17,7 @@ data class ResolvedAudio(
     val codec: String = "",
     val offlineAllowed: Boolean = true,
     val sourceIdentity: String = "",
+    val chosenVideoId: String = "",
     val deliveryMethod: com.luc4n3x.levyra.domain.PlaybackDeliveryMethod = com.luc4n3x.levyra.domain.PlaybackDeliveryMethod.PROGRESSIVE
 ) {
     fun isFresh(nowMillis: Long): Boolean = expiresAtMillis <= 0L || nowMillis < expiresAtMillis

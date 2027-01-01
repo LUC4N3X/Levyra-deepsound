@@ -1521,4 +1521,9 @@
     <string name="home_playlist_hide">Hide from Home</string>
     <string name="home_playlist_hidden">Hidden from Home</string>
     <string name="home_playlist_show">Show on Home</string>
+    <string name="audio_versions_title">Other audio versions</string>
+    <string name="audio_versions_explanation">Some songs on YouTube are replaced with an edited version. Pick another upload and Levyra remembers it for this song.</string>
+    <string name="audio_versions_official">Official version</string>
+    <string name="audio_versions_uncensored">Uncensored</string>
+    <string name="audio_versions_empty">No other versions found right now</string>
 </resources>

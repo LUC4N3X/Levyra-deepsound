@@ -392,3 +392,50 @@ changes.
   Offline from downloading the same song again.
 - On desktop the lyrics sit next to the audio as `.lrc`. Never write one beside a
   track with `isLocalFile`, because that folder belongs to the user.
+
+## Other audio versions (2027-01)
+- Some songs are served in a cut version in every catalog, and no region or
+  client returns the original audio for that id. The full version survives only
+  as another upload, so the listener picks it. Never replace one automatically.
+- The saved track keeps its own id, title and cover. On Android
+  `PlaybackSourceIdentity.sourceVideoId` is the only place that applies the
+  choice, and the queue, caches, sponsor segments and downloads read it from
+  there. `catalogVideoId` is the id without the choice.
+- On desktop `ChosenVersionResolver` swaps the address and skips the high quality
+  providers, because they would match the official recording again.
+- A failed upload is set aside for ten minutes, and the choice stays saved. An
+  outage must not count as a failed upload, so both apps undo that unless the
+  official version then resolves.
+- A copy saved before the choice holds the old audio. Desktop marks it
+  `onlyAsFallback`. Android skips it until the stream fails, then
+  `streamOrCopy` and `fallsBackToCopy` bring it back. Picking a version clears
+  that failure, or the old copy would play instead of the new pick.
+- A download can fall back to the official version or finish after the choice
+  changed. `noteDownloaded` then renews the choice date, so that file counts as
+  an older copy.
+- Going back to the official version keeps a record with `firstChosenAt`. Copies
+  saved between that time and the return hold the other audio, older ones are
+  still right. Deleting the record would play the wrong download again.
+- An upload can resolve and still be refused by the player, so the resolver
+  fallback alone is not enough. Android calls `setAsideUnplayable` from both the
+  service and the view model, which see the same error, so it has to answer the
+  same way twice. Desktop sets the upload aside after the second failure.
+- An upload the player refused becomes available again when the official version
+  cannot be resolved either. The desktop player gives no reason for a failure, so
+  desktop also does it when the official version then fails to play.
+- Artist names can be words such as "Live". Skip them only in a credit before a
+  dash, since "Road (Live)" on that artist's channel is still a concert.
+- Spotify rows keep a choice under their own id. Their catalog match must still
+  be resolved, or the picker disappears and the choice cannot be undone.
+- Both Android stream caches are checked when read, not only when written, since
+  a pick can make an entry wrong later. Refreshing an expired stream of the chosen
+  upload keeps the song's own ids and address, since the chosen upload can be a
+  song with a choice of its own. Any other upload that replaces a song goes
+  through `AudioVersionChoices.standIn` for the same reason. An editorial song
+  takes the identity of its fallback only when that upload has no other choice.
+- Upload dates are parsed from English text, so the search must force English.
+  Use the plain YouTube video filter, since the YouTube Music one leaves most
+  listener uploads out.
+- Titles are the only hint about the audio. In a live check of 16 Russian songs,
+  12 had at least one usable upload. "без мата" marks a clean edit and "без РКН"
+  an uncut one.

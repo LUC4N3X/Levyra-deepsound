@@ -7,6 +7,16 @@ import org.junit.Test
 
 class PlaybackFailureClassificationTest {
     @Test
+    fun onlyServiceAndConnectionProblemsCountAsAnOutage() {
+        listOf("503 service unavailable", "rate limit", "connection refused", "request timed out").forEach { message ->
+            assertTrue(message, isOutagePlaybackFailure(classifyPlaybackFailureReason(message)))
+        }
+        listOf("malformed container", "unsupported format", "403 forbidden", "404 not found").forEach { message ->
+            assertFalse(message, isOutagePlaybackFailure(classifyPlaybackFailureReason(message)))
+        }
+    }
+
+    @Test
     fun antiBotAndSignInChallengesTriggerLoginRequiredRecovery() {
         val messages = listOf(
             "Sign in to confirm you're not a bot",

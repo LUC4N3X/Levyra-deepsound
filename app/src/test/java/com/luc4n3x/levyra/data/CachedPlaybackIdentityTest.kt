@@ -16,7 +16,7 @@ class CachedPlaybackIdentityTest {
             durationMs = 241_000L
         )
 
-        val playable = cachedPlaybackFor(requested, stored)
+        val playable = checkNotNull(cachedPlaybackFor(requested, stored))
 
         assertEquals(requested.id, playable.id)
         assertEquals(requested.title, playable.title)

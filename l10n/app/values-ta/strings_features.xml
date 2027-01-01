@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">முகப்பிலிருந்து மறை</string>
     <string name="home_playlist_hidden">முகப்பிலிருந்து மறைக்கப்பட்டது</string>
     <string name="home_playlist_show">முகப்பில் காட்டு</string>
+    <string name="audio_versions_title">பிற ஆடியோ பதிப்புகள்</string>
+    <string name="audio_versions_explanation">YouTube-இல் சில பாடல்கள் திருத்தப்பட்ட பதிப்பால் மாற்றப்படுகின்றன. வேறொரு பதிவேற்றத்தைத் தேர்ந்தெடுங்கள், இந்தப் பாடலுக்கு Levyra அதை நினைவில் வைத்திருக்கும்.</string>
+    <string name="audio_versions_official">அதிகாரப்பூர்வ பதிப்பு</string>
+    <string name="audio_versions_uncensored">தணிக்கை செய்யப்படாதது</string>
+    <string name="audio_versions_empty">தற்போது வேறு பதிப்புகள் எதுவும் கிடைக்கவில்லை</string>
 </resources>

@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Peida avalehelt</string>
     <string name="home_playlist_hidden">Avalehelt peidetud</string>
     <string name="home_playlist_show">Näita avalehel</string>
+    <string name="audio_versions_title">Teised heliversioonid</string>
+    <string name="audio_versions_explanation">Mõned laulud asendatakse YouTube\'is muudetud versiooniga. Vali mõni teine üleslaadimine ja Levyra jätab selle laulu jaoks meelde.</string>
+    <string name="audio_versions_official">Ametlik versioon</string>
+    <string name="audio_versions_uncensored">Tsenseerimata</string>
+    <string name="audio_versions_empty">Praegu teisi versioone ei leitud</string>
 </resources>

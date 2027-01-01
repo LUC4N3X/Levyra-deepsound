@@ -80,6 +80,7 @@ import com.luc4n3x.levyra.automix.plan.TransitionStyle
 import com.luc4n3x.levyra.automix.analysis.TrackAnalysis
 import com.luc4n3x.levyra.automix.render.MixRenderer
 import com.luc4n3x.levyra.data.FavoritesStore
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.ExcludedArtistsStore
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
@@ -4145,8 +4146,9 @@ class PlaybackService : MediaLibraryService() {
         if (streamedAudioTrack() == null) return abandonUnrecoverableTrack()
         val request = captureRecoveryRequest()
         serviceScope.launch {
-            val replaceable = streamFallsBackToCopy()
+            val copyReady = streamFallsBackToCopy()
             if (!isRecoveryRequestCurrent(request)) return@launch
+            val replaceable = copyReady || streamedAudioTrack()?.let(AudioVersionChoices::setAsideUnplayable) == true
             if (replaceable) scheduleServiceRecovery(error) else abandonUnrecoverableTrack()
         }
     }
@@ -4155,9 +4157,9 @@ class PlaybackService : MediaLibraryService() {
         streamedAudioTrack()?.let { PreferredLocalAudio.get(this).fallsBackToCopy(it) } == true
 
     private fun streamedAudioTrack(): Track? {
-        if (!PreferredLocalAudio.get(this).streamMayReplaceCopy() || isCurrentPlaybackLocal()) return null
+        if (isCurrentPlaybackLocal()) return null
         if (mediaSession?.player?.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) return null
-        return queueEngine.state.value.currentTrack
+        return queueEngine.state.value.currentTrack?.takeIf { PreferredLocalAudio.get(this).streamMayReplaceCopy(it) }
     }
 
     private fun abandonUnrecoverableTrack() {

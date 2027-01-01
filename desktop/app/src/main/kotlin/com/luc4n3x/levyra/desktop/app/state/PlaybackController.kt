@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.reasonFor
 import com.luc4n3x.levyra.domain.AudioQualityTier
@@ -108,6 +109,7 @@ class PlaybackController(
     private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
     private val findDownload: suspend (Track) -> LocalMediaSource? = { null },
     private val contentFilter: ContentFilterStore? = null,
+    private val audioVersions: AudioVersionStore? = null,
     elapsedMillis: () -> Long = { System.nanoTime() / 1_000_000L }
 ) {
     private val internalState = MutableStateFlow(
@@ -144,9 +146,11 @@ class PlaybackController(
     private var preparedStreamLabel: String = ""
     private var preparedCopy: LocalMediaSource? = null
     private var preparedFromProvider = false
+    private var preparedVersionId = ""
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var playingCopy: LocalMediaSource? = null
     @Volatile private var playingFromProvider = false
+    @Volatile private var playingVersionId = ""
     @Volatile private var rejectedLibraryTrackId = ""
     @Volatile private var rejectedCopyUrl = ""
     @Volatile private var failedStreamTrackId = ""
@@ -714,6 +718,17 @@ class PlaybackController(
         playerScope.cancel()
     }
 
+    fun restartCurrent(track: Track, versionChanged: Boolean = true) {
+        val current = internalState.value
+        val playsAnotherVersion = if (playingLibraryTrackId == track.id) {
+            playingCopy?.onlyAsFallback == true
+        } else {
+            playingVersionId != audioVersions?.choiceFor(track)?.videoId.orEmpty()
+        }
+        if (current.current?.id != track.id || !versionChanged && !playsAnotherVersion) return
+        if (current.playbackRequested) startCurrent(current.positionMs, samePlay = true) else recoveryPending = true
+    }
+
     private fun startCurrent(startAtMs: Long, recovering: Boolean = false, samePlay: Boolean = recovering) {
         val track = internalState.value.queue.current ?: return
         val generation = playbackGeneration.incrementAndGet()
@@ -798,18 +813,20 @@ class PlaybackController(
 
     private suspend fun findSavedCopy(track: Track, settings: DesktopSettings, brokenCopyUrl: String = ""): LocalMediaSource? {
         if (track.isOffline || track.live) return null
-        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio) {
+        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio || audioVersions?.hasChanged(track) == true) {
             findDownload(track)?.takeIf { it.url != brokenCopyUrl }
         } else {
             null
         }
-        if (download != null && !settings.highestQualityAudio) return download
+        if (download != null && !download.onlyAsFallback && !settings.highestQualityAudio) return download
         val libraryFile = findLibraryFile(track)?.takeIf { it.url != brokenCopyUrl }
-        return listOfNotNull(download, libraryFile).maxByOrNull { copyTier(it, track.durationMs) }
+        return listOfNotNull(download, libraryFile)
+            .maxWithOrNull(compareBy({ !it.onlyAsFallback }, { copyTier(it, track.durationMs) }))
     }
 
     private fun copyPlaysFirst(track: Track, copy: LocalMediaSource, settings: DesktopSettings): Boolean = when {
         failedStreamTrackId == track.id -> true
+        copy.onlyAsFallback -> false
         settings.highestQualityAudio -> copyTier(copy, track.durationMs) >= expectedStreamTier(
             dataSaver = settings.audioQuality == AudioQuality.LOW,
             mode = HighQualityAudioMode.fromStorage(settings.highQualityAudioMode)
@@ -823,7 +840,7 @@ class PlaybackController(
         resolved: ResolvedAudio,
         settings: DesktopSettings
     ): Boolean {
-        if (!settings.highestQualityAudio) return false
+        if (!settings.highestQualityAudio || copy.onlyAsFallback) return false
         val streamTier = audioQualityTier(resolved.label) ?: return false
         val durationMs = if (track.durationMs > 0L) track.durationMs else resolved.durationMs
         return copyTier(copy, durationMs) >= streamTier
@@ -973,6 +990,7 @@ class PlaybackController(
         )
         updateTrackMetadata(enriched)
         playingFromProvider = resolved.sourceIdentity.isNotBlank()
+        playingVersionId = resolved.chosenVideoId
         startSponsorBlockWatch(enriched)
         activePlayer.play(resolved.url, startAtMs)
         val current = internalState.value
@@ -1142,9 +1160,8 @@ class PlaybackController(
             sponsorSegments.set(savedSegments)
             return
         }
-        val videoId = Track.videoIdOf(track.videoUrl)
-        val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
-        if (videoId.isBlank() || !playsYoutubeAudio) return
+        val videoId = sponsorVideoId(track)
+        if (videoId.isBlank()) return
         sponsorSkipTracker.bind(track.id)
         sponsorJob = playerScope.launch {
             val segments = try {
@@ -1159,6 +1176,13 @@ class PlaybackController(
                 sponsorSegments.set(segments)
             }
         }
+    }
+
+    private fun sponsorVideoId(track: Track): String {
+        val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
+        if (!playsYoutubeAudio) return ""
+        val playedVersionId = if (track.isOffline) track.offlineVideoId else playingVersionId
+        return playedVersionId.ifBlank { Track.videoIdOf(track.videoUrl) }
     }
 
     private fun clearSponsorBlockWatch() {
@@ -1253,6 +1277,7 @@ class PlaybackController(
                     preparedStreamLabel = source.label
                     preparedCopy = source.savedCopy
                     preparedFromProvider = source.fromProvider
+                    preparedVersionId = source.chosenVideoId
                     true
                 }
             }
@@ -1278,7 +1303,8 @@ class PlaybackController(
         val label: String,
         val track: Track,
         val savedCopy: LocalMediaSource? = null,
-        val fromProvider: Boolean = false
+        val fromProvider: Boolean = false,
+        val chosenVideoId: String = ""
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
@@ -1305,7 +1331,13 @@ class PlaybackController(
             artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
             durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
         )
-        return CompanionSource(resolved.url, resolved.label, enriched, fromProvider = resolved.sourceIdentity.isNotBlank())
+        return CompanionSource(
+            resolved.url,
+            resolved.label,
+            enriched,
+            fromProvider = resolved.sourceIdentity.isNotBlank(),
+            chosenVideoId = resolved.chosenVideoId
+        )
     }
 
     private suspend fun resolveHandoffTrack(next: Track): Track? {
@@ -1481,6 +1513,7 @@ class PlaybackController(
             playingLibraryTrackId = if (preparedCopy != null) candidate.current?.id.orEmpty() else ""
             playingCopy = preparedCopy
             playingFromProvider = preparedFromProvider
+            playingVersionId = preparedVersionId
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
@@ -1788,13 +1821,20 @@ class PlaybackController(
             startCurrent(internalState.value.positionMs, recovering = true)
             return
         }
-        if (retriedTrackId != track.id) {
+        if (retriedTrackId != track.id || leavesUnplayableVersion(track)) {
             retriedTrackId = track.id
             restartAfterStreamFailure(track)
             return
         }
+        audioVersions?.clearUnavailable(track)
         messageFlow.tryEmit(reason)
         skipAfterFailure(track)
+    }
+
+    private fun leavesUnplayableVersion(track: Track): Boolean {
+        if (audioVersions == null || track.isOffline || playingVersionId.isBlank()) return false
+        audioVersions.markUnavailable(playingVersionId)
+        return true
     }
 
     private fun startOutputDeviceWatch() {

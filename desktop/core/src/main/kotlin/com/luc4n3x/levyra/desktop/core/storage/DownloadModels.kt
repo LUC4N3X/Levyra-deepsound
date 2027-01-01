@@ -38,7 +38,8 @@ data class DownloadRecord(
     val error: String = "",
     val createdAt: Long = 0L,
     val updatedAt: Long = 0L,
-    val sponsorSegments: List<SponsorSegment> = emptyList()
+    val sponsorSegments: List<SponsorSegment> = emptyList(),
+    val chosenVideoId: String = ""
 ) {
     val progress: Float
         get() = if (totalBytes > 0L) {
@@ -65,7 +66,8 @@ data class DownloadRecord(
     fun playableTrack(): Track = track.copy(
         offlinePath = filePath,
         offlineMediaLabel = playableLabel,
-        offlineSponsorSegments = sponsorSegments
+        offlineSponsorSegments = sponsorSegments,
+        offlineVideoId = chosenVideoId
     )
 }
 

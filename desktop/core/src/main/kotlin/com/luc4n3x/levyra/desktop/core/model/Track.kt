@@ -21,7 +21,8 @@ data class Track(
     val viewCount: Long = 0L,
     val offlineSponsorSegments: List<SponsorSegment> = emptyList(),
     val genre: String = "",
-    val artistUrl: String = ""
+    val artistUrl: String = "",
+    val offlineVideoId: String = ""
 ) {
     val hasArtwork: Boolean get() = artworkUrl.isNotBlank()
     val isOffline: Boolean get() = offlinePath.isNotBlank()
@@ -29,7 +30,7 @@ data class Track(
     val isLocalFile: Boolean get() = offlinePath.isNotBlank() && videoUrl.isBlank()
 
     fun asLibraryEntry(): Track =
-        if (isLocalFile) this else copy(offlinePath = "", offlineMediaLabel = "", offlineSponsorSegments = emptyList())
+        if (isLocalFile) this else copy(offlinePath = "", offlineMediaLabel = "", offlineSponsorSegments = emptyList(), offlineVideoId = "")
 
     val displaySubtitle: String
         get() = listOf(artist, album).filter { it.isNotBlank() }.joinToString(" · ")

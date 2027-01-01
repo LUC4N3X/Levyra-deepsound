@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.room.InvalidationTracker
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
@@ -52,7 +53,7 @@ class PreferredLocalAudio private constructor(context: Context) {
     private val generation = AtomicLong()
     private val libraryRefreshRequested = AtomicBoolean(false)
     private val observerRegistered = AtomicBoolean(false)
-    private val decisions = ConcurrentHashMap<String, List<String>>()
+    private val decisions = ConcurrentHashMap<String, Map<String, Long>>()
     private val unreadableUris: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val failedStreams = RecentStreamFailures(SystemClock::elapsedRealtime)
     private val requestedIds = ConcurrentHashMap<String, String>()
@@ -77,6 +78,10 @@ class PreferredLocalAudio private constructor(context: Context) {
 
     fun streamMayReplaceCopy(): Boolean = prefersOnline() || prefersHighestQuality()
 
+    fun streamMayReplaceCopy(track: Track): Boolean = streamMayReplaceCopy() || AudioVersionChoices.hasChanged(track)
+
+    fun forgetStreamFailure(track: Track) = failedStreams.forget(track.id)
+
     fun setPrefersHighestQuality(value: Boolean) {
         preferences.setHighestQualityAudio(value)
         PlaybackService.clearPreparedQueueNext()
@@ -94,8 +99,9 @@ class PreferredLocalAudio private constructor(context: Context) {
         else track.withoutPreferredLocalStream()
 
     suspend fun streamOrCopy(track: Track, isVideoMode: Boolean = false, resolve: suspend () -> Track): Track {
-        if (isVideoMode || isCasting() || !streamsFirst(track)) return resolve()
-        val copy = copyOf(track.withoutPreferredLocalStream()) ?: return resolve()
+        if (isVideoMode || isCasting()) return resolve()
+        if (!streamsFirst(track) && !AudioVersionChoices.hasChanged(track)) return resolve()
+        val copy = copyOf(track.withoutPreferredLocalStream(), includeOutdated = true) ?: return resolve()
         streamWithin(STREAM_WAIT_MS, resolve)?.let { return acceptStream(track, it) }
         failedStreams.note(track.id)
         return copy
@@ -116,13 +122,13 @@ class PreferredLocalAudio private constructor(context: Context) {
     }
 
     private fun rememberRequested(requested: Track, streamed: Track) {
-        if (!streamMayReplaceCopy() || requested.id == streamed.id) return
+        if (!streamMayReplaceCopy(requested) || requested.id == streamed.id) return
         if (requestedIds.size >= MAX_DECISIONS) requestedIds.clear()
         requestedIds[streamed.id] = requested.id
     }
 
     suspend fun fallsBackToCopy(track: Track): Boolean {
-        if (!streamMayReplaceCopy() || isCasting()) return false
+        if (!streamMayReplaceCopy(track) || isCasting()) return false
         failedStreams.note(track.id)
         return playableMatch(track) != null
     }
@@ -161,12 +167,17 @@ class PreferredLocalAudio private constructor(context: Context) {
         return if (streamsFirst(online)) null else copyOf(online)
     }
 
-    private suspend fun copyOf(online: Track): Track? {
+    fun copyIsOutdated(track: Track, savedAtMs: Long): Boolean =
+        AudioVersionChoices.outdates(track, savedAtMs) && !LocalModePolicy.isEnabled() &&
+            track.id !in failedStreams && hasInternetCapableNetwork()
+
+    private suspend fun copyOf(online: Track, includeOutdated: Boolean = false): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
-            val downloaded = downloadedCopy(online) ?: requestedCopy(online)
+            val downloaded = downloadedCopy(online, includeOutdated = includeOutdated) ?: requestedCopy(online, includeOutdated)
             if (downloaded != null && !prefersHighestQuality()) return@withContext downloaded
-            val library = runCatchingPreservingCancellation { localTrackFor(online) }
+            if (!includeOutdated && copyIsOutdated(online, savedAtMs = 0L)) return@withContext downloaded
+            val library = runCatchingPreservingCancellation { localTrackFor(online, includeOutdated) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
             listOfNotNull(downloaded, library).maxByOrNull { copyTier(it) }
@@ -188,33 +199,37 @@ class PreferredLocalAudio private constructor(context: Context) {
             .onFailure { Timber.w(it, "Preferred local audio index unavailable") }
     }
 
-    private suspend fun requestedCopy(track: Track): Track? =
-        requestedIds[track.id]?.let { downloadedCopy(track, downloadId = it) }
+    private suspend fun requestedCopy(track: Track, includeOutdated: Boolean): Track? =
+        requestedIds[track.id]?.let { downloadedCopy(track, downloadId = it, includeOutdated = includeOutdated) }
 
-    private suspend fun downloadedCopy(track: Track, downloadId: String = track.id): Track? {
+    private suspend fun downloadedCopy(track: Track, downloadId: String = track.id, includeOutdated: Boolean = false): Track? {
         if (downloadId.isBlank()) return null
         val download = runCatchingPreservingCancellation { database.downloadedTracksDao().byTrackId(downloadId) }
             .onFailure { Timber.w(it, "Download lookup failed") }
             .getOrNull() ?: return null
         val uri = download.uri.trim()
         if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null
+        if (!includeOutdated && copyIsOutdated(track, download.savedAt)) return null
         return track.copy(durationMs = track.durationMs.takeIf { it > 0L } ?: download.durationMs)
             .withPreferredLocalStream(uri)
     }
 
-    private suspend fun localTrackFor(track: Track): Track? {
+    private suspend fun localTrackFor(track: Track, includeOutdated: Boolean): Track? {
         if (!enabled() || !hasPermission()) return null
         observeLibraryChanges()
         refreshLibraryOnce()
         val key = decisionKey(track)
-        val uris = decisions[key] ?: run {
+        val addedAtByUri = decisions[key] ?: run {
             val observed = generation.get()
-            val found = currentIndex().find(track).map { it.contentUri }
+            val found = currentIndex().find(track).associate { it.contentUri to it.dateAddedMs }
             if (decisions.size >= MAX_DECISIONS) decisions.clear()
             if (observed == generation.get()) decisions[key] = found
             found
         }
-        val playable = uris.firstOrNull { it !in rejectedLocalStreams && it !in unreadableUris && readable(it) } ?: return null
+        val playable = addedAtByUri.entries.firstOrNull { (uri, addedAtMs) ->
+            uri !in rejectedLocalStreams && uri !in unreadableUris &&
+                (includeOutdated || !copyIsOutdated(track, addedAtMs)) && readable(uri)
+        }?.key ?: return null
         return track.withPreferredLocalStream(playable)
     }
 
@@ -288,6 +303,10 @@ internal class RecentStreamFailures(private val elapsedMs: () -> Long) {
         failedAt[trackId] = elapsedMs()
     }
 
+    fun forget(trackId: String) {
+        failedAt.remove(trackId)
+    }
+
     operator fun contains(trackId: String): Boolean = failedAt[trackId]?.let { !expired(it) } ?: false
 
     private fun expired(at: Long): Boolean = elapsedMs() - at >= STREAM_FAILURE_WINDOW_MS
@@ -353,7 +372,10 @@ internal fun Track.withPreferredLocalStream(uri: String): Track {
 }
 
 fun Track.withoutPreferredLocalStream(): Track =
-    if (isPreferredLocalSubstitute() || isRestoredLosslessManifest() || hasExpiredAlternativeStream()) {
+    if (
+        isPreferredLocalSubstitute() || isRestoredLosslessManifest() || hasExpiredAlternativeStream() ||
+        !AudioVersionChoices.allowsStream(this)
+    ) {
         copy(streamUrl = "", videoStreamUrl = "")
     } else {
         this

@@ -702,6 +702,9 @@ class PlayerViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::pla
     val videoSources: StateFlow<VideoSourceUiState> get() = root.videoSources
     fun loadVideoSources() = root.loadVideoSources()
     fun selectVideoSource(videoId: String) = root.selectVideoSource(videoId)
+    val audioVersions: StateFlow<com.luc4n3x.levyra.domain.AudioVersionUiState> get() = root.audioVersions
+    fun loadAudioVersions() = root.loadAudioVersions()
+    fun selectAudioVersion(videoId: String) = root.selectAudioVersion(videoId)
     fun setTemporaryPlaybackSpeed(value: Float) = root.setTemporaryPlaybackSpeed(value)
     fun setPlayerVisualMode(mode: PlayerVisualMode) = root.setPlayerVisualMode(mode)
     fun setPlayerBackground(mode: PlayerBackgroundMode) = root.setPlayerBackground(mode)

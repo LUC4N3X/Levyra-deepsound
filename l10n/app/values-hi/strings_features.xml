@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">होम से छिपाएं</string>
     <string name="home_playlist_hidden">होम से छिपाया गया</string>
     <string name="home_playlist_show">होम पर दिखाएं</string>
+    <string name="audio_versions_title">अन्य ऑडियो वर्शन</string>
+    <string name="audio_versions_explanation">YouTube पर कुछ गानों की जगह संपादित वर्शन लगा दिया जाता है। कोई दूसरा अपलोड चुनें और Levyra इस गाने के लिए उसे याद रखेगा।</string>
+    <string name="audio_versions_official">आधिकारिक वर्शन</string>
+    <string name="audio_versions_uncensored">बिना सेंसर</string>
+    <string name="audio_versions_empty">अभी कोई दूसरा वर्शन नहीं मिला</string>
 </resources>

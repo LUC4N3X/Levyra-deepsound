@@ -79,7 +79,10 @@ import com.luc4n3x.levyra.player.GentleWakeScheduler
 import com.luc4n3x.levyra.player.MotionGestureController
 import com.luc4n3x.levyra.domain.SmartAudioProfile
 import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
+import com.luc4n3x.levyra.data.AudioVersionChoices
+import com.luc4n3x.levyra.data.isOutagePlaybackFailure
 import com.luc4n3x.levyra.data.PlaybackResolver
+import com.luc4n3x.levyra.data.classifyPlaybackFailureReason
 import com.luc4n3x.levyra.data.NewPipeRuntime
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.SPOTIFY_CLIP_ID_PREFIX
@@ -168,6 +171,7 @@ import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferSettings
 import com.luc4n3x.levyra.domain.queuePrefetchAllowed
 import com.luc4n3x.levyra.domain.ReplayGainMode
+import com.luc4n3x.levyra.domain.AudioVersionUiState
 import com.luc4n3x.levyra.domain.AutoEqCatalogEntry
 import com.luc4n3x.levyra.domain.AutoEqImporter
 import com.luc4n3x.levyra.domain.OrbitLayout
@@ -790,6 +794,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     val relayState: StateFlow<RelayState> = relaySession.state
     private var networkTestJob: Job? = null
     private var playJob: Job? = null
+    private var resolvingToPlay = false
     private var liveRadioSkipJob: Job? = null
     private var modeSwitchJob: Job? = null
     private var audioModeOrigin: Track? = null
@@ -811,6 +816,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         audioModeOrigin = { audioModeOrigin }
     )
     val videoSources: StateFlow<VideoSourceUiState> = videoController.videoSources
+    private val audioVersionController = AudioVersionController(viewModelScope) { query ->
+        repository.searchYoutubeVideoEvidence(query, AUDIO_VERSION_SEARCH_LIMIT, languageCode = "en")
+    }
+    val audioVersions: StateFlow<AudioVersionUiState> = audioVersionController.state
     private var youtubeEngagementJob: Job? = null
     private var youtubeDislikeJob: Job? = null
     private val youtubeEngagementGeneration = AtomicLong(0L)
@@ -1737,7 +1746,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 viewModelScope.launch {
                     val copyReady = preferredLocalAudio.fallsBackToCopy(current)
                     if (requestId != playRequestId) return@launch
-                    if (copyReady) {
+                    if (copyReady || leavesUnplayableVersion(current, errorMsg)) {
                         restartFromOtherSource(current, _state.value.positionMs, playbackIntended)
                     } else {
                         publishPlayerError(current, errorMsg)
@@ -3034,7 +3043,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
-        !videoMode && preferredLocalAudio.streamMayReplaceCopy() && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+        !videoMode && preferredLocalAudio.streamMayReplaceCopy(track) && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+
+    private fun leavesUnplayableVersion(track: Track, errorMessage: String): Boolean =
+        !isOutagePlaybackFailure(classifyPlaybackFailureReason(errorMessage)) && AudioVersionChoices.setAsideUnplayable(track)
 
     private fun recoverPlaybackStream(
         failedTrack: Track,
@@ -7251,6 +7263,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         val holdPaused = startPaused || filteredStart
+        resolvingToPlay = !holdPaused
         pendingResumeJob?.cancel()
         pendingResumeJob = null
         streamTransitionId++
@@ -7397,7 +7410,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
-        (if (preferredLocalAudio.streamMayReplaceCopy() && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
+        (if (preferredLocalAudio.streamMayReplaceCopy(track) && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
             ?: resolver.cached(selectedTrack, videoMode)?.let { if (videoMode) it else preferredLocalAudio.acceptStream(track, it) }
 
@@ -7488,6 +7501,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             runCatching { downloadedTracksDao.byTrackId(track.id) }.getOrNull()
         } ?: return null
         if (entity.uri.isBlank() || isRejectedPreferredLocalStream(entity.uri.trim())) return null
+        if (preferredLocalAudio.copyIsOutdated(track, entity.savedAt)) return null
         val uri = android.net.Uri.parse(entity.uri)
         val readable = withContext(Dispatchers.IO) {
             runCatching {
@@ -8095,6 +8109,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun restartFromOtherSource(track: Track, positionMs: Long, playWhenReady: Boolean) {
         rejectPreferredLocalStream(track.streamUrl)
+        restartAt(track, positionMs, playWhenReady)
+    }
+
+    private fun restartAt(track: Track, positionMs: Long, playWhenReady: Boolean) {
         pendingSeekMs = positionMs.coerceAtLeast(0L)
         startResolve(
             track.withoutPreferredLocalStream(),
@@ -9222,6 +9240,19 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     fun loadVideoSources() = videoController.loadVideoSources()
 
+    fun loadAudioVersions() {
+        _state.value.currentTrack?.takeIf(::offersAudioVersions)?.let(audioVersionController::load)
+    }
+
+    fun selectAudioVersion(videoId: String) {
+        val track = _state.value.currentTrack ?: return
+        if (_state.value.isVideoMode || !offersAudioVersions(track) || !audioVersionController.choose(track, videoId)) return
+        preferredLocalAudio.forgetStreamFailure(track)
+        PlaybackService.clearPreparedQueueNext()
+        val startsSoon = _state.value.isResolving && playJob?.isActive == true && resolvingToPlay
+        restartAt(track, livePlaybackPositionMs(), startsSoon || player.playWhenReady)
+    }
+
     fun selectVideoSource(videoId: String) {
         val snapshot = _state.value
         val track = snapshot.currentTrack ?: return
@@ -9231,7 +9262,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val key = videoController.videoSourceKey(seed)
         if (key != videoController.videoSourcesState.value.trackKey) return
         val candidate = videoController.verifiedVideoIdentityCache[key]?.ranked?.firstOrNull { videoCandidateId(it) == videoId } ?: return
-        val sourceTrack = seed.withVerifiedVideoCandidate(candidate, PlaybackSourceIdentity.sourceVideoId(seed)) ?: return
+        val sourceTrack = seed.withVerifiedVideoCandidate(candidate, PlaybackSourceIdentity.catalogVideoId(seed)) ?: return
         val transitionId = ++streamTransitionId
         streamRecoveryJob?.cancel()
         modeSwitchJob?.cancel()
@@ -9665,6 +9696,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         private const val CHART_WARMUP_COMPACT_HEAP_MB = 192
         private const val CHART_ARTWORK_BATCH_SIZE = 10
         private const val CATALOG_ART_TRACK_LOOKUP_TIMEOUT_MS = 2_500L
+        private const val AUDIO_VERSION_SEARCH_LIMIT = 20
         private const val HOME_ALBUM_SEED_LIMIT = 16
         private const val FRESH_APPLE_ARTWORK_LIMIT = 21
         const val PULSE_REFRESH_THROTTLE_MS = 5_000L

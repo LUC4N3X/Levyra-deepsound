@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Sembunyikan dari Laman Utama</string>
     <string name="home_playlist_hidden">Disembunyikan dari Laman Utama</string>
     <string name="home_playlist_show">Tunjukkan di Laman Utama</string>
+    <string name="audio_versions_title">Versi audio lain</string>
+    <string name="audio_versions_explanation">Sesetengah lagu di YouTube digantikan dengan versi yang disunting. Pilih muat naik lain dan Levyra akan mengingatinya untuk lagu ini.</string>
+    <string name="audio_versions_official">Versi rasmi</string>
+    <string name="audio_versions_uncensored">Tanpa tapisan</string>
+    <string name="audio_versions_empty">Tiada versi lain ditemui buat masa ini</string>
 </resources>

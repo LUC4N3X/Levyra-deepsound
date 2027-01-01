@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
 import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import com.luc4n3x.levyra.desktop.core.storage.AppPaths
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
 import com.luc4n3x.levyra.desktop.core.storage.DownloadData
 import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStatus
@@ -70,7 +71,8 @@ class OfflineDownloadController(
     private val transcodeToMp3: suspend (source: Path, target: Path) -> Unit,
     baseClient: OkHttpClient = ExtractorHttp.client,
     private val sponsorBlock: SponsorBlockRepository = SponsorBlockRepository(),
-    private val saveLyrics: suspend (Track) -> Unit = {}
+    private val saveLyrics: suspend (Track) -> Unit = {},
+    private val audioVersions: AudioVersionStore? = null
 ) {
     private val client = baseClient.newBuilder()
         .dns(PublicAddressDns(baseClient.dns))
@@ -100,7 +102,9 @@ class OfflineDownloadController(
 
     fun playbackTrack(track: Track): Track {
         val settings = settingsStore.current
-        return if (settings.preferOnlineAudio || settings.highestQualityAudio) track else completedTrack(track) ?: track
+        val streamsFirst = settings.preferOnlineAudio || settings.highestQualityAudio ||
+            audioVersions?.outdates(track, recordFor(track)?.updatedAt ?: 0L) == true
+        return if (streamsFirst) track else completedTrack(track) ?: track
     }
 
     @Synchronized
@@ -260,6 +264,7 @@ class OfflineDownloadController(
             partialCleanup.join()
             withContext(Dispatchers.IO) {
                 writeResolvedDownload(id, enriched, resolved)
+                noteDownloadedVersion(enriched, resolved)
             }
         } catch (cancellation: CancellationException) {
             val current = jobs[id]
@@ -283,6 +288,14 @@ class OfflineDownloadController(
                     )
                 }
             }
+        }
+    }
+
+    private fun noteDownloadedVersion(track: Track, resolved: ResolvedAudio) {
+        try {
+            audioVersions?.noteDownloaded(track, resolved.chosenVideoId)
+        } catch (error: IOException) {
+            DesktopDiagnostics.background("downloaded audio version", error)
         }
     }
 
@@ -433,6 +446,7 @@ class OfflineDownloadController(
                 mediaLabel = if (preserveSource) resolved.label else MP3_DOWNLOAD_LABEL,
                 streamIdentity = currentStreamIdentity,
                 sponsorSegments = sponsorSegments,
+                chosenVideoId = resolved.chosenVideoId,
                 error = ""
             )
         }
@@ -443,7 +457,7 @@ class OfflineDownloadController(
     private suspend fun offlineSponsorSegments(track: Track, resolved: ResolvedAudio): List<SponsorSegment> {
         val url = resolved.url.toHttpUrlOrNull() ?: return emptyList()
         if (!settingsStore.current.sponsorBlock || !YoutubeStreamNetworkPolicy.isAllowedUrl(url)) return emptyList()
-        val videoId = Track.videoIdOf(track.videoUrl)
+        val videoId = resolved.chosenVideoId.ifBlank { Track.videoIdOf(track.videoUrl) }
         if (videoId.isBlank()) return emptyList()
         return try {
             sponsorBlock.segmentsFor(videoId, timeoutMillis = 2_500L).take(128)

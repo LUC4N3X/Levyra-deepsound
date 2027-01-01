@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Piilota etusivulta</string>
     <string name="home_playlist_hidden">Piilotettu etusivulta</string>
     <string name="home_playlist_show">Näytä etusivulla</string>
+    <string name="audio_versions_title">Muut ääniversiot</string>
+    <string name="audio_versions_explanation">Osa YouTuben kappaleista korvataan muokatulla versiolla. Valitse toinen lataus, niin Levyra muistaa sen tälle kappaleelle.</string>
+    <string name="audio_versions_official">Virallinen versio</string>
+    <string name="audio_versions_uncensored">Sensuroimaton</string>
+    <string name="audio_versions_empty">Muita versioita ei löytynyt juuri nyt</string>
 </resources>

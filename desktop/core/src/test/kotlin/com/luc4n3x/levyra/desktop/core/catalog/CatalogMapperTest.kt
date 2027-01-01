@@ -2,7 +2,9 @@ package com.luc4n3x.levyra.desktop.core.catalog
 
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.domain.AudioVersionUpload
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.extractor.stream.StreamType
@@ -36,6 +38,22 @@ class CatalogMapperTest {
     @Test
     fun `unknown urls are used as identifier`() {
         assertEquals("https://example.com", CatalogMapper.collectionIdOf("https://example.com"))
+    }
+
+    @Test
+    fun `uploads keep what tells two versions apart`() {
+        fun item(seconds: Long) = StreamInfoItem(0, "https://www.youtube.com/watch?v=olderCopy01", "Song", StreamType.VIDEO_STREAM).apply {
+            uploaderName = "Archive"
+            duration = seconds
+            textualUploadDate = "8 years ago"
+        }
+
+        assertEquals(
+            AudioVersionUpload("olderCopy01", "Song", "Archive", 200_000L, "8 years ago"),
+            CatalogMapper.toUpload(item(200))
+        )
+        assertNull(CatalogMapper.toUpload(item(-1)))
+        assertNull(CatalogMapper.toUpload(item(30).apply { isShortFormContent = true }))
     }
 
     @Test

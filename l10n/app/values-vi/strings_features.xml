@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Ẩn khỏi Trang chủ</string>
     <string name="home_playlist_hidden">Đã ẩn khỏi Trang chủ</string>
     <string name="home_playlist_show">Hiện trên Trang chủ</string>
+    <string name="audio_versions_title">Các phiên bản âm thanh khác</string>
+    <string name="audio_versions_explanation">Một số bài hát trên YouTube bị thay bằng phiên bản đã chỉnh sửa. Hãy chọn một bản tải lên khác và Levyra sẽ ghi nhớ cho bài hát này.</string>
+    <string name="audio_versions_official">Phiên bản chính thức</string>
+    <string name="audio_versions_uncensored">Không kiểm duyệt</string>
+    <string name="audio_versions_empty">Hiện chưa tìm thấy phiên bản nào khác</string>
 </resources>

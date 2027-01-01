@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Amaga de l’Inici</string>
     <string name="home_playlist_hidden">Amagat de l’Inici</string>
     <string name="home_playlist_show">Mostra a l’Inici</string>
+    <string name="audio_versions_title">Altres versions d\'àudio</string>
+    <string name="audio_versions_explanation">Algunes cançons de YouTube se substitueixen per una versió editada. Tria una altra pujada i Levyra la recordarà per a aquesta cançó.</string>
+    <string name="audio_versions_official">Versió oficial</string>
+    <string name="audio_versions_uncensored">Sense censura</string>
+    <string name="audio_versions_empty">Ara mateix no s\'han trobat altres versions</string>
 </resources>

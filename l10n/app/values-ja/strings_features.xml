@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">ホームに表示しない</string>
     <string name="home_playlist_hidden">ホームで非表示</string>
     <string name="home_playlist_show">ホームに表示</string>
+    <string name="audio_versions_title">他の音声バージョン</string>
+    <string name="audio_versions_explanation">YouTubeでは一部の曲が編集版に差し替えられています。別のアップロードを選ぶと、Levyraがこの曲用に記憶します。</string>
+    <string name="audio_versions_official">公式バージョン</string>
+    <string name="audio_versions_uncensored">無修正</string>
+    <string name="audio_versions_empty">現在、他のバージョンは見つかりません</string>
 </resources>

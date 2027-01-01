@@ -5,6 +5,7 @@ import com.luc4n3x.levyra.data.spotify.SpotifyArtistAudience
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRuntime
 import com.luc4n3x.levyra.desktop.core.extractor.YoutubeMusicBrowse
+import com.luc4n3x.levyra.domain.AudioVersionUpload
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.domain.isSingleLike
 import com.luc4n3x.levyra.desktop.core.model.ArtistDetail
@@ -38,8 +39,10 @@ import org.schabi.newpipe.extractor.channel.ChannelInfoItem
 import org.schabi.newpipe.extractor.channel.ChannelTabInfo
 import org.schabi.newpipe.extractor.linkhandler.ChannelTabs
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
+import org.schabi.newpipe.extractor.localization.Localization
 import org.schabi.newpipe.extractor.playlist.PlaylistInfo
 import org.schabi.newpipe.extractor.search.SearchInfo
+import org.schabi.newpipe.extractor.services.youtube.search.filter.YoutubeFilters
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
@@ -64,6 +67,18 @@ class CatalogRepository(
         )
         val info = SearchInfo.getInfo(service, handler)
         CatalogMapper.toPage(info.relatedItems.orEmpty(), info.nextPage, filter)
+    }
+
+    suspend fun searchUploads(query: String): List<AudioVersionUpload> = withContext(dispatcher) {
+        val handler = service.searchQHFactory.fromQuery(
+            query,
+            SearchFilterCatalog.contentFilters(service, YoutubeFilters.VIDEOS),
+            emptyList()
+        )
+        val extractor = service.getSearchExtractor(handler)
+        extractor.forceLocalization(Localization("en", "US"))
+        extractor.fetchPage()
+        SearchInfo.getInfo(extractor).relatedItems.orEmpty().filterIsInstance<StreamInfoItem>().mapNotNull(CatalogMapper::toUpload)
     }
 
     suspend fun searchMore(

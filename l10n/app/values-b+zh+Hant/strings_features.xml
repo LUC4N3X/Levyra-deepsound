@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">從首頁隱藏</string>
     <string name="home_playlist_hidden">已從首頁隱藏</string>
     <string name="home_playlist_show">在首頁顯示</string>
+    <string name="audio_versions_title">其他音訊版本</string>
+    <string name="audio_versions_explanation">YouTube 上的部分歌曲會被換成刪改版。選擇其他上傳版本後，Levyra 會為這首歌記住它。</string>
+    <string name="audio_versions_official">官方版本</string>
+    <string name="audio_versions_uncensored">未刪減</string>
+    <string name="audio_versions_empty">目前找不到其他版本</string>
 </resources>

@@ -205,6 +205,11 @@ internal fun playbackRecoveryPlanFor(kind: PlaybackFailureKind): PlaybackRecover
 internal fun isTerminalPlaybackFailure(kind: PlaybackFailureKind): Boolean =
     kind == PlaybackFailureKind.UnsupportedFormat || kind == PlaybackFailureKind.MalformedContainer
 
+internal fun isOutagePlaybackFailure(kind: PlaybackFailureKind): Boolean = when (kind) {
+    PlaybackFailureKind.Network, PlaybackFailureKind.Timeout, PlaybackFailureKind.ServerError, PlaybackFailureKind.RateLimited -> true
+    else -> false
+}
+
 internal class PlaybackResilienceEngine(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     private val events = ArrayDeque<PlaybackTraceEvent>(MAX_EVENTS)

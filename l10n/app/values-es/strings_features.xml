@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Ocultar de Inicio</string>
     <string name="home_playlist_hidden">Oculto en Inicio</string>
     <string name="home_playlist_show">Mostrar en Inicio</string>
+    <string name="audio_versions_title">Otras versiones de audio</string>
+    <string name="audio_versions_explanation">Algunas canciones de YouTube se sustituyen por una versión editada. Elige otra subida y Levyra la recordará para esta canción.</string>
+    <string name="audio_versions_official">Versión oficial</string>
+    <string name="audio_versions_uncensored">Sin censura</string>
+    <string name="audio_versions_empty">No se han encontrado otras versiones por ahora</string>
 </resources>

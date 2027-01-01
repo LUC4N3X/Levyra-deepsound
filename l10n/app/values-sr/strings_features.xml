@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Сакриј са Почетне</string>
     <string name="home_playlist_hidden">Сакривено са Почетне</string>
     <string name="home_playlist_show">Прикажи на Почетној</string>
+    <string name="audio_versions_title">Друге аудио верзије</string>
+    <string name="audio_versions_explanation">Неке песме на YouTube-у замењене су измењеном верзијом. Изаберите друго отпремање и Levyra ће га запамтити за ову песму.</string>
+    <string name="audio_versions_official">Званична верзија</string>
+    <string name="audio_versions_uncensored">Без цензуре</string>
+    <string name="audio_versions_empty">Тренутно нема других верзија</string>
 </resources>

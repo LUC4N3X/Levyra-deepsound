@@ -65,6 +65,7 @@ import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
 import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
+import com.luc4n3x.levyra.desktop.app.ui.player.AudioVersionsButton
 import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
 import com.luc4n3x.levyra.desktop.app.ui.player.relayNoticeText
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
@@ -1052,6 +1053,9 @@ private fun NowPlayingHost(
     }.collectAsState(initial = playbackFlow.value.withoutTransientUiTicks())
     val lyrics by model.lyricsController.lyrics.collectAsState()
     val settings by model.settings.collectAsState()
+    val controlsRemote by remember(model) {
+        model.relayController.state.map { it.controllingRemote }.distinctUntilChanged()
+    }.collectAsState(initial = model.relayController.state.value.controllingRemote)
     NowPlayingScreen(
         state = playback,
         playbackStateFlow = playbackFlow,
@@ -1061,7 +1065,8 @@ private fun NowPlayingHost(
         onJumpTo = model.playbackController::jumpTo,
         outputLatencyOffsetMs = settings.outputLatencyOffsetMs,
         onOpenArtist = model::openArtist,
-        resolveArtists = model.catalogController::creditedArtists
+        resolveArtists = model.catalogController::creditedArtists,
+        trackTools = { track -> if (!controlsRemote) AudioVersionsButton(model.audioVersionController, track) }
     )
 }
 

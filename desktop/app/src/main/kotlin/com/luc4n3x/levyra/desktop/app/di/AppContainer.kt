@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.desktop.app.di
 
 import com.luc4n3x.levyra.desktop.app.DesktopPlatform
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.desktopDisclosureOnAudioTrack
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.luc4n3x.levyra.desktop.app.state.AudioVersionController
 import com.luc4n3x.levyra.desktop.app.state.CatalogController
 import com.luc4n3x.levyra.desktop.app.state.DesktopUpdateController
 import com.luc4n3x.levyra.desktop.app.state.DiscoverController
@@ -54,6 +56,8 @@ import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SessionStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.desktop.core.storage.WindowPlacementStore
+import com.luc4n3x.levyra.desktop.core.storage.downloadId
+import com.luc4n3x.levyra.desktop.core.stream.ChosenVersionResolver
 import com.luc4n3x.levyra.desktop.core.stream.YoutubeStreamResolver
 import com.luc4n3x.levyra.desktop.core.stream.DesktopHighQualityResolver
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
@@ -103,10 +107,14 @@ class AppContainer {
         onSyntheticDisclosure = recordSyntheticDisclosure
     )
     private val youtubeResolver = YoutubeStreamResolver(onSyntheticDisclosure = recordSyntheticDisclosure)
-    private val streamResolver = DirectStreamResolver(DesktopHighQualityResolver.create(scope, youtubeResolver, paths.root.resolve("cache"),
-        { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }))
-    private val downloadResolver = DirectStreamResolver(DesktopHighQualityResolver.create(scope, YoutubeStreamResolver(), paths.root.resolve("cache"),
-        { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }, forDownload = true))
+    private val audioVersionStore = AudioVersionStore.create(paths)
+    private val streamResolver = DirectStreamResolver(ChosenVersionResolver(youtubeResolver,
+        DesktopHighQualityResolver.create(scope, youtubeResolver, paths.root.resolve("cache"),
+            { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }), audioVersionStore))
+    private val youtubeDownloadResolver = YoutubeStreamResolver()
+    private val downloadResolver = DirectStreamResolver(ChosenVersionResolver(youtubeDownloadResolver,
+        DesktopHighQualityResolver.create(scope, youtubeDownloadResolver, paths.root.resolve("cache"),
+            { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }, forDownload = true), audioVersionStore))
     private val chartsRepository = ChartsRepository(editorial = EditorialCatalog(paths.root.resolve("cache/editorial.json")))
     private val lyricsRepository = LyricsRepository(completedDownload = downloadStore::completedTrack)
     private val sponsorBlockRepository = SponsorBlockRepository()
@@ -128,11 +136,14 @@ class AppContainer {
         findLibraryFile = { track ->
             if (!settingsStore.current.preferLocalAudio) null
             else withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) }
+                ?.let { it.copy(onlyAsFallback = audioVersionStore.choiceFor(track) != null || audioVersionStore.outdates(track, it.savedAtMs)) }
         },
         findDownload = { track ->
             withContext(Dispatchers.IO) { downloadStore.completedTrack(track)?.let(::resolveLocalSource) }
+                ?.copy(onlyAsFallback = audioVersionStore.outdates(track, downloadStore.record(downloadId(track))?.updatedAt ?: 0L))
         },
-        contentFilter = contentFilterStore
+        contentFilter = contentFilterStore,
+        audioVersions = audioVersionStore
     )
 
     val downloadController: OfflineDownloadController = OfflineDownloadController(
@@ -151,7 +162,15 @@ class AppContainer {
                 preferredDirectory = settingsStore.current.vlcDirectory,
                 bundledDirectory = bundledVlcDirectory()
             )
-        }
+        },
+        audioVersions = audioVersionStore
+    )
+
+    private val audioVersionController = AudioVersionController(
+        scope = scope,
+        searchUploads = catalogRepository::searchUploads,
+        choices = audioVersionStore,
+        restart = playbackController::restartCurrent
     )
 
     private val localMusicController = LocalMusicController(
@@ -249,6 +268,7 @@ class AppContainer {
         lyricsController = lyricsController,
         playbackController = playbackController,
         downloadController = downloadController,
+        audioVersionController = audioVersionController,
         localMusicController = localMusicController,
         discoveryDeckController = DiscoveryDeckController(
             scope = scope,

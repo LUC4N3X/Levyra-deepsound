@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Ana sayfadan gizle</string>
     <string name="home_playlist_hidden">Ana sayfadan gizlendi</string>
     <string name="home_playlist_show">Ana sayfada göster</string>
+    <string name="audio_versions_title">Diğer ses sürümleri</string>
+    <string name="audio_versions_explanation">YouTube\'daki bazı şarkılar düzenlenmiş bir sürümle değiştiriliyor. Başka bir yükleme seç, Levyra bu şarkı için onu hatırlasın.</string>
+    <string name="audio_versions_official">Resmi sürüm</string>
+    <string name="audio_versions_uncensored">Sansürsüz</string>
+    <string name="audio_versions_empty">Şu anda başka sürüm bulunamadı</string>
 </resources>

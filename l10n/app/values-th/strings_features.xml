@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">ซ่อนจากหน้าแรก</string>
     <string name="home_playlist_hidden">ซ่อนจากหน้าแรกแล้ว</string>
     <string name="home_playlist_show">แสดงในหน้าแรก</string>
+    <string name="audio_versions_title">เวอร์ชันเสียงอื่น</string>
+    <string name="audio_versions_explanation">บางเพลงบน YouTube ถูกแทนที่ด้วยเวอร์ชันที่ผ่านการตัดต่อ เลือกไฟล์ที่อัปโหลดอื่น แล้ว Levyra จะจำไว้สำหรับเพลงนี้</string>
+    <string name="audio_versions_official">เวอร์ชันทางการ</string>
+    <string name="audio_versions_uncensored">ไม่เซ็นเซอร์</string>
+    <string name="audio_versions_empty">ไม่พบเวอร์ชันอื่นในขณะนี้</string>
 </resources>

@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.PageCursor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.domain.AudioVersionUpload
 import org.schabi.newpipe.extractor.InfoItem
 import org.schabi.newpipe.extractor.Page
 import org.schabi.newpipe.extractor.channel.ChannelInfoItem
@@ -29,6 +30,18 @@ object CatalogMapper {
             durationMs = item.duration.coerceAtLeast(0L) * 1000L,
             viewCount = item.viewCount.coerceAtLeast(0L),
             artistUrl = item.uploaderUrl.orEmpty().takeIf { url.startsWith(MUSIC_ORIGIN) && collectionIdOf(it).startsWith("UC") }.orEmpty()
+        )
+    }
+
+    fun toUpload(item: StreamInfoItem): AudioVersionUpload? {
+        val videoId = Track.videoIdOf(item.url.orEmpty())
+        if (videoId.isBlank() || item.isShortFormContent || item.duration <= 0L) return null
+        return AudioVersionUpload(
+            videoId = videoId,
+            title = item.name.orEmpty(),
+            channel = item.uploaderName.orEmpty(),
+            durationMs = item.duration * 1000L,
+            publishedText = item.textualUploadDate.orEmpty()
         )
     }
 

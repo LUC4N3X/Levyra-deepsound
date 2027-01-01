@@ -82,7 +82,13 @@ class LocalLibraryIndex private constructor(
         if (!attributes.isRegularFile || !Files.isReadable(file)) return null
         if (fileSize > 0L && attributes.size() != fileSize) return null
         if (modifiedAtMs > 0L && attributes.lastModifiedTime().toMillis() != modifiedAtMs) return null
-        return LocalMediaSource(file.toUri().toASCIIString(), qualityLabel.ifBlank { "Local" }, attributes.size(), durationMs)
+        return LocalMediaSource(
+            url = file.toUri().toASCIIString(),
+            label = qualityLabel.ifBlank { "Local" },
+            sizeBytes = attributes.size(),
+            durationMs = durationMs,
+            savedAtMs = attributes.lastModifiedTime().toMillis()
+        )
     }
 
     fun search(query: String, limit: Int = DEFAULT_SEARCH_LIMIT): List<LocalTrack> {

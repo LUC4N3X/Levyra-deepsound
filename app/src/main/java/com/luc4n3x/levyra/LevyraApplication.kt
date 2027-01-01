@@ -3,6 +3,7 @@ package com.luc4n3x.levyra
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Trace
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.AutomaticBackupScheduler
 import com.luc4n3x.levyra.data.FollowedArtistsStore
 import com.luc4n3x.levyra.data.LevyraArtworkCache
@@ -53,6 +54,7 @@ class LevyraApplication : Application() {
                 }
             }
         }
+        startupSection("Levyra.audioVersions") { AudioVersionChoices.initialize(this) }
         LevyraArtworkStartupMetrics.beginSession()
         startupSection("Levyra.network") {
             runCatching { LevyraNetworkController.applyStoredConfiguration(this) }
