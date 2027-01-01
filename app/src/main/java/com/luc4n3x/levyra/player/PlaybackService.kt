@@ -613,7 +613,7 @@ class PlaybackService : MediaLibraryService() {
         private var uiRecoveryAvailable = false
 
         @Volatile
-        private var deferredRecoveryVideoMode: Boolean? = null
+        private var recoveryScreenVideoMode: Boolean? = null
 
         @Volatile
         var sleepTimerPauses = 0
@@ -626,8 +626,15 @@ class PlaybackService : MediaLibraryService() {
             service.serviceScope.launch { activePlayer?.let(service::takeOverLiveRadioReconnect) }
         }
 
-        fun deferRecovery(videoMode: Boolean) {
-            deferredRecoveryVideoMode = videoMode
+        fun announceScreenRecovery(videoMode: Boolean) {
+            recoveryScreenVideoMode = videoMode
+        }
+
+        fun recoveryVideoMode(screenVideoMode: Boolean): Boolean {
+            val service = activeService ?: return screenVideoMode
+            if (service.serviceRecoveryJob?.isActive == true) return screenVideoMode
+            val loadedItem = service.mediaSession?.player?.currentMediaItem ?: return screenVideoMode
+            return loadedItem.mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
         }
 
         suspend fun stopForAppExit() {
@@ -5099,7 +5106,7 @@ class PlaybackService : MediaLibraryService() {
         val plan = serviceRecoveryPlan() ?: return
         RuntimeHooks.player(RuntimeSignal.PLAYER_RECOVERY)
         serviceRecoveryRequest = plan.request
-        deferredRecoveryVideoMode = null
+        recoveryScreenVideoMode = null
         serviceRecoveryJob = serviceScope.launch {
             runServiceRecovery(error, plan)
         }
@@ -5213,7 +5220,7 @@ class PlaybackService : MediaLibraryService() {
             activeRecovery = true,
             request = plan.request,
             copyReady = copyReady,
-            allowVideo = serviceRecoveryAllowsVideo(error.errorCode, deferredRecoveryVideoMode)
+            allowVideo = { serviceRecoveryAllowsVideo(error.errorCode, recoveryScreenVideoMode) }
         )
         if (!restored && stopServiceRecoveryPausedByUser()) return true
         if (restored) {
@@ -5349,14 +5356,15 @@ class PlaybackService : MediaLibraryService() {
         activeRecovery: Boolean,
         request: PlaybackRecoveryRequest,
         copyReady: Boolean = false,
-        allowVideo: Boolean = true
+        allowVideo: () -> Boolean = { true }
     ): Boolean {
         val player = mediaSession?.player ?: return false
         if (!isRecoveryRequestCurrent(request)) return false
         if (isLiveRadioMediaItem(player.currentMediaItem)) return false
         if (!playbackStateStore.getBoolean(KEY_PLAYBACK_EXPECTED, false)) return false
+        val keepsVideo = allowVideo()
         val (mediaItem, resolvedTrack) = selectRecoveryItem(
-            currentItem = player.currentMediaItem?.let { if (allowVideo) it else it.withoutVideo() },
+            currentItem = player.currentMediaItem?.let { if (keepsVideo) it else it.withoutVideo() },
             queueTrack = queueEngine.state.value.currentTrack,
             preferFreshResolution = preferFreshResolution,
             copyReady = copyReady
@@ -5364,6 +5372,10 @@ class PlaybackService : MediaLibraryService() {
         if (isRejectedPreferredLocalStream(mediaItem.localConfiguration?.uri?.toString().orEmpty())) return false
         if (isRecoveryRestoreStale(request, activeRecovery, player.playWhenReady)) {
             Timber.i("Playback recovery restore skipped: playback changed during stream resolution")
+            return false
+        }
+        if (allowVideo() != keepsVideo) {
+            Timber.i("Playback recovery restore skipped: the screen changed between video and audio")
             return false
         }
         resolvedTrack?.let { queueEngine.updateTrackAt(queueEngine.state.value.currentIndex, it) }

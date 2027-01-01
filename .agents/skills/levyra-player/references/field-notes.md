@@ -134,8 +134,9 @@ changes.
   audio through `recoverPlaybackStream` with `videoMode = false`. That path never calls
   `rememberMusicVideoMode`, because the saved choice belongs to the user, and it does not
   report the audio stream as failed. With no UI the service restores the item without video.
-  When the UI hands recovery back, `deferRecoveryToService(videoMode)` tells the service
-  which mode the screen shows, so the two never disagree.
+  The service waits 6 s for the UI, but a lookup can take 30 s, so both can recover at once.
+  The UI announces its mode when recovery starts, the service follows it, and
+  `deferRecoveryToService` returns the mode that is really loaded for the screen to adopt.
 
 ## AutoMix (#1305)
 

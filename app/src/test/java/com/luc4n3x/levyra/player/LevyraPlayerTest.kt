@@ -172,14 +172,14 @@ class LevyraPlayerTest {
     }
 
     @Test
-    fun serviceRecoveryKeepsTheModeThePlayerScreenLeftOff() {
+    fun serviceRecoveryFollowsTheModeOnScreen() {
         val network = PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
         val decoder = PlaybackException.ERROR_CODE_DECODING_FAILED
 
-        assertFalse(serviceRecoveryAllowsVideo(network, deferredVideoMode = false))
-        assertTrue(serviceRecoveryAllowsVideo(decoder, deferredVideoMode = true))
-        assertTrue(serviceRecoveryAllowsVideo(network, deferredVideoMode = null))
-        assertFalse(serviceRecoveryAllowsVideo(decoder, deferredVideoMode = null))
+        assertFalse(serviceRecoveryAllowsVideo(network, screenVideoMode = false))
+        assertTrue(serviceRecoveryAllowsVideo(decoder, screenVideoMode = true))
+        assertTrue(serviceRecoveryAllowsVideo(network, screenVideoMode = null))
+        assertFalse(serviceRecoveryAllowsVideo(decoder, screenVideoMode = null))
     }
 
     @Test

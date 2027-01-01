@@ -97,8 +97,8 @@ internal fun isAudioFallbackErrorCode(errorCode: Int): Boolean =
     errorCode == PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK ||
         errorCode in PlaybackException.ERROR_CODE_DECODER_INIT_FAILED..PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED
 
-internal fun serviceRecoveryAllowsVideo(errorCode: Int, deferredVideoMode: Boolean?): Boolean =
-    deferredVideoMode ?: !isAudioFallbackErrorCode(errorCode)
+internal fun serviceRecoveryAllowsVideo(errorCode: Int, screenVideoMode: Boolean?): Boolean =
+    screenVideoMode ?: !isAudioFallbackErrorCode(errorCode)
 
 internal fun isRecoverableLiveRadioErrorCode(errorCode: Int): Boolean =
     errorCode != PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK && errorCode !in 6000..7999
@@ -605,13 +605,14 @@ class LevyraPlayer(context: Context) {
         onError?.invoke(message)
     }
 
-    fun deferRecoveryToService(videoMode: Boolean) {
+    fun deferRecoveryToService(screenVideoMode: Boolean): Boolean {
         recoveryInFlight = false
-        PlaybackService.deferRecovery(videoMode)
+        loadedVideoMode = PlaybackService.recoveryVideoMode(screenVideoMode)
         Timber.i(
             "stream recovery deferred to service playWhenReady=%s",
             controller?.playWhenReady
         )
+        return loadedVideoMode
     }
 
     fun claimCompletion(): Boolean {

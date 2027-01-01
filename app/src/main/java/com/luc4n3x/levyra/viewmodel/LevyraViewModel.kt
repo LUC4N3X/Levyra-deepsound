@@ -3056,6 +3056,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         _state.update {
             it.withExplicitPlaybackMode(videoMode).copy(isResolving = true, isPlaying = playWhenReady, playerError = null)
         }
+        PlaybackService.announceScreenRecovery(videoMode)
         streamRecoveryJob = viewModelScope.launch {
             try {
                 if (!leavesVideo && streamCanFallBackToCopy(failedTrack, videoMode) && preferredLocalAudio.fallsBackToCopy(failedTrack)) {
@@ -3064,7 +3065,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 val resolved = resolveRecoveryTrack(failedTrack, videoMode, leavesVideo, errorMessage)
                 if (!isActive || transitionId != streamTransitionId) return@launch
-                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady)
+                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady && player.playWhenReady)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch
@@ -3131,13 +3132,15 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         errorMessage: String
     ) {
         if (playWhenReady && isTransientNetworkFailure(error)) {
-            player.deferRecoveryToService(videoMode)
-            _state.update { it.copy(isResolving = false, isPlaying = player.isPlaying, playerError = null) }
+            val playsVideo = player.deferRecoveryToService(videoMode)
+            _state.update {
+                it.withExplicitPlaybackMode(playsVideo).copy(isResolving = false, isPlaying = player.isPlaying, playerError = null)
+            }
             return
         }
         if (videoMode) {
             Timber.w(error, "Video recovery failed; continuing as audio")
-            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady, errorMessage)
+            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady && player.playWhenReady, errorMessage)
             return
         }
         val message = cleanPlaybackError(error)
