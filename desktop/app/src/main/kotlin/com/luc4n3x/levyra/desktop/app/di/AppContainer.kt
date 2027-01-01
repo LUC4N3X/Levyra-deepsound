@@ -1,11 +1,13 @@
 package com.luc4n3x.levyra.desktop.app.di
 
+import com.luc4n3x.levyra.desktop.app.DesktopPlatform
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.desktopDisclosureOnAudioTrack
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
+import com.luc4n3x.levyra.desktop.core.account.deleteAbandonedSignInProfiles
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -301,6 +303,7 @@ class AppContainer {
 
     init {
         scope.launch { youtubeMusicAccounts.load() }
+        if (DesktopPlatform.isWindows) scope.launch(Dispatchers.IO) { deleteAbandonedSignInProfiles() }
         scope.launch(Dispatchers.IO) {
             LocalStreamDecoder.run(scope, paths.root.resolve("cache/player"), bundledResource(System.mapLibraryName("levyrajs")))
         }

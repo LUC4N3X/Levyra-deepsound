@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Dieses Profil ist nicht bei YouTube angemeldet</string>
     <string name="youtube_music_link_browser_protected">Dieser Browser schützt seine Anmeldung unter Windows. Nutze Firefox oder dein Handy.</string>
     <string name="youtube_music_link_browser_title">Browser wählen</string>
+    <string name="youtube_music_link_browser_window">Öffnet ein neues Fenster zum Anmelden</string>
     <string name="youtube_music_link_camera_unavailable">Die Kamera ist nicht verfügbar</string>
     <string name="youtube_music_link_cancel">Abbrechen</string>
     <string name="youtube_music_link_close">Schließen</string>

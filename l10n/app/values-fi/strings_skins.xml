@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Tämä profiili ei ole kirjautunut YouTubeen</string>
     <string name="youtube_music_link_browser_protected">Tämä selain suojaa kirjautumisensa Windowsissa. Käytä Firefoxia tai puhelinta.</string>
     <string name="youtube_music_link_browser_title">Valitse selain</string>
+    <string name="youtube_music_link_browser_window">Avaa uuden ikkunan kirjautumista varten</string>
     <string name="youtube_music_link_camera_unavailable">Kamera ei ole käytettävissä</string>
     <string name="youtube_music_link_cancel">Peruuta</string>
     <string name="youtube_music_link_close">Sulje</string>

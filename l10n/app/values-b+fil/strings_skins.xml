@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Hindi naka-sign in sa YouTube ang profile na ito</string>
     <string name="youtube_music_link_browser_protected">Pinoprotektahan ng browser na ito ang sign-in nito sa Windows. Gamitin ang Firefox o ang phone mo.</string>
     <string name="youtube_music_link_browser_title">Pumili ng browser</string>
+    <string name="youtube_music_link_browser_window">Nagbubukas ng bagong window para mag-sign in</string>
     <string name="youtube_music_link_camera_unavailable">Hindi available ang camera</string>
     <string name="youtube_music_link_cancel">Kanselahin</string>
     <string name="youtube_music_link_close">Isara</string>

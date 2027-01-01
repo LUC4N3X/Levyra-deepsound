@@ -27,9 +27,9 @@ enum class BrowserKind(val label: String, val chromium: Boolean) {
     Opera("Opera", true)
 }
 
-enum class BrowserProfileStatus { Ready, ProtectedOnWindows }
+enum class BrowserProfileStatus { Ready, SignInWindow, ProtectedOnWindows }
 
-enum class BrowserImportFailure { NotSignedIn, Locked, KeyUnavailable, Unreadable }
+enum class BrowserImportFailure { NotSignedIn, WindowClosed, Locked, KeyUnavailable, Unreadable }
 
 class BrowserImportException(val failure: BrowserImportFailure) : IOException("Browser sign-in import failed: $failure")
 
@@ -38,7 +38,7 @@ data class BrowserProfile(
     val kind: BrowserKind,
     val name: String,
     val status: BrowserProfileStatus,
-    internal val directory: Path
+    internal val path: Path
 )
 
 internal data class BrowserCookie(val host: String, val name: String, val value: String, val path: String, val expiresAtSeconds: Long)
@@ -63,14 +63,20 @@ class BrowserCookieImport internal constructor(
     }
 
     suspend fun cookieHeader(profile: BrowserProfile): String = withContext(Dispatchers.IO) {
-        if (profile.status != BrowserProfileStatus.Ready) throw BrowserImportException(BrowserImportFailure.KeyUnavailable)
-        val cookies = if (profile.kind.chromium) chromiumCookies(profile) else geckoCookies(profile.directory)
+        when (profile.status) {
+            BrowserProfileStatus.SignInWindow -> return@withContext signInThroughWindow(profile.path)
+            BrowserProfileStatus.ProtectedOnWindows -> throw BrowserImportException(BrowserImportFailure.KeyUnavailable)
+            BrowserProfileStatus.Ready -> Unit
+        }
+        val cookies = if (profile.kind.chromium) chromiumCookies(profile) else geckoCookies(profile.path)
         val header = youtubeCookieHeader(cookies, System.currentTimeMillis() / 1_000)
-        if (runCatching { YoutubeMusicAuth.authorization(header, 1) }.isFailure) throw BrowserImportException(BrowserImportFailure.NotSignedIn)
+        if (!isSignedIn(header)) throw BrowserImportException(BrowserImportFailure.NotSignedIn)
         header
     }
 
     private val macApplicationSupport: Path get() = home.resolve("Library/Application Support")
+
+    private val windowsLocalAppData: Path get() = environment("LOCALAPPDATA")?.let(Path::of) ?: home.resolve("AppData").resolve("Local")
 
     private fun geckoRoots(): List<Pair<BrowserKind, Path>> = if (windows) {
         val appData = environment("APPDATA")?.let(Path::of) ?: home.resolve("AppData").resolve("Roaming")
@@ -98,7 +104,7 @@ class BrowserCookieImport internal constructor(
     }
 
     private fun chromiumRoots(): List<Pair<BrowserKind, Path>> = if (windows) {
-        val local = environment("LOCALAPPDATA")?.let(Path::of) ?: home.resolve("AppData").resolve("Local")
+        val local = windowsLocalAppData
         val roaming = environment("APPDATA")?.let(Path::of) ?: home.resolve("AppData").resolve("Roaming")
         listOf(
             BrowserKind.Chrome to local.resolve("Google/Chrome/User Data"),
@@ -138,7 +144,29 @@ class BrowserCookieImport internal constructor(
         )
     }
 
-    private fun chromiumProfiles(): List<BrowserProfile> = chromiumRoots().flatMap { (kind, root) ->
+    private fun chromiumProfiles(): List<BrowserProfile> {
+        val stored = storedChromiumProfiles()
+        if (!windows) return stored
+        val installed = BrowserKind.entries.mapNotNull { kind ->
+            chromiumExecutable(kind)?.let { BrowserProfile("${kind.name}:window", kind, kind.label, BrowserProfileStatus.SignInWindow, it) }
+        }
+        return installed + stored.filter { profile -> installed.none { it.kind == profile.kind } }
+    }
+
+    private fun chromiumExecutable(kind: BrowserKind): Path? {
+        val relative = when (kind) {
+            BrowserKind.Edge -> "Microsoft/Edge/Application/msedge.exe"
+            BrowserKind.Chrome -> "Google/Chrome/Application/chrome.exe"
+            BrowserKind.Chromium -> "Chromium/Application/chrome.exe"
+            BrowserKind.Brave -> "BraveSoftware/Brave-Browser/Application/brave.exe"
+            BrowserKind.Vivaldi -> "Vivaldi/Application/vivaldi.exe"
+            else -> return null
+        }
+        val installRoots = listOf(windowsLocalAppData) + listOf("ProgramFiles", "ProgramFiles(x86)").mapNotNull { environment(it)?.let(Path::of) }
+        return installRoots.map { it.resolve(relative) }.firstOrNull(Files::isRegularFile)
+    }
+
+    private fun storedChromiumProfiles(): List<BrowserProfile> = chromiumRoots().flatMap { (kind, root) ->
         if (!Files.isDirectory(root)) return@flatMap emptyList()
         val names = chromiumProfileNames(root)
         val candidates = runCatching {
@@ -179,7 +207,7 @@ class BrowserCookieImport internal constructor(
     }
 
     private fun chromiumCookies(profile: BrowserProfile): List<BrowserCookie> {
-        val file = chromiumCookieFile(profile.directory) ?: throw BrowserImportException(BrowserImportFailure.Unreadable)
+        val file = chromiumCookieFile(profile.path) ?: throw BrowserImportException(BrowserImportFailure.Unreadable)
         val password by lazy { keyringPassword(profile.kind) }
         return withCopiedDatabase(file) { url ->
             DriverManager.getConnection(url, readOnly()).use { connection ->
@@ -266,6 +294,8 @@ internal fun parseProfilesIni(lines: List<String>): List<Triple<String, Boolean,
     flush()
     return profiles
 }
+
+internal fun isSignedIn(cookieHeader: String): Boolean = runCatching { YoutubeMusicAuth.authorization(cookieHeader, 1) }.isSuccess
 
 internal fun youtubeCookieHeader(cookies: List<BrowserCookie>, nowSeconds: Long): String =
     cookies.asSequence()

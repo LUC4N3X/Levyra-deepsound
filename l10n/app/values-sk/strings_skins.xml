@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Tento profil nie je prihlásený do YouTube</string>
     <string name="youtube_music_link_browser_protected">Tento prehliadač vo Windows chráni svoje prihlásenie. Použi Firefox alebo telefón.</string>
     <string name="youtube_music_link_browser_title">Vyber prehliadač</string>
+    <string name="youtube_music_link_browser_window">Otvorí nové okno na prihlásenie</string>
     <string name="youtube_music_link_camera_unavailable">Fotoaparát nie je k dispozícii</string>
     <string name="youtube_music_link_cancel">Zrušiť</string>
     <string name="youtube_music_link_close">Zavrieť</string>

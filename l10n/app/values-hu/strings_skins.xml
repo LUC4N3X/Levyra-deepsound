@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Ez a profil nincs bejelentkezve a YouTube-ra</string>
     <string name="youtube_music_link_browser_protected">Ez a böngésző Windowson védi a bejelentkezését. Használd a Firefoxot vagy a telefonodat.</string>
     <string name="youtube_music_link_browser_title">Válassz böngészőt</string>
+    <string name="youtube_music_link_browser_window">Új ablakot nyit a bejelentkezéshez</string>
     <string name="youtube_music_link_camera_unavailable">A kamera nem érhető el</string>
     <string name="youtube_music_link_cancel">Mégse</string>
     <string name="youtube_music_link_close">Bezárás</string>

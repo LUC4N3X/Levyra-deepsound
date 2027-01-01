@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Αυτό το προφίλ δεν είναι συνδεδεμένο στο YouTube</string>
     <string name="youtube_music_link_browser_protected">Αυτό το πρόγραμμα περιήγησης προστατεύει τη σύνδεσή του στα Windows. Χρησιμοποίησε Firefox ή το τηλέφωνο.</string>
     <string name="youtube_music_link_browser_title">Επίλεξε πρόγραμμα περιήγησης</string>
+    <string name="youtube_music_link_browser_window">Ανοίγει νέο παράθυρο για σύνδεση</string>
     <string name="youtube_music_link_camera_unavailable">Η κάμερα δεν είναι διαθέσιμη</string>
     <string name="youtube_music_link_cancel">Άκυρο</string>
     <string name="youtube_music_link_close">Κλείσιμο</string>

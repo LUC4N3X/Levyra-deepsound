@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">ఈ ప్రొఫైల్ YouTubeకి సైన్ ఇన్ చేయబడలేదు</string>
     <string name="youtube_music_link_browser_protected">ఈ బ్రౌజర్ Windowsలో దాని సైన్-ఇన్‌ను రక్షిస్తుంది. Firefox లేదా మీ ఫోన్ ఉపయోగించండి.</string>
     <string name="youtube_music_link_browser_title">బ్రౌజర్‌ని ఎంచుకోండి</string>
+    <string name="youtube_music_link_browser_window">సైన్ ఇన్ చేయడానికి కొత్త విండోను తెరుస్తుంది</string>
     <string name="youtube_music_link_camera_unavailable">కెమెరా అందుబాటులో లేదు</string>
     <string name="youtube_music_link_cancel">రద్దు చేయి</string>
     <string name="youtube_music_link_close">మూసివేయి</string>

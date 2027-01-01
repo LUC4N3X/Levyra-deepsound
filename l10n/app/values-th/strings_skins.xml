@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">โปรไฟล์นี้ยังไม่ได้ลงชื่อเข้าใช้ YouTube</string>
     <string name="youtube_music_link_browser_protected">เบราว์เซอร์นี้ปกป้องการลงชื่อเข้าใช้บน Windows ใช้ Firefox หรือโทรศัพท์แทน</string>
     <string name="youtube_music_link_browser_title">เลือกเบราว์เซอร์</string>
+    <string name="youtube_music_link_browser_window">เปิดหน้าต่างใหม่เพื่อลงชื่อเข้าใช้</string>
     <string name="youtube_music_link_camera_unavailable">กล้องไม่พร้อมใช้งาน</string>
     <string name="youtube_music_link_cancel">ยกเลิก</string>
     <string name="youtube_music_link_close">ปิด</string>

@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">این نمایه وارد YouTube نشده است</string>
     <string name="youtube_music_link_browser_protected">این مرورگر در Windows از ورود خود محافظت می‌کند. از Firefox یا تلفنتان استفاده کنید.</string>
     <string name="youtube_music_link_browser_title">انتخاب مرورگر</string>
+    <string name="youtube_music_link_browser_window">پنجره‌ای تازه برای ورود باز می‌کند</string>
     <string name="youtube_music_link_camera_unavailable">دوربین در دسترس نیست</string>
     <string name="youtube_music_link_cancel">لغو</string>
     <string name="youtube_music_link_close">بستن</string>

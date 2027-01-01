@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Bu profilde YouTube oturumu açık değil</string>
     <string name="youtube_music_link_browser_protected">Bu tarayıcı Windows\'ta oturumunu korur. Firefox\'u veya telefonunuzu kullanın.</string>
     <string name="youtube_music_link_browser_title">Tarayıcı seçin</string>
+    <string name="youtube_music_link_browser_window">Oturum açmak için yeni bir pencere açar</string>
     <string name="youtube_music_link_camera_unavailable">Kamera kullanılamıyor</string>
     <string name="youtube_music_link_cancel">İptal</string>
     <string name="youtube_music_link_close">Kapat</string>

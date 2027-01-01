@@ -1104,6 +1104,7 @@
     <string name="youtube_music_link_browser_not_signed_in">Acest profil nu este conectat la YouTube</string>
     <string name="youtube_music_link_browser_protected">Acest browser își protejează autentificarea pe Windows. Folosește Firefox sau telefonul.</string>
     <string name="youtube_music_link_browser_title">Alege un browser</string>
+    <string name="youtube_music_link_browser_window">Deschide o fereastră nouă pentru conectare</string>
     <string name="youtube_music_link_camera_unavailable">Camera nu este disponibilă</string>
     <string name="youtube_music_link_cancel">Anulează</string>
     <string name="youtube_music_link_close">Închide</string>
