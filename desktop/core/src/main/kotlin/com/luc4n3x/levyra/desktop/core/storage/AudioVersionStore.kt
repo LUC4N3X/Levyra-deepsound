@@ -54,6 +54,7 @@ class AudioVersionStore(
         choices = updated
     }
 
+    @Synchronized
     fun noteDownloaded(track: Track, chosenVideoId: String) {
         val savedId = savedVideoId(track)
         if (!hasChanged(track) || chosenVideoId.ifBlank { officialVideoId(track) } == savedId) return

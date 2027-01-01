@@ -47,6 +47,7 @@ internal object AudioVersionChoices {
         }
     }
 
+    @Synchronized
     fun choose(track: Track, videoId: String) {
         val choices = store ?: return
         val keys = keysOf(track)
@@ -61,6 +62,7 @@ internal object AudioVersionChoices {
         }
     }
 
+    @Synchronized
     fun noteDownloaded(track: Track, downloaded: Track) {
         val servedId = downloaded.playbackManifest?.sourceVideoId ?: return
         val savedId = savedVideoId(track)
@@ -71,17 +73,17 @@ internal object AudioVersionChoices {
         if (missingSince != null) unavailableSince[savedId] = missingSince
     }
 
-    fun markUnavailable(videoId: String) {
+    fun markUnavailable(videoId: String): Long {
         unavailableSince.keys.removeIf(::isAvailable)
-        unavailableSince[videoId] = System.currentTimeMillis()
+        return System.currentTimeMillis().also { unavailableSince[videoId] = it }
     }
 
     suspend fun withoutChosen(videoId: String, resolveOfficial: suspend () -> Track): Track {
-        markUnavailable(videoId)
+        val missingSince = markUnavailable(videoId)
         return try {
             resolveOfficial()
         } catch (error: Throwable) {
-            unavailableSince.remove(videoId)
+            unavailableSince.remove(videoId, missingSince)
             throw error
         }
     }

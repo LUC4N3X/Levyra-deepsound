@@ -37,7 +37,14 @@ class AudioVersionControllerTest {
 
     private suspend fun TestScope.pick(store: AudioVersionStore, videoId: String) {
         val before = coroutineContext.job.children.toSet()
-        AudioVersionController(this, { emptyList() }, store, { track, changed -> restarted += track to changed }).choose(song, videoId)
+        val controller = AudioVersionController(this, { emptyList() }, store, { track, changed ->
+            assertEquals(videoId, store.savedVideoId(track))
+            restarted += track to changed
+        })
+        controller.choose(song, videoId)
+        assertEquals(before, coroutineContext.job.children.toSet())
+        controller.load(song)
+        controller.choose(song, videoId)
         (coroutineContext.job.children.toSet() - before).forEach { it.join() }
     }
 

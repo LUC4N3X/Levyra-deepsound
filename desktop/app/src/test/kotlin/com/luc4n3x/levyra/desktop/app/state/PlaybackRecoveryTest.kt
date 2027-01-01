@@ -399,6 +399,20 @@ class PlaybackRecoveryTest {
         }
     }
 
+    @Test fun aValidLibraryCopyBeatsAnOutdatedDownload() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val outdated = LocalMediaSource("file:///downloads/other.m4a", "AAC", onlyAsFallback = true)
+        val controller = controller(backgroundScope, player, resolver, findDownload = { outdated },
+            findLibraryFile = { savedCopy }, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(savedCopy.url, player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun aCopyOfTheChosenVersionBeatsAnOlderOneOfHigherQuality() = runTest {
         val song = track("official001")
         val player = FakePlayer()

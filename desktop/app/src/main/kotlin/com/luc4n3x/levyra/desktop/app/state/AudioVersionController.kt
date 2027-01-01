@@ -48,6 +48,7 @@ class AudioVersionController(
     )
 
     fun choose(track: Track, videoId: String) {
+        if (state.value.trackId != track.id) return
         val alreadyChosen = selectedVideoId(track) == videoId
         if (alreadyChosen && choices.savedVideoId(track) == videoId) return restart(track, false)
         scope.launch {

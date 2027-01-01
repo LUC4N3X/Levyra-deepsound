@@ -814,7 +814,7 @@ class PlaybackController(
         } else {
             null
         }
-        if (download != null && !settings.highestQualityAudio) return download
+        if (download != null && !download.onlyAsFallback && !settings.highestQualityAudio) return download
         val libraryFile = findLibraryFile(track)?.takeIf { it.url != brokenCopyUrl }
         return listOfNotNull(download, libraryFile)
             .maxWithOrNull(compareBy({ !it.onlyAsFallback }, { copyTier(it, track.durationMs) }))

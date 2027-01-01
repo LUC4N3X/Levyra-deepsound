@@ -3037,13 +3037,13 @@ class PlaybackResolver private constructor(private val context: Context) {
     ) {
         val manifest = resolved.playbackManifest ?: return
         if (preferMp4Audio && !supportsOfflineExport(manifest)) return
-        if (!AudioVersionChoices.allowsStream(original.copy(playbackManifest = manifest))) return
         sourceMatchMutationMutex.withLock {
             val preferredAudioLanguage = synchronized(streamCacheMutationLock) {
                 if (resolverGeneration.get() != expectedGeneration) return
                 selectedPreferredAudioLanguage
             }
             if (preferredAudioLanguage.isNotBlank() && AudioLanguageIntelligence.isLanguageBlindFallback(manifest)) return
+            if (!AudioVersionChoices.allowsStream(original.copy(playbackManifest = manifest))) return
             try {
                 sourceMatchStore.save(
                     original,
@@ -3531,10 +3531,10 @@ class PlaybackResolver private constructor(private val context: Context) {
     ) {
         if (preferMp4Audio) return
         if (resolvedTrack.playbackManifest?.alternativeSource != null) return
-        if (!AudioVersionChoices.allowsStream(requestedTrack.copy(playbackManifest = resolvedTrack.playbackManifest))) return
         if (resolvedTrack.streamUrl.isBlank() || !streamStillFresh(resolvedTrack.streamUrl)) return
         if (!isVideoMode && !isPlayableAudioUrl(resolvedTrack.streamUrl)) return
         val key = cacheKey(requestedTrack, isVideoMode, audioQuality)
+        if (!AudioVersionChoices.allowsStream(requestedTrack.copy(playbackManifest = resolvedTrack.playbackManifest))) return
         val expiresAt = resolvedTrack.playbackManifest?.expiresAtMs
             ?.takeIf { it > System.currentTimeMillis() }
             ?.let { minOf(it, expiresAtFor(resolvedTrack.streamUrl)) }
