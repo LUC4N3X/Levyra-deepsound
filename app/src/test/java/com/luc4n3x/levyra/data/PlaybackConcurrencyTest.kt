@@ -125,6 +125,17 @@ class PlaybackConcurrencyTest {
     }
 
     @Test
+    fun slowLookupIsDroppedWithoutLosingTheFinishedOne() = runBlocking {
+        val finished = async { listOf("official") }
+        val stuck = async<List<String>> { awaitCancellation() }
+        finished.join()
+
+        assertEquals(listOf("official"), finished.resultsSoFar())
+        assertEquals(emptyList<String>(), stuck.resultsSoFar())
+        assertTrue(stuck.isCancelled)
+    }
+
+    @Test
     fun sameKeyRunsOnlyOneSharedRequest() = runBlocking {
         val ownerScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {

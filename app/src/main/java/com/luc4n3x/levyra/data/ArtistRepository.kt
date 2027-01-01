@@ -26,6 +26,7 @@ import com.luc4n3x.levyra.domain.isArtistShelfNameEligible
 import com.luc4n3x.levyra.domain.primaryArtistSegment
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
 import com.luc4n3x.levyra.domain.ReleaseType
 import com.luc4n3x.levyra.domain.isSingleLike
 import com.luc4n3x.levyra.domain.releaseTypeFromProviderLabel
@@ -47,6 +48,7 @@ import org.json.JSONObject
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+import java.util.Collections
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -407,6 +409,12 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     private val memory = ConcurrentHashMap<String, ArtistProfile>()
     private val fallbackProfiles = ArtistFallbackProfiles(MAX_FALLBACK_PROFILES)
     private val artistHitMemory = ConcurrentHashMap<String, ArtistHit>()
+    private val musicVideoMemory = Collections.synchronizedMap(
+        object : LinkedHashMap<String, List<Track>>(MAX_MUSIC_VIDEO_ARTISTS, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Track>>?): Boolean =
+                size > MAX_MUSIC_VIDEO_ARTISTS
+        }
+    )
     private val artistLore = ArtistLoreRepository(context)
     private val spotifyAudience = SpotifyArtistAudience(
         clientFactory = { LevyraHttpClientFactory.externalIntegrations() },
@@ -428,6 +436,7 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         const val MAX_ARTIST_VERIFICATIONS = 6
         const val MAX_OTHER_SCRIPT_ARTIST_CANDIDATES = 2
         const val MAX_FALLBACK_PROFILES = 24
+        const val MAX_MUSIC_VIDEO_ARTISTS = 16
         const val AUDIENCE_PREFERENCES_NAME = "levyra_artist_audience_v1"
         const val AUDIENCE_TTL_MS = 24L * 60L * 60L * 1000L
         const val MAX_AUDIENCE_ENTRIES = 240
@@ -608,6 +617,23 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
     suspend fun allSongs(songsBrowseId: String, artistName: String): List<Track> = withContext(Dispatchers.IO) {
         val browseId = songsBrowseId.trim().ifBlank { return@withContext emptyList() }
         fetchSongs(ArtistSectionPointer(browseId, ""), artistName, ARTIST_ALL_SONGS_LIMIT, ARTIST_ALL_SONGS_MAX_PAGES, strict = true)
+    }
+
+    suspend fun officialMusicVideos(browseId: String, artistName: String): List<Track> = withContext(Dispatchers.IO) {
+        musicVideoMemory[browseId]?.let { return@withContext it }
+        val page = postBrowse(browseId)
+        val listed = findVideoPointer(page)?.let { pointer -> postBrowse(pointer.browseId, pointer.params) }
+        officialVideosOf(listed, page, artistName).also { videos ->
+            if (videos.isNotEmpty()) musicVideoMemory[browseId] = videos
+        }
+    }
+
+    internal fun officialVideosOf(list: JSONObject?, page: JSONObject, artistName: String): List<Track> {
+        val rows = mutableListOf<JSONObject>()
+        collectByKey(list, "musicResponsiveListItemRenderer", rows)
+        return (rows.mapNotNull { row -> music.parseMusicRenderer(row, artistName) } + extractVideos(page, artistName))
+            .filter { video -> YoutubeMusicVideoType.isOfficialVideo(video.videoType) }
+            .distinctBy { it.id }
     }
 
     suspend fun artistHit(browseId: String, fallbackName: String): ArtistHit? = withContext(Dispatchers.IO) {
@@ -1630,8 +1656,11 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
             .connectTimeout(connectTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
             .readTimeout(readTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
             .build()
-        return client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) JSONObject() else JSONObject(response.body.string())
+        val call = client.newCall(request)
+        return watchPlaybackCancellation(call::cancel).use {
+            call.execute().use { response ->
+                if (!response.isSuccessful) JSONObject() else JSONObject(response.body.string())
+            }
         }
     }
 

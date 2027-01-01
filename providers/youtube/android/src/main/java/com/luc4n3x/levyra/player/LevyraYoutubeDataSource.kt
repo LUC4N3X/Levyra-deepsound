@@ -14,6 +14,9 @@ import timber.log.Timber
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicLong
 
+internal fun wholeFileRangeHeaders(position: Long, length: Long): Map<String, String> =
+    if (position == 0L && length == C.LENGTH_UNSET.toLong()) mapOf("Range" to "bytes=0-") else emptyMap()
+
 @UnstableApi
 class LevyraYoutubeDataSource private constructor(
     private val delegate: DataSource
@@ -69,9 +72,14 @@ class LevyraYoutubeDataSource private constructor(
             httpDelegate.clearAllRequestProperties()
             headers.forEach { (name, value) -> httpDelegate.setRequestProperty(name, value) }
         }
+        val rangeHeaders = if (isProgressiveGoogleVideo(dataSpec.uri)) {
+            wholeFileRangeHeaders(dataSpec.position, dataSpec.length)
+        } else {
+            emptyMap()
+        }
         val adaptedSpec = dataSpec
             .withUri(adaptedUri)
-            .withAdditionalHeaders(headers.filterKeys { !it.equals("User-Agent", true) })
+            .withAdditionalHeaders(headers.filterKeys { !it.equals("User-Agent", true) } + rangeHeaders)
         return delegate.open(adaptedSpec)
     }
 

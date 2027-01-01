@@ -450,7 +450,21 @@ changes.
   listens to, or a 9 second limit can last as long as the client timeout.
 - A skip to the track being prepared keeps that prefetch alive until playback joins
   the same request. Cancelling it first throws the work away.
-- "No video for this song" is remembered only when the watch page and both searches
-  returned something. An empty search can be a hidden network failure.
+- YouTube can refuse searches from one address with a 403 that arrives only after
+  5 to 10 seconds, while `next` and `browse` still answer in about a second. Never let
+  a skip wait for those searches.
+- The artist page is the source to use then. Its Videos shelf and the full list behind
+  it held the official video for 12 of 12 songs tried. It starts only when the searches
+  have not answered in 0.6 seconds, and the list is kept for the artist's other songs.
+- `music/get_queue` gives the type of many songs in one call but no paired video, and
+  search suggestions offer wrong uploads.
+- The picker and the recovery from a broken video still wait for every source.
+- Media3 sends no `Range` header for a read from byte 0 with no length. googlevideo then
+  paces the file at twice its average bitrate, about 20 to 60 KB/s, and a still video
+  needs 9 seconds for its first frame. The same URL with `Range: bytes=0-` came at 1,200
+  to 9,900 KB/s in 8 of 8 pairs. `LevyraYoutubeDataSource` adds that header. The desktop
+  bridge already asks for bounded ranges.
+- "No video for this song" is kept for the session only when the watch page and both
+  searches returned something. If a search was refused it is kept for ten minutes.
 - Stop the old video before looking up an unknown one. With a known source the
   lookup is instant and the early stop is not needed.

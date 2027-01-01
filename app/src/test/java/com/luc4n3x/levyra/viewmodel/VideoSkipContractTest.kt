@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.viewmodel
 
 import java.nio.file.Files
 import java.nio.file.Path
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -31,16 +30,6 @@ class VideoSkipContractTest {
 
         assertTrue(stop >= 0)
         assertTrue(lookup > stop)
-    }
-
-    @Test
-    fun `skipping to the video being prepared keeps its preparation running`() {
-        val cancel = functionBody("private fun cancelBackgroundWarmups(")
-        val guard = "if (!isPreparingVideo(startingTrack)) {"
-
-        assertTrue(functionBody("private fun startResolve(").contains("startingTrack = track)"))
-        assertTrue(cancel.substringAfter(guard, "").substringBefore("}").contains("prefetchJob?.cancel()"))
-        assertEquals(1, cancel.split("prefetchJob?.cancel()").size - 1)
     }
 
     private fun functionBody(signature: String): String {

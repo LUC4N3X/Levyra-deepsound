@@ -3,13 +3,34 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.VideoUploadEvidence
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.selects.select
 
 internal data class VideoSourceDiscovery(
     val ranked: List<Track>,
     val evidence: Map<String, VideoUploadEvidence>,
-    val allSourcesAnswered: Boolean
+    val allSourcesAnswered: Boolean,
+    val reusableUntilMs: Long = Long.MAX_VALUE
+)
+
+internal suspend fun awaitUsefulVideoLookups(
+    trusted: Deferred<Boolean>,
+    searched: Deferred<Boolean>,
+    searchPatience: Job
 ) {
-    val isConclusive: Boolean get() = ranked.isNotEmpty() || allSourcesAnswered
+    val searchesFinishedFirst = select {
+        searched.onAwait { true }
+        trusted.onAwait { false }
+    }
+    when {
+        searchesFinishedFirst -> if (!searched.await()) trusted.join()
+        trusted.await() -> select {
+            searched.onJoin {}
+            searchPatience.onJoin {}
+        }
+        else -> searched.join()
+    }
 }
 
 internal const val VIDEO_OFFICIAL_CHANNEL_BONUS = 8_000
