@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">হোম থেকে লুকান</string>
     <string name="home_playlist_hidden">হোম থেকে লুকানো</string>
     <string name="home_playlist_show">হোমে দেখান</string>
+    <string name="audio_versions_title">অন্যান্য অডিও সংস্করণ</string>
+    <string name="audio_versions_explanation">YouTube-এ কিছু গান সম্পাদিত সংস্করণ দিয়ে বদলে দেওয়া হয়। অন্য একটি আপলোড বেছে নিন, Levyra এই গানের জন্য সেটি মনে রাখবে।</string>
+    <string name="audio_versions_official">অফিসিয়াল সংস্করণ</string>
+    <string name="audio_versions_uncensored">সেন্সরবিহীন</string>
+    <string name="audio_versions_empty">এই মুহূর্তে অন্য কোনো সংস্করণ পাওয়া যায়নি</string>
 </resources>

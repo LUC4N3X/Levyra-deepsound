@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Fshih nga Kreu</string>
     <string name="home_playlist_hidden">Fshehur nga Kreu</string>
     <string name="home_playlist_show">Shfaq në Kreu</string>
+    <string name="audio_versions_title">Versione të tjera audio</string>
+    <string name="audio_versions_explanation">Disa këngë në YouTube zëvendësohen me një version të modifikuar. Zgjidh një ngarkim tjetër dhe Levyra do ta mbajë mend për këtë këngë.</string>
+    <string name="audio_versions_official">Versioni zyrtar</string>
+    <string name="audio_versions_uncensored">Pa censurë</string>
+    <string name="audio_versions_empty">Për momentin nuk u gjetën versione të tjera</string>
 </resources>

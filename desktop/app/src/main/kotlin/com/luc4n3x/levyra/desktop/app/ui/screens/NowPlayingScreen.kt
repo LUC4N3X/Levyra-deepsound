@@ -56,6 +56,7 @@ import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.player.PlayerArtistSubtitle
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
+import com.luc4n3x.levyra.desktop.core.model.Track
 
 @Composable
 fun NowPlayingScreen(
@@ -68,7 +69,8 @@ fun NowPlayingScreen(
     modifier: Modifier = Modifier,
     outputLatencyOffsetMs: Int = 0,
     onOpenArtist: (CollectionRef) -> Unit = {},
-    resolveArtists: suspend (String) -> List<CollectionRef> = { emptyList() }
+    resolveArtists: suspend (String) -> List<CollectionRef> = { emptyList() },
+    trackTools: @Composable (Track) -> Unit = {}
 ) {
     val upcomingListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val strings = LocalStrings.current
@@ -112,8 +114,10 @@ fun NowPlayingScreen(
                 Text(
                     text = strings.navNowPlaying,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
                 )
+                if (track != null) trackTools(track)
             }
 
             if (track == null) {

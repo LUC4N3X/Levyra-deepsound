@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data.hqaudio
 
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.isPlaceholderTrackAlbum
 import com.luc4n3x.levyra.data.MusicVideoTitle
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
@@ -64,6 +65,7 @@ class HighQualityPlaybackCoordinator(
 
     private fun eligibleQueryFor(track: Track, isVideoMode: Boolean, audioQuality: String): AlternativeTrackQuery? {
         if (isVideoMode) return null
+        if (AudioVersionChoices.chosenVideoId(track) != null) return null
         if (hasPreferredAlternative(track)) return null
         if (audioQuality.equals(DATA_SAVER_AUDIO_QUALITY, ignoreCase = true)) return null
         if (isLocalTrack(track)) return null

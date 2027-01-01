@@ -382,6 +382,7 @@ private fun LevyraNowPlayingContent(
     var showTechnicalAudioInfo by remember(track?.id) { mutableStateOf(false) }
     var storySharePositionMs by androidx.compose.runtime.saveable.rememberSaveable(track?.id) { mutableStateOf<Long?>(null) }
     var showTrackCredits by remember(track?.id) { mutableStateOf(false) }
+    var showAudioVersions by remember(track?.id) { mutableStateOf(false) }
     var creditWriters by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
     LaunchedEffect(track?.id, track?.composer, liveRadio) {
         val current = track
@@ -1895,7 +1896,7 @@ private fun LevyraNowPlayingContent(
         }
 
         val sheetOpen = showActions || artistPicker.visible || storySharePositionMs != null || showTechnicalAudioInfo ||
-            showTrackCredits || showAudioRouteCenter || showDeck || showArtworkPreview || downloadRemovalTrackId != null
+            showTrackCredits || showAudioVersions || showAudioRouteCenter || showDeck || showArtworkPreview || downloadRemovalTrackId != null
         val currentSheetOpenChange by rememberUpdatedState(onSheetOpenChange)
         LaunchedEffect(sheetOpen) { currentSheetOpenChange(sheetOpen) }
         DisposableEffect(Unit) { onDispose { currentSheetOpenChange(false) } }
@@ -1985,7 +1986,11 @@ private fun LevyraNowPlayingContent(
                             key = "automix-studio", icon = Icons.Rounded.GraphicEq,
                             label = AutoMixStudioLabel,
                             onClick = { showActions = false; viewModel.openAutoMixStudio() }
-                        ).takeIf { state.audioSettings.autoMixEnabled && !state.isVideoMode && !liveRadio }
+                        ).takeIf { state.audioSettings.autoMixEnabled && !state.isVideoMode && !liveRadio },
+                        audioVersionsAction(track, state.isVideoMode, strings.code) {
+                            showActions = false
+                            showAudioVersions = true
+                        }
                     ) + sheetActions,
                     castContent = if (!state.isVideoMode && !liveRadio) {
                         {
@@ -2080,6 +2085,10 @@ private fun LevyraNowPlayingContent(
 
         if (showTrackCredits && track != null && !track.isLiveRadio()) {
             NowPlayingCreditsSheet(viewModel, state, track, artworkUrl, artistHits, animated) { showTrackCredits = false }
+        }
+
+        if (showAudioVersions && track != null && !state.isVideoMode) {
+            AudioVersionsSheet(viewModel) { showAudioVersions = false }
         }
 
         if (showAudioRouteCenter && track != null && !state.isVideoMode) {

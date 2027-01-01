@@ -3,6 +3,7 @@ package com.luc4n3x.levyra
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Trace
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.AutomaticBackupScheduler
 import com.luc4n3x.levyra.data.FollowedArtistsStore
 import com.luc4n3x.levyra.data.LevyraArtworkCache
@@ -44,6 +45,7 @@ class LevyraApplication : Application() {
             preloadLevyraPreferences(this)
             val preferences = LevyraPreferences(this)
             com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.initialize(this)
+            AudioVersionChoices.initialize(this)
             LevyraMusicRegion.apply(preferences.musicRegionId())
             val startupLanguage = preferences.languageCode()
             startupScope.launch(Dispatchers.IO) {

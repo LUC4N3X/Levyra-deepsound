@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Басты беттен жасыру</string>
     <string name="home_playlist_hidden">Басты беттен жасырылған</string>
     <string name="home_playlist_show">Басты бетте көрсету</string>
+    <string name="audio_versions_title">Басқа аудио нұсқалар</string>
+    <string name="audio_versions_explanation">YouTube-тегі кейбір әндер өңделген нұсқамен ауыстырылады. Басқа жүктеуді таңдаңыз, Levyra оны осы ән үшін есте сақтайды.</string>
+    <string name="audio_versions_official">Ресми нұсқа</string>
+    <string name="audio_versions_uncensored">Цензурасыз</string>
+    <string name="audio_versions_empty">Қазір басқа нұсқалар табылмады</string>
 </resources>

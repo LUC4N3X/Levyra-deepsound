@@ -1,0 +1,52 @@
+package com.luc4n3x.levyra.desktop.app.state
+
+import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
+import com.luc4n3x.levyra.domain.AudioVersionFinder
+import com.luc4n3x.levyra.domain.AudioVersionRequest
+import com.luc4n3x.levyra.domain.AudioVersionUiState
+import com.luc4n3x.levyra.domain.AudioVersionUpload
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
+
+class AudioVersionController(
+    scope: CoroutineScope,
+    searchUploads: suspend (query: String) -> List<AudioVersionUpload>,
+    private val choices: AudioVersionStore,
+    private val restart: (Track) -> Unit
+) {
+    private val finder = AudioVersionFinder(scope) { query ->
+        try {
+            searchUploads(query)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            DesktopDiagnostics.background("audio version search", error)
+            emptyList()
+        }
+    }
+    val state: StateFlow<AudioVersionUiState> = finder.state
+
+    fun offers(track: Track): Boolean = choices.offers(track)
+
+    fun load(track: Track) = finder.find(
+        AudioVersionRequest(
+            trackId = track.id,
+            title = track.title,
+            artist = track.artist,
+            durationMs = track.durationMs,
+            officialVideoId = choices.officialVideoId(track),
+            selectedVideoId = selectedVideoId(track)
+        )
+    )
+
+    fun choose(track: Track, videoId: String) {
+        if (selectedVideoId(track) == videoId) return
+        choices.choose(track, videoId)
+        restart(track)
+    }
+
+    private fun selectedVideoId(track: Track): String = choices.choiceFor(track)?.videoId ?: choices.officialVideoId(track)
+}

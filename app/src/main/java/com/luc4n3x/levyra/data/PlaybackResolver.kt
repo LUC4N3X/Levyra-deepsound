@@ -55,6 +55,7 @@ import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.offline.isAllowedOfflineExportSource
 import com.luc4n3x.levyra.player.offline.isAllowedOfflineYoutubeSource
 import com.luc4n3x.levyra.player.offline.isAttestedOfflineAudio
+import com.luc4n3x.levyra.player.isTransientNetworkFailure
 import com.luc4n3x.levyra.player.playbackCacheReadSpec
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
@@ -540,6 +541,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         private const val ALTERNATIVE_STREAM_QUARANTINE_MS = 30L * 60L * 1000L
         private const val CATALOG_IDENTITY_BUDGET_MS = 3_500L
         private const val RESCUE_NORMAL_BUDGET_MS = 19_000L
+        private const val CHOSEN_VERSION_DOWNLOAD_BUDGET_MS = 36_000L
         private const val CATALOG_MATCH_SEARCH_BUDGET_MS = 3_000L
         private val youtubeVideoIdRegex = Regex(YOUTUBE_VIDEO_ID_PATTERN)
         private val whitespaceRunRegex = Regex("\\s+")
@@ -1427,7 +1429,26 @@ class PlaybackResolver private constructor(private val context: Context) {
             withinPlaybackResolveBudget(CATALOG_IDENTITY_BUDGET_MS) { resolveCatalogTrackIfUnmatched(track) }
         } else track
 
-    suspend fun resolve(requestedTrack: Track, isVideoMode: Boolean = false, allowLocalAudio: Boolean = true): Track {
+    suspend fun resolve(requestedTrack: Track, isVideoMode: Boolean = false, allowLocalAudio: Boolean = true): Track =
+        withOriginalVersionFallback(requestedTrack, RESCUE_NORMAL_BUDGET_MS) {
+            resolveRequested(requestedTrack, isVideoMode, allowLocalAudio)
+        }
+
+    private suspend fun withOriginalVersionFallback(track: Track, budgetMs: Long, resolve: suspend () -> Track): Track {
+        val chosen = AudioVersionChoices.chosenVideoId(track) ?: return resolve()
+        return try {
+            withinPlaybackResolveBudget(budgetMs, resolve)
+        } catch (error: Throwable) {
+            val versionFailed = error !is CancellationException && error !is DownloadQualityUnavailableException &&
+                !isTransientNetworkFailure(error) && hasInternetCapableNetwork()
+            if (!versionFailed) throw error
+            Timber.w(error, "Chosen audio version unavailable; using the original one")
+            AudioVersionChoices.markUnavailable(chosen)
+            resolve()
+        }
+    }
+
+    private suspend fun resolveRequested(requestedTrack: Track, isVideoMode: Boolean, allowLocalAudio: Boolean): Track {
         val track = requestedTrack.withoutPreferredLocalStream()
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             if (isLocalPlaybackTrack(track) && !track.isPersonalCollectionTrack()) {
@@ -1535,6 +1556,15 @@ class PlaybackResolver private constructor(private val context: Context) {
         track: Track,
         audioQualityOverride: String? = null,
         qualitySource: DownloadQualitySource? = null
+    ): Track = withOriginalVersionFallback(track, CHOSEN_VERSION_DOWNLOAD_BUDGET_MS) {
+        val requested = if (AudioVersionChoices.allowsStream(track)) track else track.copy(streamUrl = "", videoStreamUrl = "")
+        resolveRequestedForOffline(requested, audioQualityOverride, qualitySource)
+    }
+
+    private suspend fun resolveRequestedForOffline(
+        track: Track,
+        audioQualityOverride: String?,
+        qualitySource: DownloadQualitySource?
     ): Track {
         if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             throw PlaybackBlockedException("Local Mode: remote downloads are disabled")
@@ -2709,6 +2739,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             resolveAudioFast(candidate, candidateErrors, preferMp4Audio, audioQuality)
         }
     ): Track? {
+        if (AudioVersionChoices.chosenVideoId(track) != null) return null
         val candidates = findAlternativeAudioCandidates(track)
         if (candidates.isEmpty()) return null
         val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()

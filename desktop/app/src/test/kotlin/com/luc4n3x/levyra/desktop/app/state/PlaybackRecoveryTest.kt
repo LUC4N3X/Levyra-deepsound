@@ -377,6 +377,71 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aChosenVersionStreamsBeforeAnOlderCopyAndKeepsItAsFallback() = runTest {
+        val song = track("official001")
+        val outdated = savedCopy.copy(onlyAsFallback = true)
+        for (highestQuality in listOf(null, HighQualityAudioMode.PREFER_320)) {
+            for (offline in listOf(false, true)) {
+                val player = FakePlayer()
+                val resolver = FakeResolver().apply { if (offline) failure = java.io.IOException("offline") }
+                val controller = controller(backgroundScope, player, resolver, findDownload = { outdated },
+                    highestQuality = highestQuality, audioVersions = chosen(song))
+                try {
+                    controller.playTrack(song)
+                    runCurrent()
+                    assertEquals(if (offline) outdated.url else "https://audio.example/official001", player.playingUrl)
+                } finally { controller.shutdown() }
+            }
+        }
+    }
+
+    @Test fun aCopyOfTheChosenVersionBeatsAnOlderOneOfHigherQuality() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val current = LocalMediaSource("file:///downloads/chosen.m4a", "AAC · 128 kbps")
+        val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
+        val controller = controller(backgroundScope, player, resolver, findDownload = { current },
+            findLibraryFile = { savedCopy.copy(onlyAsFallback = true) },
+            highestQuality = HighQualityAudioMode.PREFER_LOSSLESS, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(current.url, player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun aChosenVersionAsksForItsOwnSegments() = runTest {
+        val song = track("official001")
+        val requests = mutableListOf<String>()
+        val sponsorBlock = recordingSponsorBlock(requests)
+        runCatching { sponsorBlock.segmentsFor("olderCopy01") }
+        val controller = controller(backgroundScope, FakePlayer(), FakeResolver(), sponsorBlock = sponsorBlock, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(2, requests.size)
+            assertEquals(requests.first(), requests.last())
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun pickingAVersionRestartsOnlyThePlayingSongWhereItWas() = runTest {
+        val player = FakePlayer()
+        val controller = controller(backgroundScope, player, FakeResolver())
+        try {
+            controller.playTrack(track("one"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(42_000))
+            runCurrent()
+            controller.restartCurrent(track("two"))
+            runCurrent()
+            assertEquals(1, player.starts.size)
+            controller.restartCurrent(track("one"))
+            runCurrent()
+            assertEquals("https://audio.example/one" to 42_000L, player.starts.last())
+        } finally { controller.shutdown() }
+    }
+
     @Test fun aBrokenLibraryCopyLeavesTheDownloadAsFallback() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver().apply { failure = java.io.IOException("offline") }
@@ -1280,6 +1345,7 @@ class PlaybackRecoveryTest {
         preferOnline: Boolean = false,
         highestQuality: HighQualityAudioMode? = null,
         sponsorBlock: SponsorBlockRepository? = null,
+        audioVersions: AudioVersionStore? = null,
         elapsedMillis: () -> Long = { 0L },
         factory: () -> AudioPlayer = { player }
     ): PlaybackController {
@@ -1288,8 +1354,12 @@ class PlaybackRecoveryTest {
             highestQuality?.let { mode -> update { it.copy(highestQualityAudio = true, highQualityAudioMode = mode.storageValue) } }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload, elapsedMillis = elapsedMillis)
+            SessionStore.create(paths), sponsorBlock ?: SponsorBlockRepository(), factory, findLibraryFile, findDownload,
+            audioVersions = audioVersions, elapsedMillis = elapsedMillis)
     }
+
+    private fun chosen(song: Track) =
+        AudioVersionStore.create(AppPaths(temporary.newFolder().toPath()).prepare()).apply { choose(song, "olderCopy01") }
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
         val file = temporary.newFile("Levyra music.wav").toPath()

@@ -65,6 +65,7 @@ class LevyraAppModel internal constructor(
     val lyricsController: LyricsController,
     val playbackController: PlaybackController,
     val downloadController: OfflineDownloadController,
+    val audioVersionController: AudioVersionController,
     val localMusicController: LocalMusicController,
     val discoveryDeckController: DiscoveryDeckController,
     val youtubeMusicAccounts: DesktopYoutubeMusicAccounts,

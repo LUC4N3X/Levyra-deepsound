@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Dölj från Hem</string>
     <string name="home_playlist_hidden">Dolt från Hem</string>
     <string name="home_playlist_show">Visa på Hem</string>
+    <string name="audio_versions_title">Andra ljudversioner</string>
+    <string name="audio_versions_explanation">Vissa låtar på YouTube ersätts med en redigerad version. Välj en annan uppladdning så minns Levyra den för den här låten.</string>
+    <string name="audio_versions_official">Officiell version</string>
+    <string name="audio_versions_uncensored">Ocensurerad</string>
+    <string name="audio_versions_empty">Inga andra versioner hittades just nu</string>
 </resources>

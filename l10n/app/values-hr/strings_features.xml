@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Sakrij s Početne</string>
     <string name="home_playlist_hidden">Skriveno s Početne</string>
     <string name="home_playlist_show">Prikaži na Početnoj</string>
+    <string name="audio_versions_title">Druge zvučne verzije</string>
+    <string name="audio_versions_explanation">Neke pjesme na YouTubeu zamijenjene su uređenom verzijom. Odaberite drugi prijenos i Levyra će ga zapamtiti za ovu pjesmu.</string>
+    <string name="audio_versions_official">Službena verzija</string>
+    <string name="audio_versions_uncensored">Necenzurirano</string>
+    <string name="audio_versions_empty">Trenutačno nema drugih verzija</string>
 </resources>

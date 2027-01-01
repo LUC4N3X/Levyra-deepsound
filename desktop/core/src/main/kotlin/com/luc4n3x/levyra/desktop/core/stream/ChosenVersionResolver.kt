@@ -1,0 +1,37 @@
+package com.luc4n3x.levyra.desktop.core.stream
+
+import com.luc4n3x.levyra.desktop.core.model.AudioQuality
+import com.luc4n3x.levyra.desktop.core.model.PreferredCodec
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
+import kotlinx.coroutines.CancellationException
+
+class ChosenVersionResolver(
+    private val youtube: StreamResolver,
+    private val official: StreamResolver,
+    private val versions: AudioVersionStore
+) : StreamResolver {
+    override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
+        val chosen = versions.choiceFor(track) ?: return official.resolve(track, quality, codec)
+        return try {
+            youtube.resolve(track.playing(chosen.videoId), quality, codec)
+                .copy(title = track.title, artist = track.artist, artworkUrl = track.artworkUrl)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            official.resolve(track, quality, codec).also { versions.markUnavailable(chosen.videoId) }
+        }
+    }
+
+    override fun invalidate(track: Track) {
+        val chosen = versions.choiceFor(track) ?: return official.invalidate(track)
+        youtube.invalidate(track.playing(chosen.videoId))
+    }
+
+    override fun refresh(track: Track) {
+        val chosen = versions.choiceFor(track) ?: return official.refresh(track)
+        youtube.refresh(track.playing(chosen.videoId))
+    }
+
+    private fun Track.playing(videoId: String): Track = copy(videoUrl = Track.watchUrlOf(videoId))
+}

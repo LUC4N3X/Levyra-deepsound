@@ -13,7 +13,8 @@ data class LocalMediaSource(
     val label: String,
     val sizeBytes: Long = 0L,
     val durationMs: Long = 0L,
-    val sponsorSegments: List<SponsorSegment> = emptyList()
+    val sponsorSegments: List<SponsorSegment> = emptyList(),
+    val onlyAsFallback: Boolean = false
 )
 
 internal fun youtubeVideoIdFromUrl(location: String): String {

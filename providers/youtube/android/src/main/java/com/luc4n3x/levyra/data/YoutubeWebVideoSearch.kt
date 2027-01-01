@@ -20,7 +20,8 @@ internal data class VideoUploadEvidence(
     val officialArtistChannel: Boolean,
     val durationMs: Long,
     val viewCount: Long,
-    val thumbnailUrl: String = ""
+    val thumbnailUrl: String = "",
+    val publishedText: String = ""
 )
 
 internal class YoutubeWebVideoSearch(
@@ -111,7 +112,8 @@ private fun videoUploadEvidence(renderer: JSONObject): VideoUploadEvidence? {
         thumbnailUrl = renderer.optJSONObject("thumbnail")
             ?.optJSONArray("thumbnails")
             ?.let { thumbnails -> thumbnails.optJSONObject(thumbnails.length() - 1)?.optString("url") }
-            .orEmpty()
+            .orEmpty(),
+        publishedText = simpleOrRunsText(renderer.optJSONObject("publishedTimeText"))
     )
 }
 

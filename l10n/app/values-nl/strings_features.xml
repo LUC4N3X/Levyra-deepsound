@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Verbergen op Home</string>
     <string name="home_playlist_hidden">Verborgen op Home</string>
     <string name="home_playlist_show">Tonen op Home</string>
+    <string name="audio_versions_title">Andere audioversies</string>
+    <string name="audio_versions_explanation">Sommige nummers op YouTube worden vervangen door een bewerkte versie. Kies een andere upload en Levyra onthoudt die voor dit nummer.</string>
+    <string name="audio_versions_official">Officiële versie</string>
+    <string name="audio_versions_uncensored">Ongecensureerd</string>
+    <string name="audio_versions_empty">Er zijn nu geen andere versies gevonden</string>
 </resources>

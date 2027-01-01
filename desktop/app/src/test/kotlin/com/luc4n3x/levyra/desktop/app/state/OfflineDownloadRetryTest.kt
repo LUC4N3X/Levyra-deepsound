@@ -90,6 +90,27 @@ class OfflineDownloadRetryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aDownloadOlderThanTheChosenVersionNoLongerReplacesTheStream() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val track = Track("official001", "Song", "Artist", videoUrl = Track.watchUrlOf("official001"))
+        val file = Files.write(paths.downloadsDirectory.resolve("song.m4a"), byteArrayOf(1))
+        var now = 1_000L
+        val store = DownloadStore(JsonFileStore(paths.downloadsFile, DownloadData.serializer(), ::DownloadData), { now })
+        val record = DownloadRecord(track.id, track, DownloadStatus.COMPLETED, filePath = file.toString())
+        store.upsert(record)
+        val versions = AudioVersionStore.create(paths)
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") }, audioVersions = versions)
+        try {
+            assertEquals(file.toString(), controller.playbackTrack(track).offlinePath)
+            versions.choose(track, "olderCopy01")
+            assertEquals(track, controller.playbackTrack(track))
+            now = System.currentTimeMillis() + 1_000L
+            store.upsert(record)
+            assertEquals(file.toString(), controller.playbackTrack(track).offlinePath)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun cancellingEveryDownloadStopsTheWholeQueueAndKeepsFinishedSongs() = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val finished = Track("done", "Done", "Artist", videoUrl = Track.watchUrlOf("done"))

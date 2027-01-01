@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">הסתרה מדף הבית</string>
     <string name="home_playlist_hidden">מוסתר מדף הבית</string>
     <string name="home_playlist_show">הצגה בדף הבית</string>
+    <string name="audio_versions_title">גרסאות שמע נוספות</string>
+    <string name="audio_versions_explanation">חלק מהשירים ב-YouTube מוחלפים בגרסה ערוכה. בחרו העלאה אחרת ו-Levyra יזכור אותה עבור השיר הזה.</string>
+    <string name="audio_versions_official">הגרסה הרשמית</string>
+    <string name="audio_versions_uncensored">ללא צנזורה</string>
+    <string name="audio_versions_empty">לא נמצאו כרגע גרסאות אחרות</string>
 </resources>

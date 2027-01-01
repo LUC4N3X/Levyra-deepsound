@@ -168,6 +168,7 @@ import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferSettings
 import com.luc4n3x.levyra.domain.queuePrefetchAllowed
 import com.luc4n3x.levyra.domain.ReplayGainMode
+import com.luc4n3x.levyra.domain.AudioVersionUiState
 import com.luc4n3x.levyra.domain.AutoEqCatalogEntry
 import com.luc4n3x.levyra.domain.AutoEqImporter
 import com.luc4n3x.levyra.domain.OrbitLayout
@@ -811,6 +812,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         audioModeOrigin = { audioModeOrigin }
     )
     val videoSources: StateFlow<VideoSourceUiState> = videoController.videoSources
+    private val audioVersionController = AudioVersionController(viewModelScope) { query ->
+        repository.searchYoutubeVideoEvidence(query, AUDIO_VERSION_SEARCH_LIMIT, languageCode = "en")
+    }
+    val audioVersions: StateFlow<AudioVersionUiState> = audioVersionController.state
     private var youtubeEngagementJob: Job? = null
     private var youtubeDislikeJob: Job? = null
     private val youtubeEngagementGeneration = AtomicLong(0L)
@@ -7439,6 +7444,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             runCatching { downloadedTracksDao.byTrackId(track.id) }.getOrNull()
         } ?: return null
         if (entity.uri.isBlank() || isRejectedPreferredLocalStream(entity.uri.trim())) return null
+        if (preferredLocalAudio.copyIsOutdated(track, entity.savedAt)) return null
         val uri = android.net.Uri.parse(entity.uri)
         val readable = withContext(Dispatchers.IO) {
             runCatching {
@@ -8046,6 +8052,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun restartFromOtherSource(track: Track, positionMs: Long, playWhenReady: Boolean) {
         rejectPreferredLocalStream(track.streamUrl)
+        restartAt(track, positionMs, playWhenReady)
+    }
+
+    private fun restartAt(track: Track, positionMs: Long, playWhenReady: Boolean) {
         pendingSeekMs = positionMs.coerceAtLeast(0L)
         startResolve(
             track.withoutPreferredLocalStream(),
@@ -9173,6 +9183,17 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     fun loadVideoSources() = videoController.loadVideoSources()
 
+    fun loadAudioVersions() {
+        _state.value.currentTrack?.takeIf(::offersAudioVersions)?.let(audioVersionController::load)
+    }
+
+    fun selectAudioVersion(videoId: String) {
+        val track = _state.value.currentTrack ?: return
+        if (_state.value.isVideoMode || !offersAudioVersions(track) || !audioVersionController.choose(track, videoId)) return
+        PlaybackService.clearPreparedQueueNext()
+        restartAt(track, player.positionMs, player.playWhenReady)
+    }
+
     fun selectVideoSource(videoId: String) {
         val snapshot = _state.value
         val track = snapshot.currentTrack ?: return
@@ -9182,7 +9203,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val key = videoController.videoSourceKey(seed)
         if (key != videoController.videoSourcesState.value.trackKey) return
         val candidate = videoController.verifiedVideoIdentityCache[key]?.ranked?.firstOrNull { videoCandidateId(it) == videoId } ?: return
-        val sourceTrack = seed.withVerifiedVideoCandidate(candidate, PlaybackSourceIdentity.sourceVideoId(seed)) ?: return
+        val sourceTrack = seed.withVerifiedVideoCandidate(candidate, PlaybackSourceIdentity.catalogVideoId(seed)) ?: return
         val transitionId = ++streamTransitionId
         streamRecoveryJob?.cancel()
         modeSwitchJob?.cancel()
@@ -9616,6 +9637,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         private const val CHART_WARMUP_COMPACT_HEAP_MB = 192
         private const val CHART_ARTWORK_BATCH_SIZE = 10
         private const val CATALOG_ART_TRACK_LOOKUP_TIMEOUT_MS = 2_500L
+        private const val AUDIO_VERSION_SEARCH_LIMIT = 20
         private const val HOME_ALBUM_SEED_LIMIT = 16
         private const val FRESH_APPLE_ARTWORK_LIMIT = 21
         const val PULSE_REFRESH_THROTTLE_MS = 5_000L

@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">मुख्यपृष्ठावरून लपवा</string>
     <string name="home_playlist_hidden">मुख्यपृष्ठावरून लपवलेले</string>
     <string name="home_playlist_show">मुख्यपृष्ठावर दाखवा</string>
+    <string name="audio_versions_title">इतर ऑडिओ आवृत्त्या</string>
+    <string name="audio_versions_explanation">YouTube वरील काही गाणी संपादित आवृत्तीने बदलली जातात. दुसरे अपलोड निवडा आणि Levyra या गाण्यासाठी ते लक्षात ठेवेल.</string>
+    <string name="audio_versions_official">अधिकृत आवृत्ती</string>
+    <string name="audio_versions_uncensored">सेन्सॉर नसलेली</string>
+    <string name="audio_versions_empty">सध्या इतर आवृत्त्या सापडल्या नाहीत</string>
 </resources>

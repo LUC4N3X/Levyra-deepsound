@@ -16,6 +16,9 @@ internal class VideoSourceChoiceStore(
         return VideoSourceChoice(videoId, fields.getOrNull(1).orEmpty())
     }
 
+    fun chosenAt(trackKey: String): Long? =
+        preferences.getString(KEY_PREFIX + trackKey, null)?.substringAfterLast(SEPARATOR)?.toLongOrNull()
+
     @Synchronized
     fun put(trackKey: String, choice: VideoSourceChoice) {
         if (trackKey.isBlank() || !VIDEO_ID.matches(choice.videoId)) return

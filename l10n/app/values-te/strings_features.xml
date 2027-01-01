@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">హోమ్ నుండి దాచండి</string>
     <string name="home_playlist_hidden">హోమ్ నుండి దాచబడింది</string>
     <string name="home_playlist_show">హోమ్‌లో చూపండి</string>
+    <string name="audio_versions_title">ఇతర ఆడియో వెర్షన్‌లు</string>
+    <string name="audio_versions_explanation">YouTubeలో కొన్ని పాటల స్థానంలో సవరించిన వెర్షన్ ఉంచుతారు. మరొక అప్‌లోడ్‌ను ఎంచుకోండి, ఈ పాట కోసం Levyra దాన్ని గుర్తుంచుకుంటుంది.</string>
+    <string name="audio_versions_official">అధికారిక వెర్షన్</string>
+    <string name="audio_versions_uncensored">సెన్సార్ చేయనిది</string>
+    <string name="audio_versions_empty">ప్రస్తుతం ఇతర వెర్షన్‌లు కనుగొనబడలేదు</string>
 </resources>

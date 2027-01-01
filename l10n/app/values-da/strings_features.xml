@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Skjul fra Hjem</string>
     <string name="home_playlist_hidden">Skjult fra Hjem</string>
     <string name="home_playlist_show">Vis på Hjem</string>
+    <string name="audio_versions_title">Andre lydversioner</string>
+    <string name="audio_versions_explanation">Nogle sange på YouTube erstattes af en redigeret version. Vælg en anden upload, så husker Levyra den for denne sang.</string>
+    <string name="audio_versions_official">Officiel version</string>
+    <string name="audio_versions_uncensored">Ucensureret</string>
+    <string name="audio_versions_empty">Der blev ikke fundet andre versioner lige nu</string>
 </resources>

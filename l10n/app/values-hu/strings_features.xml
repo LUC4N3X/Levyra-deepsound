@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Elrejtés a Kezdőlapról</string>
     <string name="home_playlist_hidden">Elrejtve a Kezdőlapról</string>
     <string name="home_playlist_show">Megjelenítés a Kezdőlapon</string>
+    <string name="audio_versions_title">További hangváltozatok</string>
+    <string name="audio_versions_explanation">A YouTube-on egyes dalokat szerkesztett változatra cserélnek. Válassz egy másik feltöltést, és a Levyra megjegyzi ehhez a dalhoz.</string>
+    <string name="audio_versions_official">Hivatalos változat</string>
+    <string name="audio_versions_uncensored">Cenzúrázatlan</string>
+    <string name="audio_versions_empty">Jelenleg nem található más változat</string>
 </resources>

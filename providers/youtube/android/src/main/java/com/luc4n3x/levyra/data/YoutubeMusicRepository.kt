@@ -3340,7 +3340,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
     }
 
     private fun resolveVideoId(seed: Track): String {
-        return PlaybackSourceIdentity.sourceVideoId(seed)
+        return PlaybackSourceIdentity.catalogVideoId(seed)
     }
 
     private fun watchTrackToTrack(item: YoutubeMusicWatchTrack, seed: Track, query: String): Track {

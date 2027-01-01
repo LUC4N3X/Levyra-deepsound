@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.room.InvalidationTracker
+import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
@@ -161,11 +162,15 @@ class PreferredLocalAudio private constructor(context: Context) {
         return if (streamsFirst(online)) null else copyOf(online)
     }
 
+    fun copyIsOutdated(track: Track, savedAtMs: Long): Boolean =
+        AudioVersionChoices.outdates(track, savedAtMs) && !LocalModePolicy.isEnabled() && hasInternetCapableNetwork()
+
     private suspend fun copyOf(online: Track): Track? {
         if (!eligibleForPreferredLocalAudio(online)) return null
         return withContext(Dispatchers.IO) {
             val downloaded = downloadedCopy(online) ?: requestedCopy(online)
             if (downloaded != null && !prefersHighestQuality()) return@withContext downloaded
+            if (copyIsOutdated(online, savedAtMs = 0L)) return@withContext downloaded
             val library = runCatchingPreservingCancellation { localTrackFor(online) }
                 .onFailure { Timber.w(it, "Preferred local audio lookup failed") }
                 .getOrNull()
@@ -198,6 +203,7 @@ class PreferredLocalAudio private constructor(context: Context) {
             .getOrNull() ?: return null
         val uri = download.uri.trim()
         if (uri.isEmpty() || uri in rejectedLocalStreams || !openable(uri)) return null
+        if (copyIsOutdated(track, download.savedAt)) return null
         return track.copy(durationMs = track.durationMs.takeIf { it > 0L } ?: download.durationMs)
             .withPreferredLocalStream(uri)
     }
@@ -353,7 +359,10 @@ internal fun Track.withPreferredLocalStream(uri: String): Track {
 }
 
 fun Track.withoutPreferredLocalStream(): Track =
-    if (isPreferredLocalSubstitute() || isRestoredLosslessManifest() || hasExpiredAlternativeStream()) {
+    if (
+        isPreferredLocalSubstitute() || isRestoredLosslessManifest() || hasExpiredAlternativeStream() ||
+        !AudioVersionChoices.allowsStream(this)
+    ) {
         copy(streamUrl = "", videoStreamUrl = "")
     } else {
         this

@@ -15,19 +15,27 @@ object PlaybackSourceIdentity {
 
     fun canonicalKey(track: Track): String = "$CANONICAL_KEY_NAMESPACE|${persistentCanonicalKey(track)}"
 
-    fun sourceVideoId(track: Track): String {
+    fun sourceVideoId(track: Track): String =
+        AudioVersionChoices.chosenVideoId(track) ?: catalogVideoId(track)
+
+    internal fun playsSelectedVideo(track: Track): Boolean {
+        val audioId = track.audioVideoId.trim().takeIf(youtubeIdPattern::matches).orEmpty()
+        val selectedVideoId = extractYoutubeVideoId(track.videoUrl)
+        if (selectedVideoId.isBlank()) return false
+        val counterpartId = track.counterpartVideoId.trim()
+        if (selectedVideoId == audioId && counterpartId.isNotBlank() && counterpartId != audioId) return false
+        // An explicit audio/video pairing is authoritative even when YouTube reports an art-track
+        // or empty musicVideoType, otherwise a selected official video silently resolves as audio.
+        val pairedVideoSelection = audioId.isNotBlank() && selectedVideoId != audioId && selectedVideoId == counterpartId
+        return YoutubeMusicVideoType.isVideo(track.videoType) || pairedVideoSelection
+    }
+
+    fun catalogVideoId(track: Track): String {
         val audioId = track.audioVideoId.trim().takeIf(youtubeIdPattern::matches).orEmpty()
         val selectedVideoId = extractYoutubeVideoId(track.videoUrl)
         val originalTrackId = track.id.trim().takeIf(youtubeIdPattern::matches).orEmpty()
-        // An explicit audio/video pairing is authoritative even when YouTube reports an art-track
-        // or empty musicVideoType, otherwise a selected official video silently resolves as audio.
-        val pairedVideoSelection = audioId.isNotBlank() &&
-            selectedVideoId != audioId &&
-            selectedVideoId == track.counterpartVideoId.trim()
-        val confirmedVideoSelection = selectedVideoId.isNotBlank() &&
-            (YoutubeMusicVideoType.isVideo(track.videoType) || pairedVideoSelection)
 
-        if (confirmedVideoSelection) return selectedVideoId
+        if (playsSelectedVideo(track)) return selectedVideoId
         if (audioId.isNotBlank()) return audioId
         if (originalTrackId.isNotBlank()) return originalTrackId
         if (selectedVideoId.isNotBlank()) return selectedVideoId
@@ -94,7 +102,8 @@ object PlaybackSourceIdentity {
     }
 
     private fun youtubeIdentityToken(track: Track): String {
-        val sourceId = sourceVideoId(track)
+        AudioVersionChoices.chosenVideoId(track)?.let { return "youtube:$it" }
+        val sourceId = catalogVideoId(track)
         if (sourceId.isBlank()) return ""
         val audioId = track.audioVideoId.trim()
         val selectedVideoId = extractYoutubeVideoId(track.videoUrl)

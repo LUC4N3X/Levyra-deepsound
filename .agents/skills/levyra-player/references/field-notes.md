@@ -383,3 +383,25 @@ changes.
   Offline from downloading the same song again.
 - On desktop the lyrics sit next to the audio as `.lrc`. Never write one beside a
   track with `isLocalFile`, because that folder belongs to the user.
+
+## Other audio versions (2027-01)
+- Some songs are served in a cut version in every catalog, and no region or
+  client returns the original audio for that id. The full version survives only
+  as another upload, so the listener picks it. Never replace one automatically.
+- The saved track keeps its own id, title and cover. On Android
+  `PlaybackSourceIdentity.sourceVideoId` is the only place that applies the
+  choice, and the queue, caches, sponsor segments and downloads read it from
+  there. `catalogVideoId` is the id without the choice.
+- On desktop `ChosenVersionResolver` swaps the address and skips the high quality
+  providers, because they would match the official recording again.
+- A failed upload is set aside for ten minutes, and the choice stays saved. An
+  outage must not count as a failed upload. Android rules out network errors
+  first, and desktop waits for the official version to resolve.
+- A copy saved before the choice holds the old audio. Desktop marks it
+  `onlyAsFallback`, and Android skips it in `localDownloadedTrack`.
+- Upload dates are parsed from English text, so the search must force English.
+  Use the plain YouTube video filter, since the YouTube Music one leaves most
+  listener uploads out.
+- Titles are the only hint about the audio. In a live check of 16 Russian songs,
+  12 had at least one usable upload. "без мата" marks a clean edit and "без РКН"
+  an uncut one.

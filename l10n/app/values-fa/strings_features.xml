@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">پنهان کردن از خانه</string>
     <string name="home_playlist_hidden">پنهان‌شده از خانه</string>
     <string name="home_playlist_show">نمایش در خانه</string>
+    <string name="audio_versions_title">نسخه‌های صوتی دیگر</string>
+    <string name="audio_versions_explanation">بعضی آهنگ‌ها در YouTube با نسخه‌ای ویرایش‌شده جایگزین می‌شوند. بارگذاری دیگری را انتخاب کنید تا Levyra آن را برای این آهنگ به خاطر بسپارد.</string>
+    <string name="audio_versions_official">نسخهٔ رسمی</string>
+    <string name="audio_versions_uncensored">بدون سانسور</string>
+    <string name="audio_versions_empty">در حال حاضر نسخهٔ دیگری پیدا نشد</string>
 </resources>

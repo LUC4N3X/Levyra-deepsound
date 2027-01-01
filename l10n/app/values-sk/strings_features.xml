@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Skryť z Domova</string>
     <string name="home_playlist_hidden">Skryté z Domova</string>
     <string name="home_playlist_show">Zobraziť na Domove</string>
+    <string name="audio_versions_title">Ďalšie zvukové verzie</string>
+    <string name="audio_versions_explanation">Niektoré skladby na YouTube sú nahradené upravenou verziou. Vyberte iné nahratie a Levyra si ho pre túto skladbu zapamätá.</string>
+    <string name="audio_versions_official">Oficiálna verzia</string>
+    <string name="audio_versions_uncensored">Bez cenzúry</string>
+    <string name="audio_versions_empty">Momentálne sa nenašli žiadne ďalšie verzie</string>
 </resources>

@@ -25,6 +25,7 @@ class YoutubeWebVideoSearchTest {
               $badges
               "lengthText":{"simpleText":"$length"},
               "viewCountText":{"simpleText":"$views"},
+              "publishedTimeText":{"simpleText":"8 years ago"},
               "thumbnail":{"thumbnails":[{"url":"https://i.ytimg.com/small.jpg"},{"url":"https://i.ytimg.com/large.jpg"}]}
             }}
         """.trimIndent()
@@ -55,6 +56,7 @@ class YoutubeWebVideoSearchTest {
         assertTrue(official.channelVerified)
         assertEquals(287_000L, official.durationMs)
         assertEquals(1_987_757_938L, official.viewCount)
+        assertEquals("8 years ago", official.publishedText)
         assertEquals("https://i.ytimg.com/large.jpg", official.thumbnailUrl)
         assertFalse(results[1].officialArtistChannel)
         assertTrue(results[1].channelVerified)

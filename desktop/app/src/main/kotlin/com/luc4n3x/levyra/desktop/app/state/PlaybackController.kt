@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.reasonFor
 import com.luc4n3x.levyra.domain.AudioQualityTier
@@ -108,6 +109,7 @@ class PlaybackController(
     private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
     private val findDownload: suspend (Track) -> LocalMediaSource? = { null },
     private val contentFilter: ContentFilterStore? = null,
+    private val audioVersions: AudioVersionStore? = null,
     elapsedMillis: () -> Long = { System.nanoTime() / 1_000_000L }
 ) {
     private val internalState = MutableStateFlow(
@@ -714,6 +716,11 @@ class PlaybackController(
         playerScope.cancel()
     }
 
+    fun restartCurrent(track: Track) {
+        val current = internalState.value
+        if (current.current?.id == track.id) startCurrent(current.positionMs, samePlay = true)
+    }
+
     private fun startCurrent(startAtMs: Long, recovering: Boolean = false, samePlay: Boolean = recovering) {
         val track = internalState.value.queue.current ?: return
         val generation = playbackGeneration.incrementAndGet()
@@ -798,18 +805,20 @@ class PlaybackController(
 
     private suspend fun findSavedCopy(track: Track, settings: DesktopSettings, brokenCopyUrl: String = ""): LocalMediaSource? {
         if (track.isOffline || track.live) return null
-        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio) {
+        val download = if (settings.highestQualityAudio || settings.preferOnlineAudio || audioVersions?.choiceFor(track) != null) {
             findDownload(track)?.takeIf { it.url != brokenCopyUrl }
         } else {
             null
         }
         if (download != null && !settings.highestQualityAudio) return download
         val libraryFile = findLibraryFile(track)?.takeIf { it.url != brokenCopyUrl }
-        return listOfNotNull(download, libraryFile).maxByOrNull { copyTier(it, track.durationMs) }
+        return listOfNotNull(download, libraryFile)
+            .maxWithOrNull(compareBy({ !it.onlyAsFallback }, { copyTier(it, track.durationMs) }))
     }
 
     private fun copyPlaysFirst(track: Track, copy: LocalMediaSource, settings: DesktopSettings): Boolean = when {
         failedStreamTrackId == track.id -> true
+        copy.onlyAsFallback -> false
         settings.highestQualityAudio -> copyTier(copy, track.durationMs) >= expectedStreamTier(
             dataSaver = settings.audioQuality == AudioQuality.LOW,
             mode = HighQualityAudioMode.fromStorage(settings.highQualityAudioMode)
@@ -823,7 +832,7 @@ class PlaybackController(
         resolved: ResolvedAudio,
         settings: DesktopSettings
     ): Boolean {
-        if (!settings.highestQualityAudio) return false
+        if (!settings.highestQualityAudio || copy.onlyAsFallback) return false
         val streamTier = audioQualityTier(resolved.label) ?: return false
         val durationMs = if (track.durationMs > 0L) track.durationMs else resolved.durationMs
         return copyTier(copy, durationMs) >= streamTier
@@ -1142,7 +1151,7 @@ class PlaybackController(
             sponsorSegments.set(savedSegments)
             return
         }
-        val videoId = Track.videoIdOf(track.videoUrl)
+        val videoId = audioVersions?.choiceFor(track)?.videoId ?: Track.videoIdOf(track.videoUrl)
         val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
         if (videoId.isBlank() || !playsYoutubeAudio) return
         sponsorSkipTracker.bind(track.id)

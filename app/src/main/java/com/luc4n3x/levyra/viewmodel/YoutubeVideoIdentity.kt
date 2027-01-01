@@ -47,7 +47,7 @@ internal fun youtubePlayableTrack(track: Track, preferVideo: Boolean = false): T
 private val YOUTUBE_ENGAGEMENT_VIDEO_ID = YOUTUBE_PLAYABLE_VIDEO_ID
 
 internal fun youtubeEngagementVideoId(track: Track): String {
-    val selectedVideoId = PlaybackSourceIdentity.sourceVideoId(track)
+    val selectedVideoId = PlaybackSourceIdentity.catalogVideoId(track)
     val youtubeBacked = isYoutubeBackedTrack(track)
     if (
         youtubeBacked &&

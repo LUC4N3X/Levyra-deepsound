@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Itago sa Home</string>
     <string name="home_playlist_hidden">Nakatago sa Home</string>
     <string name="home_playlist_show">Ipakita sa Home</string>
+    <string name="audio_versions_title">Iba pang bersyon ng audio</string>
+    <string name="audio_versions_explanation">Pinapalitan ng binagong bersyon ang ilang kanta sa YouTube. Pumili ng ibang upload at tatandaan ito ng Levyra para sa kantang ito.</string>
+    <string name="audio_versions_official">Opisyal na bersyon</string>
+    <string name="audio_versions_uncensored">Walang sensura</string>
+    <string name="audio_versions_empty">Walang nakitang ibang bersyon sa ngayon</string>
 </resources>

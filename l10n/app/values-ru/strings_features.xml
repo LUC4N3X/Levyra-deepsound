@@ -1432,4 +1432,9 @@
     <string name="home_playlist_hide">Скрыть с главной</string>
     <string name="home_playlist_hidden">Скрыто с главной</string>
     <string name="home_playlist_show">Показать на главной</string>
+    <string name="audio_versions_title">Другие версии аудио</string>
+    <string name="audio_versions_explanation">Некоторые песни на YouTube заменяют отредактированной версией. Выберите другую загрузку, и Levyra запомнит её для этой песни.</string>
+    <string name="audio_versions_official">Официальная версия</string>
+    <string name="audio_versions_uncensored">Без цензуры</string>
+    <string name="audio_versions_empty">Сейчас других версий не найдено</string>
 </resources>

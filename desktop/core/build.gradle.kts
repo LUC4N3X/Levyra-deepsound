@@ -126,6 +126,7 @@ kotlin {
             include("com/luc4n3x/levyra/domain/ArtworkBlur.kt")
             include("com/luc4n3x/levyra/domain/MotionPreset.kt")
             include("com/luc4n3x/levyra/domain/AudioQualityTier.kt")
+            include("com/luc4n3x/levyra/domain/AudioVersion*.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt")
             include("com/luc4n3x/levyra/feature/relay/Relay*.kt")

@@ -92,6 +92,7 @@ kotlin {
             include("com/luc4n3x/levyra/ui/CityLandmarks.kt")
             include("com/luc4n3x/levyra/ui/CityLandmarksWorld.kt")
             include("com/luc4n3x/levyra/ui/ChartVinyl.kt")
+            include("com/luc4n3x/levyra/ui/player/AudioVersionsList.kt")
             include("com/luc4n3x/levyra/domain/ParametricEqualizer.kt")
             include("com/luc4n3x/levyra/domain/OrbitEqualizer.kt")
             include("com/luc4n3x/levyra/domain/PlaylistImportFailureKind.kt")
