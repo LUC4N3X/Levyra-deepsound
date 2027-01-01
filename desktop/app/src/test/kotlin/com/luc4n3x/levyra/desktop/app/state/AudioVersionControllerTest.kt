@@ -4,7 +4,11 @@ import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.AudioVersionStore
 import java.nio.file.Files
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
@@ -40,16 +44,27 @@ class AudioVersionControllerTest {
     }
 
     @Test
-    fun theLastOfTwoQuickPicksIsSaved() = runTest {
+    fun theLastOfTwoQuickPicksIsSavedEvenWhenTheScopeRunsThemBackwards() = runTest {
         val store = store()
-        val before = coroutineContext.job.children.toSet()
-        val controller = AudioVersionController(this, { emptyList() }, store, { track, changed -> restarted += track to changed })
+        val held = mutableListOf<Runnable>()
+        val backwards = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                held += block
+            }
+        }
+        val job = Job()
+        val controller = AudioVersionController(CoroutineScope(job + backwards), { emptyList() }, store, { track, changed -> restarted += track to changed })
         controller.load(song)
+        val search = job.children.toSet()
         controller.choose(song, "olderCopy01")
         controller.choose(song, "official001")
-        (coroutineContext.job.children.toSet() - before).forEach { it.join() }
+        val picks = job.children.toSet() - search
+        held.toList().asReversed().forEach(Runnable::run)
+        picks.forEach { it.join() }
+        job.cancel()
 
         assertEquals("official001", store.savedVideoId(song))
+        assertEquals(listOf(song to true, song to true), restarted)
     }
 
     @Test

@@ -3547,7 +3547,8 @@ class PlaybackResolver private constructor(private val context: Context) {
         preferMp4Audio: Boolean = false,
         expectedGeneration: Long
     ) {
-        if (preferMp4Audio || !isStorable(requestedTrack, resolvedTrack, isVideoMode)) return
+        if (preferMp4Audio) return
+        if (!isStorable(requestedTrack, resolvedTrack, isVideoMode)) return
         val key = cacheKey(requestedTrack, isVideoMode, audioQuality)
         val expiresAt = resolvedTrack.playbackManifest?.expiresAtMs
             ?.takeIf { it > System.currentTimeMillis() }

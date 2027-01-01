@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data
 
 import android.content.Context
 import com.luc4n3x.levyra.data.locallibrary.RecentKeys
+import com.luc4n3x.levyra.domain.DownloadQualityUnavailableException
 import com.luc4n3x.levyra.domain.Track
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
@@ -96,10 +97,8 @@ internal object AudioVersionChoices {
 
     suspend fun resolvingOfficial(track: Track, resolve: suspend () -> Track): Track = try {
         resolve()
-    } catch (cancellation: CancellationException) {
-        throw cancellation
     } catch (error: Throwable) {
-        unavailableSince.remove(savedVideoId(track))
+        if (error !is CancellationException && error !is DownloadQualityUnavailableException) unavailableSince.remove(savedVideoId(track))
         throw error
     }
 

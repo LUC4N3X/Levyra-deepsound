@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class AudioVersionController(
     private val scope: CoroutineScope,
@@ -54,19 +53,16 @@ class AudioVersionController(
 
     fun choose(track: Track, videoId: String) {
         if (state.value.trackId != track.id) return
-        scope.launch {
-            val versionChanged = try {
-                withContext(storage) {
-                    val alreadyChosen = selectedVideoId(track) == videoId
-                    if (!alreadyChosen || choices.savedVideoId(track) != videoId) choices.choose(track, videoId)
-                    !alreadyChosen
-                }
+        scope.launch(storage) {
+            val alreadyChosen = selectedVideoId(track) == videoId
+            try {
+                if (!alreadyChosen || choices.savedVideoId(track) != videoId) choices.choose(track, videoId)
             } catch (error: IOException) {
                 DesktopDiagnostics.background("audio version choice", error)
                 saveFailureFlow.tryEmit(Unit)
                 return@launch
             }
-            restart(track, versionChanged)
+            restart(track, !alreadyChosen)
         }
     }
 

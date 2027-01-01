@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
+import com.luc4n3x.levyra.domain.DownloadQualityUnavailableException
 import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.MemoryRadioPreferences
@@ -142,8 +143,10 @@ class AudioVersionChoicesTest {
         AudioVersionChoices.resolvingOfficial(track()) { track().streaming(OFFICIAL) }
         assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
 
-        runCatching { AudioVersionChoices.resolvingOfficial(track()) { throw CancellationException("skipped") } }
-        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+        listOf(CancellationException("skipped"), DownloadQualityUnavailableException()).forEach { unrelated ->
+            runCatching { AudioVersionChoices.resolvingOfficial(track()) { throw unrelated } }
+            assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+        }
 
         runCatching { AudioVersionChoices.resolvingOfficial(track()) { throw IOException("offline") } }
         assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(track()))
