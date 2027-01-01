@@ -3060,12 +3060,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         streamRecoveryJob = viewModelScope.launch {
             try {
                 if (!leavesVideo && streamCanFallBackToCopy(failedTrack, videoMode) && preferredLocalAudio.fallsBackToCopy(failedTrack)) {
-                    if (transitionId == streamTransitionId) restartFromOtherSource(failedTrack, positionMs, playWhenReady)
+                    if (transitionId == streamTransitionId) restartFromOtherSource(failedTrack, positionMs, player.recoveryPlayIntent)
                     return@launch
                 }
                 val resolved = resolveRecoveryTrack(failedTrack, videoMode, leavesVideo, errorMessage)
                 if (!isActive || transitionId != streamTransitionId) return@launch
-                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady && !player.pausedDuringRecovery)
+                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, player.recoveryPlayIntent)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch
@@ -3140,10 +3140,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         if (videoMode) {
             Timber.w(error, "Video recovery failed; continuing as audio")
-            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady && !player.pausedDuringRecovery, errorMessage)
+            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, player.recoveryPlayIntent, errorMessage)
             return
         }
         val message = cleanPlaybackError(error)
+        _state.update { it.copy(isResolving = false, isPlaying = player.recoveryPlayIntent) }
         player.failRecovery(message)
         _state.update { it.copy(isResolving = false, isPlaying = false, playerError = message) }
         skipAfterUnrecoverableError(failedTrack)

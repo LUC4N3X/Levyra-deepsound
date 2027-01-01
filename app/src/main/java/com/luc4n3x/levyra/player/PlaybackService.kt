@@ -633,7 +633,9 @@ class PlaybackService : MediaLibraryService() {
         fun recoveryVideoMode(screenVideoMode: Boolean): Boolean {
             val service = activeService ?: return screenVideoMode
             if (service.serviceRecoveryJob?.isActive == true) return screenVideoMode
-            val loadedItem = service.mediaSession?.player?.currentMediaItem ?: return screenVideoMode
+            val player = service.mediaSession?.player ?: return screenVideoMode
+            if (player.playerError != null) return screenVideoMode
+            val loadedItem = player.currentMediaItem ?: return screenVideoMode
             return loadedItem.mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
         }
 
