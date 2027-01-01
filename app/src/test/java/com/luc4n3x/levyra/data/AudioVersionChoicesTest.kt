@@ -4,6 +4,8 @@ import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.MemoryRadioPreferences
+import java.io.IOException
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -85,6 +87,23 @@ class AudioVersionChoicesTest {
         AudioVersionChoices.choose(track(), OFFICIAL)
         AudioVersionChoices.use(VideoSourceChoiceStore(preferences))
         assertEquals(OFFICIAL, AudioVersionChoices.savedVideoId(track()))
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+    }
+
+    @Test
+    fun anOutageKeepsTheChosenUpload() = runBlocking {
+        AudioVersionChoices.choose(track(), OLDER)
+        var duringFallback = ""
+        runCatching {
+            AudioVersionChoices.withoutChosen(OLDER) {
+                duringFallback = PlaybackSourceIdentity.sourceVideoId(track())
+                throw IOException("timeout")
+            }
+        }
+        assertEquals(OFFICIAL, duringFallback)
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(track()))
+
+        AudioVersionChoices.withoutChosen(OLDER) { track() }
         assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
     }
 

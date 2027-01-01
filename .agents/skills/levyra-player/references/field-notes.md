@@ -395,8 +395,8 @@ changes.
 - On desktop `ChosenVersionResolver` swaps the address and skips the high quality
   providers, because they would match the official recording again.
 - A failed upload is set aside for ten minutes, and the choice stays saved. An
-  outage must not count as a failed upload. Android rules out network errors
-  first, and desktop waits for the official version to resolve.
+  outage must not count as a failed upload, so both apps undo that unless the
+  official version then resolves.
 - A copy saved before the choice holds the old audio. Desktop marks it
   `onlyAsFallback`. Android skips it until the stream fails, then
   `streamOrCopy` and `fallsBackToCopy` bring it back. Picking a version clears

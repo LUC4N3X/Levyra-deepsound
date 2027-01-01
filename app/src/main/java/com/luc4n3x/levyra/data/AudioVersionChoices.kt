@@ -66,6 +66,16 @@ internal object AudioVersionChoices {
         unavailableSince[videoId] = System.currentTimeMillis()
     }
 
+    suspend fun withoutChosen(videoId: String, resolveOfficial: suspend () -> Track): Track {
+        markUnavailable(videoId)
+        return try {
+            resolveOfficial()
+        } catch (error: Throwable) {
+            unavailableSince.remove(videoId)
+            throw error
+        }
+    }
+
     fun allowsStream(track: Track): Boolean {
         val servedId = track.playbackManifest?.sourceVideoId.orEmpty()
         val chosen = chosenVideoId(track)

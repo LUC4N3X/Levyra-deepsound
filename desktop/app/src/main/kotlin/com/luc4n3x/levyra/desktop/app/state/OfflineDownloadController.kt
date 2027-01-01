@@ -447,7 +447,7 @@ class OfflineDownloadController(
     private suspend fun offlineSponsorSegments(track: Track, resolved: ResolvedAudio): List<SponsorSegment> {
         val url = resolved.url.toHttpUrlOrNull() ?: return emptyList()
         if (!settingsStore.current.sponsorBlock || !YoutubeStreamNetworkPolicy.isAllowedUrl(url)) return emptyList()
-        val videoId = audioVersions?.choiceFor(track)?.videoId ?: Track.videoIdOf(track.videoUrl)
+        val videoId = resolved.chosenVideoId.ifBlank { Track.videoIdOf(track.videoUrl) }
         if (videoId.isBlank()) return emptyList()
         return try {
             sponsorBlock.segmentsFor(videoId, timeoutMillis = 2_500L).take(128)

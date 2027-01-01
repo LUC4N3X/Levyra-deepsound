@@ -34,9 +34,10 @@ class ChosenVersionResolverTest {
     @Test
     fun withoutAChoiceTheUsualResolverAnswers() {
         assertEquals("official:official001", resolve().url)
+        assertEquals("", resolve().chosenVideoId)
         resolver.invalidate(song)
         assertTrue(youtube.calls.isEmpty())
-        assertEquals(listOf("resolve official001", "invalidate official001"), official.calls)
+        assertEquals(listOf("resolve official001", "resolve official001", "invalidate official001"), official.calls)
     }
 
     @Test
@@ -44,6 +45,7 @@ class ChosenVersionResolverTest {
         versions.choose(song, "olderCopy01")
         val resolved = resolve()
         assertEquals("youtube:olderCopy01", resolved.url)
+        assertEquals("olderCopy01", resolved.chosenVideoId)
         assertEquals(listOf("Road", "North Wind", "cover"), listOf(resolved.title, resolved.artist, resolved.artworkUrl))
         resolver.invalidate(song)
         assertEquals(listOf("resolve olderCopy01", "invalidate olderCopy01"), youtube.calls)

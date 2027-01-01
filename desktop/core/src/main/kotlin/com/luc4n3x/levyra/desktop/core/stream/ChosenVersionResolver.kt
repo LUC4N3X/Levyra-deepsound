@@ -15,7 +15,7 @@ class ChosenVersionResolver(
         val chosen = versions.choiceFor(track) ?: return official.resolve(track, quality, codec)
         return try {
             youtube.resolve(track.playing(chosen.videoId), quality, codec)
-                .copy(title = track.title, artist = track.artist, artworkUrl = track.artworkUrl)
+                .copy(title = track.title, artist = track.artist, artworkUrl = track.artworkUrl, chosenVideoId = chosen.videoId)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {

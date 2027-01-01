@@ -9192,7 +9192,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (_state.value.isVideoMode || !offersAudioVersions(track) || !audioVersionController.choose(track, videoId)) return
         preferredLocalAudio.forgetStreamFailure(track)
         PlaybackService.clearPreparedQueueNext()
-        restartAt(track, player.positionMs, player.playWhenReady)
+        restartAt(track, livePlaybackPositionMs(), player.playWhenReady)
     }
 
     fun selectVideoSource(videoId: String) {
