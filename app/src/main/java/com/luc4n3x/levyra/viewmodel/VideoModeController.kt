@@ -339,8 +339,9 @@ internal class VideoModeController(
                     evidence = uploads.associateBy { it.videoId }
                 ).isNotEmpty()
             }
+            val artistPageSkipped = async { !allOptions && searchesAnswerBeforeArtistPage(watch, searched) }
             val artistVideos = async {
-                if (!allOptions && searchesAnswerBeforeArtistPage(watch, searched)) return@async emptyList()
+                if (artistPageSkipped.await()) return@async emptyList()
                 val watchNeeded = track.artistBrowseIds.isEmpty() || watch.isCompleted
                 artistVideoCandidates(track, if (watchNeeded) watch.await()?.trackFor(sourceId) else null)
             }
@@ -354,7 +355,7 @@ internal class VideoModeController(
                 if (allOptions) joinAll(searched, artistVideos) else awaitUsefulVideoLookups(trusted, searched, searchPatience)
             }
             listOf(searched, trusted, searchPatience).forEach { it.cancel() }
-            val artistAnswered = artistVideos.hasAnswered
+            val artistAnswered = artistVideos.hasAnswered && !artistPageSkipped.await()
             val searchResults = search.resultsSoFar()
             val catalogCandidates = watchCandidates + searchResults + artistVideos.resultsSoFar()
             val evidence = web.resultsSoFar().associateBy { it.videoId }
