@@ -183,6 +183,34 @@ class LevyraPlayerTest {
     }
 
     @Test
+    fun aPauseThenANetworkErrorKeepsTheScreenInAudio() {
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = false, playerFailed = true, loadedVideoMode = true)
+        )
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = true, playerFailed = false, loadedVideoMode = true)
+        )
+    }
+
+    @Test
+    fun theScreenAdoptsTheModeTheServiceAlreadyRestored() {
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = true, serviceRecovering = false, playerFailed = false, loadedVideoMode = false)
+        )
+        assertTrue(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = false, playerFailed = false, loadedVideoMode = true)
+        )
+    }
+
+    @Test
+    fun aDecoderErrorDuringWatchdogRecoveryResumesUnlessTheUserPaused() {
+        assertTrue(playIntentAtRecoveryStart(recoveryInFlight = true, savedIntent = true, playWhenReady = false))
+        assertFalse(playIntentAtRecoveryStart(recoveryInFlight = true, savedIntent = false, playWhenReady = false))
+        assertTrue(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = false, playWhenReady = true))
+        assertFalse(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = true, playWhenReady = false))
+    }
+
+    @Test
     fun liveRadioRecoversBehindLiveWindowAndAudioErrorsButNotDrm() {
         assertTrue(isRecoverableLiveRadioErrorCode(PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW))
         assertTrue(isRecoverableLiveRadioErrorCode(PlaybackException.ERROR_CODE_UNSPECIFIED))

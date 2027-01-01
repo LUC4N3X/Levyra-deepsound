@@ -100,6 +100,19 @@ internal fun isAudioFallbackErrorCode(errorCode: Int): Boolean =
 internal fun serviceRecoveryAllowsVideo(errorCode: Int, screenVideoMode: Boolean?): Boolean =
     screenVideoMode ?: !isAudioFallbackErrorCode(errorCode)
 
+internal fun videoModeAfterHandoff(
+    screenVideoMode: Boolean,
+    serviceRecovering: Boolean,
+    playerFailed: Boolean,
+    loadedVideoMode: Boolean
+): Boolean = if (serviceRecovering || playerFailed) screenVideoMode else loadedVideoMode
+
+internal fun playIntentAtRecoveryStart(
+    recoveryInFlight: Boolean,
+    savedIntent: Boolean,
+    playWhenReady: Boolean
+): Boolean = if (recoveryInFlight) savedIntent else playWhenReady
+
 internal fun isRecoverableLiveRadioErrorCode(errorCode: Int): Boolean =
     errorCode != PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK && errorCode !in 6000..7999
 
@@ -352,7 +365,7 @@ class LevyraPlayer(context: Context) {
             loadedVideoMode = false
             recoveryAttempts = 0
         }
-        if (!recoveryInFlight) recoveryPlayIntent = active.playWhenReady
+        recoveryPlayIntent = playIntentAtRecoveryStart(recoveryInFlight, recoveryPlayIntent, active.playWhenReady)
         recoveryInFlight = true
         recoveringLiveRadioId = track.id.takeIf { track.isLiveRadio() }
         recoveryAttempts++
