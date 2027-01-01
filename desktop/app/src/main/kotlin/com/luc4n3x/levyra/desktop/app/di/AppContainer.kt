@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.di
 
+import com.luc4n3x.levyra.desktop.app.DesktopPlatform
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.desktop.core.storage.desktopDisclosureOnAudioTrack
@@ -302,7 +303,7 @@ class AppContainer {
 
     init {
         scope.launch { youtubeMusicAccounts.load() }
-        scope.launch(Dispatchers.IO) { deleteAbandonedSignInProfiles() }
+        if (DesktopPlatform.isWindows) scope.launch(Dispatchers.IO) { deleteAbandonedSignInProfiles() }
         scope.launch(Dispatchers.IO) {
             LocalStreamDecoder.run(scope, paths.root.resolve("cache/player"), bundledResource(System.mapLibraryName("levyrajs")))
         }

@@ -230,6 +230,8 @@
   so the startup sweep can stop a browser a crash left running before it deletes the locked profile.
   The start time matters because Windows reuses PIDs, and after a reboot the same PID can belong to
   the user's own Edge or Chrome at the same path.
+- The sweep runs only on Windows, where `%TEMP%` belongs to one user and the sign-in window exists.
+  On Linux `/tmp` is shared, so another account could plant a `levyra-sign-in*` record there.
 - Chromium keeps `Network/Cookies` exclusively locked on Windows while it runs, so the profile
   cannot be polled from disk during sign-in.
 - On Windows `ProcessHandle.info().commandLine()` is empty for processes Levyra did not start.
