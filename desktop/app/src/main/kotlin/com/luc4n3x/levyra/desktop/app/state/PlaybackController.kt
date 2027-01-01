@@ -146,9 +146,11 @@ class PlaybackController(
     private var preparedStreamLabel: String = ""
     private var preparedCopy: LocalMediaSource? = null
     private var preparedFromProvider = false
+    private var preparedVersionId = ""
     @Volatile private var playingLibraryTrackId = ""
     @Volatile private var playingCopy: LocalMediaSource? = null
     @Volatile private var playingFromProvider = false
+    @Volatile private var playingVersionId = ""
     @Volatile private var rejectedLibraryTrackId = ""
     @Volatile private var rejectedCopyUrl = ""
     @Volatile private var failedStreamTrackId = ""
@@ -983,6 +985,7 @@ class PlaybackController(
         )
         updateTrackMetadata(enriched)
         playingFromProvider = resolved.sourceIdentity.isNotBlank()
+        playingVersionId = resolved.chosenVideoId
         startSponsorBlockWatch(enriched)
         activePlayer.play(resolved.url, startAtMs)
         val current = internalState.value
@@ -1152,7 +1155,7 @@ class PlaybackController(
             sponsorSegments.set(savedSegments)
             return
         }
-        val videoId = audioVersions?.choiceFor(track)?.videoId ?: Track.videoIdOf(track.videoUrl)
+        val videoId = playingVersionId.takeIf { it.isNotBlank() && !track.isOffline } ?: Track.videoIdOf(track.videoUrl)
         val playsYoutubeAudio = if (track.isOffline) track.isYoutubeDownload else !playingFromProvider
         if (videoId.isBlank() || !playsYoutubeAudio) return
         sponsorSkipTracker.bind(track.id)
@@ -1263,6 +1266,7 @@ class PlaybackController(
                     preparedStreamLabel = source.label
                     preparedCopy = source.savedCopy
                     preparedFromProvider = source.fromProvider
+                    preparedVersionId = source.chosenVideoId
                     true
                 }
             }
@@ -1288,7 +1292,8 @@ class PlaybackController(
         val label: String,
         val track: Track,
         val savedCopy: LocalMediaSource? = null,
-        val fromProvider: Boolean = false
+        val fromProvider: Boolean = false,
+        val chosenVideoId: String = ""
     )
 
     private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
@@ -1315,7 +1320,13 @@ class PlaybackController(
             artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
             durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
         )
-        return CompanionSource(resolved.url, resolved.label, enriched, fromProvider = resolved.sourceIdentity.isNotBlank())
+        return CompanionSource(
+            resolved.url,
+            resolved.label,
+            enriched,
+            fromProvider = resolved.sourceIdentity.isNotBlank(),
+            chosenVideoId = resolved.chosenVideoId
+        )
     }
 
     private suspend fun resolveHandoffTrack(next: Track): Track? {
@@ -1491,6 +1502,7 @@ class PlaybackController(
             playingLibraryTrackId = if (preparedCopy != null) candidate.current?.id.orEmpty() else ""
             playingCopy = preparedCopy
             playingFromProvider = preparedFromProvider
+            playingVersionId = preparedVersionId
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""

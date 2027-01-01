@@ -415,12 +415,18 @@ class PlaybackRecoveryTest {
         val requests = mutableListOf<String>()
         val sponsorBlock = recordingSponsorBlock(requests)
         runCatching { sponsorBlock.segmentsFor("olderCopy01") }
-        val controller = controller(backgroundScope, FakePlayer(), FakeResolver(), sponsorBlock = sponsorBlock, audioVersions = chosen(song))
+        val resolver = FakeResolver().apply { chosenVideoId = "olderCopy01" }
+        val controller = controller(backgroundScope, FakePlayer(), resolver, sponsorBlock = sponsorBlock, audioVersions = chosen(song))
         try {
             controller.playTrack(song)
             runCurrent()
             assertEquals(2, requests.size)
             assertEquals(requests.first(), requests.last())
+            resolver.chosenVideoId = ""
+            controller.playTrack(song)
+            runCurrent()
+            assertEquals(3, requests.size)
+            assertNotEquals(requests.first(), requests.last())
         } finally { controller.shutdown() }
     }
 
@@ -1406,6 +1412,7 @@ class PlaybackRecoveryTest {
         var label = "AAC"
         var durationMs: Long? = null
         var providerTrackId = ""
+        var chosenVideoId = ""
         val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
             resolved += track.id
@@ -1413,7 +1420,7 @@ class PlaybackRecoveryTest {
             failure?.let { throw it }
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
             return ResolvedAudio("https://audio.example/${track.id}$suffix", label, 0, durationMs ?: track.durationMs, "", track.title, track.artist,
-                sourceIdentity = if (track.id == providerTrackId) "provider:${track.id}" else "")
+                sourceIdentity = if (track.id == providerTrackId) "provider:${track.id}" else "", chosenVideoId = chosenVideoId)
         }
         override fun invalidate(track: Track) { invalidations++ }
     }
