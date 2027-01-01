@@ -135,8 +135,7 @@ private suspend fun awaitDevToolsEndpoint(profile: Path, browser: Process): Stri
     } ?: throw BrowserImportException(BrowserImportFailure.Unreadable)
 }
 
-suspend fun deleteAbandonedSignInProfiles() {
-    val temp = Path.of(System.getProperty("java.io.tmpdir"))
+suspend fun deleteAbandonedSignInProfiles(temp: Path = Path.of(System.getProperty("java.io.tmpdir"))) {
     val abandoned = try {
         Files.newDirectoryStream(temp, "$PROFILE_PREFIX*").use { it.toList() }
     } catch (error: IOException) {

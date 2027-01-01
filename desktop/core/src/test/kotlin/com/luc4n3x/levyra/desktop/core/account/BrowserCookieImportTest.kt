@@ -179,15 +179,15 @@ class BrowserCookieImportTest {
         val browser = ProcessBuilder(java, sleeper.toString()).start()
         try {
             val started = browser.info().startInstant().get()
-            val reusedPid = Files.createTempDirectory("levyra-sign-in")
+            val reusedPid = Files.createTempDirectory(home, "levyra-sign-in")
             Files.writeString(reusedPid.resolve("levyra-browser"), "${browser.pid()}\n${started.minusSeconds(1)}\n$java")
-            deleteAbandonedSignInProfiles()
+            deleteAbandonedSignInProfiles(home)
             assertTrue(browser.isAlive)
             assertFalse(Files.exists(reusedPid))
 
-            val abandoned = Files.createTempDirectory("levyra-sign-in")
+            val abandoned = Files.createTempDirectory(home, "levyra-sign-in")
             Files.writeString(abandoned.resolve("levyra-browser"), "${browser.pid()}\n$started\n$java")
-            deleteAbandonedSignInProfiles()
+            deleteAbandonedSignInProfiles(home)
             assertTrue(browser.waitFor(5, TimeUnit.SECONDS))
             assertFalse(Files.exists(abandoned))
         } finally {
