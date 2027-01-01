@@ -21,6 +21,7 @@ class ArtistOfficialVideosTest {
 
         assertEquals(listOf("dGR65RWwzg8", "5NPBIwQyPWE"), videos.map { it.id })
         assertEquals("First Song (Official Video)", videos.first().title)
+        assertEquals(List(2) { listOf("UCexample") }, videos.map { it.artistBrowseIds })
     }
 
     @Test

@@ -644,10 +644,10 @@ class ArtistRepository(private val music: YoutubeMusicRepository, private val co
         val rows = mutableListOf<JSONObject>()
         collectByKey(list, "musicResponsiveListItemRenderer", rows)
         val cards = listOfNotNull(list, page).flatMap { extractVideos(it, artistName) }
-            .map { video -> video.copy(artistBrowseIds = listOf(browseId)) }
         return (rows.mapNotNull { row -> music.parseMusicRenderer(row, artistName) } + cards)
             .filter { video -> YoutubeMusicVideoType.isOfficialVideo(video.videoType) }
             .distinctBy { it.id }
+            .map { video -> video.copy(artistBrowseIds = video.artistBrowseIds.ifEmpty { listOf(browseId) }) }
     }
 
     suspend fun artistHit(browseId: String, fallbackName: String): ArtistHit? = withContext(Dispatchers.IO) {
