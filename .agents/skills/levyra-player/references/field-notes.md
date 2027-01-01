@@ -444,7 +444,7 @@ changes.
 
 - Resolver cache keys include the chosen video, so preparing the next track under
   its audio id never helps video playback. Playback and prefetch both ask
-  `playbackSourceTrack`, which is the only place that picks the source.
+  `PlaybackSourceSelection`, which is the only place that picks the source.
 - `withTimeoutOrNull` alone does not stop a blocking network call. Use
   `lookupWithin`, which binds the cancellation job that `watchPlaybackCancellation`
   listens to, or a 9 second limit can last as long as the client timeout.

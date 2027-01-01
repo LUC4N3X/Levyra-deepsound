@@ -831,6 +831,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         youtubeEngagementGeneration,
         youtubeCommentsRepository
     )
+    private val playbackSources = PlaybackSourceSelection(
+        knowsVideo = videoController::knowsVideoSource,
+        findVideo = videoController::preferredVideoPlaybackTrack,
+        findAudio = { track -> audioPlaybackTrack(withCatalogArtTrack(track)) },
+        stopCurrentPlayback = player::stop
+    )
     private val queuePrefetch = QueuePrefetchSlot()
     private var advancedPrefetchJob: Job? = null
     private val _offlineTransfers = MutableStateFlow(OfflineTransferState())
@@ -3209,16 +3215,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val artTrackId = catalogArtTrackId(ownId, playlist) ?: return track
         return track.copy(counterpartVideoId = artTrackId)
     }
-
-    private fun playsMusicVideo(track: Track, videoMode: Boolean): Boolean =
-        videoMode && !isYoutubeShortTrack(track) && !track.isStoryPost() && !track.isPersonalCollectionTrack()
-
-    private suspend fun playbackSourceTrack(track: Track, videoMode: Boolean): Track? =
-        if (playsMusicVideo(track, videoMode)) {
-            videoController.preferredVideoPlaybackTrack(track)
-        } else {
-            audioPlaybackTrack(withCatalogArtTrack(track))
-        }
 
     private fun musicVideoStartMode(track: Track, requestedVideoMode: Boolean): Boolean {
         val settings = _state.value.interfaceSettings
@@ -7385,8 +7381,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             if (isCurrentPlaybackRequest(requestId)) startDirectLocalPlayback(track, request)
             return
         }
-        if (playsMusicVideo(track, requestedVideoMode) && !videoController.knowsVideoSource(track)) player.stop()
-        val selectedTrack = playbackSourceTrack(track, requestedVideoMode) ?: track
+        val selectedTrack = playbackSources.forPlayback(track, requestedVideoMode)
         if (isUnavailableLocalTrack(track)) {
             if (!isCurrentPlaybackRequest(requestId)) return
             handleUnavailableLocalTrack(track)
@@ -8319,7 +8314,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun resolveQueuePrefetchTrack(track: Track, videoMode: Boolean): Track? {
-        val source = playbackSourceTrack(track, videoMode)
+        val source = playbackSources.forPrefetch(track, videoMode)
             ?: track.takeIf { videoMode }
             ?: runCatchingPreservingCancellation {
                 repository.searchSongMatch(track.title, track.artist, _state.value.languageCode)
