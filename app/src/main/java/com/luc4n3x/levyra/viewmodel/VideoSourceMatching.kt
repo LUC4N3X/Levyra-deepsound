@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.domain.YoutubeMusicVideoType
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withTimeoutOrNull
 
 internal data class VideoSourceDiscovery(
     val ranked: List<Track>,
@@ -13,6 +14,31 @@ internal data class VideoSourceDiscovery(
     val allSourcesAnswered: Boolean,
     val reusableUntilMs: Long = Long.MAX_VALUE
 )
+
+internal fun discoveredVideoSources(
+    ranked: List<Track>,
+    evidence: Map<String, VideoUploadEvidence>,
+    watchAnswered: Boolean,
+    otherSourcesAnswered: Boolean,
+    nowMs: Long
+): VideoSourceDiscovery {
+    val allSourcesAnswered = watchAnswered && otherSourcesAnswered
+    return VideoSourceDiscovery(
+        ranked = ranked,
+        evidence = evidence,
+        allSourcesAnswered = allSourcesAnswered,
+        reusableUntilMs = when {
+            ranked.isNotEmpty() || allSourcesAnswered -> Long.MAX_VALUE
+            watchAnswered -> nowMs + UNCONFIRMED_NO_VIDEO_TTL_MS
+            else -> 0L
+        }
+    )
+}
+
+internal suspend fun searchesAnswerBeforeArtistPage(watch: Job, searched: Deferred<Boolean>): Boolean {
+    withTimeoutOrNull(VIDEO_SEARCH_PATIENCE_MS) { watch.join() }
+    return withTimeoutOrNull(ARTIST_VIDEOS_START_DELAY_MS) { searched.await() } == true
+}
 
 internal suspend fun awaitUsefulVideoLookups(
     trusted: Deferred<Boolean>,
@@ -33,6 +59,9 @@ internal suspend fun awaitUsefulVideoLookups(
     }
 }
 
+internal const val VIDEO_SEARCH_PATIENCE_MS = 1_500L
+private const val ARTIST_VIDEOS_START_DELAY_MS = 600L
+private const val UNCONFIRMED_NO_VIDEO_TTL_MS = 10L * 60L * 1_000L
 internal const val VIDEO_OFFICIAL_CHANNEL_BONUS = 8_000
 internal const val VIDEO_LABEL_CHANNEL_BONUS = 3_000
 internal const val VIDEO_POPULARITY_LEADER_BONUS = 1_000
