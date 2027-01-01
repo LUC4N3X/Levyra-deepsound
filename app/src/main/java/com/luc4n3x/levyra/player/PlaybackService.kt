@@ -5355,48 +5355,61 @@ class PlaybackService : MediaLibraryService() {
         if (!isRecoveryRequestCurrent(request)) return false
         if (isLiveRadioMediaItem(player.currentMediaItem)) return false
         if (!playbackStateStore.getBoolean(KEY_PLAYBACK_EXPECTED, false)) return false
-        val currentItem = player.currentMediaItem
-        val queueSnapshot = queueEngine.state.value
-        val queueTrack = queueSnapshot.currentTrack
-        val videoMode = allowVideo && currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
-        var resolvedTrack: Track? = null
-        val mediaItem = when {
-            queueTrack != null && isLocalPlaybackTrack(queueTrack) -> {
-                when {
-                    isLocalPlaybackUri(queueTrack.streamUrl) -> LevyraMediaItemFactory.build(queueTrack, false)
-                    isLocalMediaItem(currentItem) -> currentItem
-                    else -> downloadedQueueTrack(queueTrack)?.let { LevyraMediaItemFactory.build(it, false) }
-                }
-            }
-            isLocalMediaItem(currentItem) -> currentItem
-            preferFreshResolution && !copyReady && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
-                Timber.d("Background recovery replayed a complete cache entry")
-                LevyraMediaItemFactory.build(queueTrack, videoMode)
-            }
-            preferFreshResolution && queueTrack != null -> {
-                val resolved = withContext(Dispatchers.IO) {
-                    runCatching { resolveQueueTrack(queueTrack) }
-                        .onFailure { Timber.w(it, "Fresh background stream resolution failed") }
-                        .getOrNull()
-                }
-                if (resolved != null) {
-                    resolvedTrack = resolved
-                    LevyraMediaItemFactory.build(resolved, videoMode)
-                } else {
-                    if (allowVideo) currentItem else currentItem?.withoutVideo()
-                }
-            }
-            currentItem != null -> if (allowVideo) currentItem else currentItem.withoutVideo()
-            else -> queueTrack
-                ?.takeIf { it.streamUrl.isNotBlank() }
-                ?.let { LevyraMediaItemFactory.build(it, videoMode) }
-        } ?: return false
+        val (mediaItem, resolvedTrack) = selectRecoveryItem(
+            currentItem = player.currentMediaItem?.let { if (allowVideo) it else it.withoutVideo() },
+            queueTrack = queueEngine.state.value.currentTrack,
+            preferFreshResolution = preferFreshResolution,
+            copyReady = copyReady
+        ) ?: return false
         if (isRejectedPreferredLocalStream(mediaItem.localConfiguration?.uri?.toString().orEmpty())) return false
         if (isRecoveryRestoreStale(request, activeRecovery, player.playWhenReady)) {
             Timber.i("Playback recovery restore skipped: playback changed during stream resolution")
             return false
         }
         resolvedTrack?.let { queueEngine.updateTrackAt(queueEngine.state.value.currentIndex, it) }
+        startRestoredItem(player, mediaItem, positionMs)
+        return true
+    }
+
+    private suspend fun selectRecoveryItem(
+        currentItem: MediaItem?,
+        queueTrack: Track?,
+        preferFreshResolution: Boolean,
+        copyReady: Boolean
+    ): Pair<MediaItem, Track?>? {
+        val videoMode = currentItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
+        var resolvedTrack: Track? = null
+        val mediaItem = when {
+            queueTrack != null && isLocalPlaybackTrack(queueTrack) -> localRecoveryItem(queueTrack, currentItem)
+            isLocalMediaItem(currentItem) -> currentItem
+            preferFreshResolution && !copyReady && queueTrack != null && hasCompletePlaybackCache(queueTrack, videoMode) -> {
+                Timber.d("Background recovery replayed a complete cache entry")
+                LevyraMediaItemFactory.build(queueTrack, videoMode)
+            }
+            preferFreshResolution && queueTrack != null -> {
+                resolvedTrack = freshRecoveryTrack(queueTrack)
+                resolvedTrack?.let { LevyraMediaItemFactory.build(it, videoMode) } ?: currentItem
+            }
+            else -> currentItem ?: queueTrack
+                ?.takeIf { it.streamUrl.isNotBlank() }
+                ?.let { LevyraMediaItemFactory.build(it, videoMode) }
+        } ?: return null
+        return mediaItem to resolvedTrack
+    }
+
+    private suspend fun localRecoveryItem(queueTrack: Track, currentItem: MediaItem?): MediaItem? = when {
+        isLocalPlaybackUri(queueTrack.streamUrl) -> LevyraMediaItemFactory.build(queueTrack, false)
+        isLocalMediaItem(currentItem) -> currentItem
+        else -> downloadedQueueTrack(queueTrack)?.let { LevyraMediaItemFactory.build(it, false) }
+    }
+
+    private suspend fun freshRecoveryTrack(queueTrack: Track): Track? = withContext(Dispatchers.IO) {
+        runCatching { resolveQueueTrack(queueTrack) }
+            .onFailure { Timber.w(it, "Fresh background stream resolution failed") }
+            .getOrNull()
+    }
+
+    private fun startRestoredItem(player: Player, mediaItem: MediaItem, positionMs: Long) {
         (player as? ExoPlayer)?.let { updatePlayerWakeMode(it, mediaItem) }
         acquirePlaybackWakeLock()
         player.setMediaItem(mediaItem, recoveryRestorePositionMs(player, positionMs))
@@ -5412,7 +5425,6 @@ class PlaybackService : MediaLibraryService() {
         player.prepare()
         player.play()
         updatePlaybackProtection(player)
-        return true
     }
 
     private fun MediaItem.withoutVideo(): MediaItem {

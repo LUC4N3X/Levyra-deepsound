@@ -295,28 +295,10 @@ class LevyraPlayer(context: Context) {
                     val track = loadedTrack?.takeUnless { recoveryInFlight && it.id == recoveringLiveRadioId } ?: return
                     val message = cleanError(error)
                     if (isLocalPlayback(track) || track.isPersonalCollectionTrack()) {
-                        recoveryInFlight = false
-                        recoveryAttempts = 0
-                        sponsorJob?.cancel()
-                        sponsorJob = null
-                        clearLoadedState()
-                        connected.pause()
-                        onError?.invoke(message)
-                        if (track.isPersonalCollectionTrack()) {
-                            onPersonalCollectionError?.invoke(collectionDenial(error))
-                            if (isUnavailableRemoteResource(error)) onUnavailableRemoteTrack?.invoke(track)
-                        }
+                        failUnrecoverableSource(connected, track, error, message)
                         return
                     }
-                    if (isRecoverablePlaybackFailure(track, error, message) && startStreamRecovery(connected, track, message)) return
-                    if (
-                        loadedVideoMode &&
-                        isAudioFallbackErrorCode(error.errorCode) &&
-                        startStreamRecovery(connected, track, message, asAudio = true)
-                    ) {
-                        return
-                    }
-                    failLoadedStream(connected, message)
+                    if (!recoverFailedStream(connected, track, error, message)) failLoadedStream(connected, message)
                 }
             })
             pendingPlayback?.let { pending ->
@@ -391,6 +373,32 @@ class LevyraPlayer(context: Context) {
             message
         )
         return true
+    }
+
+    private fun recoverFailedStream(
+        active: Player,
+        track: Track,
+        error: PlaybackException,
+        message: String
+    ): Boolean {
+        if (isRecoverablePlaybackFailure(track, error, message) && startStreamRecovery(active, track, message)) return true
+        return loadedVideoMode &&
+            isAudioFallbackErrorCode(error.errorCode) &&
+            startStreamRecovery(active, track, message, asAudio = true)
+    }
+
+    private fun failUnrecoverableSource(
+        active: Player,
+        track: Track,
+        error: PlaybackException,
+        message: String
+    ) {
+        recoveryInFlight = false
+        recoveryAttempts = 0
+        failLoadedStream(active, message)
+        if (!track.isPersonalCollectionTrack()) return
+        onPersonalCollectionError?.invoke(collectionDenial(error))
+        if (isUnavailableRemoteResource(error)) onUnavailableRemoteTrack?.invoke(track)
     }
 
     private fun failLoadedStream(active: Player, message: String) {

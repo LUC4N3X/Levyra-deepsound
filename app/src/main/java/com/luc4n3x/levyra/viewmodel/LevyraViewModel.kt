@@ -3064,64 +3064,86 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 val resolved = resolveRecoveryTrack(failedTrack, videoMode, leavesVideo, errorMessage)
                 if (!isActive || transitionId != streamTransitionId) return@launch
-                val switchedUpload = videoMode && youtubeVideoId(failedTrack.videoUrl) != youtubeVideoId(resolved.videoUrl)
-                val startPositionMs = if (switchedUpload || leavesVideo) modeSwitchPositionMs(positionMs, resolved.durationMs) else positionMs
-                val currentIndex = queueEngine.state.value.currentIndex
-                if (currentIndex >= 0) queueEngine.updateTrackAt(currentIndex, resolved)
-                repository.replace(resolved)
-                player.replaceSource(
-                    track = resolved,
-                    positionMs = startPositionMs,
-                    videoMode = videoMode,
-                    playWhenReady = playWhenReady
-                )
-                queueEngine.updatePosition(startPositionMs)
-                _state.update {
-                    it.copy(
-                        currentTrack = resolved,
-                        isVideoMode = videoMode,
-                        selectedVideoSubtitleId = null,
-                        isResolving = false,
-                        isPlaying = playWhenReady,
-                        positionMs = startPositionMs,
-                        bufferedPositionMs = startPositionMs,
-                        durationMs = resolved.durationMs.takeIf { duration -> duration > 0L } ?: it.durationMs,
-                        motionArtwork = if (videoMode) null else it.motionArtwork,
-                        motionArtworkLoading = if (videoMode) false else it.motionArtworkLoading,
-                        playerError = null
-                    )
-                }
-                if (videoMode) {
-                    motionArtwork.cancelRequests()
-                    val sourceKey = videoController.videoSourceKey(videoController.videoSourceSeed(failedTrack))
-                    val recoveredVideoId = youtubeVideoId(resolved.videoUrl)
-                    videoController.videoSourcesState.update { if (it.trackKey == sourceKey) it.copy(activeVideoId = recoveredVideoId) else it }
-                } else {
-                    refreshMotionArtworkAround(resolved)
-                }
-                refreshSponsorSegments(failedTrack, resolved)
-                videoController.refreshVideoQualityState(resolved)
-                prefetchAlternateMode(resolved, videoMode)
-                updateWidget()
+                applyRecoveredStream(failedTrack, resolved, positionMs, videoMode, leavesVideo, playWhenReady)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (transitionId != streamTransitionId) return@launch
-                if (playWhenReady && isTransientNetworkFailure(error)) {
-                    player.deferRecoveryToService(videoMode)
-                    _state.update { it.copy(isResolving = false, isPlaying = player.isPlaying, playerError = null) }
-                    return@launch
-                }
-                if (videoMode) {
-                    Timber.w(error, "Video recovery failed; continuing as audio")
-                    recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady, errorMessage)
-                    return@launch
-                }
-                val message = cleanPlaybackError(error)
-                player.failRecovery(message)
-                _state.update { it.copy(isResolving = false, isPlaying = false, playerError = message) }
-                skipAfterUnrecoverableError(failedTrack)
+                handleStreamRecoveryFailure(error, failedTrack, positionMs, videoMode, playWhenReady, errorMessage)
             }
         }
+    }
+
+    private fun applyRecoveredStream(
+        failedTrack: Track,
+        resolved: Track,
+        positionMs: Long,
+        videoMode: Boolean,
+        leavesVideo: Boolean,
+        playWhenReady: Boolean
+    ) {
+        val switchedUpload = videoMode && youtubeVideoId(failedTrack.videoUrl) != youtubeVideoId(resolved.videoUrl)
+        val startPositionMs = if (switchedUpload || leavesVideo) modeSwitchPositionMs(positionMs, resolved.durationMs) else positionMs
+        val currentIndex = queueEngine.state.value.currentIndex
+        if (currentIndex >= 0) queueEngine.updateTrackAt(currentIndex, resolved)
+        repository.replace(resolved)
+        player.replaceSource(
+            track = resolved,
+            positionMs = startPositionMs,
+            videoMode = videoMode,
+            playWhenReady = playWhenReady
+        )
+        queueEngine.updatePosition(startPositionMs)
+        _state.update {
+            it.copy(
+                currentTrack = resolved,
+                isVideoMode = videoMode,
+                selectedVideoSubtitleId = null,
+                isResolving = false,
+                isPlaying = playWhenReady,
+                positionMs = startPositionMs,
+                bufferedPositionMs = startPositionMs,
+                durationMs = resolved.durationMs.takeIf { duration -> duration > 0L } ?: it.durationMs,
+                motionArtwork = if (videoMode) null else it.motionArtwork,
+                motionArtworkLoading = if (videoMode) false else it.motionArtworkLoading,
+                playerError = null
+            )
+        }
+        if (videoMode) {
+            motionArtwork.cancelRequests()
+            val sourceKey = videoController.videoSourceKey(videoController.videoSourceSeed(failedTrack))
+            val recoveredVideoId = youtubeVideoId(resolved.videoUrl)
+            videoController.videoSourcesState.update { if (it.trackKey == sourceKey) it.copy(activeVideoId = recoveredVideoId) else it }
+        } else {
+            refreshMotionArtworkAround(resolved)
+        }
+        refreshSponsorSegments(failedTrack, resolved)
+        videoController.refreshVideoQualityState(resolved)
+        prefetchAlternateMode(resolved, videoMode)
+        updateWidget()
+    }
+
+    private fun handleStreamRecoveryFailure(
+        error: Throwable,
+        failedTrack: Track,
+        positionMs: Long,
+        videoMode: Boolean,
+        playWhenReady: Boolean,
+        errorMessage: String
+    ) {
+        if (playWhenReady && isTransientNetworkFailure(error)) {
+            player.deferRecoveryToService(videoMode)
+            _state.update { it.copy(isResolving = false, isPlaying = player.isPlaying, playerError = null) }
+            return
+        }
+        if (videoMode) {
+            Timber.w(error, "Video recovery failed; continuing as audio")
+            recoverPlaybackStream(failedTrack, positionMs, videoMode = false, playWhenReady, errorMessage)
+            return
+        }
+        val message = cleanPlaybackError(error)
+        player.failRecovery(message)
+        _state.update { it.copy(isResolving = false, isPlaying = false, playerError = message) }
+        skipAfterUnrecoverableError(failedTrack)
     }
 
     private suspend fun resolveRecoveryTrack(
