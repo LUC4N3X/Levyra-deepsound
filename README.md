@@ -236,6 +236,10 @@ Every feature ships free for Android, Windows, Linux and macOS, with no ads or p
 - [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements behind the AutoEQ preset catalog.
 - [ByeDPI](https://github.com/hufrea/byedpi) and its Android wrapper [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) run the optional local YouTube compatibility mode.
 
+### Services
+
+- [loudl.top](https://loudl.top) serves lossless FLAC streams to Levyra on Android and Desktop.
+
 <details>
 <summary>Press & project badges</summary>
 
