@@ -6,6 +6,13 @@ private const val QUEUE_PREFETCH_NEAR_DIVISOR = 2L
 private const val QUEUE_PREFETCH_NEAR_MIN_BYTES = 128L * 1024L
 private const val QUEUE_PREFETCH_FAR_BYTES = 64L * 1024L
 
+internal fun queuePrefetchResolveCount(videoMode: Boolean, constrained: Boolean, unmetered: Boolean): Int = when {
+    constrained -> 1
+    videoMode -> if (unmetered) 2 else 1
+    unmetered -> QUEUE_PREFETCH_MAX_DEPTH
+    else -> 2
+}
+
 internal fun queuePrefetchPrimeDepth(
     resolveCount: Int,
     videoMode: Boolean,

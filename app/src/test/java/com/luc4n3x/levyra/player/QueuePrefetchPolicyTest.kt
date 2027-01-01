@@ -6,6 +6,20 @@ import org.junit.Test
 
 class QueuePrefetchPolicyTest {
     @Test
+    fun videoModeResolvesTwoTracksOnlyOnUnmeteredNetworks() {
+        assertEquals(2, queuePrefetchResolveCount(videoMode = true, constrained = false, unmetered = true))
+        assertEquals(1, queuePrefetchResolveCount(videoMode = true, constrained = false, unmetered = false))
+        assertEquals(1, queuePrefetchResolveCount(videoMode = true, constrained = true, unmetered = true))
+    }
+
+    @Test
+    fun audioModeKeepsItsResolveDepth() {
+        assertEquals(3, queuePrefetchResolveCount(videoMode = false, constrained = false, unmetered = true))
+        assertEquals(2, queuePrefetchResolveCount(videoMode = false, constrained = false, unmetered = false))
+        assertEquals(1, queuePrefetchResolveCount(videoMode = false, constrained = true, unmetered = true))
+    }
+
+    @Test
     fun unmeteredNetworkPrimesThreeUpcomingTracks() {
         assertEquals(
             3,
