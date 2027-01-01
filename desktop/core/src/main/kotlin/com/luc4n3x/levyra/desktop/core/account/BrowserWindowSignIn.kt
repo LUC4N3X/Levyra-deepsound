@@ -79,7 +79,7 @@ private fun launchBrowser(executable: Path, profile: Path, vararg arguments: Str
         ) + arguments
     ).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start()
     try {
-        Files.writeString(profile.resolve(BROWSER_FILE), "${browser.pid()}\n$executable")
+        Files.writeString(profile.resolve(BROWSER_FILE), "${browser.pid()}\n${browser.info().startInstant().orElse(null)}\n$executable")
     } catch (error: IOException) {
         stopBrowser(browser.toHandle())
         throw error
@@ -117,9 +117,11 @@ private fun stopBrowser(browser: ProcessHandle) {
 private fun stopAbandonedBrowser(profile: Path) {
     val record = profile.resolve(BROWSER_FILE)
     if (Files.notExists(record)) return
-    val (pid, executable) = Files.readAllLines(record).takeIf { it.size == 2 } ?: return
+    val (pid, started, executable) = Files.readAllLines(record).takeIf { it.size == 3 } ?: return
     val browser = pid.toLongOrNull()?.let { ProcessHandle.of(it).orElse(null) } ?: return
-    if (browser.info().command().orElse("").equals(executable, ignoreCase = true)) stopBrowser(browser)
+    val info = browser.info()
+    val sameProcess = info.startInstant().map { it.toString() == started }.orElse(false)
+    if (sameProcess && info.command().orElse("").equals(executable, ignoreCase = true)) stopBrowser(browser)
 }
 
 private suspend fun awaitDevToolsEndpoint(profile: Path, browser: Process): String {

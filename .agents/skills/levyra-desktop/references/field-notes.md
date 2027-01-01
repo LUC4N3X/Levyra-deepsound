@@ -226,8 +226,10 @@
 - The headless reader listens on a loopback DevTools port for the second or two it lives. Other
   Windows accounts on the same machine can reach loopback, and `--remote-debugging-pipe` needs
   inherited handles that `ProcessBuilder` cannot pass, so keep the reader's lifetime minimal.
-- Each launch writes the browser PID and executable to `levyra-browser` in the profile, so the
-  startup sweep can stop a browser a crash left running before it deletes the locked profile.
+- Each launch writes the browser PID, start time and executable to `levyra-browser` in the profile,
+  so the startup sweep can stop a browser a crash left running before it deletes the locked profile.
+  The start time matters because Windows reuses PIDs, and after a reboot the same PID can belong to
+  the user's own Edge or Chrome at the same path.
 - Chromium keeps `Network/Cookies` exclusively locked on Windows while it runs, so the profile
   cannot be polled from disk during sign-in.
 - On Windows `ProcessHandle.info().commandLine()` is empty for processes Levyra did not start.

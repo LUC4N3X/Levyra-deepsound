@@ -4,6 +4,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.sql.DriverManager
+import java.util.concurrent.TimeUnit
 import javax.crypto.Cipher
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.IvParameterSpec
@@ -13,7 +14,9 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
@@ -166,6 +169,30 @@ class BrowserCookieImportTest {
         assertNull(devToolsEndpoint("53121"))
         assertNull(devToolsEndpoint("0\n/devtools/browser/4b1c"))
         assertNull(devToolsEndpoint("53121\n/json/list"))
+    }
+
+    @Test
+    fun abandonedProfileSweepStopsOnlyTheBrowserItStarted() = runBlocking {
+        val java = ProcessHandle.current().info().command().get()
+        val sleeper = home.resolve("Sleep.java")
+        Files.writeString(sleeper, "class Sleep { public static void main(String[] a) throws Exception { Thread.sleep(60000); } }")
+        val browser = ProcessBuilder(java, sleeper.toString()).start()
+        try {
+            val started = browser.info().startInstant().get()
+            val reusedPid = Files.createTempDirectory("levyra-sign-in")
+            Files.writeString(reusedPid.resolve("levyra-browser"), "${browser.pid()}\n${started.minusSeconds(1)}\n$java")
+            deleteAbandonedSignInProfiles()
+            assertTrue(browser.isAlive)
+            assertFalse(Files.exists(reusedPid))
+
+            val abandoned = Files.createTempDirectory("levyra-sign-in")
+            Files.writeString(abandoned.resolve("levyra-browser"), "${browser.pid()}\n$started\n$java")
+            deleteAbandonedSignInProfiles()
+            assertTrue(browser.waitFor(5, TimeUnit.SECONDS))
+            assertFalse(Files.exists(abandoned))
+        } finally {
+            browser.destroyForcibly()
+        }
     }
 
     @Test
