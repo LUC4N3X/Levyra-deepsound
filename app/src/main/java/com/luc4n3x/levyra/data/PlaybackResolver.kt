@@ -2754,7 +2754,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val resolutionId = currentCoroutineContext()[PlaybackAttribution]?.resolutionId.orEmpty()
         for (candidate in candidates) {
             val localErrors = Collections.synchronizedList(mutableListOf<String>())
-            val resolved = runCatchingPreservingCancellation { resolveCandidate(AudioVersionChoices.standIn(candidate), localErrors) }.getOrNull()
+            val resolved = runCatchingPreservingCancellation { resolveCandidate(fallbackRequest(track, candidate), localErrors) }.getOrNull()
             if (resolved != null && !isResolvedPlaybackFallbackDurationCompatible(track, resolved)) {
                 resolutionLog.rejectLastSuccess(resolutionId, "duration_mismatch")
                 errors += "Fallback ${candidate.id}: resolved duration ${resolved.durationMs}ms does not match ${track.durationMs}ms"

@@ -111,9 +111,13 @@ internal object AudioVersionChoices {
         return when {
             chosen != null -> servedId == chosen && track.playbackManifest?.alternativeSource == null
             servedId.isEmpty() -> !hasChanged(track)
-            else -> servedId == PlaybackSourceIdentity.catalogVideoId(track) || servedId !in dropped && isAvailable(servedId)
+            servedId == PlaybackSourceIdentity.catalogVideoId(track) -> true
+            else -> servedId !in dropped && isAvailable(servedId) && !predatesChoice(track, track.playbackManifest?.resolvedAtMs ?: 0L)
         }
     }
+
+    private fun predatesChoice(track: Track, resolvedAtMs: Long): Boolean =
+        keysOf(track).any { key -> store?.chosenAt(key)?.let { resolvedAtMs <= it } == true }
 
     private fun chosenKey(track: Track): String? {
         val choices = store ?: return null

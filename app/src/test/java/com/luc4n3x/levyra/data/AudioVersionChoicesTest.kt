@@ -71,6 +71,37 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun goingBackToTheOfficialUploadRejectsOlderFallbacksAfterARestart() {
+        val fallback = track().streaming(OLDER)
+        assertTrue(AudioVersionChoices.allowsStream(fallback))
+        AudioVersionChoices.choose(track(), OLDER)
+        now = 2_000L
+        AudioVersionChoices.choose(track(), OFFICIAL)
+        openStore()
+
+        val resolvedAt = { at: Long -> fallback.copy(playbackManifest = fallback.playbackManifest?.copy(resolvedAtMs = at)) }
+        assertFalse(AudioVersionChoices.allowsStream(resolvedAt(500L)))
+        assertFalse(AudioVersionChoices.allowsStream(resolvedAt(2_000L)))
+        assertTrue(AudioVersionChoices.allowsStream(resolvedAt(2_001L)))
+        assertTrue(AudioVersionChoices.allowsStream(track().streaming(OFFICIAL)))
+    }
+
+    @Test
+    fun anEditorialSongThatBecomesItsFallbackFollowsTheChoiceOfThatUpload() {
+        val editorial = track().copy(source = "Levyra Editorial Discovery")
+        AudioVersionChoices.choose(track(id = OLDER), "thirdCopy01")
+
+        val request = fallbackRequest(editorial, track(id = OLDER))
+        val played = PlaybackSourceIdentity.sourceVideoId(request)
+        val rebased = rebaseEditorialFallbackSource(editorial, request.streaming(played)).streaming(played)
+
+        assertEquals("thirdCopy01", played)
+        assertEquals(OLDER, PlaybackSourceIdentity.catalogVideoId(rebased))
+        assertEquals(played, PlaybackSourceIdentity.sourceVideoId(rebased))
+        assertTrue(AudioVersionChoices.allowsStream(rebased))
+    }
+
+    @Test
     fun aStoredStreamOfUnknownOriginIsReusedOnlyForUnchangedSongs() {
         val stored = track().copy(streamUrl = "https://audio.example/stored", playbackManifest = null)
         assertTrue(AudioVersionChoices.allowsStream(stored))
@@ -225,7 +256,7 @@ class AudioVersionChoicesTest {
         val refreshed = savedSourceTrack(track(), OLDER, "", isVideoMode = false)
 
         assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(refreshed))
-        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(AudioVersionChoices.standIn(track(id = OLDER))))
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(fallbackRequest(track(), track(id = OLDER))))
         assertEquals("thirdCopy01", PlaybackSourceIdentity.sourceVideoId(track(id = OLDER)))
     }
 

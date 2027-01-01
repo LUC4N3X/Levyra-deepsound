@@ -100,6 +100,9 @@ internal fun isEditorialDiscoveryPlayback(track: Track): Boolean =
     track.source.equals(EDITORIAL_DISCOVERY_PROVIDER, ignoreCase = true) ||
         track.metadataProvider.startsWith(EDITORIAL_DISCOVERY_PROVIDER, ignoreCase = true)
 
+internal fun fallbackRequest(original: Track, candidate: Track): Track =
+    if (isEditorialDiscoveryPlayback(original)) candidate else AudioVersionChoices.standIn(candidate)
+
 internal fun rebaseEditorialFallbackSource(original: Track, resolved: Track): Track {
     if (!isEditorialDiscoveryPlayback(original)) return original
     val resolvedId = PlaybackSourceIdentity.catalogVideoId(resolved)
