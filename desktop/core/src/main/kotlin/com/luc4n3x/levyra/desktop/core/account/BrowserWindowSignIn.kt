@@ -7,6 +7,7 @@ import com.sun.jna.platform.win32.WinUser
 import com.sun.jna.ptr.IntByReference
 import java.io.Closeable
 import java.io.IOException
+import java.io.UncheckedIOException
 import java.net.Proxy
 import java.nio.file.Files
 import java.nio.file.Path
@@ -31,6 +32,8 @@ private const val STARTUP_TIMEOUT_MS = 20_000L
 private const val CALL_TIMEOUT_MS = 10_000L
 private const val SIGNED_IN_TITLE = "YouTube Music"
 private const val PROFILE_PREFIX = "levyra-sign-in"
+
+private val signInLog = System.getLogger("Levyra.Account")
 
 private val devToolsClient = OkHttpClient.Builder().proxy(Proxy.NO_PROXY).build()
 
@@ -114,17 +117,30 @@ private suspend fun awaitDevToolsEndpoint(profile: Path, browser: Process): Stri
 
 suspend fun deleteAbandonedSignInProfiles() {
     val temp = Path.of(System.getProperty("java.io.tmpdir"))
-    Files.newDirectoryStream(temp, "$PROFILE_PREFIX*").use { it.toList() }.forEach { deleteProfile(it) }
+    val abandoned = try {
+        Files.newDirectoryStream(temp, "$PROFILE_PREFIX*").use { it.toList() }
+    } catch (error: IOException) {
+        signInLog.log(System.Logger.Level.WARNING, "Could not list abandoned sign-in profiles in $temp", error)
+        return
+    }
+    abandoned.forEach { deleteProfile(it) }
 }
 
 private suspend fun deleteProfile(profile: Path) {
+    var failure: IOException? = null
     repeat(10) {
-        val deleted = runCatching {
+        if (Files.notExists(profile)) return
+        try {
             Files.walk(profile).use { paths -> paths.sorted(Comparator.reverseOrder()).forEach(Files::deleteIfExists) }
-        }.isSuccess
-        if (deleted) return
+            return
+        } catch (error: UncheckedIOException) {
+            failure = error.cause
+        } catch (error: IOException) {
+            failure = error
+        }
         delay(300)
     }
+    signInLog.log(System.Logger.Level.WARNING, "Could not delete the sign-in profile $profile", failure)
 }
 
 internal fun devToolsEndpoint(activePortFile: String): String? {
