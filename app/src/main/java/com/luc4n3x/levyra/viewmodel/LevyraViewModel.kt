@@ -3149,10 +3149,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
         val message = cleanPlaybackError(error)
-        _state.update { it.copy(isResolving = false, isPlaying = player.recoveryPlayIntent) }
+        val playIntended = player.recoveryPlayIntent
+        _state.update { it.copy(isResolving = false, isPlaying = playIntended) }
         player.failRecovery(message)
         _state.update { it.copy(isResolving = false, isPlaying = false, playerError = message) }
-        skipAfterUnrecoverableError(failedTrack)
+        if (playIntended) skipAfterUnrecoverableError(failedTrack)
     }
 
     private suspend fun resolveRecoveryTrack(
