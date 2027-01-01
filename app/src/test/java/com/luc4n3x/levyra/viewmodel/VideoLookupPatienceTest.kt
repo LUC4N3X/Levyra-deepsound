@@ -77,6 +77,7 @@ class VideoLookupPatienceTest {
     private fun discovery(artistAnswered: Boolean) = discoveredVideoSources(
         ranked = emptyList(),
         evidence = emptyMap(),
+        officialFound = false,
         watchAnswered = true,
         otherSourcesAnswered = artistAnswered,
         nowMs = 1L

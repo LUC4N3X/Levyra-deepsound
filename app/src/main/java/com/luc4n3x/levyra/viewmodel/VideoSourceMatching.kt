@@ -18,6 +18,7 @@ internal data class VideoSourceDiscovery(
 internal fun discoveredVideoSources(
     ranked: List<Track>,
     evidence: Map<String, VideoUploadEvidence>,
+    officialFound: Boolean,
     watchAnswered: Boolean,
     otherSourcesAnswered: Boolean,
     nowMs: Long
@@ -28,8 +29,8 @@ internal fun discoveredVideoSources(
         evidence = evidence,
         allSourcesAnswered = allSourcesAnswered,
         reusableUntilMs = when {
-            ranked.isNotEmpty() || allSourcesAnswered -> Long.MAX_VALUE
-            watchAnswered -> nowMs + UNCONFIRMED_NO_VIDEO_TTL_MS
+            officialFound || allSourcesAnswered -> Long.MAX_VALUE
+            watchAnswered || ranked.isNotEmpty() -> nowMs + UNCONFIRMED_NO_VIDEO_TTL_MS
             else -> 0L
         }
     )
@@ -171,6 +172,13 @@ internal fun videoSourceOptions(seed: Track, discovery: VideoSourceDiscovery): L
             official = isOfficialVideoSource(seed, candidate, upload)
         )
     }
+
+internal fun findsOfficialVideo(
+    seed: Track,
+    candidates: List<Track>,
+    evidence: Map<String, VideoUploadEvidence> = emptyMap()
+): Boolean = rankVideoPlaybackCandidates(seed, candidates, evidence = evidence)
+    .any { isOfficialVideoSource(seed, it, evidence[videoCandidateId(it)]) }
 
 internal fun isOfficialVideoSource(seed: Track, candidate: Track, upload: VideoUploadEvidence?): Boolean {
     val titles = listOfNotNull(candidate.title, upload?.title)

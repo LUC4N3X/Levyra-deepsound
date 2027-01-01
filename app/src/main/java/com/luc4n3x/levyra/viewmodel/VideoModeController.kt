@@ -334,11 +334,11 @@ internal class VideoModeController(
             val searched = async {
                 joinAll(search, web)
                 val uploads = web.await()
-                rankVideoPlaybackCandidates(
+                findsOfficialVideo(
                     track,
                     search.await() + uploads.map { it.asVideoCandidate(track) },
                     evidence = uploads.associateBy { it.videoId }
-                ).isNotEmpty()
+                )
             }
             val artistLookup = async {
                 if (!allOptions && searchesAnswerBeforeArtistPage(watch, searched)) return@async ArtistMusicVideos()
@@ -348,7 +348,7 @@ internal class VideoModeController(
             val primary = watch.await()?.trackFor(sourceId)
             val watchCandidates = listOfNotNull(primary, primary?.counterpart).map { item -> item.asVideoCandidate(track) }
             val trusted = async {
-                rankVideoPlaybackCandidates(track, watchCandidates).isNotEmpty() || artistLookup.await().videos.isNotEmpty()
+                findsOfficialVideo(track, watchCandidates) || artistLookup.await().videos.isNotEmpty()
             }
             val searchPatience = launch { delay(VIDEO_SEARCH_PATIENCE_MS) }
             withTimeoutOrNull(limitMs - startedAt.elapsedNow().inWholeMilliseconds) {
@@ -368,6 +368,7 @@ internal class VideoModeController(
             discoveredVideoSources(
                 ranked = ranked.take(MAX_VIDEO_SOURCE_OPTIONS),
                 evidence = evidence,
+                officialFound = ranked.any { isOfficialVideoSource(track, it, evidence[videoCandidateId(it)]) },
                 watchAnswered = primary != null,
                 otherSourcesAnswered = searchResults.isNotEmpty() && evidence.isNotEmpty() && artist.complete,
                 nowMs = System.currentTimeMillis()
