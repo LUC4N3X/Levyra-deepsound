@@ -750,6 +750,7 @@ class LevyraPlayer(context: Context) {
             return
         }
         val generation = playbackGeneration
+        recoveryPlayIntent = playWhenReady
         invalidVideoRecoveryJob?.cancel()
         invalidVideoRecoveryJob = scope.launch {
             delay(1L)
@@ -757,13 +758,12 @@ class LevyraPlayer(context: Context) {
                 return@launch
             }
             recoveryInFlight = true
-            recoveryPlayIntent = playWhenReady
             recoveryAttempts++
             callback(
                 track,
                 positionMs.coerceAtLeast(0L),
                 true,
-                playWhenReady,
+                recoveryPlayIntent,
                 INVALID_VIDEO_TRACK_ERROR
             )
         }

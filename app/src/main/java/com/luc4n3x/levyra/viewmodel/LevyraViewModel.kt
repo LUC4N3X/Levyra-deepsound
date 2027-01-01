@@ -3047,7 +3047,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             restartFromOtherSource(failedTrack, positionMs, playWhenReady)
             return
         }
-        if (isLocalPlaybackTrack(failedTrack)) return
+        if (isLocalPlaybackTrack(failedTrack) || isReplacedByPendingSelection(failedTrack)) return
         val transitionId = ++streamTransitionId
         modeSwitchJob?.cancel()
         streamRecoveryJob?.cancel()
@@ -3072,6 +3072,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 handleStreamRecoveryFailure(error, failedTrack, positionMs, videoMode, playWhenReady, errorMessage)
             }
         }
+    }
+
+    private fun isReplacedByPendingSelection(track: Track): Boolean {
+        val selected = _state.value.currentTrack ?: return false
+        return playJob?.isActive == true && playbackQueueIdentity(selected) != playbackQueueIdentity(track)
     }
 
     private fun applyRecoveredStream(
