@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T00:42:21Z",
+  "generatedAt": "2027-01-01T06:32:03Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -2296,13 +2296,6 @@
       "artist": "Humlan Djojj, Josefine Götestam",
       "album": "Somna med Humlan Djojj",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/dacf0d73df054bf1813e84bb98839e3b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4651,6 +4644,13 @@
       "scope": "track"
     },
     {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Die With A Smile",
       "artist": "Lady Gaga, Bruno Mars",
       "album": "MAYHEM",
@@ -4870,7 +4870,7 @@
     {
       "song": "I Gotta Feeling",
       "artist": "Black Eyed Peas",
-      "album": "THE E.N.D. (THE ENERGY NEVER DIES) [Deluxe Version]",
+      "album": "THE E.N.D. (THE ENERGY NEVER DIES)",
       "url": "https://canvaz.scdn.co/upload/artist/1yxSLGMDHlW21z4YXirZDS/video/4637d641107c4b0485e3f7039da03d8b.cnvs.mp4",
       "scope": "track"
     },
@@ -5946,45 +5946,80 @@
       "scope": "track"
     },
     {
-      "song": "El Padrino",
-      "artist": "Myke Towers",
-      "album": "El Padrino",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/3dfc223d79bd481ead71fe0de15ed52d.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "On da Block",
-      "artist": "M-High",
-      "album": "On da Block",
-      "url": "https://canvaz.scdn.co/upload/artist/5lNjdR9GxHHF3twNE6ayJW/video/a49c5a5774a94a9da53062e4e0883733.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Enough Rope",
-      "artist": "Drayton Farley, Charles Wesley Godwin",
-      "album": "Enough Rope",
-      "url": "https://canvaz.scdn.co/upload/artist/05o2ENqv0CV8aD6BWKEaBD/video/c70c0e4421c34a099b9d2f99a0b595b8.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "La Family",
-      "artist": "Skillibeng, Scale Baby",
-      "album": "Prodigy Nonstop",
-      "url": "https://canvaz.scdn.co/upload/artist/5FkUhnHQ0KC63549LHHtst/video/c7899c0fc250404aa65e97e464918d7b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "besito e gn",
-      "artist": "STILLZ, Beéle",
-      "album": "HOMELESS",
-      "url": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/ca108e7ff1514bbfbdd41b0c30fc30ad.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Nasty Dirty Gross",
       "artist": "ADÉLA",
       "album": "Nasty Dirty Gross",
       "url": "https://canvaz.scdn.co/upload/artist/2qanRMyA5bNuTvz1dK45OP/video/fa274781f2a34233b0199509247ed66d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Ride All Night",
+      "artist": "Lainey Wilson",
+      "album": "Ride All Night",
+      "url": "https://canvaz.scdn.co/upload/licensor/3NnFCwOQTNvcqyyU0Ljxoi/video/3d3ead738a0a4d4893abb85869705a26.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "MULTIPLY",
+      "artist": "Walker & Royce, Nathan Nicholson",
+      "album": "MULTIPLY",
+      "url": "https://canvaz.scdn.co/upload/artist/1lAwVq9MxNJkB0dEY6xNoV/video/cf88b4ac50a04451bbac4689a7d7e0d8.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Just A Dream",
+      "artist": "Isak Danielson",
+      "album": "Just A Dream",
+      "url": "https://canvaz.scdn.co/upload/artist/5ie2SvXgvXlTpyqkwLtSd7/video/34faea97effc44c09ebd1d4571ed55d6.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Kiss Me",
+      "artist": "Khloe Rose",
+      "album": "Kiss Me",
+      "url": "https://canvaz.scdn.co/upload/artist/2R7bETtmp3iXexpYAzXrKm/video/60c2a2bef01048caae31d4bfe21fe039.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Karma",
+      "artist": "Sace, True Blue",
+      "album": "Karma",
+      "url": "https://canvaz.scdn.co/upload/artist/7reSsIosg88LaPnn8KKlJA/video/dc359bf42fc04103881316349e8ae488.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Sims 3",
+      "artist": "Softee",
+      "album": "TIRED!",
+      "url": "https://canvaz.scdn.co/upload/artist/3uWJaTLnUnp0wZfB5xcdJy/video/9dc83291f6db4dee985e6c779d18495d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Good Girls",
+      "artist": "OMRI., Taylr Renee",
+      "album": "Good Girls EP",
+      "url": "https://canvaz.scdn.co/upload/artist/36jn1T9teX1BHEJYcPoazX/video/6797a791f43e4442a8aac805c5082b30.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Day Turns to Night",
+      "artist": "High June",
+      "album": "Day Turns to Night",
+      "url": "https://canvaz.scdn.co/upload/artist/3i1A5Z9zQQApPx49tr0B2f/video/1dc80b8b14074e17adaf4f62969060a8.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Rage Against The Dying Light",
+      "artist": "Hayd",
+      "album": "Rage Against The Dying Light",
+      "url": "https://canvaz.scdn.co/upload/artist/1adGvsK8A0XG2D18ufk7fZ/video/7fc04b39aebf47e1ba14fc170e750ef0.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "dec29",
+      "artist": "Juliet Daniel",
+      "album": "dec29",
+      "url": "https://canvaz.scdn.co/upload/artist/4zdPlubDFPnv9nUjXWK6au/video/8a136e34744443eb9cab22b4434af19b.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6009,6 +6044,13 @@
       "scope": "track"
     },
     {
+      "song": "El Padrino",
+      "artist": "Myke Towers",
+      "album": "El Padrino",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/3dfc223d79bd481ead71fe0de15ed52d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "La verità su Babbo Natale",
       "artist": "Giovanni Truppi",
       "album": "La verità su Babbo Natale",
@@ -6020,6 +6062,13 @@
       "artist": "Visino Bianco",
       "album": "L’inferno lontano",
       "url": "https://canvaz.scdn.co/upload/artist/5k9ftVfZWQvoQkIEqcnTwx/video/6adb1299192347fdba453a04bbfbda9a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "besito e gn",
+      "artist": "STILLZ, Beéle",
+      "album": "HOMELESS",
+      "url": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/ca108e7ff1514bbfbdd41b0c30fc30ad.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6118,13 +6167,6 @@
       "artist": "manifest, Mobile Legends: Bang Bang",
       "album": "WE STAND ABOVE",
       "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/a4f8a5aac8664800b0cf996061b0dd24.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Just A Dream",
-      "artist": "Isak Danielson",
-      "album": "Just A Dream",
-      "url": "https://canvaz.scdn.co/upload/artist/5ie2SvXgvXlTpyqkwLtSd7/video/34faea97effc44c09ebd1d4571ed55d6.cnvs.mp4",
       "scope": "track"
     },
     {
