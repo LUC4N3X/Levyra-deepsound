@@ -177,6 +177,28 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun aCachedFallbackIsNotReusedOnceTheOfficialUploadIsPicked() {
+        val fallback = track().streaming(OLDER)
+        assertEquals(fallback, cachedPlaybackFor(track(), fallback))
+
+        AudioVersionChoices.choose(track(), OLDER)
+        AudioVersionChoices.choose(track(), OFFICIAL)
+        assertNull(cachedPlaybackFor(track(), fallback))
+        assertEquals(STREAM, cachedPlaybackFor(track(), track().streaming(OFFICIAL))?.streamUrl)
+    }
+
+    @Test
+    fun refreshingAnExpiredStreamAsksForTheChosenUpload() {
+        val officialUrl = track().videoUrl
+        val matched = track(id = "spotify:road").copy(videoUrl = officialUrl, audioVideoId = OFFICIAL, counterpartVideoId = OFFICIAL)
+        assertEquals(officialUrl, savedSourceTrack(matched, OFFICIAL, officialUrl, isVideoMode = false).videoUrl)
+
+        AudioVersionChoices.choose(matched, OLDER)
+        val refreshed = savedSourceTrack(matched, OLDER, officialUrl, isVideoMode = false)
+        assertEquals(OLDER, PlaybackSourceIdentity.sourceVideoId(refreshed))
+    }
+
+    @Test
     fun onlyCopiesSavedBeforeTheChoiceAreOutdated() {
         assertFalse(AudioVersionChoices.outdates(track(), savedAtMs = 0L))
         now = 5_000L

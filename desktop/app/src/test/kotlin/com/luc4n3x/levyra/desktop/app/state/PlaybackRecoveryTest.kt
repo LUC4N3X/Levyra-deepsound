@@ -470,20 +470,24 @@ class PlaybackRecoveryTest {
     @Test fun aChosenVersionThatCannotPlayGivesWayToTheOfficialOne() = runTest {
         val song = track("official001")
         val player = FakePlayer()
-        val resolver = FakeResolver().apply { chosenVideoId = "olderCopy01" }
+        val youtube = FakeResolver()
+        val official = FakeResolver()
         val versions = chosen(song)
-        val controller = controller(backgroundScope, player, resolver, audioVersions = versions)
+        val controller = controller(backgroundScope, player, ChosenVersionResolver(youtube, official, versions), audioVersions = versions)
         try {
             controller.playTrack(song)
             runCurrent()
             player.events.emit(PlayerEvent.Failed("Broken file"))
             runCurrent()
             assertEquals("olderCopy01", versions.choiceFor(song)?.videoId)
-            resolver.chosenVideoId = ""
+            assertEquals(2, youtube.resolved.size)
+            assertTrue(official.resolved.isEmpty())
             player.events.emit(PlayerEvent.Failed("Broken file"))
             runCurrent()
             assertNull(versions.choiceFor(song))
             assertEquals("olderCopy01", versions.savedVideoId(song))
+            assertEquals(2, youtube.resolved.size)
+            assertEquals(listOf("official001"), official.resolved)
             assertEquals(3, player.starts.size)
             player.events.emit(PlayerEvent.Failed("Broken file"))
             runCurrent()
@@ -1426,7 +1430,7 @@ class PlaybackRecoveryTest {
     private fun controller(
         scope: kotlinx.coroutines.CoroutineScope,
         player: FakePlayer,
-        resolver: FakeResolver,
+        resolver: StreamResolver,
         paths: AppPaths = AppPaths(temporary.newFolder().toPath()).prepare(),
         findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
         preload: Boolean = false,
