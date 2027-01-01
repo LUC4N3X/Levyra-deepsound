@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.AudioVersionChoices
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.VideoUploadEvidence
+import com.luc4n3x.levyra.data.locallibrary.LocalModePolicy
 import com.luc4n3x.levyra.data.locallibrary.eligibleForPreferredLocalAudio
 import com.luc4n3x.levyra.data.locallibrary.isPreferredLocalSubstitute
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
@@ -15,7 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 
 internal fun offersAudioVersions(track: Track): Boolean =
-    track.artist.isNotBlank() &&
+    !LocalModePolicy.isEnabled() &&
+        track.artist.isNotBlank() &&
         !PlaybackSourceIdentity.playsSelectedVideo(track) &&
         PlaybackSourceIdentity.catalogVideoId(track).isNotBlank() &&
         eligibleForPreferredLocalAudio(track.withoutPreferredLocalStream())
@@ -44,6 +46,7 @@ internal class AudioVersionController(
         if (state.value.trackId != track.id) return false
         val alreadyChosen = PlaybackSourceIdentity.sourceVideoId(track) == videoId
         if (!alreadyChosen || AudioVersionChoices.savedVideoId(track) != videoId) AudioVersionChoices.choose(track, videoId)
-        return !alreadyChosen || AudioVersionChoices.hasChanged(track) && track.isPreferredLocalSubstitute()
+        val playsAnotherCopy = track.isPreferredLocalSubstitute() || !AudioVersionChoices.allowsStream(track)
+        return !alreadyChosen || AudioVersionChoices.hasChanged(track) && playsAnotherCopy
     }
 }

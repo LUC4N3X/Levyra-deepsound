@@ -60,6 +60,18 @@ class AudioVersionsTest {
     }
 
     @Test
+    fun otherEditsAreLeftOutButTheArtistNameIsNoMarker() {
+        val uploads = listOf("Radio Edit", "Unplugged", "Demo", "Extended").map { upload(it, "Северный Ветер - Дорога ($it)") }
+        assertTrue(versions(*uploads.toTypedArray()).isEmpty())
+
+        val found = audioVersionsOf(
+            "Road", "Live", 200_000L,
+            listOf(upload("studio", "Live - Road"), upload("concert", "Live - Road (Live)")), now
+        )
+        assertEquals(listOf("studio"), found.map { it.videoId })
+    }
+
+    @Test
     fun otherSongsArtistsAndLengthsAreLeftOut() {
         val found = versions(
             upload("channel", "Дорога", channel = "Северный Ветер"),

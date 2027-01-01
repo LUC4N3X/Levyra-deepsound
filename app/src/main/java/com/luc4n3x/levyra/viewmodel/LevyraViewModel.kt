@@ -79,7 +79,10 @@ import com.luc4n3x.levyra.player.GentleWakeScheduler
 import com.luc4n3x.levyra.player.MotionGestureController
 import com.luc4n3x.levyra.domain.SmartAudioProfile
 import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
+import com.luc4n3x.levyra.data.AudioVersionChoices
+import com.luc4n3x.levyra.data.PlaybackFailureKind
 import com.luc4n3x.levyra.data.PlaybackResolver
+import com.luc4n3x.levyra.data.classifyPlaybackFailureReason
 import com.luc4n3x.levyra.data.NewPipeRuntime
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.SPOTIFY_CLIP_ID_PREFIX
@@ -791,6 +794,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     val relayState: StateFlow<RelayState> = relaySession.state
     private var networkTestJob: Job? = null
     private var playJob: Job? = null
+    private var resolvingToPlay = false
     private var liveRadioSkipJob: Job? = null
     private var modeSwitchJob: Job? = null
     private var audioModeOrigin: Track? = null
@@ -1742,7 +1746,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 viewModelScope.launch {
                     val copyReady = preferredLocalAudio.fallsBackToCopy(current)
                     if (requestId != playRequestId) return@launch
-                    if (copyReady) {
+                    if (copyReady || leavesUnplayableVersion(current, errorMsg)) {
                         restartFromOtherSource(current, _state.value.positionMs, playbackIntended)
                     } else {
                         publishPlayerError(current, errorMsg)
@@ -3040,6 +3044,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun streamCanFallBackToCopy(track: Track, videoMode: Boolean): Boolean =
         !videoMode && preferredLocalAudio.streamMayReplaceCopy(track) && !track.isLiveRadio() && !isLocalPlaybackTrack(track)
+
+    private fun leavesUnplayableVersion(track: Track, errorMessage: String): Boolean {
+        val kind = classifyPlaybackFailureReason(errorMessage)
+        return kind != PlaybackFailureKind.Network && kind != PlaybackFailureKind.Timeout && AudioVersionChoices.setAsideUnplayable(track)
+    }
 
     private fun recoverPlaybackStream(
         failedTrack: Track,
@@ -7256,6 +7265,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         val holdPaused = startPaused || filteredStart
+        resolvingToPlay = !holdPaused
         pendingResumeJob?.cancel()
         pendingResumeJob = null
         streamTransitionId++
@@ -7402,7 +7412,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun instantlyPlayableTrack(track: Track, selectedTrack: Track, videoMode: Boolean): Track? =
-        (if (preferredLocalAudio.streamMayReplaceCopy() && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
+        (if (preferredLocalAudio.streamMayReplaceCopy(track) && !isLocalPlaybackTrack(track)) null else localDownloadedTrack(track))
             ?: preferredLocalAudio.playableMatch(track, videoMode)
             ?: resolver.cached(selectedTrack, videoMode)?.let { if (videoMode) it else preferredLocalAudio.acceptStream(track, it) }
 
@@ -9241,7 +9251,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (_state.value.isVideoMode || !offersAudioVersions(track) || !audioVersionController.choose(track, videoId)) return
         preferredLocalAudio.forgetStreamFailure(track)
         PlaybackService.clearPreparedQueueNext()
-        restartAt(track, livePlaybackPositionMs(), player.playWhenReady)
+        val startsSoon = _state.value.isResolving && playJob?.isActive == true && resolvingToPlay
+        restartAt(track, livePlaybackPositionMs(), startsSoon || player.playWhenReady)
     }
 
     fun selectVideoSource(videoId: String) {

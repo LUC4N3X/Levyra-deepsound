@@ -467,6 +467,48 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
+    @Test fun aChosenVersionThatCannotPlayGivesWayToTheOfficialOne() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val resolver = FakeResolver().apply { chosenVideoId = "olderCopy01" }
+        val versions = chosen(song)
+        val controller = controller(backgroundScope, player, resolver, audioVersions = versions)
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertEquals("olderCopy01", versions.choiceFor(song)?.videoId)
+            resolver.chosenVideoId = ""
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            player.events.emit(PlayerEvent.Failed("Broken file"))
+            runCurrent()
+            assertNull(versions.choiceFor(song))
+            assertEquals("olderCopy01", versions.savedVideoId(song))
+            assertEquals(3, player.starts.size)
+            assertNull(player.playingUrl)
+        } finally { controller.shutdown() }
+    }
+
+    @Test fun pickingTheSameVersionAgainReplacesOnlyTheOfficialFallback() = runTest {
+        val song = track("official001")
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        val controller = controller(backgroundScope, player, resolver, audioVersions = chosen(song))
+        try {
+            controller.playTrack(song)
+            runCurrent()
+            resolver.chosenVideoId = "olderCopy01"
+            controller.restartCurrent(song, versionChanged = false)
+            runCurrent()
+            assertEquals(2, player.starts.size)
+            controller.restartCurrent(song, versionChanged = false)
+            runCurrent()
+            assertEquals(2, player.starts.size)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun pickingAVersionWhilePausedWaitsForPlay() = runTest {
         val player = FakePlayer()
         val controller = controller(backgroundScope, player, FakeResolver())

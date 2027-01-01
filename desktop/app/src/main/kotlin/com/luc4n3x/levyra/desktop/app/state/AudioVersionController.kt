@@ -54,17 +54,19 @@ class AudioVersionController(
 
     fun choose(track: Track, videoId: String) {
         if (state.value.trackId != track.id) return
-        val alreadyChosen = selectedVideoId(track) == videoId
-        if (alreadyChosen && choices.savedVideoId(track) == videoId) return restart(track, false)
         scope.launch {
-            try {
-                withContext(storage) { choices.choose(track, videoId) }
+            val versionChanged = try {
+                withContext(storage) {
+                    val alreadyChosen = selectedVideoId(track) == videoId
+                    if (!alreadyChosen || choices.savedVideoId(track) != videoId) choices.choose(track, videoId)
+                    !alreadyChosen
+                }
             } catch (error: IOException) {
                 DesktopDiagnostics.background("audio version choice", error)
                 saveFailureFlow.tryEmit(Unit)
                 return@launch
             }
-            restart(track, !alreadyChosen)
+            restart(track, versionChanged)
         }
     }
 

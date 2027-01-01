@@ -40,6 +40,19 @@ class AudioVersionControllerTest {
     }
 
     @Test
+    fun theLastOfTwoQuickPicksIsSaved() = runTest {
+        val store = store()
+        val before = coroutineContext.job.children.toSet()
+        val controller = AudioVersionController(this, { emptyList() }, store, { track, changed -> restarted += track to changed })
+        controller.load(song)
+        controller.choose(song, "olderCopy01")
+        controller.choose(song, "official001")
+        (coroutineContext.job.children.toSet() - before).forEach { it.join() }
+
+        assertEquals("official001", store.savedVideoId(song))
+    }
+
+    @Test
     fun aChoiceThatCannotBeSavedIsReported() = runTest {
         val store = AudioVersionStore.create(AppPaths(temporary.root.toPath()).prepare())
         Files.createDirectories(AppPaths(temporary.root.toPath()).audioVersionsFile.resolve("blocked"))

@@ -42,7 +42,10 @@ class AudioVersionFinder(
                 .filter { it.videoId != request.officialVideoId }
             val listed = found.any { it.videoId == request.selectedVideoId } || request.selectedVideoId == request.officialVideoId
             val selected = AudioVersion(request.selectedVideoId, request.title, "").takeUnless { listed }
-            _state.update { it.copy(versions = listOfNotNull(selected) + found, loading = false) }
+            _state.update { current ->
+                if (current.trackId != request.trackId) current
+                else current.copy(versions = listOfNotNull(selected) + found, loading = false)
+            }
         }
     }
 }

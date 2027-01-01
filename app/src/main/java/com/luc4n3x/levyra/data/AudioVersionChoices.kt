@@ -30,10 +30,8 @@ internal object AudioVersionChoices {
 
     fun chosenVideoId(track: Track): String? = chosenKey(track)?.let { store?.get(it) }?.videoId
 
-    fun savedVideoId(track: Track): String {
-        val officialId = PlaybackSourceIdentity.catalogVideoId(track)
-        return store?.get(officialId)?.videoId ?: officialId
-    }
+    fun savedVideoId(track: Track): String =
+        keysOf(track).firstNotNullOfOrNull { store?.get(it)?.videoId } ?: PlaybackSourceIdentity.catalogVideoId(track)
 
     fun hasChanged(track: Track): Boolean =
         !track.source.equals("Offline", ignoreCase = true) && store?.let { choices -> keysOf(track).any { choices.get(it) != null } } == true
@@ -76,6 +74,13 @@ internal object AudioVersionChoices {
     fun markUnavailable(videoId: String): Long {
         unavailableSince.keys.removeIf(::isAvailable)
         return System.currentTimeMillis().also { unavailableSince[videoId] = it }
+    }
+
+    fun setAsideUnplayable(track: Track): Boolean {
+        val servedId = track.playbackManifest?.sourceVideoId ?: chosenVideoId(track)
+        if (servedId == null || servedId == PlaybackSourceIdentity.catalogVideoId(track) || servedId != savedVideoId(track)) return false
+        markUnavailable(servedId)
+        return true
     }
 
     suspend fun withoutChosen(videoId: String, resolveOfficial: suspend () -> Track): Track {

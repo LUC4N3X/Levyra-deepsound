@@ -720,8 +720,12 @@ class PlaybackController(
 
     fun restartCurrent(track: Track, versionChanged: Boolean = true) {
         val current = internalState.value
-        val playsOlderCopy = playingLibraryTrackId == track.id && playingCopy?.onlyAsFallback == true
-        if (current.current?.id != track.id || !versionChanged && !playsOlderCopy) return
+        val playsAnotherVersion = if (playingLibraryTrackId == track.id) {
+            playingCopy?.onlyAsFallback == true
+        } else {
+            playingVersionId != audioVersions?.choiceFor(track)?.videoId.orEmpty()
+        }
+        if (current.current?.id != track.id || !versionChanged && !playsAnotherVersion) return
         if (current.playbackRequested) startCurrent(current.positionMs, samePlay = true) else recoveryPending = true
     }
 
@@ -1817,13 +1821,19 @@ class PlaybackController(
             startCurrent(internalState.value.positionMs, recovering = true)
             return
         }
-        if (retriedTrackId != track.id) {
+        if (retriedTrackId != track.id || leavesUnplayableVersion(track)) {
             retriedTrackId = track.id
             restartAfterStreamFailure(track)
             return
         }
         messageFlow.tryEmit(reason)
         skipAfterFailure(track)
+    }
+
+    private fun leavesUnplayableVersion(track: Track): Boolean {
+        if (audioVersions == null || track.isOffline || playingVersionId.isBlank()) return false
+        audioVersions.markUnavailable(playingVersionId)
+        return true
     }
 
     private fun startOutputDeviceWatch() {

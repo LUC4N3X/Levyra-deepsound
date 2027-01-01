@@ -44,7 +44,8 @@ fun audioVersionsOf(
     now: Instant = Instant.now()
 ): List<AudioVersion> {
     val titleWords = MusicIdentityText.title(title).core.words()
-    val artists = MusicIdentityText.artistNames(artist).map { it.words() }.filter { it.isNotEmpty() }
+    val artistNames = MusicIdentityText.artistNames(artist)
+    val artists = artistNames.map { it.words() }.filter { it.isNotEmpty() }
     val ownMarkers = alteredMarkers(title)
     if (titleWords.isEmpty() || artists.isEmpty()) return emptyList()
     return uploads
@@ -53,7 +54,7 @@ fun audioVersionsOf(
             sameLength(durationMs, upload.durationMs) &&
                 uploadWords.containsAll(titleWords) &&
                 artists.any(uploadWords::containsAll) &&
-                sameRecording(ownMarkers, alteredMarkers(upload.title))
+                sameRecording(ownMarkers, alteredMarkers(upload.title, artistNames))
         }
         .distinctBy { it.videoId }
         .map { upload ->
@@ -95,8 +96,8 @@ private fun sameRecording(own: Set<String>, upload: Set<String>): Boolean =
 
 private fun isUncensoredTitle(title: String): Boolean = UNCENSORED_PHRASES.any(phrasesIn(title)::contains)
 
-private fun alteredMarkers(title: String): Set<String> {
-    val text = phrasesIn(title)
+private fun alteredMarkers(title: String, artistNames: List<String> = emptyList()): Set<String> {
+    val text = artistNames.fold(phrasesIn(title)) { rest, name -> rest.replaceFirst(" $name ", " ") }
     return ALTERED_PHRASES.filterTo(HashSet(), text::contains)
 }
 
@@ -110,10 +111,10 @@ private val UNCENSORED_PHRASES = phrases(
     "без цензуры", "без цензури", "без ркн", "uncensored", "senza censura", "sin censura", "sem censura", "non censuré", "unzensiert"
 )
 
-private val CENSORED_PHRASES = phrases("clean", "без мата", "без матов", "без мату", "норматив")
+private val CENSORED_PHRASES = phrases("clean", "edit", "без мата", "без матов", "без мату", "норматив")
 
 private val ALTERED_PHRASES = CENSORED_PHRASES + phrases(
-    "live", "remix", "acoustic", "instrumental", "karaoke", "cover", "nightcore", "slowed", "reverb",
+    "live", "remix", "acoustic", "unplugged", "demo", "extended", "instrumental", "karaoke", "cover", "nightcore", "slowed", "reverb",
     "s l o w e d", "sped up", "speed up", "spedup", "speedup", "bass boost", "bass boosted", "bassboost", "bassboosted", "bassbooster",
     "8d", "type beat", "reaction", "parody", "mashup", "ai cover",
     "ремикс", "кавер", "караоке", "минус", "минусовка", "инструментал", "акустика", "концерт", "лайв",

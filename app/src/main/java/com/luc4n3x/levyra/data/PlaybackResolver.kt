@@ -390,7 +390,7 @@ internal class YoutubeRateLimitCooldown(
 
 internal fun needsCatalogYoutubeIdentity(track: Track): Boolean =
     !track.isPersonalCollectionTrack() && !track.source.equals("Offline", ignoreCase = true) && track.streamUrl.isBlank() &&
-        PlaybackSourceIdentity.sourceVideoId(track).isBlank()
+        PlaybackSourceIdentity.catalogVideoId(track).isBlank()
 
 private const val YOUTUBE_NONCE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 private const val MAX_YOUTUBE_JSON_RESPONSE_BYTES = 8L * 1024L * 1024L
@@ -1400,6 +1400,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 youtubeViewCount = maxOf(track.youtubeViewCount, matchedYt.youtubeViewCount)
             )
         }
+        if (AudioVersionChoices.chosenVideoId(track) != null) return track
         throw PlaybackBlockedException("Stream non disponibile")
     }
 

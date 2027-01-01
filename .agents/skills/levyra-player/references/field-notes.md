@@ -416,6 +416,12 @@ changes.
 - Going back to the official version keeps a record with `firstChosenAt`. Copies
   saved between that time and the return hold the other audio, older ones are
   still right. Deleting the record would play the wrong download again.
+- An upload can resolve and still be refused by the player, so the resolver
+  fallback alone is not enough. Android calls `setAsideUnplayable` from both the
+  service and the view model, which see the same error, so it has to answer the
+  same way twice. Desktop sets the upload aside after the second failure.
+- Spotify rows keep a choice under their own id. Their catalog match must still
+  be resolved, or the picker disappears and the choice cannot be undone.
 - Upload dates are parsed from English text, so the search must force English.
   Use the plain YouTube video filter, since the YouTube Music one leaves most
   listener uploads out.

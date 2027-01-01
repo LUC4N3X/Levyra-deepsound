@@ -121,6 +121,20 @@ class AudioVersionChoicesTest {
     }
 
     @Test
+    fun anUploadThePlayerRejectsGivesWayToTheOfficialOneOnlyOnce() {
+        val rejected = track().streaming(OLDER)
+        assertFalse(AudioVersionChoices.setAsideUnplayable(rejected))
+
+        AudioVersionChoices.choose(track(), OLDER)
+        assertTrue(AudioVersionChoices.setAsideUnplayable(rejected))
+        assertTrue(AudioVersionChoices.setAsideUnplayable(rejected))
+        assertEquals(OFFICIAL, PlaybackSourceIdentity.sourceVideoId(track()))
+        assertEquals(OLDER, AudioVersionChoices.savedVideoId(track()))
+        assertFalse(AudioVersionChoices.setAsideUnplayable(track().streaming(OFFICIAL)))
+        assertFalse(AudioVersionChoices.setAsideUnplayable(track()))
+    }
+
+    @Test
     fun aDownloadOfAnotherUploadDoesNotCountAsTheChosenOne() {
         now = 5_000L
         AudioVersionChoices.choose(track(), OLDER)
@@ -191,6 +205,9 @@ class AudioVersionChoicesTest {
         val song = track(id = "spotify:track:one").copy(videoUrl = "https://www.youtube.com/watch?v=$OFFICIAL")
         AudioVersionChoices.choose(song, OLDER)
         assertEquals(OLDER, AudioVersionChoices.chosenVideoId(song))
+        val fromSearch = song.copy(videoUrl = "")
+        assertEquals(OLDER, AudioVersionChoices.savedVideoId(fromSearch))
+        assertTrue(needsCatalogYoutubeIdentity(fromSearch))
         AudioVersionChoices.choose(song, OFFICIAL)
 
         assertNull(AudioVersionChoices.chosenVideoId(song))
