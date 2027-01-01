@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.player
 
 import androidx.media3.common.PlaybackException
+import androidx.media3.session.MediaController
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
 import com.luc4n3x.levyra.data.TrackJson
 import com.luc4n3x.levyra.domain.Track
@@ -12,6 +13,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.CALLS_REAL_METHODS
+import org.mockito.Mockito.RETURNS_DEFAULTS
+import org.mockito.Mockito.mock
 
 class LevyraPlayerTest {
     @Test
@@ -158,6 +162,93 @@ class LevyraPlayerTest {
     fun remoteAndTimeoutPlaybackErrorsUseRecoverableStreamPath() {
         assertTrue(isRecoverablePlaybackErrorCode(PlaybackException.ERROR_CODE_REMOTE_ERROR))
         assertTrue(isRecoverablePlaybackErrorCode(PlaybackException.ERROR_CODE_TIMEOUT))
+    }
+
+    @Test
+    fun onlyDecoderAndUnexpectedErrorsLetAVideoContinueAsAudio() {
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODER_INIT_FAILED))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED))
+        assertTrue(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED))
+        assertFalse(isAudioFallbackErrorCode(PlaybackException.ERROR_CODE_DRM_UNSPECIFIED))
+    }
+
+    @Test
+    fun serviceRecoveryFollowsTheModeOnScreen() {
+        val network = PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+        val decoder = PlaybackException.ERROR_CODE_DECODING_FAILED
+
+        assertFalse(serviceRecoveryAllowsVideo(network, screenVideoMode = false))
+        assertTrue(serviceRecoveryAllowsVideo(decoder, screenVideoMode = true))
+        assertTrue(serviceRecoveryAllowsVideo(network, screenVideoMode = null))
+        assertFalse(serviceRecoveryAllowsVideo(decoder, screenVideoMode = null))
+    }
+
+    @Test
+    fun aPauseThenANetworkErrorKeepsTheScreenInAudio() {
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = false, playerFailed = true, loadedVideoMode = true)
+        )
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = true, playerFailed = false, loadedVideoMode = true)
+        )
+    }
+
+    @Test
+    fun theScreenAdoptsTheModeTheServiceAlreadyRestored() {
+        assertFalse(
+            videoModeAfterHandoff(screenVideoMode = true, serviceRecovering = false, playerFailed = false, loadedVideoMode = false)
+        )
+        assertTrue(
+            videoModeAfterHandoff(screenVideoMode = false, serviceRecovering = false, playerFailed = false, loadedVideoMode = true)
+        )
+    }
+
+    @Test
+    fun aDecoderErrorDuringWatchdogRecoveryResumesUnlessTheUserPaused() {
+        assertTrue(playIntentAtRecoveryStart(recoveryInFlight = true, savedIntent = true, playWhenReady = false))
+        assertFalse(playIntentAtRecoveryStart(recoveryInFlight = true, savedIntent = false, playWhenReady = false))
+        assertTrue(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = false, playWhenReady = true))
+        assertFalse(playIntentAtRecoveryStart(recoveryInFlight = false, savedIntent = true, playWhenReady = false))
+    }
+
+    @Test
+    fun resumingDuringRecoveryReplacesAnEarlierPause() {
+        val player = mock(LevyraPlayer::class.java, CALLS_REAL_METHODS)
+
+        player.play(track(streamUrl = "https://example.com/audio"))
+        player.pause()
+        assertFalse(player.recoveryPlayIntent)
+
+        player.play(track(streamUrl = "https://example.com/audio"))
+        assertTrue(player.recoveryPlayIntent)
+    }
+
+    @Test
+    fun handingRecoveryBackResumesAfterTheWatchdogPauseButNotAfterTheUser() {
+        val player = mock(LevyraPlayer::class.java, CALLS_REAL_METHODS)
+        player.play(track(streamUrl = "https://example.com/audio"))
+        player.controller = pausedController()
+
+        player.deferRecoveryToService(screenVideoMode = false)
+        assertTrue(player.playWhenReady)
+
+        player.pause()
+        player.deferRecoveryToService(screenVideoMode = false)
+        assertFalse(player.playWhenReady)
+    }
+
+    private fun pausedController(): MediaController {
+        var playing = false
+        return mock(MediaController::class.java) { call ->
+            when (call.method.name) {
+                "play" -> playing = true
+                "pause" -> playing = false
+            }
+            if (call.method.name == "getPlayWhenReady") playing else RETURNS_DEFAULTS.answer(call)
+        }
     }
 
     @Test
