@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="48" viewBox="0 0 124 48" role="img" aria-label="Install Levyra with WinGet">
+  <title>Install Levyra with WinGet</title>
+  <path d="M 10.50 0.00 H 100.00 A 24 24 0 0 1 124.00 24.00 V 24.00 A 24 24 0 0 1 100.00 48.00 H 10.50 A 9 9 0 0 1 1.50 39.00 V 9.00 A 9 9 0 0 1 10.50 0.00 Z" fill="#FBE6A6"/>
+  <g transform="translate(29.5 24)" style="color:#4A3500">
+    <g transform="translate(-11 -11) scale(0.9167)">
+      <path d="M4 5l8 7-8 7M13.5 19H21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="49.5" y="29.3" fill="#4A3500" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="0.05">WinGet</text>
+</svg>
