@@ -2,6 +2,7 @@
 
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.domain.AiTrackLabel
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
@@ -17,6 +18,7 @@ import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -260,7 +262,11 @@ class LevyraAppModel internal constructor(
     }
 
     suspend fun updateSettingsInBackground(transform: (DesktopSettings) -> DesktopSettings) {
-        withContext(Dispatchers.IO) { settingsStore.update(transform) }
+        try {
+            withContext(Dispatchers.IO) { settingsStore.update(transform) }
+        } catch (error: IOException) {
+            DesktopDiagnostics.background("settings save", error)
+        }
     }
 
     fun toggleFavorite(track: Track) {
