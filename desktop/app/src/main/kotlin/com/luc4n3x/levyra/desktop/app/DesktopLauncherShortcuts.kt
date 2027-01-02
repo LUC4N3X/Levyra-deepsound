@@ -4,6 +4,9 @@ import com.luc4n3x.levyra.domain.LevyraAppIcon
 import com.sun.jna.Library
 import com.sun.jna.Native
 import com.sun.jna.Pointer
+import java.awt.Image
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.charset.Charset
@@ -11,6 +14,8 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.util.concurrent.TimeUnit
+import javax.imageio.ImageIO
+import javax.swing.ImageIcon
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.name
@@ -20,6 +25,7 @@ internal object DesktopLauncherShortcuts {
     private const val LINUX_KEY = "X-Levyra-AppIcon"
     private const val SHCNE_ASSOCCHANGED = 0x08000000
     private const val SHCNF_IDLIST = 0
+    private val SmallIconSizes = listOf(16, 20, 24, 32, 40, 48, 64, 128)
     private val logger = System.getLogger("Levyra.Desktop")
 
     private val windowsScript = listOf(
@@ -57,21 +63,35 @@ internal object DesktopLauncherShortcuts {
     }
 
     fun icoFromPng(png: ByteArray): ByteArray {
-        val header = 6 + 16
-        return ByteBuffer.allocate(header + png.size).order(ByteOrder.LITTLE_ENDIAN).apply {
+        val source = ImageIO.read(png.inputStream())
+        val entries = SmallIconSizes.map { it to scaledPng(source, it) } + (source.width to png)
+        val header = 6 + 16 * entries.size
+        return ByteBuffer.allocate(header + entries.sumOf { it.second.size }).order(ByteOrder.LITTLE_ENDIAN).apply {
             putShort(0)
             putShort(1)
-            putShort(1)
-            put(0)
-            put(0)
-            put(0)
-            put(0)
-            putShort(1)
-            putShort(32)
-            putInt(png.size)
-            putInt(header)
-            put(png)
+            putShort(entries.size.toShort())
+            var offset = header
+            entries.forEach { (size, image) ->
+                put(size.toByte())
+                put(size.toByte())
+                put(0)
+                put(0)
+                putShort(1)
+                putShort(32)
+                putInt(image.size)
+                putInt(offset)
+                offset += image.size
+            }
+            entries.forEach { put(it.second) }
         }.array()
+    }
+
+    private fun scaledPng(source: BufferedImage, size: Int): ByteArray {
+        val scaled = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+        val graphics = scaled.createGraphics()
+        ImageIcon(source.getScaledInstance(size, size, Image.SCALE_AREA_AVERAGING)).paintIcon(null, graphics, 0, 0)
+        graphics.dispose()
+        return ByteArrayOutputStream().also { ImageIO.write(scaled, "png", it) }.toByteArray()
     }
 
     fun linuxOverride(installed: String, iconPath: Path, icon: LevyraAppIcon): String {

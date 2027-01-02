@@ -1,11 +1,23 @@
 package com.luc4n3x.levyra.desktop.app
 
+import java.awt.Toolkit
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.util.concurrent.TimeUnit
 
 internal object LinuxDesktopIntegration {
+    val launcherId: String get() = System.getenv("FLATPAK_ID")?.takeIf(String::isNotBlank) ?: "levyra-Levyra"
+
+    fun linkWindowsToLauncher() {
+        if (!DesktopPlatform.isLinux) return
+        runCatching {
+            val toolkit = Toolkit.getDefaultToolkit()
+            toolkit.javaClass.getDeclaredField("awtAppClassName").apply { isAccessible = true }
+                .set(toolkit, launcherId)
+        }.onFailure { System.getLogger("Levyra.Desktop").log(System.Logger.Level.DEBUG, "Linux window class unavailable", it) }
+    }
+
     fun executable(): Path? {
         if (DesktopPlatform.isFlatpak) return null
         val launcher = System.getProperty("jpackage.app-path").orEmpty().ifBlank {

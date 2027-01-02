@@ -160,7 +160,7 @@ internal class LinuxMprisService(
 
     override fun GetAll(interfaceName: String): Map<String, Variant<*>> = when (interfaceName) {
         ROOT -> mapOf(
-            "Identity" to Variant("Levyra"), "DesktopEntry" to Variant(System.getenv("FLATPAK_ID")?.takeIf(String::isNotBlank) ?: "levyra-Levyra"),
+            "Identity" to Variant("Levyra"), "DesktopEntry" to Variant(LinuxDesktopIntegration.launcherId),
             "CanQuit" to Variant(true), "CanRaise" to Variant(true), "HasTrackList" to Variant(false),
             "SupportedUriSchemes" to Variant(arrayOf("levyra", "https", "http")),
             "SupportedMimeTypes" to Variant(arrayOf("audio/mpeg", "audio/flac", "audio/mp4", "audio/ogg"))

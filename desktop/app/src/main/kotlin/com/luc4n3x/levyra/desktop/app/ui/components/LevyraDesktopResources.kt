@@ -10,11 +10,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import com.luc4n3x.levyra.domain.LevyraAppIcon
 import com.luc4n3x.levyra.desktop.app.generated.resources.Res
@@ -34,7 +36,13 @@ import com.luc4n3x.levyra.desktop.app.generated.resources.levyra_logo
 import com.luc4n3x.levyra.desktop.app.generated.resources.levyra_mark
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.imageResource
-import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.skia.FilterMipmap
+import org.jetbrains.skia.FilterMode
+import org.jetbrains.skia.Image
+import org.jetbrains.skia.MipmapMode
+import org.jetbrains.skia.Rect as SkiaRect
+
+private const val APP_ICON_MARGIN = 14f / 512f
 
 val LocalLevyraAppIcon = compositionLocalOf { LevyraAppIcon.Default }
 
@@ -42,7 +50,10 @@ val LocalLevyraAppIcon = compositionLocalOf { LevyraAppIcon.Default }
 fun levyraIconPainter(): Painter = levyraAppIconPainter(LocalLevyraAppIcon.current)
 
 @Composable
-fun levyraAppIconPainter(icon: LevyraAppIcon): Painter = painterResource(appIconResource(icon))
+fun levyraAppIconPainter(icon: LevyraAppIcon): Painter {
+    val image = imageResource(appIconResource(icon))
+    return remember(image) { TrilinearPainter(image, margin = image.width * APP_ICON_MARGIN) }
+}
 
 internal fun appIconResource(icon: LevyraAppIcon): DrawableResource = when (icon) {
     LevyraAppIcon.Aurora -> Res.drawable.levyra
@@ -61,12 +72,16 @@ internal fun appIconResource(icon: LevyraAppIcon): DrawableResource = when (icon
 
 @Composable
 fun levyraLogoPainter(darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f): Painter =
-    tintedLogo(painterResource(Res.drawable.levyra_logo), darkSurface)
+    tintedLogo(brandPainter(Res.drawable.levyra_logo), darkSurface)
 
 @Composable
-fun levyraMarkPainter(darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f): Painter {
-    val image = imageResource(Res.drawable.levyra_mark)
-    return tintedLogo(remember(image) { BitmapPainter(image, filterQuality = FilterQuality.High) }, darkSurface)
+fun levyraMarkPainter(darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f): Painter =
+    tintedLogo(brandPainter(Res.drawable.levyra_mark), darkSurface)
+
+@Composable
+private fun brandPainter(resource: DrawableResource): Painter {
+    val image = imageResource(resource)
+    return remember(image) { TrilinearPainter(image) }
 }
 
 @Composable
@@ -74,6 +89,21 @@ private fun tintedLogo(base: Painter, darkSurface: Boolean): Painter {
     val (start, end) = LocalLevyraAppIcon.current.tint?.logoColors(darkSurface) ?: return base
     return remember(base, start, end) { TintedLogoPainter(base, Color(start), Color(end)) }
 }
+
+private class TrilinearPainter(image: ImageBitmap, margin: Float = 0f) : Painter() {
+    private val pixels = Image.makeFromBitmap(image.asSkiaBitmap())
+    private val source = SkiaRect.makeLTRB(margin, margin, image.width - margin, image.height - margin)
+
+    override val intrinsicSize = Size(source.width, source.height)
+
+    override fun DrawScope.onDraw() {
+        drawIntoCanvas { canvas ->
+            canvas.nativeCanvas.drawImageRect(pixels, source, SkiaRect.makeWH(size.width, size.height), Trilinear, null, false)
+        }
+    }
+}
+
+private val Trilinear = FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR)
 
 private class TintedLogoPainter(private val base: Painter, private val start: Color, private val end: Color) : Painter() {
     override val intrinsicSize: Size get() = base.intrinsicSize
