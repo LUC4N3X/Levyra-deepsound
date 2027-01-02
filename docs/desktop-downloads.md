@@ -20,8 +20,8 @@ runtime and require system libVLC. The Flatpak bundle includes libVLC. Linux des
 tray availability depends on the desktop environment. Without a supported tray,
 closing the window exits the app rather than leaving an inaccessible window.
 
-A Windows Package Manager (WinGet) package is being prepared. Once Microsoft accepts it into the community repository,
-`winget install --id LUC4N3X.Levyra --exact` will install Levyra and VLC.
+On Windows, `winget install --id LUC4N3X.Levyra --exact` installs Levyra and VLC through the
+Windows Package Manager.
 
 See [Desktop setup and build instructions](../desktop/README.md) for details.
 

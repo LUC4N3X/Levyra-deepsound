@@ -117,7 +117,7 @@ The stable `upgradeUuid` identifies every Windows version as the same installed 
 
 ## Windows Package Manager
 
-The WinGet package is `LUC4N3X.Levyra` and installs the MSI from the GitHub release. It isn't in `microsoft/winget-pkgs` until Microsoft accepts the first submission. The in-app updater keeps working for WinGet installs, because both use the same MSI and `upgradeUuid`.
+The WinGet package is `LUC4N3X.Levyra` and installs the MSI from the GitHub release. The in-app updater keeps working for WinGet installs, because both use the same MSI and `upgradeUuid`.
 
 The manifest templates are in `packaging/winget`. To build the manifest of a published release on Windows, run this from the repository root with PowerShell 7 and an authenticated `gh`
 
