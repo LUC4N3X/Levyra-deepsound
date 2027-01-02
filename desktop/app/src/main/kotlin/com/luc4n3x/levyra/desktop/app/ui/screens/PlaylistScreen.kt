@@ -37,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -181,7 +182,7 @@ private fun ColumnScope.PlaylistHeroDetails(
     val strings = LocalStrings.current
     val shared = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode) }
     val enabled = playlist.tracks.isNotEmpty()
-    var renaming by remember(playlist.id) { mutableStateOf(false) }
+    var renaming by rememberSaveable(playlist.id) { mutableStateOf(false) }
     var confirmingDelete by remember(playlist.id) { mutableStateOf(false) }
 
     Text(
@@ -253,7 +254,7 @@ private fun ColumnScope.PlaylistHeroDetails(
 @Composable
 private fun PlaylistNameField(name: String, onClose: (String?) -> Unit) {
     val strings = LocalStrings.current
-    var draft by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
+    var draft by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     val focus = remember { FocusRequester() }
     fun submit() {
         if (draft.text.isNotBlank()) onClose(draft.text)
