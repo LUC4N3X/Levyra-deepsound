@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-02T06:28:29Z",
+  "generatedAt": "2027-01-02T12:24:36Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -1788,6 +1788,13 @@
       "scope": "track"
     },
     {
+      "song": "I Gotta Feeling",
+      "artist": "Black Eyed Peas",
+      "album": "THE E.N.D. (THE ENERGY NEVER DIES) [Deluxe Version]",
+      "url": "https://canvaz.scdn.co/upload/artist/1yxSLGMDHlW21z4YXirZDS/video/4637d641107c4b0485e3f7039da03d8b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "w ogień",
       "artist": "lovebombing, Malik Montana, Julia Wieniawa",
       "album": "w ogień",
@@ -2590,13 +2597,6 @@
       "artist": "Separ, Jerry Lee, P T K",
       "album": "FLOWDEMORT",
       "url": "https://canvaz.scdn.co/upload/licensor/3SsAbYhFh9DZSCLSCmwXqF/video/913ab695bbbb4657b56e6b17ee92eb37.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "I Gotta Feeling",
-      "artist": "Black Eyed Peas",
-      "album": "THE E.N.D. (THE ENERGY NEVER DIES) [Deluxe Version]",
-      "url": "https://canvaz.scdn.co/upload/artist/1yxSLGMDHlW21z4YXirZDS/video/4637d641107c4b0485e3f7039da03d8b.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4567,6 +4567,13 @@
       "scope": "track"
     },
     {
+      "song": "La Carretera / Quien Dice - En Vivo",
+      "artist": "DesaKTa2, El Lauti",
+      "album": "Sin Limites",
+      "url": "https://canvaz.scdn.co/upload/artist/3UdkBrbQWdMoMPI4XATTC0/video/4cc4cff0cad74a7a8ddde5a3d0832fc2.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Tu jardín con enanitos",
       "artist": "Roze Oficial, Max Carra, Valen, RAMKY EN LOS CONTROLES",
       "album": "Tu Vecino Nos Conoce",
@@ -4651,6 +4658,13 @@
       "scope": "track"
     },
     {
+      "song": "Superestrella - En Vivo",
+      "artist": "DesaKTa2",
+      "album": "Sin Limites",
+      "url": "https://canvaz.scdn.co/upload/artist/3UdkBrbQWdMoMPI4XATTC0/video/5fb3baf1762d4c62ada505a1e6dc3782.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "No Puedo Fingirlo",
       "artist": "Ulises Bueno, DesaKTa2",
       "album": "Pisando Firme",
@@ -4688,7 +4702,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4697,6 +4711,13 @@
       "artist": "Ryan Castro, Kapo, Gangsta",
       "album": "HOPI SENDÉ",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/368d230bca144750b74e69d2bff8f1dc.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Corazón Sin Cara - En Vivo",
+      "artist": "Simon Aguirre",
+      "album": "X Siempre",
+      "url": "https://canvaz.scdn.co/upload/artist/3tkCQ0W9ITi32E2ddBdU0M/video/3585cb9dcbeb4717a80145d732c00082.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4753,13 +4774,6 @@
       "artist": "Natasha Bedingfield",
       "album": "Unwritten",
       "url": "https://canvaz.scdn.co/upload/artist/7o95ZoZt5ZYn31e9z1Hc0a/video/aeb078a018ab48ed9a8f41a7784e4f4b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "I Love It (feat. Charli XCX)",
-      "artist": "Icona Pop, Charli xcx",
-      "album": "THIS IS... ICONA POP",
-      "url": "https://canvaz.scdn.co/upload/artist/1VBflYyxBhnDc9uVib98rw/video/bdd9b031617a4e7ebc8498cc385ea900.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5180,6 +5194,13 @@
       "artist": "La Factoria, Eddy Lover",
       "album": "Nuevas Metas",
       "url": "https://canvaz.scdn.co/upload/artist/7gR53ad9JjCweCv4f9MWEX/video/fbdf2e79f6824470b7e9b8e36fc76bf3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
