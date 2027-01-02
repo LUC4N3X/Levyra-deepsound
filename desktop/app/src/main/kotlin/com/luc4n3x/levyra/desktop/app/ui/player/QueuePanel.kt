@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
@@ -64,6 +65,7 @@ fun QueuePanel(
 ) {
     val strings = LocalStrings.current
     var lyricsSelected by remember { mutableStateOf(false) }
+    val queueListState = rememberLazyListState()
 
     Surface(
         modifier = modifier.width(320.dp).fillMaxHeight(),
@@ -90,7 +92,7 @@ fun QueuePanel(
             when {
                 lyricsSelected -> lyrics()
                 queue.isEmpty -> EmptyState(icon = LevyraIcons.Queue, title = strings.queueEmpty)
-                else -> QueueList(queue, onJumpTo, onRemove, onOpenNowPlaying)
+                else -> QueueList(queue, queueListState, onJumpTo, onRemove, onOpenNowPlaying)
             }
         }
     }
@@ -117,11 +119,11 @@ private fun PanelTab(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun QueueList(
     queue: PlayerQueue,
+    listState: LazyListState,
     onJumpTo: (Int) -> Unit,
     onRemove: (Int) -> Unit,
     onOpenNowPlaying: () -> Unit
 ) {
-    val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),

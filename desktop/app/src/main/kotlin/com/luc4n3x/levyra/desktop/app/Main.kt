@@ -72,6 +72,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
 import java.awt.Dimension
+import java.beans.PropertyChangeListener
 
 @OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
@@ -288,9 +289,14 @@ fun main(args: Array<String>) {
             },
             init = MacWindowChrome::extendContent
         ) {
-            LaunchedEffect(window) {
-                val screen = window.graphicsConfiguration.bounds
-                window.minimumSize = Dimension(minOf(MIN_WINDOW_WIDTH, screen.width), minOf(MIN_WINDOW_HEIGHT, screen.height))
+            DisposableEffect(window) {
+                val fitMinimumSize = PropertyChangeListener {
+                    val screen = window.graphicsConfiguration.bounds
+                    window.minimumSize = Dimension(minOf(MIN_WINDOW_WIDTH, screen.width), minOf(MIN_WINDOW_HEIGHT, screen.height))
+                }
+                fitMinimumSize.propertyChange(null)
+                window.addPropertyChangeListener("graphicsConfiguration", fitMinimumSize)
+                onDispose { window.removePropertyChangeListener("graphicsConfiguration", fitMinimumSize) }
             }
 
             val systemDark = isSystemInDarkTheme()
