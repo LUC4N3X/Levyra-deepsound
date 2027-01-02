@@ -35,6 +35,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -108,7 +109,8 @@ fun PlaylistScreen(
         return
     }
 
-    val listState = rememberLazyListState()
+    val listState = key(playlist.id) { rememberLazyListState() }
+    val heroKey = "playlist-hero-${playlist.id}"
     val rows = remember(playlist.tracks, sort) { sortedPlaylistRows(playlist.tracks, sort) }
     val tracks = remember(rows) { rows.map { it.first } }
     val occurrences = remember(rows) { rows.map { it.second } }
@@ -118,8 +120,8 @@ fun PlaylistScreen(
         verticalArrangement = Arrangement.spacedBy(6.dp),
         state = listState
     ) {
-        item(key = PLAYLIST_HERO_KEY) {
-            MediaHero(playlist.artworkUrl, onBack, Modifier.heroScrollAway(listState, PLAYLIST_HERO_KEY)) {
+        item(key = heroKey) {
+            MediaHero(playlist.artworkUrl, onBack, Modifier.heroScrollAway(listState, heroKey)) {
                 PlaylistHeroDetails(
                     playlist = playlist,
                     syncLink = syncLink,
@@ -182,8 +184,8 @@ private fun ColumnScope.PlaylistHeroDetails(
     val strings = LocalStrings.current
     val shared = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode) }
     val enabled = playlist.tracks.isNotEmpty()
-    var renaming by rememberSaveable(playlist.id) { mutableStateOf(false) }
-    var confirmingDelete by remember(playlist.id) { mutableStateOf(false) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
+    var confirmingDelete by remember { mutableStateOf(false) }
 
     Text(
         text = strings.homePlaylists.uppercase(),
@@ -431,7 +433,6 @@ private fun MenuIcon(icon: ImageVector) {
     Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
 }
 
-private const val PLAYLIST_HERO_KEY = "playlist-hero"
 
 internal fun trackOccurrences(tracks: List<Track>): List<Int> {
     val seen = HashMap<String, Int>()

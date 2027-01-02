@@ -25,6 +25,15 @@ class DesktopSettingsTest {
     }
 
     @Test
+    fun sidebarButtonAlwaysSwitchesWhatIsOnScreen() {
+        assertEquals(SidebarMode.COMPACT, SidebarMode.FOLLOW_WINDOW.toggled(narrowWindow = false))
+        assertEquals(SidebarMode.EXPANDED, SidebarMode.FOLLOW_WINDOW.toggled(narrowWindow = true))
+        for (narrow in listOf(true, false)) {
+            assertEquals(SidebarMode.COMPACT, SidebarMode.COMPACT.toggled(narrow).toggled(narrow))
+        }
+    }
+
+    @Test
     fun sidebarStaysCompactAfterAnUpdateAndFollowsTheWindowOnANewInstall() {
         val root = Files.createTempDirectory("levyra-sidebar")
         val paths = AppPaths(root)

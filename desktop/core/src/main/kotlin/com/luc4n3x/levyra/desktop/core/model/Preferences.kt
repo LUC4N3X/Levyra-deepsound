@@ -25,7 +25,11 @@ enum class ThemeMode {
 enum class SidebarMode {
     COMPACT,
     EXPANDED,
-    FOLLOW_WINDOW
+    FOLLOW_WINDOW;
+
+    fun isCompact(narrowWindow: Boolean): Boolean = this == COMPACT || this == FOLLOW_WINDOW && narrowWindow
+
+    fun toggled(narrowWindow: Boolean): SidebarMode = if (isCompact(narrowWindow)) EXPANDED else COMPACT
 }
 
 enum class AppLanguage(

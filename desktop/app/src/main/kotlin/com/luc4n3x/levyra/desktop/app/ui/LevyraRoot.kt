@@ -326,11 +326,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
-                        val compactNavigation = when (settings.sidebarMode) {
-                            SidebarMode.COMPACT -> true
-                            SidebarMode.EXPANDED -> false
-                            SidebarMode.FOLLOW_WINDOW -> maxWidth < SidebarExpandedFrom
-                        }
+                        val narrow = maxWidth < SidebarExpandedFrom
                         Column(modifier = Modifier.fillMaxSize()) {
                             Row(
                                 modifier = Modifier
@@ -342,10 +338,11 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     hasActiveTrack = playback.current != null,
                                     isPlaying = playback.isPlaying,
                                     onNavigate = model::navigate,
-                                    compact = compactNavigation,
+                                    compact = settings.sidebarMode.isCompact(narrow),
                                     onToggleCompact = {
-                                        val mode = if (compactNavigation) SidebarMode.EXPANDED else SidebarMode.COMPACT
-                                        scope.launch { model.updateSettingsInBackground { it.copy(sidebarMode = mode) } }
+                                        scope.launch {
+                                            model.updateSettingsInBackground { it.copy(sidebarMode = it.sidebarMode.toggled(narrow)) }
+                                        }
                                     },
                                     favoritesLabel = strings.homeFavorites,
                                     favoritesCount = library.favorites.size,

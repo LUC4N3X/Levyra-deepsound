@@ -96,6 +96,50 @@ class DesktopPreviewTest {
         }
     }
 
+    @Test fun openingAnotherPlaylistStartsAtTheTopWithoutTheUnfinishedRename() {
+        val strings = stringsFor(AppLanguage.ENGLISH)
+        val tracks = List(60) { Track("track-$it", "Recording $it", "Artist", videoUrl = "", durationMs = 200_000) }
+        val actions = TrackActions("", { false }, { _, _ -> }, {}, {}, {}, {})
+        var playlist by mutableStateOf(LocalPlaylist("first", "First playlist", 0L, tracks))
+        ImageComposeScene(1200, 800) {
+            LevyraTheme(ThemeMode.DARK) {
+                CompositionLocalProvider(LocalStrings provides strings) {
+                    PlaylistScreen(playlist, actions, {}, {}, {}, {}, {}, { _, _ -> }, {}, onDownloadAll = {})
+                }
+            }
+        }.use { scene ->
+            var frame = 0L
+            fun settle() = repeat(40) { scene.render(frame++ * 16_000_000L).close() }
+            fun find(match: (SemanticsNode) -> Boolean) =
+                scene.semanticsOwners.firstNotNullOfOrNull { findNode(it.rootSemanticsNode, match) }
+            fun click(match: (SemanticsNode) -> Boolean) {
+                assertTrue(find(match)!!.config[SemanticsActions.OnClick].action!!.invoke())
+                settle()
+            }
+            fun scrollTo(index: Int) {
+                assertTrue(find { SemanticsActions.ScrollToIndex in it.config }!!.config[SemanticsActions.ScrollToIndex].action!!.invoke(index))
+                settle()
+            }
+            settle()
+            click { SemanticsActions.OnClick in it.config && findDescription(it, strings.moreOptions) != null }
+            click { SemanticsActions.OnClick in it.config && countText(it, strings.playlistRename) > 0 }
+            assertNotNull(find { SemanticsActions.SetText in it.config })
+            scrollTo(0)
+            find { SemanticsActions.SetText in it.config }!!.config[SemanticsActions.SetText].action!!.invoke(AnnotatedString("Draft"))
+            settle()
+            scrollTo(50)
+
+            playlist = LocalPlaylist("second", "Second playlist", 0L, tracks)
+            settle()
+            assertNotNull("The second playlist opens at the top", find { countText(it, "Second playlist") > 0 })
+            scrollTo(0)
+            assertNull("The rename of the first playlist is gone", find { SemanticsActions.SetText in it.config })
+        }
+    }
+
+    private fun findNode(node: SemanticsNode, match: (SemanticsNode) -> Boolean): SemanticsNode? =
+        node.children.firstNotNullOfOrNull { findNode(it, match) } ?: node.takeIf(match)
+
     @Test fun sortedRowsKeepTheSavedOccurrenceOfRepeatedTracks() {
         val first = Track("repeat", "Repeated recording", "Artist", videoUrl = "", durationMs = 200_000)
         val other = Track("other", "Other recording", "Artist", videoUrl = "", durationMs = 180_000)

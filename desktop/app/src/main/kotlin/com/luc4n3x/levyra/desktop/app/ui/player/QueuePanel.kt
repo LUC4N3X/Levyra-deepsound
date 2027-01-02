@@ -28,7 +28,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -83,9 +82,11 @@ fun QueuePanel(
                     PanelTab(strings.lyricsTitle, selected = lyricsSelected) { lyricsSelected = true }
                 }
                 if (!lyricsSelected) {
-                    TextButton(onClick = onClear, enabled = !queue.isEmpty) { Text(strings.queueClear) }
+                    IconButton(onClick = onClear, modifier = Modifier.size(40.dp), enabled = !queue.isEmpty) {
+                        Icon(LevyraIcons.Trash, contentDescription = strings.queueClear, modifier = Modifier.size(18.dp))
+                    }
                 }
-                IconButton(onClick = onClose) {
+                IconButton(onClick = onClose, modifier = Modifier.size(40.dp)) {
                     Icon(LevyraIcons.Close, contentDescription = strings.close, modifier = Modifier.size(16.dp))
                 }
             }
@@ -111,7 +112,8 @@ private fun PanelTab(label: String, selected: Boolean, onClick: () -> Unit) {
             label,
             style = MaterialTheme.typography.titleSmall,
             color = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
