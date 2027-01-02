@@ -344,7 +344,8 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     onNavigate = model::navigate,
                                     compact = compactNavigation,
                                     onToggleCompact = {
-                                        model.updateSettings { it.copy(sidebarMode = if (compactNavigation) SidebarMode.EXPANDED else SidebarMode.COMPACT) }
+                                        val mode = if (compactNavigation) SidebarMode.EXPANDED else SidebarMode.COMPACT
+                                        scope.launch { model.updateSettingsInBackground { it.copy(sidebarMode = mode) } }
                                     },
                                     favoritesLabel = strings.homeFavorites,
                                     favoritesCount = library.favorites.size,
