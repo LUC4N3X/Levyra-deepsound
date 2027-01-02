@@ -213,7 +213,11 @@ private fun ColumnScope.PlaylistHeroDetails(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically
+        ) {
             FlowerPlayButton(strings.playAll, onPlayAll, enabled = enabled)
             HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, onShuffleAll, enabled = enabled)
             HeroIconButton(OfflineIcons.Download, strings.downloadAction, onDownloadAll, enabled = enabled)

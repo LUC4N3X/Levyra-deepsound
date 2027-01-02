@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.app.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -183,10 +184,11 @@ private fun ColumnScope.CollectionHeroDetails(
         )
     }
     Text(text = metadata, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Row(
+    FlowRow(
         modifier = Modifier.padding(top = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
         FlowerPlayButton(strings.playAll, onPlayAll, enabled = enabled)
         HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, onShuffleAll, enabled = enabled)
