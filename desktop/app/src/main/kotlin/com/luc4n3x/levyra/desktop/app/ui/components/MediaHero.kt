@@ -19,6 +19,8 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -49,6 +51,9 @@ internal fun MediaHero(
     val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
     val request = rememberArtworkRequest(artworkUrl)
     BoxWithConstraints(modifier = modifier.fillMaxWidth().clipToBounds().background(canvas)) {
+        val movableDetails = remember {
+            movableContentOf<ColumnScope, @Composable ColumnScope.() -> Unit> { scope, content -> scope.content() }
+        }
         val coverSize = (maxWidth * CoverShare).coerceIn(CoverMinSize, CoverMaxSize)
         if (request != null) {
             BlurredArtwork(
@@ -106,7 +111,7 @@ internal fun MediaHero(
         if (maxWidth < StackedHeroWidth) {
             Column(modifier = heroPadding, verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 cover(coverSize.coerceAtMost(this@BoxWithConstraints.maxWidth - MediaGutter * 2))
-                Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), content = details)
+                Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) { movableDetails(this, details) }
             }
         } else {
             Row(
@@ -115,7 +120,7 @@ internal fun MediaHero(
                 verticalAlignment = Alignment.Bottom
             ) {
                 cover(coverSize)
-                Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp), content = details)
+                Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) { movableDetails(this, details) }
             }
         }
     }

@@ -292,7 +292,11 @@ fun main(args: Array<String>) {
             DisposableEffect(window) {
                 val fitMinimumSize = PropertyChangeListener {
                     val screen = window.graphicsConfiguration.bounds
-                    window.minimumSize = Dimension(minOf(MIN_WINDOW_WIDTH, screen.width), minOf(MIN_WINDOW_HEIGHT, screen.height))
+                    val taskbar = window.toolkit.getScreenInsets(window.graphicsConfiguration)
+                    window.minimumSize = Dimension(
+                        minOf(MIN_WINDOW_WIDTH, screen.width - taskbar.left - taskbar.right),
+                        minOf(MIN_WINDOW_HEIGHT, screen.height - taskbar.top - taskbar.bottom)
+                    )
                 }
                 fitMinimumSize.propertyChange(null)
                 window.addPropertyChangeListener("graphicsConfiguration", fitMinimumSize)
