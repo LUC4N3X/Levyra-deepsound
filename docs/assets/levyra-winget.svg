@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="96" viewBox="0 0 600 96" role="img" aria-label="Install Levyra on Windows with winget install --id LUC4N3X.Levyra --exact">
+<title>Install Levyra on Windows with winget install --id LUC4N3X.Levyra --exact</title>
+<style>
+.cover { transform: translateX(426px); animation: type 8s .6s infinite backwards; }
+.spin { transform-origin: 50px 48px; animation: turn 9s linear infinite; }
+.still { display: none; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.caret { animation: blink 1.1s steps(1, end) infinite; }
+@keyframes type { 0% { transform: translateX(0); animation-timing-function: steps(42, end); } 32%, 100% { transform: translateX(426px); } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cover, .caret, .spin { animation: none; } .move { display: none; } .still { display: inline; } }
+</style>
+<clipPath id="card"><path id="shape" d="M 36 1 H 585 A 14 14 0 0 1 599 15 V 60 A 35 35 0 0 1 564 95 H 15 A 14 14 0 0 1 1 81 V 36 A 35 35 0 0 1 36 1 Z"/></clipPath>
+<use href="#shape" fill="#BECEF2"/>
+<g class="move"><g class="spin"><path d="M 41.66 22.32 A 16.15 16.15 0 0 1 58.34 22.32 A 16.15 16.15 0 0 1 71.84 32.13 A 16.15 16.15 0 0 1 77.00 48.00 A 16.15 16.15 0 0 1 71.84 63.87 A 16.15 16.15 0 0 1 58.34 73.68 A 16.15 16.15 0 0 1 41.66 73.68 A 16.15 16.15 0 0 1 28.16 63.87 A 16.15 16.15 0 0 1 23.00 48.00 A 16.15 16.15 0 0 1 28.16 32.13 A 16.15 16.15 0 0 1 41.66 22.32 Z" fill="#20385E"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .2 1;.4 0 .2 1" values="M 41.66 22.32 A 16.15 16.15 0 0 1 58.34 22.32 A 16.15 16.15 0 0 1 71.84 32.13 A 16.15 16.15 0 0 1 77.00 48.00 A 16.15 16.15 0 0 1 71.84 63.87 A 16.15 16.15 0 0 1 58.34 73.68 A 16.15 16.15 0 0 1 41.66 73.68 A 16.15 16.15 0 0 1 28.16 63.87 A 16.15 16.15 0 0 1 23.00 48.00 A 16.15 16.15 0 0 1 28.16 32.13 A 16.15 16.15 0 0 1 41.66 22.32 Z;M 42.89 26.13 A 7.17 7.17 0 0 1 57.11 26.13 A 7.17 7.17 0 0 1 68.61 34.48 A 7.17 7.17 0 0 1 73.00 48.00 A 7.17 7.17 0 0 1 68.61 61.52 A 7.17 7.17 0 0 1 57.11 69.87 A 7.17 7.17 0 0 1 42.89 69.87 A 7.17 7.17 0 0 1 31.39 61.52 A 7.17 7.17 0 0 1 27.00 48.00 A 7.17 7.17 0 0 1 31.39 34.48 A 7.17 7.17 0 0 1 42.89 26.13 Z;M 41.66 22.32 A 16.15 16.15 0 0 1 58.34 22.32 A 16.15 16.15 0 0 1 71.84 32.13 A 16.15 16.15 0 0 1 77.00 48.00 A 16.15 16.15 0 0 1 71.84 63.87 A 16.15 16.15 0 0 1 58.34 73.68 A 16.15 16.15 0 0 1 41.66 73.68 A 16.15 16.15 0 0 1 28.16 63.87 A 16.15 16.15 0 0 1 23.00 48.00 A 16.15 16.15 0 0 1 28.16 32.13 A 16.15 16.15 0 0 1 41.66 22.32 Z"/></path></g></g>
+<path class="still" d="M 42.89 26.13 A 7.17 7.17 0 0 1 57.11 26.13 A 7.17 7.17 0 0 1 68.61 34.48 A 7.17 7.17 0 0 1 73.00 48.00 A 7.17 7.17 0 0 1 68.61 61.52 A 7.17 7.17 0 0 1 57.11 69.87 A 7.17 7.17 0 0 1 42.89 69.87 A 7.17 7.17 0 0 1 31.39 61.52 A 7.17 7.17 0 0 1 27.00 48.00 A 7.17 7.17 0 0 1 31.39 34.48 A 7.17 7.17 0 0 1 42.89 26.13 Z" fill="#20385E"/>
+<path d="M 39 38 L 49 48 L 39 58 M 52 59 H 63" fill="none" stroke="#BECEF2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#card)" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">
+<text x="98" y="37" fill="#20385E" fill-opacity=".72" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">WINDOWS PACKAGE MANAGER</text>
+<text x="98" y="66" fill="#20385E" font-size="17" font-weight="700" textLength="418" lengthAdjust="spacingAndGlyphs">winget install --id LUC4N3X.Levyra --exact</text>
+<g class="cover">
+<rect x="97" y="48" width="430" height="24" fill="#BECEF2"/>
+<rect class="caret" x="97" y="50" width="9" height="20" rx="1.5" fill="#20385E"/>
+</g>
+</g>
+</svg>
