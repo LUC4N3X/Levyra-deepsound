@@ -1,15 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="76" viewBox="0 0 400 76" role="img" aria-label="Install Levyra on Windows with WinGet">
-  <title>Install Levyra on Windows with WinGet</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="112" viewBox="0 0 800 112" role="img" aria-label="Install Levyra on Windows with one WinGet command, VLC included">
+  <title>Install Levyra on Windows with one WinGet command, VLC included</title>
   <style>
-    .rosette { transform-origin: 40px 38px; animation: turn 18s linear infinite; }
+    .spin { transform-origin: 62px 56px; animation: turn 9s linear infinite; }
+    .fill { stroke-dasharray: 100 100; animation: load 6s cubic-bezier(.4,0,.2,1) infinite; }
+    .state { opacity: 0; animation: show 6s infinite; }
+    .s2 { animation-delay: 2s; }
+    .s3 { animation-delay: 4s; }
+    .still { display: none; }
     @keyframes turn { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
+    @keyframes load { from { stroke-dashoffset: 100; } 80%, to { stroke-dashoffset: 0; } }
+    @keyframes show { 0%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .spin, .fill, .state { animation: none; }
+      .move { display: none; }
+      .still { display: inline; }
+      .s3 { opacity: 1; }
+    }
   </style>
-  <path d="M 34.75 0.75 H 387.25 A 12.00 12.00 0 0 1 399.25 12.75 V 41.25 A 34.00 34.00 0 0 1 365.25 75.25 H 12.75 A 12.00 12.00 0 0 1 0.75 63.25 V 34.75 A 34.00 34.00 0 0 1 34.75 0.75 Z" fill="#BECEF2"/>
-  <path class="rosette" d="M 33.36 17.55 A 6.67 6.67 0 0 1 46.64 17.55 A 6.67 6.67 0 0 1 57.39 25.36 A 6.67 6.67 0 0 1 61.50 38.00 A 6.67 6.67 0 0 1 57.39 50.64 A 6.67 6.67 0 0 1 46.64 58.45 A 6.67 6.67 0 0 1 33.36 58.45 A 6.67 6.67 0 0 1 22.61 50.64 A 6.67 6.67 0 0 1 18.50 38.00 A 6.67 6.67 0 0 1 22.61 25.36 A 6.67 6.67 0 0 1 33.36 17.55 Z" fill="#20385E"/>
-  <path d="M31 31l8 7-8 7M42 46h9" fill="none" stroke="#BECEF2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="80" y="31" fill="#365B88" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">WINDOWS PACKAGE MANAGER</text>
-  <text x="80" y="55" fill="#0F1F3D" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="800">Install with WinGet</text>
-  <circle cx="362" cy="38" r="17" fill="#20385E" fill-opacity=".12"/>
-  <path d="M362 30v15m0 0l-6-6m6 6l6-6" fill="none" stroke="#20385E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40.75 0.75 H 785.25 A 14.00 14.00 0 0 1 799.25 14.75 V 71.25 A 40.00 40.00 0 0 1 759.25 111.25 H 14.75 A 14.00 14.00 0 0 1 0.75 97.25 V 40.75 A 40.00 40.00 0 0 1 40.75 0.75 Z" fill="#1B2540"/>
+  <g class="move"><g class="spin"><path d="M 54.27 32.22 A 14.53 14.53 0 0 1 69.73 32.22 A 14.53 14.53 0 0 1 82.23 41.31 A 14.53 14.53 0 0 1 87.00 56.00 A 14.53 14.53 0 0 1 82.23 70.69 A 14.53 14.53 0 0 1 69.73 79.78 A 14.53 14.53 0 0 1 54.27 79.78 A 14.53 14.53 0 0 1 41.77 70.69 A 14.53 14.53 0 0 1 37.00 56.00 A 14.53 14.53 0 0 1 41.77 41.31 A 14.53 14.53 0 0 1 54.27 32.22 Z" fill="#BECEF2"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .2 1;.4 0 .2 1" values="M 54.27 32.22 A 14.53 14.53 0 0 1 69.73 32.22 A 14.53 14.53 0 0 1 82.23 41.31 A 14.53 14.53 0 0 1 87.00 56.00 A 14.53 14.53 0 0 1 82.23 70.69 A 14.53 14.53 0 0 1 69.73 79.78 A 14.53 14.53 0 0 1 54.27 79.78 A 14.53 14.53 0 0 1 41.77 70.69 A 14.53 14.53 0 0 1 37.00 56.00 A 14.53 14.53 0 0 1 41.77 41.31 A 14.53 14.53 0 0 1 54.27 32.22 Z;M 55.51 36.03 A 6.64 6.64 0 0 1 68.49 36.03 A 6.64 6.64 0 0 1 78.99 43.66 A 6.64 6.64 0 0 1 83.00 56.00 A 6.64 6.64 0 0 1 78.99 68.34 A 6.64 6.64 0 0 1 68.49 75.97 A 6.64 6.64 0 0 1 55.51 75.97 A 6.64 6.64 0 0 1 45.01 68.34 A 6.64 6.64 0 0 1 41.00 56.00 A 6.64 6.64 0 0 1 45.01 43.66 A 6.64 6.64 0 0 1 55.51 36.03 Z;M 54.27 32.22 A 14.53 14.53 0 0 1 69.73 32.22 A 14.53 14.53 0 0 1 82.23 41.31 A 14.53 14.53 0 0 1 87.00 56.00 A 14.53 14.53 0 0 1 82.23 70.69 A 14.53 14.53 0 0 1 69.73 79.78 A 14.53 14.53 0 0 1 54.27 79.78 A 14.53 14.53 0 0 1 41.77 70.69 A 14.53 14.53 0 0 1 37.00 56.00 A 14.53 14.53 0 0 1 41.77 41.31 A 14.53 14.53 0 0 1 54.27 32.22 Z"/></path></g></g>
+  <path class="still" d="M 55.51 36.03 A 6.64 6.64 0 0 1 68.49 36.03 A 6.64 6.64 0 0 1 78.99 43.66 A 6.64 6.64 0 0 1 83.00 56.00 A 6.64 6.64 0 0 1 78.99 68.34 A 6.64 6.64 0 0 1 68.49 75.97 A 6.64 6.64 0 0 1 55.51 75.97 A 6.64 6.64 0 0 1 45.01 68.34 A 6.64 6.64 0 0 1 41.00 56.00 A 6.64 6.64 0 0 1 45.01 43.66 A 6.64 6.64 0 0 1 55.51 36.03 Z" fill="#BECEF2"/>
+  <path d="M52 48l9 8-9 8M64 65h10" fill="none" stroke="#1B2540" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="114" y="45" fill="#F2F5FF" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="800">One line on Windows</text>
+  <text x="764" y="43" text-anchor="end" fill="#8D9CC4" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">WINDOWS PACKAGE MANAGER</text>
+  <text class="state s1" x="114" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Finds Levyra</text><text class="state s2" x="114" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Adds VLC for you</text><text class="state s3" x="114" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Ready to play</text>
+  <path d="M 114 90 H 762" fill="none" stroke="#34436B" stroke-width="4" stroke-linecap="round"/>
+  <path class="fill" pathLength="100" d="M 114 90 q 6 -7 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" fill="none" stroke="#BECEF2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="762" cy="90" r="2.5" fill="#BECEF2"/>
 </svg>

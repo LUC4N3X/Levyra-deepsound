@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="112" viewBox="0 0 400 112" role="img" aria-label="Install Levyra on Windows with one WinGet command, VLC included">
+  <title>Install Levyra on Windows with one WinGet command, VLC included</title>
+  <style>
+    .spin { transform-origin: 46px 56px; animation: turn 9s linear infinite; }
+    .fill { stroke-dasharray: 100 100; animation: load 6s cubic-bezier(.4,0,.2,1) infinite; }
+    .state { opacity: 0; animation: show 6s infinite; }
+    .s2 { animation-delay: 2s; }
+    .s3 { animation-delay: 4s; }
+    .still { display: none; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes load { from { stroke-dashoffset: 100; } 80%, to { stroke-dashoffset: 0; } }
+    @keyframes show { 0%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .spin, .fill, .state { animation: none; }
+      .move { display: none; }
+      .still { display: inline; }
+      .s3 { opacity: 1; }
+    }
+  </style>
+  <path d="M 40.75 0.75 H 385.25 A 14.00 14.00 0 0 1 399.25 14.75 V 71.25 A 40.00 40.00 0 0 1 359.25 111.25 H 14.75 A 14.00 14.00 0 0 1 0.75 97.25 V 40.75 A 40.00 40.00 0 0 1 40.75 0.75 Z" fill="#1B2540"/>
+  <g class="move"><g class="spin"><path d="M 38.27 32.22 A 14.53 14.53 0 0 1 53.73 32.22 A 14.53 14.53 0 0 1 66.23 41.31 A 14.53 14.53 0 0 1 71.00 56.00 A 14.53 14.53 0 0 1 66.23 70.69 A 14.53 14.53 0 0 1 53.73 79.78 A 14.53 14.53 0 0 1 38.27 79.78 A 14.53 14.53 0 0 1 25.77 70.69 A 14.53 14.53 0 0 1 21.00 56.00 A 14.53 14.53 0 0 1 25.77 41.31 A 14.53 14.53 0 0 1 38.27 32.22 Z" fill="#BECEF2"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .2 1;.4 0 .2 1" values="M 38.27 32.22 A 14.53 14.53 0 0 1 53.73 32.22 A 14.53 14.53 0 0 1 66.23 41.31 A 14.53 14.53 0 0 1 71.00 56.00 A 14.53 14.53 0 0 1 66.23 70.69 A 14.53 14.53 0 0 1 53.73 79.78 A 14.53 14.53 0 0 1 38.27 79.78 A 14.53 14.53 0 0 1 25.77 70.69 A 14.53 14.53 0 0 1 21.00 56.00 A 14.53 14.53 0 0 1 25.77 41.31 A 14.53 14.53 0 0 1 38.27 32.22 Z;M 39.51 36.03 A 6.64 6.64 0 0 1 52.49 36.03 A 6.64 6.64 0 0 1 62.99 43.66 A 6.64 6.64 0 0 1 67.00 56.00 A 6.64 6.64 0 0 1 62.99 68.34 A 6.64 6.64 0 0 1 52.49 75.97 A 6.64 6.64 0 0 1 39.51 75.97 A 6.64 6.64 0 0 1 29.01 68.34 A 6.64 6.64 0 0 1 25.00 56.00 A 6.64 6.64 0 0 1 29.01 43.66 A 6.64 6.64 0 0 1 39.51 36.03 Z;M 38.27 32.22 A 14.53 14.53 0 0 1 53.73 32.22 A 14.53 14.53 0 0 1 66.23 41.31 A 14.53 14.53 0 0 1 71.00 56.00 A 14.53 14.53 0 0 1 66.23 70.69 A 14.53 14.53 0 0 1 53.73 79.78 A 14.53 14.53 0 0 1 38.27 79.78 A 14.53 14.53 0 0 1 25.77 70.69 A 14.53 14.53 0 0 1 21.00 56.00 A 14.53 14.53 0 0 1 25.77 41.31 A 14.53 14.53 0 0 1 38.27 32.22 Z"/></path></g></g>
+  <path class="still" d="M 39.51 36.03 A 6.64 6.64 0 0 1 52.49 36.03 A 6.64 6.64 0 0 1 62.99 43.66 A 6.64 6.64 0 0 1 67.00 56.00 A 6.64 6.64 0 0 1 62.99 68.34 A 6.64 6.64 0 0 1 52.49 75.97 A 6.64 6.64 0 0 1 39.51 75.97 A 6.64 6.64 0 0 1 29.01 68.34 A 6.64 6.64 0 0 1 25.00 56.00 A 6.64 6.64 0 0 1 29.01 43.66 A 6.64 6.64 0 0 1 39.51 36.03 Z" fill="#BECEF2"/>
+  <path d="M36 48l9 8-9 8M48 65h10" fill="none" stroke="#1B2540" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="45" fill="#F2F5FF" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="20" font-weight="800">One line on Windows</text>
+  <text class="state s1" x="88" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Finds Levyra</text><text class="state s2" x="88" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Adds VLC for you</text><text class="state s3" x="88" y="70" fill="#BECEF2" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Ready to play</text>
+  <path d="M 88 90 H 364" fill="none" stroke="#34436B" stroke-width="4" stroke-linecap="round"/>
+  <path class="fill" pathLength="100" d="M 88 90 q 6 -7 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" fill="none" stroke="#BECEF2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="364" cy="90" r="2.5" fill="#BECEF2"/>
+</svg>

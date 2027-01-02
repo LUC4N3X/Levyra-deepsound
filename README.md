@@ -30,7 +30,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 </p>
 
 <p align="center">
-  <a href="docs/site/getting-started.md#windows-package-manager"><picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-winget-light.svg"><img src="docs/assets/levyra-winget.svg" width="400" alt="Install Levyra on Windows with WinGet"></picture></a>
+  <a href="docs/site/getting-started.md#windows-package-manager"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-winget-narrow-light.svg"><source media="(max-width: 600px)" srcset="docs/assets/levyra-winget-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-winget-light.svg"><img src="docs/assets/levyra-winget.svg" width="100%" alt="Install Levyra on Windows with one WinGet command, VLC included"></picture></a>
 </p>
 
 ```powershell
