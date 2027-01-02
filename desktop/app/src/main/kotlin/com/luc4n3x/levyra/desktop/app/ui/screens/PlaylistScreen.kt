@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.app.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -95,7 +96,7 @@ fun PlaylistScreen(
     syncLink: PlaylistSyncLink? = null,
     syncing: Boolean = false,
     onOpenSync: () -> Unit = {},
-    onDownloadAll: () -> Unit = {},
+    onDownloadAll: () -> Unit,
     sort: PlaylistTrackSort = PlaylistTrackSort.Custom,
     onSort: (PlaylistTrackSort) -> Unit = {},
     modifier: Modifier = Modifier
@@ -205,23 +206,25 @@ private fun ColumnScope.PlaylistHeroDetails(
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     if (syncLink != null) PlaylistSyncStatus(syncLink, syncing, shared)
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        FlowerPlayButton(strings.playAll, onPlayAll, enabled = enabled)
-        HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, onShuffleAll, enabled = enabled)
-        HeroIconButton(OfflineIcons.Download, strings.downloadAction, onDownloadAll, enabled = enabled)
-        PlaylistMenu(
-            canExport = enabled,
-            syncLabel = shared.playlistSyncCopy[PlaylistSyncText.MenuAction],
-            onRename = { renaming = true },
-            onExport = onExport,
-            onOpenSync = onOpenSync,
-            onDelete = { confirmingDelete = true }
-        )
-        Spacer(Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowerPlayButton(strings.playAll, onPlayAll, enabled = enabled)
+            HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, onShuffleAll, enabled = enabled)
+            HeroIconButton(OfflineIcons.Download, strings.downloadAction, onDownloadAll, enabled = enabled)
+            PlaylistMenu(
+                canExport = enabled,
+                syncLabel = shared.playlistSyncCopy[PlaylistSyncText.MenuAction],
+                onRename = { renaming = true },
+                onExport = onExport,
+                onOpenSync = onOpenSync,
+                onDelete = { confirmingDelete = true }
+            )
+        }
         if (playlist.tracks.size > 1) PlaylistSortButton(sort, shared, onSort)
     }
 

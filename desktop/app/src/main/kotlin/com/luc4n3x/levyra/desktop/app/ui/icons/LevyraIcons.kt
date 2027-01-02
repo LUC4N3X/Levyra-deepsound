@@ -59,13 +59,14 @@ private fun PathBuilder.speakerShape() {
     close()
 }
 
-private fun strokeIcon(name: String, block: PathBuilder.() -> Unit): ImageVector =
+private fun strokeIcon(name: String, autoMirror: Boolean = false, block: PathBuilder.() -> Unit): ImageVector =
     ImageVector.Builder(
         name = name,
         defaultWidth = 24.dp,
         defaultHeight = 24.dp,
         viewportWidth = 24f,
-        viewportHeight = 24f
+        viewportHeight = 24f,
+        autoMirror = autoMirror
     ).addPath(
         pathData = PathData(block),
         stroke = SolidColor(Color.Black),
@@ -428,7 +429,7 @@ object LevyraIcons {
     }
 
     val ChevronLeft: ImageVector by lazy {
-        strokeIcon("LevyraChevronLeft") {
+        strokeIcon("LevyraChevronLeft", autoMirror = true) {
             moveTo(14.5f, 5.5f)
             lineTo(8.5f, 12f)
             lineTo(14.5f, 18.5f)

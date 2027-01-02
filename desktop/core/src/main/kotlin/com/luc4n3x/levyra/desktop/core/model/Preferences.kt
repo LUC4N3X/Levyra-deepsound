@@ -22,6 +22,12 @@ enum class ThemeMode {
     DARK
 }
 
+enum class SidebarMode {
+    COMPACT,
+    EXPANDED,
+    FOLLOW_WINDOW
+}
+
 enum class AppLanguage(
     val tag: String,
     val flag: String,
@@ -194,7 +200,7 @@ data class DesktopSettings(
     val listEntranceOnlyFirst: Boolean = false,
     val animationsEnabled: Boolean = true,
     val animationSpeed: Float = com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED,
-    val sidebarCompact: Boolean? = null
+    val sidebarMode: SidebarMode = SidebarMode.COMPACT
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 

@@ -86,7 +86,7 @@ class DesktopPreviewTest {
         ImageComposeScene(1200, 800) {
             LevyraTheme(ThemeMode.DARK) {
                 CompositionLocalProvider(LocalStrings provides stringsFor(AppLanguage.ENGLISH)) {
-                    PlaylistScreen(playlist, actions, {}, {}, {}, {}, {}, { _, _ -> }, {})
+                    PlaylistScreen(playlist, actions, {}, {}, {}, {}, {}, { _, _ -> }, {}, onDownloadAll = {})
                 }
             }
         }.use { scene ->

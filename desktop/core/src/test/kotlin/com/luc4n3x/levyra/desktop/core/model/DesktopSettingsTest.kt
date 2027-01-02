@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.desktop.core.model
 
+import com.luc4n3x.levyra.desktop.core.storage.AppPaths
+import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
+import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,11 +25,21 @@ class DesktopSettingsTest {
     }
 
     @Test
-    fun sidebarFollowsTheWindowUntilTheUserChooses() {
-        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
-        assertEquals(null, json.decodeFromString(DesktopSettings.serializer(), "{\"preferLocalAudio\":true}").sidebarCompact)
-        val chosen = json.encodeToString(DesktopSettings.serializer(), DesktopSettings(sidebarCompact = false))
-        assertEquals(false, json.decodeFromString(DesktopSettings.serializer(), chosen).sanitized().sidebarCompact)
+    fun sidebarStaysCompactAfterAnUpdateAndFollowsTheWindowOnANewInstall() {
+        val root = Files.createTempDirectory("levyra-sidebar")
+        val paths = AppPaths(root)
+        try {
+            SettingsStore.create(paths).update { it.copy(preferLocalAudio = !it.preferLocalAudio) }
+            assertEquals(SidebarMode.FOLLOW_WINDOW, SettingsStore.create(paths).current.sidebarMode)
+
+            Files.writeString(paths.settingsFile, "{\"preferLocalAudio\":true}")
+            assertEquals(SidebarMode.COMPACT, SettingsStore.create(paths).current.sidebarMode)
+
+            SettingsStore.create(paths).update { it.copy(sidebarMode = SidebarMode.EXPANDED) }
+            assertEquals(SidebarMode.EXPANDED, SettingsStore.create(paths).current.sidebarMode)
+        } finally {
+            root.toFile().deleteRecursively()
+        }
     }
 
     @Test

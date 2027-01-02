@@ -88,8 +88,8 @@ fun QueuePanel(
                 }
             }
             when {
-                queue.isEmpty -> EmptyState(icon = LevyraIcons.Queue, title = strings.queueEmpty)
                 lyricsSelected -> lyrics()
+                queue.isEmpty -> EmptyState(icon = LevyraIcons.Queue, title = strings.queueEmpty)
                 else -> QueueList(queue, onJumpTo, onRemove, onOpenNowPlaying)
             }
         }

@@ -253,3 +253,5 @@
 - `DropdownMenuGroup` casts a shadow that the popup clips to a rectangle. Keep it at 0 dp and give the
   items the same container color as the group, because their default tone differs in the light theme.
 - Desktop screens stay Material 3 Expressive and keep the phone app's look: evolve them, never replace it.
+- `JsonFileStore` drops null fields, so a nullable setting with a non-null default comes back as the
+  default after a restart. Use an enum, and set the new-install value in `SettingsStore.create`.

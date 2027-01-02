@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -252,14 +253,17 @@ private fun LibraryEntry(
                 .clip(EntryShape)
                 .background(if (selected) LevyraBrand.soft.copy(alpha = 0.16f) else Color.Transparent)
                 .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
-                .semantics { this.selected = selected }
+                .semantics {
+                    this.selected = selected
+                    if (compact) contentDescription = title
+                }
                 .padding(horizontal = if (compact) 4.dp else 8.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (artworkUrl == null) {
                 Box(Modifier.size(EntryCover).clip(EntryCoverShape).background(Color(0xFF3A1C2C)), contentAlignment = Alignment.Center) {
-                    Icon(LevyraIcons.HeartFilled, contentDescription = title.takeIf { compact }, tint = Color(0xFFF2A4C4), modifier = Modifier.size(19.dp))
+                    Icon(LevyraIcons.HeartFilled, contentDescription = null, tint = Color(0xFFF2A4C4), modifier = Modifier.size(19.dp))
                 }
             } else {
                 Artwork(artworkUrl, Modifier.size(EntryCover), cornerRadius = 8.dp, iconSize = 16.dp)

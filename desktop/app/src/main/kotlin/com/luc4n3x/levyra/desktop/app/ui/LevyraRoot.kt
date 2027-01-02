@@ -105,6 +105,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
+import com.luc4n3x.levyra.desktop.core.model.SidebarMode
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.Track
@@ -325,7 +326,11 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
-                        val compactNavigation = settings.sidebarCompact ?: (maxWidth < SidebarExpandedFrom)
+                        val compactNavigation = when (settings.sidebarMode) {
+                            SidebarMode.COMPACT -> true
+                            SidebarMode.EXPANDED -> false
+                            SidebarMode.FOLLOW_WINDOW -> maxWidth < SidebarExpandedFrom
+                        }
                         Column(modifier = Modifier.fillMaxSize()) {
                             Row(
                                 modifier = Modifier
@@ -338,7 +343,9 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     isPlaying = playback.isPlaying,
                                     onNavigate = model::navigate,
                                     compact = compactNavigation,
-                                    onToggleCompact = { model.updateSettings { it.copy(sidebarCompact = !compactNavigation) } },
+                                    onToggleCompact = {
+                                        model.updateSettings { it.copy(sidebarMode = if (compactNavigation) SidebarMode.EXPANDED else SidebarMode.COMPACT) }
+                                    },
                                     favoritesLabel = strings.homeFavorites,
                                     favoritesCount = library.favorites.size,
                                     playlists = library.playlists,

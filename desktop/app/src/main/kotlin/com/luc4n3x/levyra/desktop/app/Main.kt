@@ -289,7 +289,7 @@ fun main(args: Array<String>) {
             init = MacWindowChrome::extendContent
         ) {
             LaunchedEffect(window) {
-                val screen = window.toolkit.screenSize
+                val screen = window.graphicsConfiguration.bounds
                 window.minimumSize = Dimension(minOf(MIN_WINDOW_WIDTH, screen.width), minOf(MIN_WINDOW_HEIGHT, screen.height))
             }
 
