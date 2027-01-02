@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="76" viewBox="0 0 400 76" role="img" aria-label="Install Levyra on Windows with WinGet">
+  <title>Install Levyra on Windows with WinGet</title>
+  <style>
+    .rosette { transform-origin: 40px 38px; animation: turn 18s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
+  </style>
+  <path d="M 34.75 0.75 H 387.25 A 12.00 12.00 0 0 1 399.25 12.75 V 41.25 A 34.00 34.00 0 0 1 365.25 75.25 H 12.75 A 12.00 12.00 0 0 1 0.75 63.25 V 34.75 A 34.00 34.00 0 0 1 34.75 0.75 Z" fill="#BECEF2"/>
+  <path class="rosette" d="M 33.36 17.55 A 6.67 6.67 0 0 1 46.64 17.55 A 6.67 6.67 0 0 1 57.39 25.36 A 6.67 6.67 0 0 1 61.50 38.00 A 6.67 6.67 0 0 1 57.39 50.64 A 6.67 6.67 0 0 1 46.64 58.45 A 6.67 6.67 0 0 1 33.36 58.45 A 6.67 6.67 0 0 1 22.61 50.64 A 6.67 6.67 0 0 1 18.50 38.00 A 6.67 6.67 0 0 1 22.61 25.36 A 6.67 6.67 0 0 1 33.36 17.55 Z" fill="#20385E"/>
+  <path d="M31 31l8 7-8 7M42 46h9" fill="none" stroke="#BECEF2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="31" fill="#365B88" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">WINDOWS PACKAGE MANAGER</text>
+  <text x="80" y="55" fill="#0F1F3D" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="800">Install with WinGet</text>
+  <circle cx="362" cy="38" r="17" fill="#20385E" fill-opacity=".12"/>
+  <path d="M362 30v15m0 0l-6-6m6 6l6-6" fill="none" stroke="#20385E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
