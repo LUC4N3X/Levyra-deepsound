@@ -17,6 +17,7 @@ import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
+import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
@@ -266,6 +267,7 @@ class LevyraAppModel internal constructor(
             withContext(Dispatchers.IO) { settingsStore.update(transform) }
         } catch (error: IOException) {
             DesktopDiagnostics.background("settings save", error)
+            notify(LevyraL10n.app(settingsStore.current.language.tag)["radio_library_values_10"])
         }
     }
 
