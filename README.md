@@ -30,7 +30,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 </p>
 
 <p align="center">
-  <a href="docs/site/getting-started.md#windows-package-manager"><picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-winget-light.svg"><img src="docs/assets/levyra-winget.svg" width="600" alt="Install Levyra on Windows with winget install --id LUC4N3X.Levyra --exact"></picture></a>
+  <a href="docs/site/getting-started.md#windows-package-manager"><picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-winget-light.svg"><img src="docs/assets/levyra-winget.svg" width="480" alt="Install Levyra on Windows with winget install --id LUC4N3X.Levyra --exact"></picture></a>
 </p>
 
 ```powershell
