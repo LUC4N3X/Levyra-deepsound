@@ -412,7 +412,7 @@ fun stringsFor(
         downloadOfflineBadge = shared.downloaded,
         playlistCreate = shared.newPlaylist,
         playlistName = shared.playlistName,
-        playlistRename = shared.save,
+        playlistRename = shared.lyricsFontsRename,
         playlistDelete = shared.delete,
         playlistEmpty = shared.playlistEmpty,
         playlistTracks = shared.songsPlain,

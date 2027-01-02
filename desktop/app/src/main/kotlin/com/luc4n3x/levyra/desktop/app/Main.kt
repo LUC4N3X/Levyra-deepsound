@@ -71,6 +71,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
+import java.awt.Dimension
 
 @OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
@@ -78,6 +79,7 @@ fun main(args: Array<String>) {
     if (DesktopPlatform.isMac) System.setProperty("apple.awt.enableTemplateImages", "true")
     val initialPayload = DesktopLinkRouter.launchPayload(args)
     val instanceManager = DesktopInstanceManager.acquire(initialPayload) ?: return
+    LinuxDesktopIntegration.linkWindowsToLauncher()
     val motionScale = DesktopMotionScale()
 
     runBlocking(motionScale) { awaitApplication {
@@ -286,6 +288,11 @@ fun main(args: Array<String>) {
             },
             init = MacWindowChrome::extendContent
         ) {
+            LaunchedEffect(window) {
+                val screen = window.toolkit.screenSize
+                window.minimumSize = Dimension(minOf(MIN_WINDOW_WIDTH, screen.width), minOf(MIN_WINDOW_HEIGHT, screen.height))
+            }
+
             val systemDark = isSystemInDarkTheme()
             val darkWindow = when (settings.themeMode) {
                 ThemeMode.DARK -> true
@@ -361,7 +368,8 @@ fun main(args: Array<String>) {
                             titleBar(null, if (fullscreen) TITLE_BAR_INSET else TRAFFIC_LIGHTS_INSET)
                         }
                     } else {
-                        caption?.let { titleBar(it, TITLE_BAR_INSET) }
+                        val activeCaption = caption
+                        if (activeCaption != null || DesktopPlatform.isLinux) titleBar(activeCaption, TITLE_BAR_INSET)
                     }
                     Box(modifier = Modifier.weight(1f)) {
                         DesktopUpdateHost(
@@ -538,5 +546,5 @@ private fun PlaybackUiState.withoutTransientUiTicks(): PlaybackUiState = copy(
 private const val ARTWORK_CACHE_BYTES = 512L * 1024L * 1024L
 private const val MIN_WINDOW_WIDTH = 960
 private const val MIN_WINDOW_HEIGHT = 640
-private val TITLE_BAR_INSET = 12.dp
+private val TITLE_BAR_INSET = 18.dp
 private val TRAFFIC_LIGHTS_INSET = 84.dp

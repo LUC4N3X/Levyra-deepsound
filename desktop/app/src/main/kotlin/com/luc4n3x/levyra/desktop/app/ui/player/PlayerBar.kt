@@ -170,7 +170,7 @@ fun PlayerBar(
                         iconSize = 20.dp
                     )
                     Column(
-                        modifier = Modifier.weight(1f).clickable(enabled = track != null, onClick = onOpenNowPlaying),
+                        modifier = Modifier.weight(1f, fill = false).clickable(enabled = track != null, onClick = onOpenNowPlaying),
                         verticalArrangement = Arrangement.spacedBy(1.dp)
                     ) {
                         Text(

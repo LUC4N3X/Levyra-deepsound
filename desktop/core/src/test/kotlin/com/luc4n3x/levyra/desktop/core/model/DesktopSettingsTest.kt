@@ -22,6 +22,14 @@ class DesktopSettingsTest {
     }
 
     @Test
+    fun sidebarFollowsTheWindowUntilTheUserChooses() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertEquals(null, json.decodeFromString(DesktopSettings.serializer(), "{\"preferLocalAudio\":true}").sidebarCompact)
+        val chosen = json.encodeToString(DesktopSettings.serializer(), DesktopSettings(sidebarCompact = false))
+        assertEquals(false, json.decodeFromString(DesktopSettings.serializer(), chosen).sanitized().sidebarCompact)
+    }
+
+    @Test
     fun headphoneModeDefaultsOffAndRoundTripsInExistingSettingsJson() {
         val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
         assertFalse(json.decodeFromString(DesktopSettings.serializer(), "{}").headphoneSpatializationEnabled)

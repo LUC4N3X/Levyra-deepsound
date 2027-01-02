@@ -3,12 +3,7 @@ package com.luc4n3x.levyra.desktop.app.ui.screens
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,8 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +42,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -61,10 +53,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
-import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
-import com.luc4n3x.levyra.desktop.app.ui.components.LevyraShapedFocusIndication
+import com.luc4n3x.levyra.desktop.app.ui.components.FlowerPlayButton
 import com.luc4n3x.levyra.desktop.app.ui.components.rememberArtworkRequest
-import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.theme.ArtworkPalette
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
 import java.util.Locale
@@ -125,7 +115,7 @@ internal fun SoundtrackHero(
                     model = portrait,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    alignment = if (wide) BiasAlignment(0.5f, -0.4f) else BiasAlignment(0f, -0.92f),
+                    alignment = if (wide) BiasAlignment(0.5f, -1f) else BiasAlignment(0f, -0.92f),
                     onError = {
                         when (artworkUrl) {
                             bannerUrl -> bannerFailed = true
@@ -191,12 +181,13 @@ internal fun SoundtrackHero(
             }
         }
 
-        HeroPlayButton(
+        FlowerPlayButton(
+            label = playLabel,
+            onClick = onPlay,
+            size = 84.dp,
             playing = playing,
             loading = loading,
             enabled = enabled,
-            label = playLabel,
-            onClick = onPlay,
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = HeroInset, bottom = 30.dp)
         )
     }
@@ -221,44 +212,6 @@ private fun CompanionStack(urls: List<String>, ring: Color) {
     }
 }
 
-@Composable
-private fun HeroPlayButton(
-    playing: Boolean,
-    loading: Boolean,
-    enabled: Boolean,
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val scale by animateFloatAsState(if (hovered && enabled) 1.04f else 1f, tween(160))
-    Box(
-        modifier = modifier
-            .size(84.dp)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(CookieShape)
-            .background(if (enabled) LevyraBrand.soft else MaterialTheme.colorScheme.surfaceContainerHighest)
-            .hoverable(interaction)
-            .clickable(enabled = enabled, interactionSource = interaction, indication = HeroPlayFocus, role = Role.Button, onClickLabel = label, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        if (loading) {
-            CircularProgressIndicator(Modifier.size(26.dp), color = LevyraBrand.onSoft, strokeWidth = 2.5.dp)
-        } else {
-            Icon(
-                imageVector = if (playing) LevyraIcons.Pause else LevyraIcons.Play,
-                contentDescription = label,
-                tint = LevyraBrand.onSoft,
-                modifier = Modifier.size(28.dp)
-            )
-        }
-    }
-}
-
 private fun highlighted(text: String, highlight: String): AnnotatedString = buildAnnotatedString {
     append(text)
     if (highlight.isBlank()) return@buildAnnotatedString
@@ -274,7 +227,6 @@ private fun leadEmphasis(lead: String, artists: List<String>, emphasis: Color): 
     }
 }
 
-private val HeroPlayFocus = LevyraShapedFocusIndication(CookieShape)
-private val HeroHeight = 360.dp
+private val HeroHeight = 300.dp
 private val HeroInset = 32.dp
 private const val PortraitAspect = 1.35f

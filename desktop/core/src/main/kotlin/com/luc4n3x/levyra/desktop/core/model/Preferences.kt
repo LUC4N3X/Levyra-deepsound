@@ -193,7 +193,8 @@ data class DesktopSettings(
     val listEntrance: String = com.luc4n3x.levyra.domain.ListEntranceStyle.Default.storageValue,
     val listEntranceOnlyFirst: Boolean = false,
     val animationsEnabled: Boolean = true,
-    val animationSpeed: Float = com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED
+    val animationSpeed: Float = com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED,
+    val sidebarCompact: Boolean? = null
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 

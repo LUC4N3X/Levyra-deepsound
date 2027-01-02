@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +52,7 @@ import com.luc4n3x.levyra.desktop.app.ui.icons.OfflineIcons
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.core.storage.LocalPlaylist
 
 @Composable
 fun LevyraSidebar(
@@ -62,7 +65,8 @@ fun LevyraSidebar(
     onToggleCompact: () -> Unit = {},
     favoritesLabel: String = "",
     favoritesCount: Int = 0,
-    playlists: List<com.luc4n3x.levyra.desktop.core.storage.LocalPlaylist> = emptyList(),
+    playlists: List<LocalPlaylist> = emptyList(),
+    openPlaylistId: String? = null,
     onOpenPlaylist: (String) -> Unit = {}
 ) {
     val strings = LocalStrings.current
@@ -100,19 +104,19 @@ fun LevyraSidebar(
                 onClick = { onNavigate(Destination.NOW_PLAYING) }
             )
         }
-        if (!compact && (favoritesCount > 0 || playlists.isNotEmpty())) {
+        if (favoritesCount > 0 || playlists.isNotEmpty()) {
             NavDivider()
-            androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (favoritesCount > 0) {
                     item(key = "favorites") {
-                        LibraryEntry(null, favoritesLabel, favoritesCount, isFavorites = true) { onNavigate(Destination.LIBRARY) }
+                        LibraryEntry(null, favoritesLabel, favoritesCount, selected = false, compact = compact) { onNavigate(Destination.LIBRARY) }
                     }
                 }
-                items(playlists.size, key = { playlists[it].id }) { index ->
-                    val playlist = playlists[index]
-                    LibraryEntry(playlist.artworkUrl, playlist.name, playlist.tracks.size, isFavorites = false) { onOpenPlaylist(playlist.id) }
+                items(playlists, key = { it.id }) { playlist ->
+                    LibraryEntry(playlist.artworkUrl, playlist.name, playlist.tracks.size, playlist.id == openPlaylistId, compact) { onOpenPlaylist(playlist.id) }
                 }
             }
+            NavDivider()
         } else {
             Spacer(Modifier.weight(1f))
         }
@@ -124,7 +128,7 @@ fun LevyraSidebar(
 private fun NavDivider() {
     Box(
         Modifier
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .padding(horizontal = 10.dp, vertical = 6.dp)
             .fillMaxWidth()
             .height(1.dp)
             .background(MaterialTheme.colorScheme.outlineVariant)
@@ -174,7 +178,7 @@ private fun NavItem(
                 Icon(
                     imageVector = icon,
                     contentDescription = label,
-                    tint = if (selected) LevyraBrand.soft else onSurface.copy(alpha = 0.86f),
+                    tint = if (selected) MaterialTheme.colorScheme.secondary else onSurface.copy(alpha = 0.86f),
                     modifier = Modifier.size(21.dp)
                 )
                 if (!compact) {
@@ -182,7 +186,7 @@ private fun NavItem(
                         text = label,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                        color = if (selected) LevyraBrand.soft else onSurface.copy(alpha = 0.86f),
+                        color = if (selected) MaterialTheme.colorScheme.secondary else onSurface.copy(alpha = 0.86f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -223,32 +227,60 @@ private fun PlayingGlyph(active: Boolean) {
 private fun String.sentenceCase(): String =
     if (any(Char::isLowerCase)) this else lowercase().replaceFirstChar(Char::titlecase)
 
-private val ExpandedWidth = 272.dp
+private val ExpandedWidth = 256.dp
 private val CompactWidth = 60.dp
-private val ItemHeight = 48.dp
-private val ItemShape = RoundedCornerShape(24.dp)
+private val ItemHeight = 38.dp
+private val ItemShape = RoundedCornerShape(19.dp)
+private val EntryCover = 40.dp
+private val EntryShape = RoundedCornerShape(12.dp)
+private val EntryCoverShape = RoundedCornerShape(8.dp)
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LibraryEntry(artworkUrl: String?, title: String, count: Int, isFavorites: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        if (isFavorites) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF3A1C2C)), contentAlignment = Alignment.Center) {
-                Icon(LevyraIcons.HeartFilled, contentDescription = null, tint = Color(0xFFF2A4C4), modifier = Modifier.size(22.dp))
+private fun LibraryEntry(
+    artworkUrl: String?,
+    title: String,
+    count: Int,
+    selected: Boolean,
+    compact: Boolean,
+    onClick: () -> Unit
+) {
+    val entry: @Composable () -> Unit = {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(EntryShape)
+                .background(if (selected) LevyraBrand.soft.copy(alpha = 0.16f) else Color.Transparent)
+                .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+                .semantics { this.selected = selected }
+                .padding(horizontal = if (compact) 4.dp else 8.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (artworkUrl == null) {
+                Box(Modifier.size(EntryCover).clip(EntryCoverShape).background(Color(0xFF3A1C2C)), contentAlignment = Alignment.Center) {
+                    Icon(LevyraIcons.HeartFilled, contentDescription = title.takeIf { compact }, tint = Color(0xFFF2A4C4), modifier = Modifier.size(19.dp))
+                }
+            } else {
+                Artwork(artworkUrl, Modifier.size(EntryCover), cornerRadius = 8.dp, iconSize = 16.dp)
             }
-        } else {
-            Artwork(artworkUrl.orEmpty(), Modifier.size(48.dp), cornerRadius = 12.dp, iconSize = 18.dp)
+            if (!compact) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text("$count ${LocalStrings.current.playlistTracks}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
         }
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text("$count ${LocalStrings.current.playlistTracks}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+    }
+    if (compact) {
+        TooltipArea(tooltip = { NavTooltip(title) }, delayMillis = 450) { entry() }
+    } else {
+        entry()
     }
 }
