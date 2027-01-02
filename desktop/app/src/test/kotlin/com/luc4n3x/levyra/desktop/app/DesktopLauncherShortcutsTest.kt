@@ -21,6 +21,7 @@ class DesktopLauncherShortcutsTest {
         val header = ByteBuffer.wrap(ico).order(ByteOrder.LITTLE_ENDIAN)
         val sizes = listOf(16, 20, 24, 32, 40, 48, 64, 128, 256)
 
+        assertEquals(0, header.getShort(0).toInt())
         assertEquals(1, header.getShort(2).toInt())
         assertEquals(sizes.size, header.getShort(4).toInt())
         sizes.forEachIndexed { index, size ->
@@ -29,6 +30,7 @@ class DesktopLauncherShortcutsTest {
             val offset = header.getInt(entry + 12)
             val image = ImageIO.read(ico.copyOfRange(offset, offset + length).inputStream())
             assertEquals(size.toByte(), ico[entry])
+            assertEquals(32, header.getShort(entry + 6).toInt())
             assertEquals(size, image.width)
             assertEquals(size, image.height)
         }
