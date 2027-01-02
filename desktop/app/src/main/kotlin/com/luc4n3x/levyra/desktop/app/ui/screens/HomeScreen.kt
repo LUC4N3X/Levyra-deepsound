@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +31,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,7 +53,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,6 +63,7 @@ import com.luc4n3x.levyra.desktop.app.state.SoundtrackUiState
 import com.luc4n3x.levyra.desktop.app.state.soundtrackPrimaryArtist
 import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
 import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
+import com.luc4n3x.levyra.desktop.app.ui.components.VinylLogo
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
@@ -76,7 +79,6 @@ import com.luc4n3x.levyra.desktop.app.ui.components.ShelfRow
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackRow
 import com.luc4n3x.levyra.desktop.app.ui.components.horizontalShelfBleed
-import com.luc4n3x.levyra.desktop.app.ui.components.levyraLogoPainter
 import androidx.compose.foundation.lazy.LazyListScope
 import com.luc4n3x.levyra.ui.i18n.HomeSectionSubtitles
 import com.luc4n3x.levyra.desktop.app.state.DailyPick
@@ -194,7 +196,7 @@ fun HomeScreen(
         state = homeListState
     ) {
         item(key = HOME_HERO_KEY) {
-            Box(Modifier.heroScrollAway(homeListState, HOME_HERO_KEY)) {
+            Box(Modifier.horizontalShelfBleed(Gutter).heroScrollAway(homeListState, HOME_HERO_KEY)) {
                 HomeSoundtrack(
                     soundtrack, quickPicks, exclusions, currentTrack, isPlaying, displayName,
                     actions, onTogglePlayback, onOpenMoods, onOpenPodcast
@@ -335,7 +337,7 @@ private fun HomeSoundtrack(
     }
     val heroPlaying = isPlaying && currentTrack != null && soundtrackQueue.any { it.id == currentTrack.id }
     val soundtrackLead = remember(leadArtists, shared) { shared.homeSoundtrackLead(leadArtists) }
-    Box(Modifier.horizontalShelfBleed(Gutter)) {
+    Box {
         SoundtrackHero(
             overline = if (heroPlaying) shared.nowPlaying else strings.homeGreeting,
             overlineHighlight = if (heroPlaying) "" else displayName,
@@ -408,49 +410,37 @@ private fun LazyListScope.dailyDiscovery(
 @Composable
 private fun HomeTopBar(moodLabel: String, podcastLabel: String, onOpenMoods: () -> Unit, onOpenPodcast: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(
-            Modifier
-                .size(52.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(levyraLogoPainter(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
-                scaleX = 1.18f
-                scaleY = 1.18f
-            })
-        }
+        VinylLogo(56.dp)
         HomeChip(LevyraIcons.Radio, podcastLabel, onOpenPodcast)
         HomeChip(LevyraIcons.Chart, moodLabel, onOpenMoods)
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun HomeChip(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
-    run {
-        if (label.isNotBlank()) {
-            Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.28f))
-                    .border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape)
-                    .clickable(role = Role.Button, onClick = onClick)
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Icon(icon, contentDescription = null, tint = LevyraBrand.soft, modifier = Modifier.size(18.dp))
-                Text(label, style = MaterialTheme.typography.titleSmall, color = Color.White)
-            }
-        }
+    if (label.isBlank()) return
+    val scheme = MaterialTheme.colorScheme
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = ButtonDefaults.shapes(),
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = scheme.surfaceContainerLowest.copy(alpha = 0.62f),
+            contentColor = scheme.onSurface
+        ),
+        border = BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.14f)),
+        contentPadding = PaddingValues(horizontal = 18.dp)
+    ) {
+        Icon(icon, contentDescription = null, tint = scheme.secondary, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(label, style = MaterialTheme.typography.titleSmall)
     }
 }
 
 @Composable
 private fun OrbitGrid(tracks: List<Track>, onPlay: (Int) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columns = (maxWidth / 190.dp).toInt().coerceIn(3, 6)
+        val columns = (maxWidth / 156.dp).toInt().coerceIn(3, 8)
         val visible = tracks.take(columns * 2)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             visible.chunked(columns).forEach { row ->

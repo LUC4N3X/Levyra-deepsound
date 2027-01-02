@@ -151,7 +151,7 @@ fun ExploreScreen(
                     ) {
                         items(releases, key = { "rel-${it.id}" }) { track ->
                             Column(
-                                Modifier.width(ReleaseTileSize).clickable(role = Role.Button) {
+                                Modifier.width(ReleaseTileSize).clip(ReleaseTileShape).clickable(role = Role.Button) {
                                     onPlay(releases, releases.indexOf(track).coerceAtLeast(0))
                                 }
                             ) {
@@ -250,6 +250,7 @@ fun ExploreScreen(
 }
 
 private val ReleaseTileSize = 200.dp
+private val ReleaseTileShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
 
 @Composable
 private fun ToggleChip(label: String, selected: Boolean, onClick: () -> Unit) {

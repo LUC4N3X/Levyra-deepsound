@@ -238,3 +238,22 @@
   cannot be polled from disk during sign-in.
 - On Windows `ProcessHandle.info().commandLine()` is empty for processes Levyra did not start.
   Check leftover browser processes with `Get-CimInstance Win32_Process`.
+- Compose `FilterQuality.Medium` picks one mipmap level, rounded down, so a logo drawn at a quarter
+  of its size skips pixels and its edges turn jagged. Brand images go through `TrilinearPainter` in
+  `LevyraDesktopResources.kt`, which blends two levels.
+- On Linux the window class must equal the launcher file name (`levyra-Levyra`, or `FLATPAK_ID`), or
+  the desktop shows a second entry with a small icon. AWT derives it from the main class and has no
+  public setter, so `LinuxDesktopIntegration` sets `awtAppClassName` and the Linux package opens
+  `sun.awt.X11`. Measured with `xprop` on a live window under WSLg on 2027-01-02.
+- GDI+ uses `0D0B0C` as its own transparency key, so `CopyFromScreen` and `PrintWindow` into a
+  `System.Drawing.Bitmap` turn that exact color into a hole. The player bar gradient crosses it on a
+  red cover. Capture with `java.awt.Robot` before treating such a block as a rendering bug.
+- AWT applies `minimumSize` in physical pixels on Windows, so at 130% scaling a 960x640 minimum
+  allows 738x492 dp. `WindowsCaption` multiplies the limits by the window DPI in `WM_GETMINMAXINFO`.
+- `DropdownMenuGroup` casts a shadow that the popup clips to a rectangle. Keep it at 0 dp and give the
+  items the same container color as the group, because their default tone differs in the light theme.
+- Desktop screens stay Material 3 Expressive and keep the phone app's look: evolve them, never replace it.
+- `JsonFileStore` drops null fields, so a nullable setting with a non-null default comes back as the
+  default after a restart. Use an enum, and set the new-install value in `SettingsStore.create`.
+- In `build.gradle.kts` the bare name `OperatingSystem` is Gradle's `org.gradle.platform` type, which has
+  no `current()`. Check `System.getProperty("os.name")` instead.

@@ -92,6 +92,7 @@ import com.luc4n3x.levyra.desktop.app.ui.screens.MoodsScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.RadioScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PodcastScreen
 import com.luc4n3x.levyra.desktop.core.podcast.PodcastLocale
+import com.luc4n3x.levyra.desktop.app.ui.screens.LyricsPanel
 import com.luc4n3x.levyra.desktop.app.ui.screens.NowPlayingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.OnboardingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistScreen
@@ -104,6 +105,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
+import com.luc4n3x.levyra.desktop.core.model.SidebarMode
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.Track
@@ -111,6 +113,7 @@ import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.domain.withPlaylistTrackSort
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.player.VlcNativeLocator
+import com.luc4n3x.levyra.desktop.player.PlayerQueue
 import java.awt.Desktop
 import java.io.File
 import java.nio.file.Path
@@ -177,7 +180,6 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     var importAddDuplicates by remember { mutableStateOf(false) }
     var importPlaylistName by remember { mutableStateOf("") }
     var vlcStatus by remember { mutableStateOf("") }
-    var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
 
     val relay by model.relayController.state.collectAsState()
     val relayStrings = rememberLevyraStrings(settings.language.tag) ?: return
@@ -324,7 +326,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
-                        val compactNavigation = navCompactOverride ?: true
+                        val narrow = maxWidth < SidebarExpandedFrom
                         Column(modifier = Modifier.fillMaxSize()) {
                             Row(
                                 modifier = Modifier
@@ -336,18 +338,24 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     hasActiveTrack = playback.current != null,
                                     isPlaying = playback.isPlaying,
                                     onNavigate = model::navigate,
-                                    compact = compactNavigation,
-                                    onToggleCompact = { navCompactOverride = !compactNavigation },
+                                    compact = settings.sidebarMode.isCompact(narrow),
+                                    onToggleCompact = {
+                                        scope.launch {
+                                            model.updateSettingsInBackground { it.copy(sidebarMode = it.sidebarMode.toggled(narrow)) }
+                                        }
+                                    },
                                     favoritesLabel = strings.homeFavorites,
                                     favoritesCount = library.favorites.size,
                                     playlists = library.playlists,
+                                    openPlaylistId = openPlaylistId.takeIf { destination == Destination.PLAYLIST },
                                     onOpenPlaylist = model::openPlaylist
                                 )
 
                                 Surface(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .fillMaxHeight(),
+                                        .fillMaxHeight()
+                                        .padding(end = LayerGap, bottom = LayerGap),
                                     shape = ContentLayerShape,
                                     color = MaterialTheme.colorScheme.surfaceContainerLowest,
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -639,6 +647,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                                 model.libraryStore.removeFromPlaylist(it.id, trackId, occurrence)
                                                             }
                                                         },
+                                                        onDownloadAll = { playlist?.let { model.downloadController.enqueueAll(it.tracks) } },
                                                         onExport = {
                                                             val target = playlist ?: return@PlaylistScreen
                                                             scope.launch {
@@ -756,13 +765,10 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                 }
 
                                 if (queueVisible) {
-                                    QueuePanel(
+                                    QueuePanelHost(
+                                        model = model,
                                         queue = playback.queue,
-                                        onJumpTo = model.playbackController::jumpTo,
-                                        onRemove = model.playbackController::removeFromQueue,
-                                        onClear = model.playbackController::clearQueue,
-                                        onClose = model::closeQueue,
-                                        modifier = Modifier.fillMaxHeight()
+                                        modifier = Modifier.padding(end = LayerGap, bottom = LayerGap)
                                     )
                                 }
                             }
@@ -1071,6 +1077,29 @@ private fun NowPlayingHost(
 }
 
 @Composable
+private fun QueuePanelHost(model: LevyraAppModel, queue: PlayerQueue, modifier: Modifier = Modifier) {
+    val settings by model.settings.collectAsState()
+    QueuePanel(
+        queue = queue,
+        onJumpTo = model.playbackController::jumpTo,
+        onRemove = model.playbackController::removeFromQueue,
+        onClear = model.playbackController::clearQueue,
+        onClose = model::closeQueue,
+        onOpenNowPlaying = { model.navigate(Destination.NOW_PLAYING) },
+        modifier = modifier
+    ) {
+        val lyrics by model.lyricsController.lyrics.collectAsState()
+        LaunchedEffect(queue.current?.id) { model.lyricsController.requestFor(queue.current) }
+        LyricsPanel(
+            lyricsState = lyrics,
+            playbackStateFlow = model.relayController.playerState,
+            outputLatencyOffsetMs = settings.outputLatencyOffsetMs,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+    }
+}
+
+@Composable
 private fun PlayerBarHost(
     model: LevyraAppModel,
     library: LibraryData,
@@ -1257,7 +1286,9 @@ private suspend fun openDirectory(path: String) = withContext(Dispatchers.IO) {
     Unit
 }
 
-private val ContentLayerShape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)
+internal val ContentLayerShape = RoundedCornerShape(12.dp)
+private val LayerGap = 8.dp
+private val SidebarExpandedFrom = 1040.dp
 private const val LOCAL_SEARCH_PREVIEW_LIMIT = 6
 private const val LOCAL_SEARCH_DEBOUNCE_MS = 140L
 

@@ -213,6 +213,9 @@ tasks.withType<AbstractJPackageTask>().configureEach {
 compose.desktop {
     application {
         mainClass = "com.luc4n3x.levyra.desktop.app.MainKt"
+        if (System.getProperty("os.name") == "Linux") {
+            jvmArgs += "--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED"
+        }
 
         buildTypes.release.proguard {
             isEnabled.set(false)

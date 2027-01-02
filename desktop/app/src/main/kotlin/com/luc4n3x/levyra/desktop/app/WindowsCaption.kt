@@ -52,6 +52,7 @@ internal class WindowsCaption private constructor(private val handle: HWND) {
     private fun dispatch(hwnd: HWND, message: Int, wParam: WPARAM, lParam: LPARAM): LRESULT = when {
         message == WM_NCCALCSIZE && wParam.toLong() != 0L -> calculateClientArea(hwnd, message, wParam, lParam)
         message == WM_NCHITTEST -> hitTest(hwnd, message, wParam, lParam)
+        message == WM_GETMINMAXINFO -> scaleMinimumSize(hwnd, message, wParam, lParam)
         else -> forward(hwnd, message, wParam, lParam)
     }
 
@@ -63,6 +64,16 @@ internal class WindowsCaption private constructor(private val handle: HWND) {
         val inset = (proposed.getInt(0) - left).coerceAtLeast(0)
         frameInset = inset
         proposed.setInt(4, if (Native32.INSTANCE.IsZoomed(hwnd)) top + inset else top)
+        return result
+    }
+
+    private fun scaleMinimumSize(hwnd: HWND, message: Int, wParam: WPARAM, lParam: LPARAM): LRESULT {
+        val result = forward(hwnd, message, wParam, lParam)
+        val limits = Pointer(lParam.toLong())
+        val dpi = Native32.INSTANCE.GetDpiForWindow(hwnd)
+        for (offset in MIN_TRACK_SIZE_OFFSETS) {
+            limits.setInt(offset, limits.getInt(offset) * dpi / UNSCALED_DPI)
+        }
         return result
     }
 
@@ -120,6 +131,7 @@ internal class WindowsCaption private constructor(private val handle: HWND) {
     private interface Native32 : StdCallLibrary {
         fun IsZoomed(window: HWND): Boolean
         fun ScreenToClient(window: HWND, point: POINT): Boolean
+        fun GetDpiForWindow(window: HWND): Int
 
         companion object {
             val INSTANCE: Native32 = Native.load("user32", Native32::class.java, W32APIOptions.DEFAULT_OPTIONS)
@@ -135,12 +147,15 @@ internal class WindowsCaption private constructor(private val handle: HWND) {
         }
 
         private const val GWLP_WNDPROC = -4
+        private const val WM_GETMINMAXINFO = 0x0024
         private const val WM_NCCALCSIZE = 0x0083
         private const val WM_NCHITTEST = 0x0084
         private const val HTTRANSPARENT = -1
         private const val HTCLIENT = 1
         private const val HTCAPTION = 2
         private const val HTTOP = 12
+        private const val UNSCALED_DPI = 96
+        private val MIN_TRACK_SIZE_OFFSETS = longArrayOf(24L, 28L)
         private val RESIZE_EDGES = setOf(10, 11, 13, 14, 15, 16, 17)
         private const val FRAME_CHANGED_FLAGS = 0x0001 or 0x0002 or 0x0004 or 0x0010 or 0x0020
 

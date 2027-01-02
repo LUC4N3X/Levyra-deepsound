@@ -171,6 +171,7 @@ fun NowPlayingScreen(
                     }
 
                     Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                        SectionHeader(title = strings.lyricsTitle)
                         LyricsPanel(
                             lyricsState = lyricsState,
                             playbackStateFlow = playbackStateFlow,
@@ -210,7 +211,7 @@ fun NowPlayingScreen(
 }
 
 @Composable
-private fun LyricsPanel(
+internal fun LyricsPanel(
     lyricsState: LyricsUiState,
     playbackStateFlow: StateFlow<PlaybackUiState>,
     outputLatencyOffsetMs: Int,
@@ -234,7 +235,6 @@ private fun LyricsPanel(
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
-        SectionHeader(title = strings.lyricsTitle)
         when {
             lyricsState.loading -> LoadingRow(label = strings.loading)
 

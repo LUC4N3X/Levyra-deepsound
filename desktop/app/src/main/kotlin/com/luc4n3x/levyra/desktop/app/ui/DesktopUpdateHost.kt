@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -120,7 +119,6 @@ internal fun DesktopUpdateScreen(
     }
     val meta = remember(release, language) { updateMetaLine(release.publishedAtEpochMs, release.installer.size, language.tag) }
     val colors = MaterialTheme.colorScheme
-    val backScale = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val footer: (@Composable () -> Unit)? = if (state.phase == DesktopUpdatePhase.AVAILABLE) {
         null
     } else {
@@ -157,8 +155,7 @@ internal fun DesktopUpdateScreen(
             FilledTonalIconButton(onClick = onLater, modifier = it) {
                 Icon(
                     LevyraIcons.ChevronLeft,
-                    contentDescription = strings.later,
-                    modifier = Modifier.graphicsLayer { scaleX = backScale }
+                    contentDescription = strings.later
                 )
             }
         },

@@ -22,6 +22,16 @@ enum class ThemeMode {
     DARK
 }
 
+enum class SidebarMode {
+    COMPACT,
+    EXPANDED,
+    FOLLOW_WINDOW;
+
+    fun isCompact(narrowWindow: Boolean): Boolean = this == COMPACT || this == FOLLOW_WINDOW && narrowWindow
+
+    fun toggled(narrowWindow: Boolean): SidebarMode = if (isCompact(narrowWindow)) EXPANDED else COMPACT
+}
+
 enum class AppLanguage(
     val tag: String,
     val flag: String,
@@ -193,7 +203,8 @@ data class DesktopSettings(
     val listEntrance: String = com.luc4n3x.levyra.domain.ListEntranceStyle.Default.storageValue,
     val listEntranceOnlyFirst: Boolean = false,
     val animationsEnabled: Boolean = true,
-    val animationSpeed: Float = com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED
+    val animationSpeed: Float = com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED,
+    val sidebarMode: SidebarMode = SidebarMode.COMPACT
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 
