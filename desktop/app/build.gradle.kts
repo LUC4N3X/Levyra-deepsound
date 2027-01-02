@@ -213,7 +213,7 @@ tasks.withType<AbstractJPackageTask>().configureEach {
 compose.desktop {
     application {
         mainClass = "com.luc4n3x.levyra.desktop.app.MainKt"
-        if (OperatingSystem.current().isLinux) {
+        if (System.getProperty("os.name") == "Linux") {
             jvmArgs += "--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED"
         }
 

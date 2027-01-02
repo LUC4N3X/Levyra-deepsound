@@ -255,3 +255,5 @@
 - Desktop screens stay Material 3 Expressive and keep the phone app's look: evolve them, never replace it.
 - `JsonFileStore` drops null fields, so a nullable setting with a non-null default comes back as the
   default after a restart. Use an enum, and set the new-install value in `SettingsStore.create`.
+- In `build.gradle.kts` the bare name `OperatingSystem` is Gradle's `org.gradle.platform` type, which has
+  no `current()`. Check `System.getProperty("os.name")` instead. Only CI compiles the build script.
